@@ -10,7 +10,8 @@
 
 extern int gmsgFlare;
 extern int gmsgExplosion;
-class CBlob { public: static void CreateBlob(CBaseEntity *pOwner, Vector vecPos); };   // [?] assinatura (decomp_raw/CBlob)
+#include "player.h"
+#include "blob.h"
 
 // campos extras de CKiAttack para o tiro curvo [?] nomes
 #define KI_CURVE(p)     (*(Vector *)((char *)(p) + 0x2dc))   // deslocamento lateral
@@ -139,7 +140,7 @@ void CKiAttack::DrawExplosionFX(int iRadius, Vector vecPos)
         if (d.Length() >= 150.0f)                                      // [OK] 150.0
             return;
         Vector mid((f[425] + f[428]) * 0.5, (f[426] + f[429]) * 0.5, (f[427] + f[430]) * 0.5);   // [OK] ponto medio
-        CBlob::CreateBlob(pOwner, mid);                                // [OK]
+        CBlob::CreateBlob((CBasePlayer *)pOwner, mid);                                // [OK]
         f[356] = -1.0f;                                                // [OK] limpa os dois tempos
         f[357] = -1.0f;
     }
