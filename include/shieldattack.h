@@ -33,7 +33,6 @@ public:
     float    m_flCooldown;      // +0xcc [OK] fim do disparo (estado 3)
     int      m_iDamage;         // +0xd0 [OK] dano do disparo (copiado da forca do escudo)
     int      m_iState;          // +0xd4 [OK] 0 nada, 1 escudo erguido, 2 carregando, 3 disparado
-    float    GetPowerRatio(void);
     virtual void vf_148(void);  // [?] slot 0x148
     void Spawn(void);
     void Precache(void);

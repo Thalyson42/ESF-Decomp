@@ -16,7 +16,6 @@ public:
     CScatterShotAttack *m_pShot[8];   // +0xc4 [OK] disparos ativos (max 8)
     int m_iShots;                     // +0xe4 [OK]
     unsigned short m_usSpriteA, m_usSpriteB, m_usSpriteTrail;   // +0xe8,+0xea,+0xec [OK]
-    float GetPowerRatio(void);
     void Spawn(void);
     void Precache(void);
     int  GetItemInfo(ItemInfo *p);

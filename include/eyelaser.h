@@ -8,7 +8,6 @@ public:
     int    m_fFiring;       // +0xcc [OK]
     int    m_iShots;        // +0xd0 [OK] disparos seguidos (max 5)
     char   m_fSoundPlayed;  // +0xd4 [OK]
-    float  GetPowerRatio(void);
     virtual void vf_148(void);   // [?] slot 0x148 (chamado apos 5 disparos e no SecondaryAttack)
     void Spawn(void);
     void Precache(void);

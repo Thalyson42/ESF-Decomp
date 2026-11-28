@@ -49,7 +49,6 @@ public:
     CBeam   *m_pBeam;       // +0xc4 [OK]
     CSprite *m_pSprite;     // +0xc8 [OK]
     char     m_fSoundPlayed;// +0xcc [OK]
-    float GetPowerRatio(void) { return m_pPlayer->GetPowerRatio(); }   // [OK] CBasePlayerWeapon::GetPowerRatio
     void Spawn(void);
     void Precache(void);
     int  GetItemInfo(ItemInfo *p);

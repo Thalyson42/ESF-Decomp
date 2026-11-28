@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
-- objetos compilados: 141
-- simbolos fortes definidos: 3824
+- objetos compilados: 142
+- simbolos fortes definidos: 3825
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 91
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3222; ausentes: 739
+- indefinidos (fora libc/libstdc++): 86
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3223; ausentes: 738
 - definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
@@ -39,10 +39,7 @@
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBlob::CreateBlob(CBaseEntity*, Vector)` <- src_server_kiattack.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CChargedAttack::GetPowerRatio()` <- src_server_bigbang.cpp.o, src_server_deathball.cpp.o, src_server_kametorpedo.cpp.o
-- `CControlledBeam::GetPowerRatio()` <- src_server_burningattack.cpp.o, src_server_controlledweapon.cpp.o, src_server_genericbeam.cpp.o
 - `CDeathBallAttack::ShootDeathBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_deathball.cpp.o
-- `CEyelaser::GetPowerRatio()` <- src_server_eyelaser.cpp.o
 - `CGenericBall::ShootGenericBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_genericbeam.cpp.o
 - `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
@@ -63,8 +60,6 @@
 - `CQueuePriority::CQueuePriority()` <- src_server_sdk_nodes.cpp.o
 - `CSaveRestoreBuffer::CSaveRestoreBuffer(saverestore_s*)` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
 - `CSaveRestoreBuffer::~CSaveRestoreBuffer()` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
-- `CScatterShot::GetPowerRatio()` <- src_server_scattershot.cpp.o
-- `CShieldAttack::GetPowerRatio()` <- src_server_shieldattack.cpp.o
 - `CSpecialBeamCannonAttack::ShootSbc(CBasePlayer*, Vector*, Vector*, int, ...)` <- src_server_specialbeamcannon.cpp.o
 - `CVoiceGameMgr::CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `CVoiceGameMgr::~CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
@@ -113,8 +108,8 @@
 - CBasePlayerItem: 22
 - CBaseClass: 18
 - CGameCounter: 10
-- CBasePlayerWeapon: 9
 - CSprite: 9
+- CBasePlayerWeapon: 8
 - CRevertSaved: 8
 - CShake: 8
 - CHalfLifeMultiplay: 6
@@ -300,7 +295,6 @@
 - CBasePlayerItem::pszAmmo1 48
 - CBasePlayerItem::pszAmmo2 48
 - CBasePlayerItem::pszName 48
-- CBasePlayerWeapon::GetPowerRatio 44
 - CBasePlayerWeapon::GetWeaponPtr 10
 - CBasePlayerWeapon::HolsterWhenMeleed 9
 - CBasePlayerWeapon::PrimaryAttack 7

@@ -4,7 +4,6 @@ class CFingerLaser : public CBasePlayerWeapon
 {
 public:
     int  m_fHand;                         // +0xc4 [OK] alterna a animacao (5/6) a cada tiro
-    float GetPowerRatio(void) { return m_pPlayer->GetPowerRatio(); }
     void Spawn(void);
     void Precache(void);
     int  GetItemInfo(ItemInfo *p);

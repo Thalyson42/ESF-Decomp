@@ -18,7 +18,6 @@ public:
     virtual void GrowChargeSprite(void);      // 0x174
     virtual void RemoveChargeSprite(void);    // 0x178
     virtual void ShootAttack(void);           // 0x17c
-    float GetPowerRatio(void);                // CBasePlayerWeapon::GetPowerRatio
     BOOL Deploy(void);
     void Holster(int skiplocal = 0);
     void PrimaryAttack(void);
