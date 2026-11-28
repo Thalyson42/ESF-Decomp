@@ -3,7 +3,7 @@
 - objetos compilados: 142
 - simbolos fortes definidos: 3825
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 86
+- indefinidos (fora libc/libstdc++): 85
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3223; ausentes: 738
 - definidos por nos e inexistentes no original (por nome): 506
 
@@ -37,7 +37,6 @@
 - `CBaseToggle::PlayScriptedSentence(char const*, float, float, float, int, CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
-- `CBlob::CreateBlob(CBaseEntity*, Vector)` <- src_server_kiattack.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
 - `CDeathBallAttack::ShootDeathBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_deathball.cpp.o
 - `CGenericBall::ShootGenericBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_genericbeam.cpp.o
