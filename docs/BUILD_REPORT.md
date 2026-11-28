@@ -3,7 +3,7 @@
 - objetos compilados: 141
 - simbolos fortes definidos: 3824
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 95
+- indefinidos (fora libc/libstdc++): 91
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3222; ausentes: 739
 - definidos por nos e inexistentes no original (por nome): 506
 
@@ -20,7 +20,6 @@
 - `CBaseMonster::MonsterInitDead()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseMonster::ShouldFadeOnDeath()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
 - `CBasePlayer::AmmoInventory(int)` <- src_server_sdk_gamerules.cpp.o
-- `CBasePlayer::CanFly()` <- src_server_player_anim.cpp.o, src_server_player_class.cpp.o, src_server_player_esf.cpp.o
 - `CBasePlayer::CheckPowerups(entvars_s*)` <- src_server_player.cpp.o
 - `CBasePlayer::Duck()` <- src_bot_bot_simple.cpp.o
 - `CBasePlayer::GiveAmmo(int, char*, int)` <- src_bot_bot_simple.cpp.o
@@ -40,9 +39,6 @@
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBlob::CreateBlob(CBaseEntity*, Vector)` <- src_server_kiattack.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CBot::StartBlock()` <- src_bot_tasks_simple.cpp.o
-- `CBot::StopBlock()` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CBot_HasWeapon(CBot*, int)` <- src_bot_tasks_simple.cpp.o
 - `CChargedAttack::GetPowerRatio()` <- src_server_bigbang.cpp.o, src_server_deathball.cpp.o, src_server_kametorpedo.cpp.o
 - `CControlledBeam::GetPowerRatio()` <- src_server_burningattack.cpp.o, src_server_controlledweapon.cpp.o, src_server_genericbeam.cpp.o
 - `CDeathBallAttack::ShootDeathBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_deathball.cpp.o

@@ -210,7 +210,7 @@ int CBasePlayer::PlayFullBodyAnimation(void)
     int iFrame = 0;
     if (P_ACTIVITY == P_IDEAL) {
         if (iType && iType == P_FULLBODYTYPE) return 1;
-        if (CanFly()) {                                                  // [?] vfunc +0x8c
+        if (IsAlive()) {                                                  // [?] vfunc +0x8c
             iFrame = (int)pev->frame;
             pev->effects |= EF_NOINTERP;
         }

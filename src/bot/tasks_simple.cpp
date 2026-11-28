@@ -2738,7 +2738,7 @@ void CCombatTask::AttackWithMelee(BOOL fCombo)
 // ---- CCombatTask::TaskThink ----
 // Escolhe e dispara ataques contra o inimigo atual. Bot: +0xb74 atraso de disparo, +0xba4 modo rapido, +0xba8 -> dados (short +0xc = chance),
 // +0x760 carregando esfera, +0x37c estado, +0x1068 modo da tarefa (19/26/32 = ataques especiais).
-extern BOOL CBot_HasWeapon(CBot *pBot, int iWeapon);             // [?] CBot::HasWeapon
+
 extern CBaseEntity *UTIL_FindEntityByClassname(CBaseEntity *pStart, const char *szName);
 
 void CCombatTask::TaskThink(void)
@@ -2829,7 +2829,7 @@ void CCombatTask::TaskThink(void)
     for (int i = 0; BotWeaponInfoTable[i].iAttack && nSel < 64; i++)
     {
         int iAttack = BotWeaponInfoTable[i].iAttack;
-        if (!CBot_HasWeapon(m_pBot, iAttack))
+        if (!m_pBot->HasWeapon(iAttack))
             continue;
         if (iAttack == 8 && BOTF(pEnemy, int, 0x344))
             continue;

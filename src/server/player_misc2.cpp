@@ -21,7 +21,7 @@ void CBasePlayer::Teleport(void)
     if (PFF(0x59c) + 0.2f > gpGlobals->time) return;              // [OK] espera 0.2 s entre teleportes
     if (PFI(0x364)) return;                                       // [?]
     if (f_328) return;                                            // observador
-    if (!CanFly()) return;                                        // [?] vfunc +0x8c
+    if (!IsAlive()) return;                                        // [?] vfunc +0x8c
     if (f_33c) return;
     if (f_334 && !m_pClass->CanTeleportWhileCharging()) return;   // [OK] vfunc +0x44
     if (PFI(0x340) || f_37c || m_fBlocking || f_6bc || f_330 || f_770) return;

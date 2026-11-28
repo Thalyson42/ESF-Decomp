@@ -29,7 +29,7 @@ void CBasePlayer::StartBlock(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;                       // [OK]
     if (m_fBlocking || f_334 || f_33c || f_328) return;           // [OK] +0x32c,+0x334,+0x33c,+0x328
-    if (!CanFly()) return;                                        // [?] vfunc +0x8c (mesma condição de StartFly)
+    if (!IsAlive()) return;                                        // [?] vfunc +0x8c (mesma condição de StartFly)
     if (f_340 || f_770 || f_37c || f_478 || f_6bc) return;        // [OK]
     if (f_330) StopPowerUp();                                     // [OK] +0x330 = powerup ligado
     m_flSpeedMult = 0;                                            // [OK] +0x754
@@ -56,7 +56,7 @@ void CBasePlayer::StartPowerUp(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;
     if (f_364 || f_330 || f_334 || f_33c) return;                 // [OK] +0x364,+0x330,+0x334,+0x33c
-    if (!CanFly()) return;
+    if (!IsAlive()) return;
     if (f_328 || f_340 || f_770 || f_37c || f_478 || f_6bc) return;
     if (m_fBlocking) StopBlock();
     if (m_fPoweredUp) StopTurbo();                                // [OK] +0x324 é ligado por StartTurbo (nome do campo em player_esf.h é [?])
@@ -89,7 +89,7 @@ void CBasePlayer::StartTurbo(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;
     if (f_364 || m_fPoweredUp || f_328) return;                   // [OK] +0x364,+0x324,+0x328
-    if (!CanFly()) return;
+    if (!IsAlive()) return;
     if (f_334 || f_340 || f_770 || f_37c) return;
     m_fPoweredUp = 1;                                             // [OK] +0x324
     if (f_76c) return;                                            // já tem aura
@@ -215,7 +215,7 @@ void CBasePlayer::StartAscend(void)
     if (pev->flags & FL_ESF_HIDDEN) return;
     if (pev->health < 5.0f) return;
     if (f_364 || f_334 || f_330 || m_fPoweredUp || m_fBlocking || f_340 || f_770 || f_37c || f_478 || f_6bc) return;
-    if (!CanFly()) return;
+    if (!IsAlive()) return;
     if (f_33c && !f_354) return;
     if (f_34c) return;
     if (pev->fuser4 < 100.0f) return;                              // [OK] custo de ki

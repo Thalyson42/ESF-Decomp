@@ -107,7 +107,7 @@ BOOL CBasePlayer::CanMelee(CBasePlayer *pOther)
     if (st == 4 || st == 6 || st == 3 || st == 5) return FALSE;
     if (PEI(pOther, 0x354) || PEI(pOther, 0x358) || PEI(pOther, 0x35c) || PEI(pOther, 0x364) ||
         PEI(pOther, 0x770) || PEI(pOther, 0x6bc) || PEI(pOther, 0x350)) return FALSE;
-    if (!pOther->CanFly()) return FALSE;                          // [?] vfunc +0x8c
+    if (!pOther->IsAlive()) return FALSE;                          // [?] vfunc +0x8c
     if (PEI(pOther, 0x4c4)) return FALSE;
     if (gpGlobals->time - nomeleehittime->value < *(float *)((char *)pOther + 0x3a4)) return FALSE;   // tempo mínimo entre hits
     return GameRules_FPlayerCanTakeDamage(g_pGameRules, this, pOther) ? TRUE : FALSE;

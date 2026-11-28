@@ -109,7 +109,7 @@ void CBasePlayer::StartSpectator(Vector vecPosition, Vector vecViewAngle)
         ((CBaseEntity *)hGrab)->Use(this, this, USE_OFF, 0);          // [?] vfunc +0xb8
         hGrab = NULL;
     }
-    if (CanFly()) RemoveSpecialModes();                               // [?] vfunc +0x8c (vivo?)
+    if (IsAlive()) RemoveSpecialModes();                               // [?] vfunc +0x8c (vivo?)
     SetSuitUpdate(NULL, FALSE, 0);
 
     MESSAGE_BEGIN(MSG_ONE, gmsgCurWeapon, NULL, pev);

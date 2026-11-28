@@ -124,7 +124,7 @@ void CBasePlayer::StartFly(void)
 {
     if (pev->flags & 0x400) return;                    // [?] bit do flags (0x400)
     if (m_fFlying) return;
-    if (!CanFly()) return;                             // virtual +0x8c*... [?] slot 33 (+0x8c)
+    if (!IsAlive()) return;                             // virtual +0x8c*... [?] slot 33 (+0x8c)
     if (f_328 || (f_37c && !f_478) || f_33c || f_358 /* ... */) return;
     // condições do decompilado (campos ainda sem nome): +0x328, +0x37c, +0x33c, +0x35c
     if (m_fBlocking) StopBlock();                      // [OK]

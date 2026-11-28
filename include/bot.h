@@ -154,8 +154,6 @@ public:
     BOOL FindWaypoint(void);
     BOOL CheckForHuntEnemy(void);
     BOOL BotCanBeamJump(short fArg);
-    void StartBlock(void);
-    void StopBlock(void);
     Vector GetAimAngles(Vector vecTarget);   // [OK] mangled: GetAimAngles__4CBotG6Vector (retorna Vector por valor)
 };
 

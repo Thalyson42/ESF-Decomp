@@ -59,7 +59,7 @@ void CBasePlayer::ResetWallJumpVars(void)
 void CBasePlayer::EnableWallJump(Vector vecWall)
 {
     if (!f_364 && !f_334 && !f_330 && !m_fBlocking && !f_340 && !f_770 && !f_37c && !f_6bc &&
-        CanFly() && !f_33c && !f_354)
+        IsAlive() && !f_33c && !f_354)
     {
         if (m_fFlying) StopFly();
         UTIL_MakeVectors(pev->angles);

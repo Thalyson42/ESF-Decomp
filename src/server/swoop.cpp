@@ -105,7 +105,7 @@ int CSwoop::CanSwoop(double_tap_s *pDT, int iDir)   // 0x123e90 [OK] (x87 lido d
 
 int CSwoop::CanUseDirections(void)             // 0x123f20 [OK] campos do jogador conferidos no asm, nomes [?]
 {
-    if (!PLI(0x364) && !PLI(0x330) && !PLI(0x334) && !PLI(0x33c) && m_pPlayer->CanFly()   // CanFly = vfunc +0x8c
+    if (!PLI(0x364) && !PLI(0x330) && !PLI(0x334) && !PLI(0x33c) && m_pPlayer->IsAlive()   // IsAlive = vfunc +0x8c
         && !PLI(0x328) && !PLI(0x340) && !PLI(0x770) && !PLI(0x6bc) && !PLI(0x3a8) && !PLI(0x32c))
         return 1;
     return 0;
@@ -252,7 +252,7 @@ int CSwoop::SetSwoopAnim(char *szAnim, int &iActivity)   // 0x124790 [OK] (tabel
 // Duplo toque na direcao dentro de 0.35s (apos soltar) inicia o swoop; soltar a tecla do swoop em andamento o encerra.
 void CSwoop::ManageSwoop(void)
 {
-    if (!m_pPlayer || !m_pPlayer->CanFly())            // vfunc +0x8c
+    if (!m_pPlayer || !m_pPlayer->IsAlive())            // vfunc +0x8c
         return;
     ManageNullKeyset();
     if (!CanUseDirections()) {

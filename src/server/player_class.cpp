@@ -61,7 +61,7 @@ void CBasePlayer::ChangeClass(const char *szClass)
         iPL = m_iMaxPowerLevel;
         iBasePL = (int)((float)iPL / f_370);                          // PL sem o multiplicador de forma
         if (f_328) StopObserving();
-        if (!CanFly()) { delete pNew; return; }                       // [?] vfunc +0x8c (vivo?)
+        if (!IsAlive()) { delete pNew; return; }                       // [?] vfunc +0x8c (vivo?)
         edict_t *pWorld = INDEXENT(0);
         entvars_t *pevWorld = pWorld ? &pWorld->v : NULL;
         TakeDamage(pevWorld, pevWorld, 900.0f, 0x1000);               // [OK] morte por troca de classe
