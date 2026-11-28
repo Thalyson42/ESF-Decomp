@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
-- objetos compilados: 140
-- simbolos fortes definidos: 3822
+- objetos compilados: 141
+- simbolos fortes definidos: 3824
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 97
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3220; ausentes: 741
+- indefinidos (fora libc/libstdc++): 95
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3222; ausentes: 739
 - definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
@@ -82,9 +82,7 @@
 - `EHANDLE::operator int()` <- src_server_client_esf.cpp.o, src_server_esf_mods.cpp.o, src_server_player.cpp.o
 - `EHANDLE::operator->()` <- src_server_esf_mods.cpp.o, src_server_player.cpp.o, src_server_sdk_AI_BaseNPC_Schedule.cpp.o
 - `ESF_MakeWish(void*, CBasePlayer*, char const*)` <- src_bot_bot_simple.cpp.o
-- `EntIsInFieldOfView(CBaseEntity*, CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_bot_combo_entries.cpp.o, src_bot_tasks_simple.cpp.o
 - `HLGetNextBestWeapon(CBasePlayer*, CBasePlayerItem*)` <- src_server_sdk_multiplay_gamerules.cpp.o
-- `VectorMA(Vector, float, Vector, Vector)` <- src_server_pm_esf.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
 - `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
@@ -563,8 +561,6 @@
 - CTriggerRelay::ObjectCaps 9
 - CheckPowerups 7
 - ClientCommand 3630
-- EntIsInFieldOfView 55
-- FInViewCone 300
 - FindSelection__t12TMultiChoice1Z10EComboTypePQ2t12TMultiChoice1Z10EComboType12SMultiChoicei 28
 - FindSelection__t12TMultiChoice1Z14MELEE_STRENGTHPQ2t12TMultiChoice1Z14MELEE_STRENGTH12SMultiChoicei 28
 - FindSelection__t12TMultiChoice1Z18EReactOnDangerTypePQ2t12TMultiChoice1Z18EReactOnDangerType12SMultiChoicei 28

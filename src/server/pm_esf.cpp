@@ -9,7 +9,7 @@
 #include "pm_defs.h"
 #include "pm_shared.h"
 #include "pm_movevars.h"
-extern void VectorMA(const vec3_t veca, float scale, const vec3_t vecb, vec3_t vecc);   // pm_math.cpp
+extern "C" void VectorMA(const vec3_t veca, float scale, const vec3_t vecb, vec3_t vecc);   // pm_math.cpp
 
 extern playermove_t *pmove;
 extern void PM_FlyMove(void);
