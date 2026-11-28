@@ -16,8 +16,7 @@ DLL_GLOBAL const Vector g_vecZero = Vector(0, 0, 0);    // [OK] .bss 12
 DLL_GLOBAL int          g_Language;                     // [OK] .bss 4
 DLL_GLOBAL skilldata_t  gSkillData;                     // [OK] .bss 0x154 (skill.cpp do SDK)
 
-// ---- activity_map: tabela do SDK (activitymap.h) ----
-#include "activitymap.h"                                // [OK] .data 0x268 = 77 entradas de 8 bytes
+// activity_map ([OK] .data 0x268 = 77 entradas) e definido por activitymap.h dentro de sdk/animation.cpp, como no SDK.
 
 // ---- ESF ----
 float g_flWeaponCheat;                                  // [OK] .bss 4 (esf_mods.cpp: sv_cheats)
@@ -43,6 +42,5 @@ char BotManager[0x10f8] __attribute__((aligned(4)));
 #define ESF_SIZE_CHECK(name, n) typedef char name##_size_check[(sizeof(name) == (n)) ? 1 : -1]
 ESF_SIZE_CHECK(g_vecAttackDir, 12);
 ESF_SIZE_CHECK(gSkillData, 0x154);
-ESF_SIZE_CHECK(activity_map, 0x268);
 ESF_SIZE_CHECK(g_pAuraColorString, 0x14);
 ESF_SIZE_CHECK(BotManager, 0x10f8);
