@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 140
-- simbolos fortes definidos: 3840
+- simbolos fortes definidos: 3822
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 154
+- indefinidos (fora libc/libstdc++): 97
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3220; ausentes: 741
-- definidos por nos e inexistentes no original (por nome): 524
+- definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
 
@@ -46,30 +46,10 @@
 - `CChargedAttack::GetPowerRatio()` <- src_server_bigbang.cpp.o, src_server_deathball.cpp.o, src_server_kametorpedo.cpp.o
 - `CControlledBeam::GetPowerRatio()` <- src_server_burningattack.cpp.o, src_server_controlledweapon.cpp.o, src_server_genericbeam.cpp.o
 - `CDeathBallAttack::ShootDeathBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_deathball.cpp.o
-- `CEgon::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
-- `CEgon::CanHolster()` <- src_server_sdk_weapons.cpp.o
-- `CEgon::Deploy()` <- src_server_sdk_weapons.cpp.o
-- `CEgon::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
-- `CEgon::Holster(int)` <- src_server_sdk_weapons.cpp.o
-- `CEgon::Precache()` <- src_server_sdk_weapons.cpp.o
-- `CEgon::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CEgon::Spawn()` <- src_server_sdk_weapons.cpp.o
-- `CEgon::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
 - `CEyelaser::GetPowerRatio()` <- src_server_eyelaser.cpp.o
-- `CGauss::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
-- `CGauss::Deploy()` <- src_server_sdk_weapons.cpp.o
-- `CGauss::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
-- `CGauss::Holster(int)` <- src_server_sdk_weapons.cpp.o
-- `CGauss::Precache()` <- src_server_sdk_weapons.cpp.o
-- `CGauss::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CGauss::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CGauss::Spawn()` <- src_server_sdk_weapons.cpp.o
-- `CGauss::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
 - `CGenericBall::ShootGenericBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_genericbeam.cpp.o
 - `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
-- `CGrenade::BounceSound()` <- src_server_sdk_weapons.cpp.o
-- `CGrenade::Killed(entvars_s*, int)` <- src_server_sdk_weapons.cpp.o
 - `CHalfLifeMultiplay::CHalfLifeMultiplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeMultiplay::ClientUserInfoChanged(CBasePlayer*, char*)` <- src_server_gamerules_esf.cpp.o
 - `CHalfLifeMultiplay::FAllowFlashlight()` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
@@ -85,46 +65,10 @@
 - `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
 - `CQueuePriority::CQueuePriority()` <- src_server_sdk_nodes.cpp.o
-- `CRpg::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
-- `CRpg::CanHolster()` <- src_server_sdk_weapons.cpp.o
-- `CRpg::Deploy()` <- src_server_sdk_weapons.cpp.o
-- `CRpg::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
-- `CRpg::Holster(int)` <- src_server_sdk_weapons.cpp.o
-- `CRpg::Precache()` <- src_server_sdk_weapons.cpp.o
-- `CRpg::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CRpg::Reload()` <- src_server_sdk_weapons.cpp.o
-- `CRpg::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CRpg::Spawn()` <- src_server_sdk_weapons.cpp.o
-- `CRpg::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
-- `CRpgRocket::Explode(TraceResult*, int)` <- src_server_sdk_weapons.cpp.o
-- `CRpgRocket::Precache()` <- src_server_sdk_weapons.cpp.o
-- `CRpgRocket::Spawn()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::AddDuplicate(CBasePlayerItem*)` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::CanDeploy()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::Deploy()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::Holster(int)` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::IsUseable()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::Precache()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::Spawn()` <- src_server_sdk_weapons.cpp.o
-- `CSatchel::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
 - `CSaveRestoreBuffer::CSaveRestoreBuffer(saverestore_s*)` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
 - `CSaveRestoreBuffer::~CSaveRestoreBuffer()` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
 - `CScatterShot::GetPowerRatio()` <- src_server_scattershot.cpp.o
 - `CShieldAttack::GetPowerRatio()` <- src_server_shieldattack.cpp.o
-- `CShotgun::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::Deploy()` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::ItemPostFrame()` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::Precache()` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::Reload()` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::Spawn()` <- src_server_sdk_weapons.cpp.o
-- `CShotgun::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
 - `CSpecialBeamCannonAttack::ShootSbc(CBasePlayer*, Vector*, Vector*, int, ...)` <- src_server_specialbeamcannon.cpp.o
 - `CVoiceGameMgr::CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `CVoiceGameMgr::~CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
@@ -156,7 +100,6 @@
 - `teamplay` <- src_server_sdk_gamerules.cpp.o
 - `typeinfo for CBasePlayer` <- src_bot_bot_simple.cpp.o, src_server_sdk_free_sdk.cpp.o
 - `typeinfo for CGameRules` <- src_server_gamerules_esf.cpp.o
-- `typeinfo for CGrenade` <- src_server_sdk_weapons.cpp.o
 - `vsprintf` <- src_server_sdk_util.cpp.o
 - `vtable for CBasePlayer` <- src_bot_botmanager.cpp.o, src_server_client_esf.cpp.o, src_server_entity_links.cpp.o
 - `vtable for CEyelaser` <- src_server_entity_links.cpp.o
@@ -1018,9 +961,6 @@
 - CDBTask::CDBTask
 - CDeadHEV::m_szPoses
 - CDrainEntsTask::CDrainEntsTask
-- CEgon::Restore
-- CEgon::Save
-- CEgon::m_SaveData
 - CEnvExplosion::m_SaveData
 - CEnvGlobal::m_SaveData
 - CEnvModel::AimAtPlayer
@@ -1037,9 +977,6 @@
 - CFuncTrain::m_SaveData
 - CGamePlayerZone::m_SaveData
 - CGameText::m_SaveData
-- CGauss::Restore
-- CGauss::Save
-- CGauss::m_SaveData
 - CGibShooter::m_SaveData
 - CGlobalState::m_SaveData
 - CGlow::m_SaveData
@@ -1074,24 +1011,12 @@
 - CRecoverMeleeTask::CRecoverMeleeTask
 - CRegeneration::StopRegen
 - CRevertSaved::m_SaveData
-- CRpg::Restore
-- CRpg::Save
-- CRpg::m_SaveData
-- CRpgRocket::Restore
-- CRpgRocket::Save
-- CRpgRocket::m_SaveData
 - CRuleEntity::m_SaveData
-- CSatchel::Restore
-- CSatchel::Save
-- CSatchel::m_SaveData
 - CScriptedSentence::m_SaveData
 - CShootCandyTask::CShootCandyTask
 - CShootLaser1Task::CShootLaser1Task
 - CShootNonChargebleTask::CShootNonChargebleTask
 - CShootScatterShotsTask::CShootScatterShotsTask
-- CShotgun::Restore
-- CShotgun::Save
-- CShotgun::m_SaveData
 - CSpeaker::m_SaveData
 - CSprite::m_SaveData
 - CStartSwoopComboEntry::CStartSwoopComboEntry
@@ -1356,6 +1281,24 @@
 - nanmask
 - nomeleehittime
 - num_teams
+- num_waypoints
+- pSoundEnt
+- paths
+- plcatchup
+- pmove
+- rcout
+- realteams
+- rgdpvpreset
+- rgsentenceg
+- route_num_waypoints
+- seed_table
+- shortest_path
+- simplemelee
+- slActiveIdle
+- slAlertFace
+- slAlertSmallFlinch
+- slAlertStand
+- slAmbush
 
 ## Erros de compilacao
 
