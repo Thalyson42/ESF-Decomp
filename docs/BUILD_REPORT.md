@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
-- objetos compilados: 139
-- simbolos fortes definidos: 3839
+- objetos compilados: 140
+- simbolos fortes definidos: 3840
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 155
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3219; ausentes: 742
+- indefinidos (fora libc/libstdc++): 154
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3220; ausentes: 741
 - definidos por nos e inexistentes no original (por nome): 524
 
 ## Duplicados
@@ -140,7 +140,6 @@
 - `ESF_MakeWish(void*, CBasePlayer*, char const*)` <- src_bot_bot_simple.cpp.o
 - `EntIsInFieldOfView(CBaseEntity*, CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_bot_combo_entries.cpp.o, src_bot_tasks_simple.cpp.o
 - `HLGetNextBestWeapon(CBasePlayer*, CBasePlayerItem*)` <- src_server_sdk_multiplay_gamerules.cpp.o
-- `UpdateClientData(edict_s const*, int, clientdata_s*)` <- src_server_sdk_cbase.cpp.o
 - `VectorMA(Vector, float, Vector, Vector)` <- src_server_pm_esf.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
@@ -828,7 +827,6 @@
 - GetRegularVal__Q210CChatClass9CChatNode 38
 - PlatSpawnInsideTrigger 61
 - SetObjectCollisionBox 436
-- UpdateClientData 451
 - VoiceServerDebug 110
 - _._10CBlockTask 78
 - _._10CChatClass 758
