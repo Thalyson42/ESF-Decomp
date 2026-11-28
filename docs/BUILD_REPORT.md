@@ -1,0 +1,1365 @@
+# Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
+
+- objetos compilados: 139
+- simbolos fortes definidos: 3839
+- duplicados (conflito de link): 0
+- indefinidos (fora libc/libstdc++): 155
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3219; ausentes: 742
+- definidos por nos e inexistentes no original (por nome): 524
+
+## Duplicados
+
+
+## Indefinidos (projeto)
+
+- `CBaseMonster::BestVisibleEnemy()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBaseMonster::ChangeYaw(int)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBaseMonster::IRelationship(CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBaseMonster::Look(int)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBaseMonster::MakeIdealYaw(Vector)` <- src_server_esf_mods.cpp.o, src_server_sdk_AI_BaseNPC_Schedule.cpp.o, src_server_sdk_monsters.cpp.o
+- `CBaseMonster::MonsterInitDead()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBaseMonster::ShouldFadeOnDeath()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
+- `CBasePlayer::AmmoInventory(int)` <- src_server_sdk_gamerules.cpp.o
+- `CBasePlayer::CanFly()` <- src_server_player_anim.cpp.o, src_server_player_class.cpp.o, src_server_player_esf.cpp.o
+- `CBasePlayer::CheckPowerups(entvars_s*)` <- src_server_player.cpp.o
+- `CBasePlayer::Duck()` <- src_bot_bot_simple.cpp.o
+- `CBasePlayer::GiveAmmo(int, char*, int)` <- src_bot_bot_simple.cpp.o
+- `CBasePlayer::HasPlayerItemFromID(int)` <- src_server_sdk_multiplay_gamerules.cpp.o
+- `CBasePlayer::Observer_SetMode(int)` <- src_server_sdk_player.cpp.o
+- `CBasePlayer::OnDeathAnim()` <- src_server_player.cpp.o
+- `CBasePlayer::ResetAutoaim()` <- src_server_sdk_player.cpp.o
+- `CBasePlayer::TabulateAmmo()` <- src_server_sdk_player.cpp.o, src_server_sdk_weapons.cpp.o
+- `CBasePlayer::UpdateClientData_Hook()` <- src_bot_bot_simple.cpp.o
+- `CBasePlayerWeapon::AddDuplicate(CBasePlayerItem*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
+- `CBasePlayerWeapon::CanDeploy()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
+- `CBasePlayerWeapon::ExtractAmmo(CBasePlayerWeapon*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
+- `CBasePlayerWeapon::ExtractClipAmmo(CBasePlayerWeapon*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
+- `CBasePlayerWeapon::IsUseable()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
+- `CBaseToggle::PlayScriptedSentence(char const*, float, float, float, int, CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
+- `CBlob::CreateBlob(CBaseEntity*, Vector)` <- src_server_kiattack.cpp.o
+- `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
+- `CBot::StartBlock()` <- src_bot_tasks_simple.cpp.o
+- `CBot::StopBlock()` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
+- `CBot_HasWeapon(CBot*, int)` <- src_bot_tasks_simple.cpp.o
+- `CChargedAttack::GetPowerRatio()` <- src_server_bigbang.cpp.o, src_server_deathball.cpp.o, src_server_kametorpedo.cpp.o
+- `CControlledBeam::GetPowerRatio()` <- src_server_burningattack.cpp.o, src_server_controlledweapon.cpp.o, src_server_genericbeam.cpp.o
+- `CDeathBallAttack::ShootDeathBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_deathball.cpp.o
+- `CEgon::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
+- `CEgon::CanHolster()` <- src_server_sdk_weapons.cpp.o
+- `CEgon::Deploy()` <- src_server_sdk_weapons.cpp.o
+- `CEgon::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
+- `CEgon::Holster(int)` <- src_server_sdk_weapons.cpp.o
+- `CEgon::Precache()` <- src_server_sdk_weapons.cpp.o
+- `CEgon::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CEgon::Spawn()` <- src_server_sdk_weapons.cpp.o
+- `CEgon::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
+- `CEyelaser::GetPowerRatio()` <- src_server_eyelaser.cpp.o
+- `CGauss::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
+- `CGauss::Deploy()` <- src_server_sdk_weapons.cpp.o
+- `CGauss::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
+- `CGauss::Holster(int)` <- src_server_sdk_weapons.cpp.o
+- `CGauss::Precache()` <- src_server_sdk_weapons.cpp.o
+- `CGauss::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CGauss::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CGauss::Spawn()` <- src_server_sdk_weapons.cpp.o
+- `CGauss::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
+- `CGenericBall::ShootGenericBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_genericbeam.cpp.o
+- `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
+- `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
+- `CGrenade::BounceSound()` <- src_server_sdk_weapons.cpp.o
+- `CGrenade::Killed(entvars_s*, int)` <- src_server_sdk_weapons.cpp.o
+- `CHalfLifeMultiplay::CHalfLifeMultiplay()` <- src_server_sdk_gamerules.cpp.o
+- `CHalfLifeMultiplay::ClientUserInfoChanged(CBasePlayer*, char*)` <- src_server_gamerules_esf.cpp.o
+- `CHalfLifeMultiplay::FAllowFlashlight()` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
+- `CHalfLifeMultiplay::RefreshSkillData()` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
+- `CHalfLifeRules::CHalfLifeRules()` <- src_server_sdk_gamerules.cpp.o
+- `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
+- `CHalfLifeTeamplay::ClientUserInfoChanged(CBasePlayer*, char*)` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
+- `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
+- `CMomentaryDoor::DoorMoveDone()` <- src_server_sdk_doors.cpp.o
+- `CMultiplayBusters::CMultiplayBusters()` <- src_server_sdk_gamerules.cpp.o
+- `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
+- `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
+- `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
+- `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
+- `CQueuePriority::CQueuePriority()` <- src_server_sdk_nodes.cpp.o
+- `CRpg::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
+- `CRpg::CanHolster()` <- src_server_sdk_weapons.cpp.o
+- `CRpg::Deploy()` <- src_server_sdk_weapons.cpp.o
+- `CRpg::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
+- `CRpg::Holster(int)` <- src_server_sdk_weapons.cpp.o
+- `CRpg::Precache()` <- src_server_sdk_weapons.cpp.o
+- `CRpg::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CRpg::Reload()` <- src_server_sdk_weapons.cpp.o
+- `CRpg::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CRpg::Spawn()` <- src_server_sdk_weapons.cpp.o
+- `CRpg::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
+- `CRpgRocket::Explode(TraceResult*, int)` <- src_server_sdk_weapons.cpp.o
+- `CRpgRocket::Precache()` <- src_server_sdk_weapons.cpp.o
+- `CRpgRocket::Spawn()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::AddDuplicate(CBasePlayerItem*)` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::CanDeploy()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::Deploy()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::Holster(int)` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::IsUseable()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::Precache()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::Spawn()` <- src_server_sdk_weapons.cpp.o
+- `CSatchel::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
+- `CSaveRestoreBuffer::CSaveRestoreBuffer(saverestore_s*)` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
+- `CSaveRestoreBuffer::~CSaveRestoreBuffer()` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
+- `CScatterShot::GetPowerRatio()` <- src_server_scattershot.cpp.o
+- `CShieldAttack::GetPowerRatio()` <- src_server_shieldattack.cpp.o
+- `CShotgun::AddToPlayer(CBasePlayer*)` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::Deploy()` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::GetItemInfo(ItemInfo*)` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::ItemPostFrame()` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::Precache()` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::PrimaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::Reload()` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::SecondaryAttack()` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::Spawn()` <- src_server_sdk_weapons.cpp.o
+- `CShotgun::WeaponIdle()` <- src_server_sdk_weapons.cpp.o
+- `CSpecialBeamCannonAttack::ShootSbc(CBasePlayer*, Vector*, Vector*, int, ...)` <- src_server_specialbeamcannon.cpp.o
+- `CVoiceGameMgr::CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
+- `CVoiceGameMgr::~CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
+- `CWeaponBox::Kill()` <- src_server_sdk_player.cpp.o
+- `CWeaponBox::PackAmmo(int, int)` <- src_server_sdk_player.cpp.o
+- `CWeaponBox::PackWeapon(CBasePlayerItem*)` <- src_server_sdk_player.cpp.o
+- `ChangeClass__11CBasePlayerPCc` <- src_bot_bot_console.cpp.o, src_bot_bot_simple.cpp.o
+- `ClientCommand(edict_s*)` <- src_server_sdk_cbase.cpp.o
+- `DeactivateSatchels(CBasePlayer*)` <- src_server_sdk_multiplay_gamerules.cpp.o
+- `EHANDLE::operator CBaseEntity*()` <- src_server_client_esf.cpp.o, src_server_gamerules_esf.cpp.o, src_server_player_spectator.cpp.o
+- `EHANDLE::operator int()` <- src_server_client_esf.cpp.o, src_server_esf_mods.cpp.o, src_server_player.cpp.o
+- `EHANDLE::operator->()` <- src_server_esf_mods.cpp.o, src_server_player.cpp.o, src_server_sdk_AI_BaseNPC_Schedule.cpp.o
+- `ESF_MakeWish(void*, CBasePlayer*, char const*)` <- src_bot_bot_simple.cpp.o
+- `EntIsInFieldOfView(CBaseEntity*, CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_bot_combo_entries.cpp.o, src_bot_tasks_simple.cpp.o
+- `HLGetNextBestWeapon(CBasePlayer*, CBasePlayerItem*)` <- src_server_sdk_multiplay_gamerules.cpp.o
+- `UpdateClientData(edict_s const*, int, clientdata_s*)` <- src_server_sdk_cbase.cpp.o
+- `VectorMA(Vector, float, Vector, Vector)` <- src_server_pm_esf.cpp.o
+- `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
+- `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
+- `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
+- `fgetc` <- src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
+- `g_flBlockPLDiv` <- src_server_player.cpp.o
+- `isprint` <- src_server_client_esf.cpp.o
+- `strncat` <- src_bot_botmanager.cpp.o
+- `sv_bot_skill` <- src_bot_botmanager.cpp.o
+- `sv_busters` <- src_server_sdk_gamerules.cpp.o, src_server_sdk_multiplay_gamerules.cpp.o
+- `sv_num_bots` <- src_bot_botmanager.cpp.o
+- `sv_pushable_fixed_tick_fudge` <- src_server_sdk_func_break.cpp.o
+- `system` <- src_bot_waypoint.cpp.o
+- `teamplay` <- src_server_sdk_gamerules.cpp.o
+- `typeinfo for CBasePlayer` <- src_bot_bot_simple.cpp.o, src_server_sdk_free_sdk.cpp.o
+- `typeinfo for CGameRules` <- src_server_gamerules_esf.cpp.o
+- `typeinfo for CGrenade` <- src_server_sdk_weapons.cpp.o
+- `vsprintf` <- src_server_sdk_util.cpp.o
+- `vtable for CBasePlayer` <- src_bot_botmanager.cpp.o, src_server_client_esf.cpp.o, src_server_entity_links.cpp.o
+- `vtable for CEyelaser` <- src_server_entity_links.cpp.o
+- `vtable for CRenzoku` <- src_server_entity_links.cpp.o
+- `vtable for CShieldAttack` <- src_server_entity_links.cpp.o
+- `vtable for CTriggerCamera` <- src_server_sdk_triggers.cpp.o
+- `vtable for CWeaponBox` <- src_server_sdk_weapons.cpp.o
+- `vtable for __cxxabiv1::__class_type_info` <- src_bot_basetask.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
+- `vtable for __cxxabiv1::__si_class_type_info` <- src_bot_bot_simple.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
+
+## Ausentes do original por classe (top 40)
+
+- CBaseEntity: 50
+- CBaseMonster: 46
+- CBeam: 27
+- CGameRules: 24
+- CBasePlayerItem: 22
+- CBaseClass: 18
+- CGameCounter: 10
+- CBasePlayerWeapon: 9
+- CSprite: 9
+- CRevertSaved: 8
+- CShake: 8
+- CHalfLifeMultiplay: 6
+- CBlood: 4
+- CBreakable: 4
+- CFade: 4
+- CFuncTrackChange: 4
+- CGameScore: 4
+- CGunTarget: 4
+- CTalkMonster: 4
+- CBaseTask: 3
+- CFriezaDisc: 3
+- CFuncPlat: 3
+- CGamePlayerTeam: 3
+- CGameTeamMaster: 3
+- CGameText: 3
+- CItemSuit: 3
+- CMelee: 3
+- CMultiManager: 3
+- CBaseBotComboEntry: 2
+- CBaseOutput: 2
+- CBasePlatTrain: 2
+- CBasePlayer: 2
+- CBaseToggle: 2
+- CBlob: 2
+- CBodyPart: 2
+- CDestructoDisc: 2
+- CFinalFlash: 2
+- CFuncTrackTrain: 2
+- CGameTeamSet: 2
+- CHalfLifeTeamplay: 2
+
+## Ausentes (todos, Classe::metodo tamanho)
+
+- AddSentence__Q210CChatClass9CChatNodePCc 1358
+- CAmbientGeneric::ObjectCaps 9
+- CAutoTrigger::ObjectCaps 9
+- CBaseAnimating::HandleAnimEvent 7
+- CBaseBotComboEntry::Activate 43
+- CBaseBotComboEntry::GetDelay 9
+- CBaseButton::ObjectCaps 41
+- CBaseClass::AddAllAttacks 7
+- CBaseClass::CanDescend 9
+- CBaseClass::CanTeleportWhileCharging 9
+- CBaseClass::Classify 9
+- CBaseClass::GetAscendedClass 9
+- CBaseClass::GetAuraSkin 9
+- CBaseClass::GetDescendedClass 9
+- CBaseClass::GetKiEfficiency 9
+- CBaseClass::GetModelName 27
+- CBaseClass::GetNumBodySlices 9
+- CBaseClass::GetSoundDir 27
+- CBaseClass::GetStartHealth 12
+- CBaseClass::GetStartPowerLevel 12
+- CBaseClass::GetStartSpeed 12
+- CBaseClass::GetTransFormPowerLevel 9
+- CBaseClass::GetTransFromPLMultiplier 9
+- CBaseClass::HasSword 9
+- CBaseClass::KiCost 9
+- CBaseDoor::ObjectCaps 30
+- CBaseEntity::Activate 7
+- CBaseEntity::AddPlayerItem 9
+- CBaseEntity::AddPoints 7
+- CBaseEntity::AddPointsToTeam 7
+- CBaseEntity::Blocked 76
+- CBaseEntity::BloodColor 12
+- CBaseEntity::BodyTarget 55
+- CBaseEntity::Center 121
+- CBaseEntity::Classify 9
+- CBaseEntity::DeathNotice 7
+- CBaseEntity::EarPosition 59
+- CBaseEntity::EyePosition 59
+- CBaseEntity::FBecomeProne 9
+- CBaseEntity::GetDelay 9
+- CBaseEntity::GetMonsterPointer 93
+- CBaseEntity::GetToggleState 9
+- CBaseEntity::HasTarget 76
+- CBaseEntity::Illumination 52
+- CBaseEntity::Instance 89
+- CBaseEntity::IsAlive 48
+- CBaseEntity::IsBSPModel 39
+- CBaseEntity::IsLockedByMaster 9
+- CBaseEntity::IsMoving 105
+- CBaseEntity::IsNetClient 9
+- CBaseEntity::IsPlayer 9
+- CBaseEntity::IsSneaking 9
+- CBaseEntity::IsTriggered 12
+- CBaseEntity::KeyValue 17
+- CBaseEntity::MyMonsterPointer 9
+- CBaseEntity::MySquadMonsterPointer 9
+- CBaseEntity::ObjectCaps 12
+- CBaseEntity::OnControls 9
+- CBaseEntity::OverrideReset 7
+- CBaseEntity::Precache 7
+- CBaseEntity::ReflectGauss 88
+- CBaseEntity::RemovePlayerItem 9
+- CBaseEntity::Respawn 9
+- CBaseEntity::SUB_CallUseToggle 50
+- CBaseEntity::SetToggleState 7
+- CBaseEntity::Spawn 7
+- CBaseEntity::StartSneaking 7
+- CBaseEntity::StopSneaking 7
+- CBaseEntity::TeamID 27
+- CBaseEntity::Think 72
+- CBaseEntity::Touch 76
+- CBaseEntity::UpdateOwner 7
+- CBaseEntity::Use 93
+- CBaseEntity::edict 18
+- CBaseEntity::entindex 55
+- CBaseEntity::eoffset 55
+- CBaseMonster::AlertSound 7
+- CBaseMonster::BestVisibleEnemy 500
+- CBaseMonster::BloodColor 16
+- CBaseMonster::BodyTarget 187
+- CBaseMonster::CallMonsterThink 44
+- CBaseMonster::CanPlaySentence 44
+- CBaseMonster::ChangeYaw 354
+- CBaseMonster::CheckAmmo 7
+- CBaseMonster::ClearConditions 21
+- CBaseMonster::CorpseFallThink 113
+- CBaseMonster::CoverRadius 27
+- CBaseMonster::DeathSound 7
+- CBaseMonster::FValidateCover 12
+- CBaseMonster::Forget 21
+- CBaseMonster::GetStoppedActivity 12
+- CBaseMonster::HasAllConditions 41
+- CBaseMonster::HasAllMemories 41
+- CBaseMonster::HasConditions 41
+- CBaseMonster::HasMemory 41
+- CBaseMonster::HearingSensitivity 9
+- CBaseMonster::IRelationship 95
+- CBaseMonster::IdleSound 7
+- CBaseMonster::IsAlive 27
+- CBaseMonster::IsMoving 25
+- CBaseMonster::Look 817
+- CBaseMonster::MakeIdealYaw 158
+- CBaseMonster::MonsterInitDead 223
+- CBaseMonster::MovementIsComplete 25
+- CBaseMonster::MyMonsterPointer 10
+- CBaseMonster::PainSound 7
+- CBaseMonster::PlayScriptedSentence 75
+- CBaseMonster::PlaySentence 134
+- CBaseMonster::PrescheduleThink 7
+- CBaseMonster::Remember 19
+- CBaseMonster::ScheduleChange 7
+- CBaseMonster::SentenceStop 76
+- CBaseMonster::SetConditions 19
+- CBaseMonster::SetYawSpeed 7
+- CBaseMonster::ShouldFadeOnDeath 95
+- CBaseMonster::Stop 53
+- CBaseMonster::StopAnimation 22
+- CBaseMonster::StopFollowing 7
+- CBaseMonster::TaskBegin 20
+- CBaseMonster::TaskComplete 60
+- CBaseMonster::TaskFail 43
+- CBaseMonster::TaskIsComplete 25
+- CBaseOutput::_GLOBAL_.D.Display 41
+- CBaseOutput::_GLOBAL_.I.Display 41
+- CBasePlatTrain::IsTogglePlat 25
+- CBasePlatTrain::ObjectCaps 9
+- CBasePlayer::BodyTarget 168
+- CBasePlayer::ObjectCaps 9
+- CBasePlayerAmmo::AddAmmo 12
+- CBasePlayerItem::AddDuplicate 9
+- CBasePlayerItem::CanDeploy 12
+- CBasePlayerItem::CanHolster 12
+- CBasePlayerItem::Deploy 12
+- CBasePlayerItem::GetItemInfo 9
+- CBasePlayerItem::GetWeaponPtr 9
+- CBasePlayerItem::ItemPostFrame 7
+- CBasePlayerItem::ItemPreFrame 7
+- CBasePlayerItem::PrimaryAmmoIndex 12
+- CBasePlayerItem::SecondaryAmmoIndex 12
+- CBasePlayerItem::UpdateClientData 9
+- CBasePlayerItem::UpdateItemInfo 7
+- CBasePlayerItem::iFlags 48
+- CBasePlayerItem::iItemPosition 48
+- CBasePlayerItem::iItemSlot 9
+- CBasePlayerItem::iMaxAmmo1 48
+- CBasePlayerItem::iMaxAmmo2 48
+- CBasePlayerItem::iMaxClip 48
+- CBasePlayerItem::iWeight 48
+- CBasePlayerItem::pszAmmo1 48
+- CBasePlayerItem::pszAmmo2 48
+- CBasePlayerItem::pszName 48
+- CBasePlayerWeapon::GetPowerRatio 44
+- CBasePlayerWeapon::GetWeaponPtr 10
+- CBasePlayerWeapon::HolsterWhenMeleed 9
+- CBasePlayerWeapon::PrimaryAttack 7
+- CBasePlayerWeapon::SecondaryAttack 7
+- CBasePlayerWeapon::ShouldWeaponIdle 9
+- CBasePlayerWeapon::UpdateItemInfo 7
+- CBasePlayerWeapon::UseDecrement 9
+- CBasePlayerWeapon::WeaponIdle 7
+- CBaseTask::GetTaskDelay 12
+- CBaseTask::GetTaskState 14
+- CBaseTask::ReactOnDanger 9
+- CBaseToggle::GetDelay 16
+- CBaseToggle::GetToggleState 16
+- CBaseTrigger::ObjectCaps 9
+- CBeam::BeamDamageInstant 76
+- CBeam::Center 125
+- CBeam::GetBrightness 49
+- CBeam::GetEndEntity 23
+- CBeam::GetFlags 23
+- CBeam::GetFrame 49
+- CBeam::GetNoise 18
+- CBeam::GetScrollRate 49
+- CBeam::GetStartEntity 23
+- CBeam::GetTexture 18
+- CBeam::GetType 21
+- CBeam::GetWidth 49
+- CBeam::LiveForTime 65
+- CBeam::ObjectCaps 31
+- CBeam::SetBrightness 30
+- CBeam::SetColor 68
+- CBeam::SetEndAttachment 41
+- CBeam::SetEndPos 32
+- CBeam::SetFlags 37
+- CBeam::SetFrame 21
+- CBeam::SetNoise 21
+- CBeam::SetScrollRate 30
+- CBeam::SetStartAttachment 41
+- CBeam::SetStartPos 32
+- CBeam::SetTexture 21
+- CBeam::SetType 38
+- CBeam::SetWidth 30
+- CBigBang::iItemSlot 12
+- CBlob::Classify 12
+- CBlob::Precache 7
+- CBlood::BloodAmount 18
+- CBlood::Color 18
+- CBlood::SetBloodAmount 21
+- CBlood::SetColor 21
+- CBodyPart::Holster 7
+- CBodyPart::iItemSlot 12
+- CBreakable::Explodable 48
+- CBreakable::ExplosionMagnitude 18
+- CBreakable::ExplosionSetMagnitude 21
+- CBreakable::ObjectCaps 9
+- CBubbling::ObjectCaps 9
+- CBurningAttack::iItemSlot 12
+- CCandyAttack::iItemSlot 12
+- CCariedDragonBall::iItemSlot 12
+- CCineMonster::ObjectCaps 9
+- CCorpse::ObjectCaps 12
+- CDeadHEV::Classify 12
+- CDeathBall::iItemSlot 12
+- CDeathBallAttack::ShootDeathBall 838
+- CDestructoDisc::HolsterWhenMeleed 12
+- CDestructoDisc::iItemSlot 12
+- CDiscAttack::Classify 12
+- CExplodingAttack::Classify 12
+- CEyelaser::iItemSlot 12
+- CFade::Duration 18
+- CFade::HoldTime 18
+- CFade::SetDuration 21
+- CFade::SetHoldTime 21
+- CFinalFlash::CanBeamJump 9
+- CFinalFlash::iItemSlot 12
+- CFingerLaser::iItemSlot 12
+- CFinishingBuster::iItemSlot 12
+- CFireAndDie::ObjectCaps 12
+- CFrictionModifier::ObjectCaps 9
+- CFriezaDisc::DisableChargeSprite 7
+- CFriezaDisc::HolsterWhenMeleed 12
+- CFriezaDisc::iItemSlot 12
+- CFuncIllusionary::ObjectCaps 9
+- CFuncMonsterClip::Use 7
+- CFuncPlat::CallGoDown 44
+- CFuncPlat::CallHitBottom 44
+- CFuncPlat::CallHitTop 44
+- CFuncRotating::ObjectCaps 9
+- CFuncTrackChange::DisableUse 20
+- CFuncTrackChange::EnableUse 20
+- CFuncTrackChange::IsTogglePlat 12
+- CFuncTrackChange::UseEnabled 16
+- CFuncTrackTrain::ObjectCaps 12
+- CFuncTrackTrain::SetTrack 74
+- CFuncTrainControls::ObjectCaps 9
+- CFuncWall::ObjectCaps 9
+- CFurniture::ObjectCaps 9
+- CGallitGun::iItemSlot 12
+- CGameCounter::CountDown 26
+- CGameCounter::CountUp 26
+- CGameCounter::CountValue 49
+- CGameCounter::HitLimit 93
+- CGameCounter::LimitValue 49
+- CGameCounter::RemoveOnFire 25
+- CGameCounter::ResetCount 24
+- CGameCounter::ResetOnFire 23
+- CGameCounter::SetCountValue 30
+- CGameCounter::SetInitialValue 30
+- CGameCounterSet::RemoveOnFire 25
+- CGamePlayerEquip::UseOnly 25
+- CGamePlayerHurt::RemoveOnFire 25
+- CGamePlayerTeam::RemoveOnFire 25
+- CGamePlayerTeam::ShouldGibPlayer 24
+- CGamePlayerTeam::ShouldKillPlayer 23
+- CGameRules::AllowAutoTargetCrosshair 12
+- CGameRules::ChangePlayerTeam 7
+- CGameRules::ClientCommand 9
+- CGameRules::ClientUserInfoChanged 486
+- CGameRules::DragonBallDrop 7
+- CGameRules::DragonBallPickUp 7
+- CGameRules::EndMultiplayerGame 7
+- CGameRules::FPlayerCanTakeDamage 12
+- CGameRules::FlHEVChargerRechargeTime 9
+- CGameRules::GetGameDescription 27
+- CGameRules::GetIndexedTeamName 27
+- CGameRules::GetMeleeSkillValues 89
+- CGameRules::GetTeamIndex 12
+- CGameRules::IsTeamplay 9
+- CGameRules::IsValidClass 12
+- CGameRules::IsValidTeam 12
+- CGameRules::PlayFootstepSounds 12
+- CGameRules::PlayTextureSounds 12
+- CGameRules::PlayerUses 9
+- CGameRules::SetDefaultPlayerTeam 27
+- CGameRules::SetMeleeSettings 141
+- CGameRules::ShouldAutoAim 12
+- CGameRules::UpdateGameMode 7
+- CGameRules::UpdatePlayerStats 7
+- CGameScore::AllowNegativeScore 21
+- CGameScore::AwardToTeam 21
+- CGameScore::Points 49
+- CGameScore::SetPoints 30
+- CGameTeamMaster::AnyTeam 23
+- CGameTeamMaster::ObjectCaps 12
+- CGameTeamMaster::RemoveOnFire 25
+- CGameTeamSet::RemoveOnFire 25
+- CGameTeamSet::ShouldClearTeam 23
+- CGameText::MessageGet 46
+- CGameText::MessageSet 63
+- CGameText::MessageToAll 21
+- CGenericBall::ShootGenericBall 1077
+- CGenericBeam::iItemSlot 12
+- CGib::ObjectCaps 12
+- CGraph::InitGraph 239
+- CGunTarget::BloodColor 12
+- CGunTarget::BodyTarget 39
+- CGunTarget::Classify 12
+- CGunTarget::ObjectCaps 9
+- CHalfLifeCaptureTheDragonBalls::GetGameDescription 27
+- CHalfLifeMultiplay::EndMultiplayerGame 44
+- CHalfLifeMultiplay::GetGameDescription 27
+- CHalfLifeMultiplay::GetTeamID 27
+- CHalfLifeMultiplay::IsValidClass 319
+- CHalfLifeMultiplay::PlayTextureSounds 9
+- CHalfLifeMultiplay::UpdatePlayerStats 226
+- CHalfLifeTeamplay::GetGameDescription 27
+- CHalfLifeTeamplay::IsValidClass 325
+- CItem::MyTouch 9
+- CItemSuit::MyTouch 127
+- CItemSuit::Precache 46
+- CItemSuit::Spawn 86
+- CKameTorpedo::HolsterWhenMeleed 12
+- CKameTorpedo::iItemSlot 12
+- CKamehameha::iItemSlot 12
+- CKiBlast::iItemSlot 12
+- CLightning::ServerSide 54
+- CLog::AddToTextString 7
+- CLog::Display 7
+- CMagicAttack::BloodColor 12
+- CMasenko::iItemSlot 12
+- CMelee::Holster 7
+- CMelee::WeaponIdle 7
+- CMelee::iItemSlot 12
+- CMomentaryDoor::ObjectCaps 9
+- CMomentaryRotButton::Instance 22
+- CMomentaryRotButton::ObjectCaps 30
+- CMouthblast::iItemSlot 12
+- CMultiManager::IsClone 21
+- CMultiManager::ObjectCaps 9
+- CMultiManager::ShouldClone 40
+- CMultiSource::ObjectCaps 12
+- CMultiplayGameMgrHelper::CanPlayerHearPlayer 81
+- CNodeEnt::ObjectCaps 9
+- CPathCorner::GetDelay 13
+- CPendulum::ObjectCaps 9
+- CPlatTrigger::ObjectCaps 12
+- CPointEntity::ObjectCaps 9
+- CPowerBeam::iItemSlot 12
+- CPushable::MaxSpeed 16
+- CPushable::ObjectCaps 12
+- CRegeneration::iItemSlot 12
+- CRenzoku::iItemSlot 12
+- CRevertSaved::Duration 18
+- CRevertSaved::HoldTime 18
+- CRevertSaved::LoadTime 13
+- CRevertSaved::MessageTime 13
+- CRevertSaved::SetDuration 21
+- CRevertSaved::SetHoldTime 21
+- CRevertSaved::SetLoadTime 16
+- CRevertSaved::SetMessageTime 16
+- CRuleEntity::SetMaster 16
+- CScatterBeam::iItemSlot 12
+- CScatterShot::iItemSlot 12
+- CScatterShotAttack::GetExplosionRadius 27
+- CScriptedSentence::ObjectCaps 9
+- CSensuBean::iItemSlot 12
+- CShake::Amplitude 18
+- CShake::Duration 18
+- CShake::Frequency 18
+- CShake::Radius 18
+- CShake::SetAmplitude 21
+- CShake::SetDuration 21
+- CShake::SetFrequency 21
+- CShake::SetRadius 21
+- CShield::Classify 12
+- CShield::Precache 7
+- CShieldAttack::iItemSlot 12
+- CShower::ObjectCaps 12
+- CSolarFlare::Holster 7
+- CSolarFlare::iItemSlot 12
+- CSoundEnt::IsEmpty 22
+- CSoundEnt::ObjectCaps 12
+- CSpeaker::ObjectCaps 9
+- CSpecialBeamCannon::iItemSlot 12
+- CSpecialBeamCannonAttack::ShootSbc 1127
+- CSpiritBomb::iItemSlot 12
+- CSprayCan::ObjectCaps 12
+- CSprite::AnimateAndDie 88
+- CSprite::Frames 13
+- CSprite::ObjectCaps 31
+- CSprite::SetAttachment 100
+- CSprite::SetBrightness 30
+- CSprite::SetColor 68
+- CSprite::SetScale 21
+- CSprite::SetTexture 21
+- CSprite::SetTransparency 95
+- CSword::iItemSlot 12
+- CTalkMonster::DeclineFollowing 7
+- CTalkMonster::FriendNumber 10
+- CTalkMonster::IsFollowing 99
+- CTalkMonster::StopTalking 44
+- CTelekinesis::iItemSlot 12
+- CTestHull::ObjectCaps 9
+- CTriggerChangeTarget::ObjectCaps 9
+- CTriggerRelay::ObjectCaps 9
+- CheckPowerups 7
+- ClientCommand 3630
+- EntIsInFieldOfView 55
+- FInViewCone 300
+- FindSelection__t12TMultiChoice1Z10EComboTypePQ2t12TMultiChoice1Z10EComboType12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1Z14MELEE_STRENGTHPQ2t12TMultiChoice1Z14MELEE_STRENGTH12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1Z18EReactOnDangerTypePQ2t12TMultiChoice1Z18EReactOnDangerType12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1Z6VectorPQ2t12TMultiChoice1Z6Vector12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1ZP11CBaseEntityPQ2t12TMultiChoice1ZP11CBaseEntity12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1ZPCcPQ2t12TMultiChoice1ZPCc12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1ZPQ210CChatClass13CChatSentencePQ2t12TMultiChoice1ZPQ210CChatClass13CChatSentence12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1ZPt12TMultiChoice1ZPQ210CChatClass13CChatSentencePQ2t12TMultiChoice1ZPt12TMultiChoice1ZPQ210CChatClass13CChatSentence12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1ZiPQ2t12TMultiChoice1Zi12SMultiChoicei 28
+- FindSelection__t12TMultiChoice1ZsPQ2t12TMultiChoice1Zs12SMultiChoicei 28
+- Fix 104
+- FixedSigned16 69
+- FixedUnsigned16 67
+- FixupAngles 93
+- GetClassPtr__H1Z10CBaseDelay_PX01_PX01 134
+- GetClassPtr__H1Z10CBodySlice_PX01_PX01 147
+- GetClassPtr__H1Z10CBreakable_PX01_PX01 146
+- GetClassPtr__H1Z10CChocolate_PX01_PX01 143
+- GetClassPtr__H1Z10CDeathBall_PX01_PX01 182
+- GetClassPtr__H1Z10CEnvFunnel_PX01_PX01 143
+- GetClassPtr__H1Z10CEnvGlobal_PX01_PX01 143
+- GetClassPtr__H1Z10CFuncTrain_PX01_PX01 173
+- GetClassPtr__H1Z10CFurniture_PX01_PX01 138
+- GetClassPtr__H1Z10CGallitGun_PX01_PX01 182
+- GetClassPtr__H1Z10CGameScore_PX01_PX01 152
+- GetClassPtr__H1Z10CGunTarget_PX01_PX01 138
+- GetClassPtr__H1Z10CLightning_PX01_PX01 146
+- GetClassPtr__H1Z10CPathTrack_PX01_PX01 143
+- GetClassPtr__H1Z10CPlayerBag_PX01_PX01 134
+- GetClassPtr__H1Z10CPowerBeam_PX01_PX01 182
+- GetClassPtr__H1Z10CRotButton_PX01_PX01 173
+- GetClassPtr__H1Z10CSensuBean_PX01_PX01 173
+- GetClassPtr__H1Z10CShieldAtk_PX01_PX01 156
+- GetClassPtr__H1Z10CWorldItem_PX01_PX01 134
+- GetClassPtr__H1Z11CAfterImage_PX01_PX01 134
+- GetClassPtr__H1Z11CBaseButton_PX01_PX01 164
+- GetClassPtr__H1Z11CBasePlayer_PX01_PX01 129
+- GetClassPtr__H1Z11CBloodSplat_PX01_PX01 134
+- GetClassPtr__H1Z11CDragonBall_PX01_PX01 134
+- GetClassPtr__H1Z11CEnvShooter_PX01_PX01 155
+- GetClassPtr__H1Z11CFinalFlash_PX01_PX01 182
+- GetClassPtr__H1Z11CFireAndDie_PX01_PX01 143
+- GetClassPtr__H1Z11CFriezaDisc_PX01_PX01 182
+- GetClassPtr__H1Z11CGibShooter_PX01_PX01 146
+- GetClassPtr__H1Z11CKamehameha_PX01_PX01 182
+- GetClassPtr__H1Z11CMouthblast_PX01_PX01 182
+- GetClassPtr__H1Z11CNodeViewer_PX01_PX01 137
+- GetClassPtr__H1Z11CNullEntity_PX01_PX01 134
+- GetClassPtr__H1Z11CPathCorner_PX01_PX01 143
+- GetClassPtr__H1Z11CSolarFlare_PX01_PX01 173
+- GetClassPtr__H1Z11CSpiritBomb_PX01_PX01 173
+- GetClassPtr__H1Z11CTestEffect_PX01_PX01 146
+- GetClassPtr__H1Z12CAutoTrigger_PX01_PX01 143
+- GetClassPtr__H1Z12CBaseDMStart_PX01_PX01 143
+- GetClassPtr__H1Z12CBaseTrigger_PX01_PX01 164
+- GetClassPtr__H1Z12CBurningBeam_PX01_PX01 174
+- GetClassPtr__H1Z12CCandyAttack_PX01_PX01 173
+- GetClassPtr__H1Z12CChangeLevel_PX01_PX01 173
+- GetClassPtr__H1Z12CCineMonster_PX01_PX01 138
+- GetClassPtr__H1Z12CEnvBeverage_PX01_PX01 143
+- GetClassPtr__H1Z12CFingerLaser_PX01_PX01 173
+- GetClassPtr__H1Z12CFuncPlatRot_PX01_PX01 182
+- GetClassPtr__H1Z12CGameCounter_PX01_PX01 152
+- GetClassPtr__H1Z12CGameTeamSet_PX01_PX01 152
+- GetClassPtr__H1Z12CGenericBall_PX01_PX01 165
+- GetClassPtr__H1Z12CGenericBeam_PX01_PX01 182
+- GetClassPtr__H1Z12CKameTorpedo_PX01_PX01 182
+- GetClassPtr__H1Z12CMagicAttack_PX01_PX01 138
+- GetClassPtr__H1Z12CMultiSource_PX01_PX01 146
+- GetClassPtr__H1Z12CPlatTrigger_PX01_PX01 134
+- GetClassPtr__H1Z12CPointEntity_PX01_PX01 134
+- GetClassPtr__H1Z12CRevertSaved_PX01_PX01 143
+- GetClassPtr__H1Z12CScatterBeam_PX01_PX01 182
+- GetClassPtr__H1Z12CScatterShot_PX01_PX01 173
+- GetClassPtr__H1Z12CTelekinesis_PX01_PX01 182
+- GetClassPtr__H1Z12CTriggerHurt_PX01_PX01 173
+- GetClassPtr__H1Z12CTriggerOnce_PX01_PX01 182
+- GetClassPtr__H1Z12CTriggerPush_PX01_PX01 173
+- GetClassPtr__H1Z12CTriggerSave_PX01_PX01 173
+- GetClassPtr__H1Z13CButtonTarget_PX01_PX01 134
+- GetClassPtr__H1Z13CEnvExplosion_PX01_PX01 138
+- GetClassPtr__H1Z13CFuncConveyor_PX01_PX01 143
+- GetClassPtr__H1Z13CFuncRotating_PX01_PX01 134
+- GetClassPtr__H1Z13CGuidedAttack_PX01_PX01 165
+- GetClassPtr__H1Z13CMonsterMaker_PX01_PX01 138
+- GetClassPtr__H1Z13CMultiManager_PX01_PX01 164
+- GetClassPtr__H1Z13CRegeneration_PX01_PX01 173
+- GetClassPtr__H1Z13CScatterSplit_PX01_PX01 165
+- GetClassPtr__H1Z13CSensuBeanBag_PX01_PX01 143
+- GetClassPtr__H1Z13CShieldAttack_PX01_PX01 173
+- GetClassPtr__H1Z13CStripWeapons_PX01_PX01 143
+- GetClassPtr__H1Z13CTriggerRelay_PX01_PX01 143
+- GetClassPtr__H1Z14CBigBangAttack_PX01_PX01 165
+- GetClassPtr__H1Z14CBurningAttack_PX01_PX01 182
+- GetClassPtr__H1Z14CChargedAttack_PX01_PX01 173
+- GetClassPtr__H1Z14CDestructoDisc_PX01_PX01 182
+- GetClassPtr__H1Z14CFuncTrackAuto_PX01_PX01 200
+- GetClassPtr__H1Z14CMomentaryDoor_PX01_PX01 164
+- GetClassPtr__H1Z14CPlayerMonster_PX01_PX01 138
+- GetClassPtr__H1Z14CPowerStruggle_PX01_PX01 147
+- GetClassPtr__H1Z14CScatterAttack_PX01_PX01 165
+- GetClassPtr__H1Z14CTargetCDAudio_PX01_PX01 143
+- GetClassPtr__H1Z14CTriggerVolume_PX01_PX01 143
+- GetClassPtr__H1Z15CAmbientGeneric_PX01_PX01 137
+- GetClassPtr__H1Z15CBodyPartAttack_PX01_PX01 147
+- GetClassPtr__H1Z15CControlledBeam_PX01_PX01 173
+- GetClassPtr__H1Z15CFuncTrackTrain_PX01_PX01 137
+- GetClassPtr__H1Z15CFuncWallToggle_PX01_PX01 143
+- GetClassPtr__H1Z15CGameCounterSet_PX01_PX01 152
+- GetClassPtr__H1Z15CGamePlayerHurt_PX01_PX01 152
+- GetClassPtr__H1Z15CGamePlayerTeam_PX01_PX01 152
+- GetClassPtr__H1Z15CGamePlayerZone_PX01_PX01 152
+- GetClassPtr__H1Z15CGameTeamMaster_PX01_PX01 152
+- GetClassPtr__H1Z15CGenericMonster_PX01_PX01 138
+- GetClassPtr__H1Z15CTriggerCDAudio_PX01_PX01 173
+- GetClassPtr__H1Z15CTriggerCounter_PX01_PX01 173
+- GetClassPtr__H1Z15CTriggerGravity_PX01_PX01 173
+- GetClassPtr__H1Z16CDeathBallAttack_PX01_PX01 165
+- GetClassPtr__H1Z16CDragonBallPoint_PX01_PX01 143
+- GetClassPtr__H1Z16CExplodingAttack_PX01_PX01 147
+- GetClassPtr__H1Z16CFinishingBuster_PX01_PX01 182
+- GetClassPtr__H1Z16CFuncIllusionary_PX01_PX01 164
+- GetClassPtr__H1Z16CFuncMonsterClip_PX01_PX01 143
+- GetClassPtr__H1Z16CFuncTrackChange_PX01_PX01 191
+- GetClassPtr__H1Z16CGamePlayerEquip_PX01_PX01 155
+- GetClassPtr__H1Z16CRenderFxManager_PX01_PX01 134
+- GetClassPtr__H1Z16CTriggerMultiple_PX01_PX01 173
+- GetClassPtr__H1Z16CTriggerTeleport_PX01_PX01 173
+- GetClassPtr__H1Z17CCariedDragonBall_PX01_PX01 173
+- GetClassPtr__H1Z17CFrictionModifier_PX01_PX01 134
+- GetClassPtr__H1Z17CFriezaDiscAttack_PX01_PX01 156
+- GetClassPtr__H1Z17CInfoIntermission_PX01_PX01 143
+- GetClassPtr__H1Z17CScriptedSentence_PX01_PX01 164
+- GetClassPtr__H1Z17CSpiritBombAttack_PX01_PX01 165
+- GetClassPtr__H1Z18CFuncTrainControls_PX01_PX01 134
+- GetClassPtr__H1Z18CKameTorpedoAttack_PX01_PX01 165
+- GetClassPtr__H1Z18CScatterShotAttack_PX01_PX01 174
+- GetClassPtr__H1Z18CSpecialBeamCannon_PX01_PX01 182
+- GetClassPtr__H1Z18CTriggerEndSection_PX01_PX01 173
+- GetClassPtr__H1Z19CMomentaryRotButton_PX01_PX01 164
+- GetClassPtr__H1Z19CTriggerMonsterJump_PX01_PX01 173
+- GetClassPtr__H1Z20CDestructoDiscAttack_PX01_PX01 156
+- GetClassPtr__H1Z20CTriggerChangeTarget_PX01_PX01 143
+- GetClassPtr__H1Z22CFinishingBusterAttack_PX01_PX01 165
+- GetClassPtr__H1Z24CSpecialBeamCannonAttack_PX01_PX01 165
+- GetClassPtr__H1Z4CBot_PX01_PX01 129
+- GetClassPtr__H1Z4CFog_PX01_PX01 143
+- GetClassPtr__H1Z4CGib_PX01_PX01 138
+- GetClassPtr__H1Z5CAura_PX01_PX01 138
+- GetClassPtr__H1Z5CBeam_PX01_PX01 134
+- GetClassPtr__H1Z5CBean_PX01_PX01 138
+- GetClassPtr__H1Z5CBlob_PX01_PX01 134
+- GetClassPtr__H1Z5CFade_PX01_PX01 143
+- GetClassPtr__H1Z5CGlow_PX01_PX01 143
+- GetClassPtr__H1Z5CRock_PX01_PX01 156
+- GetClassPtr__H1Z6CBlood_PX01_PX01 143
+- GetClassPtr__H1Z6CCandy_PX01_PX01 134
+- GetClassPtr__H1Z6CDecal_PX01_PX01 134
+- GetClassPtr__H1Z6CDonut_PX01_PX01 143
+- GetClassPtr__H1Z6CLaser_PX01_PX01 143
+- GetClassPtr__H1Z6CLight_PX01_PX01 143
+- GetClassPtr__H1Z6CMelee_PX01_PX01 173
+- GetClassPtr__H1Z6CShake_PX01_PX01 143
+- GetClassPtr__H1Z6CSword_PX01_PX01 182
+- GetClassPtr__H1Z6CWorld_PX01_PX01 134
+- GetClassPtr__H1Z7CCineAI_PX01_PX01 147
+- GetClassPtr__H1Z7CCookie_PX01_PX01 143
+- GetClassPtr__H1Z7CCorpse_PX01_PX01 134
+- GetClassPtr__H1Z7CLadder_PX01_PX01 173
+- GetClassPtr__H1Z7CShield_PX01_PX01 134
+- GetClassPtr__H1Z7CShower_PX01_PX01 134
+- GetClassPtr__H1Z7CSprite_PX01_PX01 143
+- GetClassPtr__H1Z8CBigBang_PX01_PX01 182
+- GetClassPtr__H1Z8CDeadHEV_PX01_PX01 138
+- GetClassPtr__H1Z8CGameEnd_PX01_PX01 152
+- GetClassPtr__H1Z8CKiBlast_PX01_PX01 173
+- GetClassPtr__H1Z8CMasenko_PX01_PX01 182
+- GetClassPtr__H1Z8CMessage_PX01_PX01 143
+- GetClassPtr__H1Z8CNodeEnt_PX01_PX01 134
+- GetClassPtr__H1Z8CRenzoku_PX01_PX01 182
+- GetClassPtr__H1Z8CRotDoor_PX01_PX01 173
+- GetClassPtr__H1Z8CSpeaker_PX01_PX01 134
+- GetClassPtr__H1Z9CBaseDoor_PX01_PX01 164
+- GetClassPtr__H1Z9CBodyPart_PX01_PX01 173
+- GetClassPtr__H1Z9CBubbling_PX01_PX01 134
+- GetClassPtr__H1Z9CEnvLight_PX01_PX01 152
+- GetClassPtr__H1Z9CEnvModel_PX01_PX01 138
+- GetClassPtr__H1Z9CEnvSound_PX01_PX01 143
+- GetClassPtr__H1Z9CEnvSpark_PX01_PX01 134
+- GetClassPtr__H1Z9CEyelaser_PX01_PX01 173
+- GetClassPtr__H1Z9CFuncPlat_PX01_PX01 173
+- GetClassPtr__H1Z9CFuncWall_PX01_PX01 134
+- GetClassPtr__H1Z9CGameText_PX01_PX01 155
+- GetClassPtr__H1Z9CItemSoda_PX01_PX01 134
+- GetClassPtr__H1Z9CItemSuit_PX01_PX01 143
+- GetClassPtr__H1Z9CKiAttack_PX01_PX01 165
+- GetClassPtr__H1Z9CPendulum_PX01_PX01 137
+- GetClassPtr__H1Z9CPushable_PX01_PX01 155
+- GetClassPtr__H1Z9CShenlong_PX01_PX01 138
+- GetClassPtr__H1Z9CSoundEnt_PX01_PX01 149
+- GetClassPtr__H1Z9CSprayCan_PX01_PX01 134
+- GetClassPtr__H1Z9CTestHull_PX01_PX01 138
+- GetRegularVal__Q210CChatClass9CChatNode 38
+- PlatSpawnInsideTrigger 61
+- SetObjectCollisionBox 436
+- UpdateClientData 451
+- VoiceServerDebug 110
+- _._10CBlockTask 78
+- _._10CChatClass 758
+- _._10CComboTask 78
+- _._10CSwoopTask 138
+- _._10bad_typeid 59
+- _._11CAscendTask 51
+- _._11CBaseOutput 56
+- _._11CBotManager 240
+- _._11CCombatTask 51
+- _._11CLeftOutput 56
+- _._12CBlindedTask 51
+- _._12CPowerUpTask 96
+- _._12CRightOutput 56
+- _._13CBeamJumpTask 51
+- _._13CKameTorpTask 139
+- _._13CMiddleOutput 56
+- _._13CScreenOutput 56
+- _._13CTeleportTask 77
+- _._13CVoiceGameMgr 53
+- _._13CWallJumpTask 51
+- _._13bad_exception 59
+- _._14CDrainEntsTask 331
+- _._14CHuntEnemyTask 92
+- _._14CKickEnemyTask 51
+- _._14CRecoverHPTask 51
+- _._14__si_type_info 41
+- _._15CLookAroundTask 119
+- _._15CNormalJumpTask 51
+- _._15CShootCandyTask 51
+- _._15UTIL_GroupTrace 95
+- _._16CControlBeamTask 51
+- _._16CFinishMeleeTask 83
+- _._16CShootLaser1Task 96
+- _._16__attr_type_info 41
+- _._16__func_type_info 41
+- _._16__ptmd_type_info 41
+- _._16__ptmf_type_info 41
+- _._16__user_type_info 41
+- _._17CAbsorbHealthTask 92
+- _._17CAscendComboEntry 62
+- _._17CChargeAttackTask 64
+- _._17CCounterMeleeTask 159
+- _._17CRecoverMeleeTask 51
+- _._17__array_type_info 41
+- _._17__class_type_info 41
+- _._18CBaseBotComboEntry 53
+- _._18CJumpOffGroundTask 51
+- _._18CPowerStruggleTask 51
+- _._18CPowerupComboEntry 62
+- _._18CSaveRestoreBuffer 44
+- _._19CFallDownComboEntry 62
+- _._19CNormalMovementTask 51
+- _._19CTeleportComboEntry 53
+- _._19IVoiceGameMgrHelper 52
+- _._19__builtin_type_info 41
+- _._19__pointer_type_info 41
+- _._21CStartSwoopComboEntry 62
+- _._22CControlFriezaDiscTask 78
+- _._22CShootNonChargebleTask 90
+- _._22CShootScatterShotsTask 81
+- _._22CSwoopAWhileComboEntry 62
+- _._23CMultiplayGameMgrHelper 52
+- _._24CChargeGenBallComboEntry 62
+- _._25CCheckFOVForAimComboEntry 62
+- _._28CSwoopCloseToEnemyComboEntry 62
+- _._32CAvoidAttackWhileSwoopComboEntry 62
+- _._4CLog 84
+- _._7CDBTask 87
+- _._8bad_cast 59
+- _._9CBaseTask 74
+- _._9CBotCombo 194
+- _._9CIdleTask 51
+- _._9bad_alloc 51
+- _._9exception 51
+- _._9type_info 52
+- _._Q210CChatClass13CChatSentence 78
+- _._Q210CChatClass9CChatNode 291
+- _GLOBAL_.D.PrintingInGameHelp 41
+- _GLOBAL_.D.g_flIntermissionStartTime 41
+- _GLOBAL_.D.tag1 41
+- _GLOBAL_.I.DrawDBSpots 41
+- _GLOBAL_.I.PrintingInGameHelp 41
+- _GLOBAL_.I._5NMenu.pCurrentMenuFunction 41
+- _GLOBAL_.I.gDecals 41
+- _GLOBAL_.I.g_flIntermissionStartTime 41
+- _GLOBAL_.I.g_pAuraColorString 41
+- _GLOBAL_.I.g_vecAttackDir 41
+- _GLOBAL_.I.g_waypoint_paths 41
+- _GLOBAL_.I.info_node 41
+- _GLOBAL_.I.tag1 41
+- _GLOBAL_.I.voice_serverdebug 41
+- __class_type_info::dcast 331
+- __si_type_info::dcast 92
+- __user_type_info::dcast 52
+- add_fdes 120
+- bad_alloc::what 26
+- copy_reg 97
+- count_fdes 45
+- decode_sleb128 72
+- decode_uleb128 74
+- eh_context_initialize 40
+- eh_context_static 87
+- end_fde_sort 489
+- exception::what 50
+- execute_cfa_insn 937
+- extract_cie_info 332
+- fde_merge 164
+- fde_split 252
+- find_exception_handler 205
+- find_fde 145
+- frame_init 306
+- get_reg_addr 75
+- memfgets 172
+- new_eh_context 74
+- next_stack_level 109
+- old_find_exception_handler 148
+- set_new_handler 35
+- set_terminate 35
+- set_unexpected 37
+- terminate 28
+- throw_helper 864
+- type_info::before 48
+- type_info::name 12
+- uncaught_exception 45
+- unexpected 26
+
+## Definidos por nos mas sem correspondente por nome no original
+
+- AllowAutoTargetCrosshair__10CGameRules
+- BotManager
+- BotWeaponInfoTable
+- BustingCanHaveItem
+- CAbsorbHealthTask::CAbsorbHealthTask
+- CAmbientGeneric::m_SaveData
+- CAscendComboEntry::CAscendComboEntry
+- CAscendTask::CAscendTask
+- CAutoTrigger::m_SaveData
+- CAvoidAttackWhileSwoopComboEntry::CAvoidAttackWhileSwoopComboEntry
+- CBaseAnimating::m_SaveData
+- CBaseButton::m_SaveData
+- CBaseDelay::m_SaveData
+- CBaseDoor::m_SaveData
+- CBaseEntity::m_SaveData
+- CBaseMonster::m_SaveData
+- CBaseMonster::m_scheduleList
+- CBaseOutput::operator<<
+- CBasePlatTrain::m_SaveData
+- CBasePlayer::m_playerSaveData
+- CBasePlayerItem::AmmoInfoArray
+- CBasePlayerItem::ItemInfoArray
+- CBasePlayerItem::m_SaveData
+- CBasePlayerWeapon::m_SaveData
+- CBaseTask::CBaseTask
+- CBaseToggle::m_SaveData
+- CBeamJumpTask::CBeamJumpTask
+- CBlindedTask::CBlindedTask
+- CBlockTask::CBlockTask
+- CBotCombo::Add
+- CBotCombo::CBotCombo
+- CBotCombo::PopFront
+- CBotCombo::~CBotCombo
+- CBreakable::m_SaveData
+- CBreakable::pSoundsConcrete
+- CBreakable::pSoundsFlesh
+- CBreakable::pSoundsGlass
+- CBreakable::pSoundsMetal
+- CBreakable::pSoundsWood
+- CBreakable::pSpawnObjects
+- CBubbling::m_SaveData
+- CChangeLevel::m_SaveData
+- CChargeAttackTask::CChargeAttackTask
+- CChargeGenBallComboEntry::CChargeGenBallComboEntry
+- CChatClass::CChatClass
+- CChatClass::CChatNode::AddSentence
+- CChatClass::CChatNode::CChatNode
+- CChatClass::CChatNode::GetRegularVal
+- CChatClass::CChatNode::~CChatNode
+- CChatClass::CChatSentence::CChatSentence
+- CChatClass::CChatSentence::~CChatSentence
+- CChatClass::~CChatClass
+- CCheckFOVForAimComboEntry::CCheckFOVForAimComboEntry
+- CCineMonster::m_SaveData
+- CCombatTask::CCombatTask
+- CComboTask::CComboTask
+- CControlBeamTask::CControlBeamTask
+- CControlFriezaDiscTask::CControlFriezaDiscTask
+- CCounterMeleeTask::CCounterMeleeTask
+- CDBTask::CDBTask
+- CDeadHEV::m_szPoses
+- CDrainEntsTask::CDrainEntsTask
+- CEgon::Restore
+- CEgon::Save
+- CEgon::m_SaveData
+- CEnvExplosion::m_SaveData
+- CEnvGlobal::m_SaveData
+- CEnvModel::AimAtPlayer
+- CEnvSound::m_SaveData
+- CEnvSpark::m_SaveData
+- CFallDownComboEntry::CFallDownComboEntry
+- CFingerLaser::MakeBeam
+- CFinishMeleeTask::CFinishMeleeTask
+- CFrictionModifier::m_SaveData
+- CFuncPlatRot::m_SaveData
+- CFuncRotating::m_SaveData
+- CFuncTrackChange::m_SaveData
+- CFuncTrackTrain::m_SaveData
+- CFuncTrain::m_SaveData
+- CGamePlayerZone::m_SaveData
+- CGameText::m_SaveData
+- CGauss::Restore
+- CGauss::Save
+- CGauss::m_SaveData
+- CGibShooter::m_SaveData
+- CGlobalState::m_SaveData
+- CGlow::m_SaveData
+- CGunTarget::m_SaveData
+- CHuntEnemyTask::CHuntEnemyTask
+- CIdleTask::CIdleTask
+- CJumpOffGroundTask::CJumpOffGroundTask
+- CKameTorpTask::CKameTorpTask
+- CKickEnemyTask::CKickEnemyTask
+- CLaser::m_SaveData
+- CLight::m_SaveData
+- CLightning::m_SaveData
+- CLog::Open
+- CLog::operator<<
+- CLookAroundTask::CLookAroundTask
+- CMomentaryDoor::m_SaveData
+- CMomentaryRotButton::m_SaveData
+- CMonsterMaker::m_SaveData
+- CMultiManager::m_SaveData
+- CMultiSource::m_SaveData
+- CNormalJumpTask::CNormalJumpTask
+- CNormalMovementTask::CNormalMovementTask
+- CPathCorner::m_SaveData
+- CPathTrack::m_SaveData
+- CPendulum::m_SaveData
+- CPowerStruggleTask::CPowerStruggleTask
+- CPowerUpTask::CPowerUpTask
+- CPowerupComboEntry::CPowerupComboEntry
+- CPushable::m_SaveData
+- CPushable::m_soundNames
+- CRecoverHPTask::CRecoverHPTask
+- CRecoverMeleeTask::CRecoverMeleeTask
+- CRegeneration::StopRegen
+- CRevertSaved::m_SaveData
+- CRpg::Restore
+- CRpg::Save
+- CRpg::m_SaveData
+- CRpgRocket::Restore
+- CRpgRocket::Save
+- CRpgRocket::m_SaveData
+- CRuleEntity::m_SaveData
+- CSatchel::Restore
+- CSatchel::Save
+- CSatchel::m_SaveData
+- CScriptedSentence::m_SaveData
+- CShootCandyTask::CShootCandyTask
+- CShootLaser1Task::CShootLaser1Task
+- CShootNonChargebleTask::CShootNonChargebleTask
+- CShootScatterShotsTask::CShootScatterShotsTask
+- CShotgun::Restore
+- CShotgun::Save
+- CShotgun::m_SaveData
+- CSpeaker::m_SaveData
+- CSprite::m_SaveData
+- CStartSwoopComboEntry::CStartSwoopComboEntry
+- CSwoopAWhileComboEntry::CSwoopAWhileComboEntry
+- CSwoopCloseToEnemyComboEntry::CSwoopCloseToEnemyComboEntry
+- CSwoopTask::CSwoopTask
+- CTalkMonster::g_talkWaitTime
+- CTalkMonster::m_SaveData
+- CTalkMonster::m_scheduleList
+- CTalkMonster::m_szFriends
+- CTeleportComboEntry::CTeleportComboEntry
+- CTeleportTask::CTeleportTask
+- CTriggerCamera::Restore
+- CTriggerCamera::Save
+- CTriggerCamera::m_SaveData
+- CTriggerChangeTarget::m_SaveData
+- CTriggerRelay::m_SaveData
+- CWallJumpTask::CWallJumpTask
+- CWeaponBox::Restore
+- CWeaponBox::Save
+- CWeaponBox::m_SaveData
+- ChangePlayerTeam__10CGameRulesP11CBasePlayerPCcii
+- ChatClass
+- ClientCommand__10CGameRulesP11CBasePlayerPCc
+- ClientUserInfoChanged__10CGameRulesP11CBasePlayerPc
+- DragonBallDrop__10CGameRulesiP11CDragonBall
+- DragonBallPickUp__10CGameRulesii
+- DrawDBSpots
+- EHANDLE::operator=
+- EndMultiplayerGame__10CGameRules
+- EndMultiplayerGame__18CHalfLifeMultiplay
+- FPlayerCanTakeDamage__10CGameRulesP11CBasePlayerP11CBaseEntity
+- FlHEVChargerRechargeTime__10CGameRules
+- GatherDBPosForTeamEvil
+- GatherDBPosForTeamGood
+- GatherSpotsForTeamEvil
+- GatherSpotsForTeamGood
+- GetGameDescription__10CGameRules
+- GetGameDescription__17CHalfLifeTeamplay
+- GetGameDescription__18CHalfLifeMultiplay
+- GetIndexedTeamName__10CGameRulesi
+- GetMeleeSkillValues__10CGameRules
+- GetTeamID__18CHalfLifeMultiplayP11CBaseEntity
+- GetTeamIndex__10CGameRulesPCc
+- IsBustingGame
+- IsPlayerBusting
+- IsTeamplay__10CGameRules
+- IsValidClass__10CGameRulesPCcP11CBasePlayer
+- IsValidClass__17CHalfLifeTeamplayPCcP11CBasePlayer
+- IsValidClass__18CHalfLifeMultiplayPCcP11CBasePlayer
+- IsValidTeam__10CGameRulesPCc
+- LinkUserMessages_SDK
+- NMenu::BotSkill
+- NMenu::BotTeam
+- NMenu::CurrentKeySlots
+- NMenu::CurrentMenuChoice
+- NMenu::CurrentMenuText
+- NMenu::MenuInfos
+- NMenu::SBotType
+- NMenu::pCurrentMenuFunction
+- PlayFootstepSounds__10CGameRulesP11CBasePlayerf
+- PlayTextureSounds__10CGameRules
+- PlayTextureSounds__18CHalfLifeMultiplay
+- PlayerUses__10CGameRulesP11CBasePlayer
+- Primes
+- PrintingInGameHelp
+- SetDefaultPlayerTeam__10CGameRulesP11CBasePlayer
+- SetMeleeSettings__10CGameRules
+- ShouldAutoAim__10CGameRulesP11CBasePlayerP7edict_s
+- UpdateGameMode__10CGameRulesP11CBasePlayer
+- UpdatePlayerStats__10CGameRules
+- UpdatePlayerStats__18CHalfLifeMultiplay
+- WorldGraph
+- activity_map
+- allowmonsters
+- allowsensubeans
+- allowspectator
+- ceasefire
+- characterlimit
+- cout
+- custom_entity_field_alias
+- dbrespawntime
+- decalfrequency
+- defaultteam
+- displaysoundlist
+- dragonball_pmodels
+- fSentencesInit
+- fTextureTypeInit
+- f_path_time
+- forcerespawn
+- fraglimit
+- fragsleft
+- friendlyfire
+- from_to
+- gDecals
+- gDisplayTitle
+- gEntvarsDescription
+- gEvilImpulse101
+- gGlobalEntitySaveData
+- gGlobalState
+- gInitHUD
+- gMultiDamage
+- gSkillData
+- gTouchDisabled
+- g_BanMasks
+- g_Language
+- g_PlayerModEnable
+- g_SentBanMasks
+- g_SentGameRulesMasks
+- g_VoiceGameMgr
+- g_auto_waypoint
+- g_bWantModEnable
+- g_engfuncs
+- g_fGameOver
+- g_flIntermissionStartTime
+- g_flWeaponCheat
+- g_footsteps
+- g_groupmask
+- g_groupop
+- g_onladder
+- g_pAuraColorString
+- g_pBodyQueueHead
+- g_pGameRules
+- g_pLastSpawn
+- g_pModelNameLaser
+- g_path_waypoint
+- g_path_waypoint_enable
+- g_pevLastInflictor
+- g_psv_gravity
+- g_sModelIndexBloodDrop
+- g_sModelIndexBloodSpray
+- g_sModelIndexBubbles
+- g_sModelIndexFireball
+- g_sModelIndexLaser
+- g_sModelIndexLaserDot
+- g_sModelIndexSmoke
+- g_sModelIndexWExplosion
+- g_sRockGibs
+- g_serveractive
+- g_teamplay
+- g_ulFrameCount
+- g_ulModelIndexPlayer
+- g_vecAttackDir
+- g_vecAuraColor
+- g_vecZero
+- g_waypoint_on
+- gamemode
+- gcTextures
+- gcallsentences
+- giAmmoIndex
+- giPrecacheGrunt
+- gmsgAddEffect
+- gmsgAfterFX
+- gmsgAllowSpec
+- gmsgAmmoPickup
+- gmsgAmmoX
+- gmsgBall
+- gmsgBattery
+- gmsgBlobKill
+- gmsgBlobStart
+- gmsgBlobUpdate
+- gmsgBlockStruggle
+- gmsgBoundingBox
+- gmsgChangeView
+- gmsgCharge
+- gmsgCurWeapon
+- gmsgDamage
+- gmsgDeathMsg
+- gmsgDetachTrail
+- gmsgDragonBallEnt
+- gmsgEntEntTrail
+- gmsgExplosion
+- gmsgFade
+- gmsgFlare
+- gmsgFlashBattery
+- gmsgFlashlight
+- gmsgFog
+- gmsgGameMode
+- gmsgGeigerRange
+- gmsgHealth
+- gmsgHideWeapon
+- gmsgHudText
+- gmsgInitHUD
+- gmsgInitHUDMap
+- gmsgItemPickup
+- gmsgKillTrail
+- gmsgLogo
+- gmsgMOTD
+- gmsgManipModel
+- gmsgMaxHealth
+- gmsgMeleeAtkHud
+- gmsgMeleeFX
+- gmsgMeleeTxtHud
+- gmsgPowerLevel
+- gmsgPowerStruggle
+- gmsgPowerupFX
+- gmsgRemoveEffect
+- gmsgResetHUD
+- gmsgSBCTrail
+- gmsgSayText
+- gmsgScoreInfo
+- gmsgSelAmmo
+- gmsgSensuBean
+- gmsgServerName
+- gmsgSetCurWeap
+- gmsgSetFOV
+- gmsgShake
+- gmsgShowGameTitle
+- gmsgShowMenu
+- gmsgSpectator
+- gmsgStatusText
+- gmsgStatusValue
+- gmsgStopPowerupFX
+- gmsgStopTransformFX
+- gmsgTeamInfo
+- gmsgTeamNames
+- gmsgTeamScore
+- gmsgTextMsg
+- gmsgTrain
+- gmsgTransform
+- gmsgTransformFX
+- gmsgVGUIMenu
+- gmsgWeapPickup
+- gmsgWeaponList
+- gmsgWeaponUpdate
+- gpGlobals
+- grgchTextureType
+- grgszTextureName
+- gszallsentencenames
+- item_antidote
+- item_battery
+- item_longjump
+- item_security
+- last_waypoint
+- laydowntime
+- lcout
+- lockmodels
+- m_iSpriteTexture
+- m_usMeleeSounds
+- mcout
+- melee_maxextanges
+- melee_percentblocked
+- melee_prepunch_delay
+- melee_prepunch_delaystruggle
+- melee_prepunch_driftspeed
+- melee_prepunch_max
+- melee_prepunch_maxstun
+- melee_prepunch_mincombo
+- melee_skill
+- melee_struggle_arrowtime
+- melee_struggle_enddelay
+- melee_struggle_maxarrows
+- melee_struggle_maxextanges
+- melee_struggle_startdelay
+- melee_swoop_minstrugtime
+- melee_wallstick_canstick
+- melee_wallstick_maxtime
+- melee_wallstick_mintime
+- meleeallowed
+- mp_chattime
+- multipleps
+- nanmask
+- nomeleehittime
+- num_teams
+
+## Erros de compilacao
+
+```
+```
