@@ -1,0 +1,147 @@
+// monsters_mp.cpp -- CBaseMonster: funcoes que o ESF compila "de verdade" (no SDK ficam em mpstubb.cpp como stubs, que nao e usado).
+// Cada uma foi conferida contra decomp_raw/CBaseMonster (campos, constantes e a tabela iEnemy, comparada byte a byte com
+// o .data do hl_i386.so em 0x1c06e0). [OK] = igual ao SDK/decompilado.
+#include "extdll.h"
+#include "util.h"
+#include "cbase.h"
+#include "monsters.h"
+#include "animation.h"
+
+// [OK] 0xd7ad0 (95 bytes); tabela identica a do SDK
+int CBaseMonster::IRelationship ( CBaseEntity *pTarget )
+{
+	static int iEnemy[14][14] =
+	{			 //   NONE	 MACH	 PLYR	 HPASS	 HMIL	 AMIL	 APASS	 AMONST	APREY	 APRED	 INSECT	PLRALY	PBWPN	ABWPN
+	/*NONE*/		{ R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO,	R_NO,	R_NO	},
+	/*MACHINE*/		{ R_NO	,R_NO	,R_DL	,R_DL	,R_NO	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_NO	,R_DL,	R_DL,	R_DL	},
+	/*PLAYER*/		{ R_NO	,R_DL	,R_NO	,R_NO	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_NO	,R_NO,	R_DL,	R_DL	},
+	/*HUMANPASSIVE*/{ R_NO	,R_NO	,R_AL	,R_AL	,R_HT	,R_FR	,R_NO	,R_HT	,R_DL	,R_FR	,R_NO	,R_AL,	R_NO,	R_NO	},
+	/*HUMANMILITAR*/{ R_NO	,R_NO	,R_HT	,R_DL	,R_NO	,R_HT	,R_DL	,R_DL	,R_DL	,R_DL	,R_NO	,R_HT,	R_NO,	R_NO	},
+	/*ALIENMILITAR*/{ R_NO	,R_DL	,R_HT	,R_DL	,R_HT	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_DL,	R_NO,	R_NO	},
+	/*ALIENPASSIVE*/{ R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO,	R_NO,	R_NO	},
+	/*ALIENMONSTER*/{ R_NO	,R_DL	,R_DL	,R_DL	,R_DL	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_NO	,R_DL,	R_NO,	R_NO	},
+	/*ALIENPREY   */{ R_NO	,R_NO	,R_DL	,R_DL	,R_DL	,R_NO	,R_NO	,R_NO	,R_NO	,R_FR	,R_NO	,R_DL,	R_NO,	R_NO	},
+	/*ALIENPREDATO*/{ R_NO	,R_NO	,R_DL	,R_DL	,R_DL	,R_NO	,R_NO	,R_NO	,R_HT	,R_DL	,R_NO	,R_DL,	R_NO,	R_NO	},
+	/*INSECT*/		{ R_FR	,R_FR	,R_FR	,R_FR	,R_FR	,R_NO	,R_FR	,R_FR	,R_FR	,R_FR	,R_NO	,R_FR,	R_NO,	R_NO	},
+	/*PLAYERALLY*/	{ R_NO	,R_DL	,R_AL	,R_AL	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_NO	,R_NO,	R_NO,	R_NO	},
+	/*PBIOWEAPON*/	{ R_NO	,R_NO	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_DL	,R_NO	,R_DL,	R_NO,	R_DL	},
+	/*ABIOWEAPON*/	{ R_NO	,R_NO	,R_DL	,R_DL	,R_DL	,R_AL	,R_NO	,R_DL	,R_DL	,R_NO	,R_NO	,R_DL,	R_DL,	R_NO	}
+	};
+
+	return iEnemy[ Classify() ][ pTarget->Classify() ];
+}
+
+// [OK] 0xda6b0 (95 bytes): spawnflags 0x200 (FADECORPSE) ou tem owner
+BOOL CBaseMonster :: ShouldFadeOnDeath( void )
+{
+	if ( (pev->spawnflags & SF_MONSTER_FADECORPSE) || !FNullEnt( pev->owner ) )
+		return TRUE;
+	return FALSE;
+}
+
+// [OK] 0xd8400 (158 bytes): ACT_STRAFE_LEFT/RIGHT = 11/12 em +0x22c
+void CBaseMonster :: MakeIdealYaw( Vector vecTarget )
+{
+	Vector	vecProjection;
+
+	if ( m_movementActivity == ACT_STRAFE_LEFT )
+	{
+		vecProjection.x = -vecTarget.y;
+		vecProjection.y = vecTarget.x;
+		pev->ideal_yaw = UTIL_VecToYaw( vecProjection - pev->origin );
+	}
+	else if ( m_movementActivity == ACT_STRAFE_RIGHT )
+	{
+		vecProjection.x = vecTarget.y;
+		vecProjection.y = vecTarget.x;
+		pev->ideal_yaw = UTIL_VecToYaw( vecProjection - pev->origin );
+	}
+	else
+	{
+		pev->ideal_yaw = UTIL_VecToYaw ( vecTarget - pev->origin );
+	}
+}
+
+// [OK] 0xd9e30 (113 bytes)
+void CBaseMonster::CorpseFallThink( void )
+{
+	if ( pev->flags & FL_ONGROUND )
+	{
+		SetThink ( NULL );
+		SetSequenceBox( );
+		UTIL_SetOrigin( pev, pev->origin );
+	}
+	else
+		pev->nextthink = gpGlobals->time + 0.1;
+}
+
+// [OK] 0xd9eb0 (223 bytes): movetype 6 (TOSS), solid 2 (BBOX), deadflag 2 (DEAD_DEAD), max_health = health
+void CBaseMonster :: MonsterInitDead( void )
+{
+	InitBoneControllers();
+
+	pev->solid			= SOLID_BBOX;
+	pev->movetype		= MOVETYPE_TOSS;
+
+	pev->frame = 0;
+	ResetSequenceInfo( );
+	pev->framerate = 0;
+
+	pev->max_health		= pev->health;
+	pev->deadflag		= DEAD_DEAD;
+
+	UTIL_SetSize(pev, g_vecZero, g_vecZero );
+	UTIL_SetOrigin( pev, pev->origin );
+
+	BecomeDead();
+	SetThink( &CBaseMonster::CorpseFallThink );
+	pev->nextthink = gpGlobals->time + 0.5;
+}
+
+// [OK] 0xd8510 (354 bytes): versao antiga do SDK: velocidade = yawSpeed * frametime * 10 (a do SDK 2.3 usa delta de tempo * 2)
+float CBaseMonster::ChangeYaw ( int yawSpeed )
+{
+	float ideal, current, move, speed;
+
+	current = UTIL_AngleMod( pev->angles.y );
+	ideal = pev->ideal_yaw;
+	if ( current == ideal )
+		return 0;
+
+	speed = (float)yawSpeed * gpGlobals->frametime * 10;
+	move = ideal - current;
+
+	if ( ideal > current )
+	{
+		if ( move >= 180 )
+			move = move - 360;
+	}
+	else
+	{
+		if ( move <= -180 )
+			move = move + 360;
+	}
+
+	if ( move > 0 )
+	{
+		if ( move > speed )
+			move = speed;
+	}
+	else
+	{
+		if ( move < -speed )
+			move = -speed;
+	}
+
+	pev->angles.y = UTIL_AngleMod( current + move );
+
+	if ( m_afCapability & bits_CAP_TURN_HEAD )   // [OK] +0x260 bit 0x400
+	{
+		float yaw = pev->ideal_yaw - pev->angles.y;
+		if ( yaw > 180 ) yaw -= 360;
+		if ( yaw < -180 ) yaw += 360;
+		SetBoneController( 0, yaw );
+	}
+
+	return move;
+}

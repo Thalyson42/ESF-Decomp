@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
-- objetos compilados: 142
-- simbolos fortes definidos: 3828
+- objetos compilados: 143
+- simbolos fortes definidos: 3834
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 82
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3226; ausentes: 735
+- indefinidos (fora libc/libstdc++): 77
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3232; ausentes: 729
 - definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
@@ -13,12 +13,7 @@
 ## Indefinidos (projeto)
 
 - `CBaseMonster::BestVisibleEnemy()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
-- `CBaseMonster::ChangeYaw(int)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
-- `CBaseMonster::IRelationship(CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseMonster::Look(int)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
-- `CBaseMonster::MakeIdealYaw(Vector)` <- src_server_esf_mods.cpp.o, src_server_sdk_AI_BaseNPC_Schedule.cpp.o, src_server_sdk_monsters.cpp.o
-- `CBaseMonster::MonsterInitDead()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
-- `CBaseMonster::ShouldFadeOnDeath()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
 - `CBasePlayer::AmmoInventory(int)` <- src_server_sdk_gamerules.cpp.o
 - `CBasePlayer::CheckPowerups(entvars_s*)` <- src_server_player.cpp.o
 - `CBasePlayer::Duck()` <- src_bot_bot_simple.cpp.o
@@ -98,7 +93,7 @@
 ## Ausentes do original por classe (top 40)
 
 - CBaseEntity: 50
-- CBaseMonster: 46
+- CBaseMonster: 40
 - CBeam: 27
 - CGameRules: 24
 - CBasePlayerItem: 22
@@ -222,10 +217,8 @@
 - CBaseMonster::BodyTarget 187
 - CBaseMonster::CallMonsterThink 44
 - CBaseMonster::CanPlaySentence 44
-- CBaseMonster::ChangeYaw 354
 - CBaseMonster::CheckAmmo 7
 - CBaseMonster::ClearConditions 21
-- CBaseMonster::CorpseFallThink 113
 - CBaseMonster::CoverRadius 27
 - CBaseMonster::DeathSound 7
 - CBaseMonster::FValidateCover 12
@@ -236,13 +229,10 @@
 - CBaseMonster::HasConditions 41
 - CBaseMonster::HasMemory 41
 - CBaseMonster::HearingSensitivity 9
-- CBaseMonster::IRelationship 95
 - CBaseMonster::IdleSound 7
 - CBaseMonster::IsAlive 27
 - CBaseMonster::IsMoving 25
 - CBaseMonster::Look 817
-- CBaseMonster::MakeIdealYaw 158
-- CBaseMonster::MonsterInitDead 223
 - CBaseMonster::MovementIsComplete 25
 - CBaseMonster::MyMonsterPointer 10
 - CBaseMonster::PainSound 7
@@ -254,7 +244,6 @@
 - CBaseMonster::SentenceStop 76
 - CBaseMonster::SetConditions 19
 - CBaseMonster::SetYawSpeed 7
-- CBaseMonster::ShouldFadeOnDeath 95
 - CBaseMonster::Stop 53
 - CBaseMonster::StopAnimation 22
 - CBaseMonster::StopFollowing 7
