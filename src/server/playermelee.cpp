@@ -3406,3 +3406,49 @@ int CPlayerMelee::SetThrowAnim(char *szAnim, Activity &act)   // nome da sequên
     if (bStop) StopThrow();
     return 0;
 }
+
+// ======================================================================
+// Sobrecargas que faltavam (conferidas contra o decomp)
+// ======================================================================
+
+// [OK] 0x100560 (250 bytes): monta "<lado>_<forca>_attack1/2" a partir dos flags de direcao (8 frente, 0x10 tras, 0x80 esq, 0x100 dir)
+int CPlayerMelee::GetAnimForMove(int iFlags, MELEE_STRENGTH iStrength, char *szOut)
+{
+    szOut[0] = 0;
+    const char *pszSide;
+    if      (iFlags & 8)    pszSide = "top_";
+    else if (iFlags & 16)   pszSide = "bottom_";
+    else if (iFlags & 0x80) pszSide = "left_";
+    else if (iFlags & 0x100) pszSide = "right_";
+    else return 0;
+    strcat(szOut, pszSide);
+    if      (iStrength == 1)  strcat(szOut, "medium_");
+    else if (iStrength == 0)  strcat(szOut, "weak_");
+    else                      strcat(szOut, "strong_");
+    return (iFlags & 0x800) ? (strcat(szOut, "attack2"), 0) : (strcat(szOut, "attack1"), 0);
+}
+
+// [OK] 0x1060d0 (81 bytes): conta so os golpes (nao "sem direcao") ja liberados da lista
+int CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s *pMove)
+{
+    int n = 0;
+    for (; pMove; pMove = pMove->m_pNext)
+        if (!IsDirectionless(pMove->m_iDirection) && pMove->m_fReleased)
+            n++;
+    return n;
+}
+
+// [OK] 0x106c60 (190 bytes): como MeleeHud, mas com tempo em centesimos (short)
+int CPlayerMelee::MeleeHudFlags(int iCmd, int iFlags, float flTime)
+{
+    int iDirs = FlagsToDirections(iFlags);
+    MESSAGE_BEGIN(MSG_ONE, gmsgMeleeAtkHud, NULL, ENT(m_pAttacker->pev));
+        WRITE_BYTE(iCmd);
+        WRITE_BYTE(iDirs);
+        WRITE_SHORT((int)(flTime * 100.0));
+    MESSAGE_END();
+    return 0;
+}
+
+// [OK] 0x102f30 (40 bytes)
+int CPlayerMelee::StopThrow() { StopThrow(0); return 0; }

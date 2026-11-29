@@ -1,9 +1,9 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 145
-- simbolos fortes definidos: 3856
+- simbolos fortes definidos: 3860
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 28
+- indefinidos (fora libc/libstdc++): 24
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3240; ausentes: 721
 - definidos por nos e inexistentes no original (por nome): 509
 
@@ -21,10 +21,6 @@
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
-- `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
-- `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
-- `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
 - `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
