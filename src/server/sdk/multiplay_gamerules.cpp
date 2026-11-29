@@ -54,7 +54,7 @@ float g_flIntermissionStartTime = 0;
 // longest the intermission can last, in seconds
 #define MAX_INTERMISSION_TIME		120
 
-extern cvar_t timeleft, fragsleft, sv_busters;
+extern cvar_t timeleft, fragsleft;
 
 extern cvar_t mp_chattime;
 
@@ -200,12 +200,43 @@ BOOL CHalfLifeMultiplay::FShouldSwitchWeapon( CBasePlayer *pPlayer, CBasePlayerI
 	return FALSE;
 }
 
-extern BOOL HLGetNextBestWeapon( CBasePlayer* pPlayer, CBasePlayerItem* pCurrentWeapon );
-
-// [SDK score 1.0] CHalfLifeMultiplay::GetNextBestWeapon
+// [ESF] CHalfLifeMultiplay::GetNextBestWeapon 0xdbd20 (364 bytes): CanHolster, sem ITEM_FLAG_NOAUTOSWITCHTO
 BOOL CHalfLifeMultiplay :: GetNextBestWeapon( CBasePlayer *pPlayer, CBasePlayerItem *pCurrentWeapon )
 {
-	return HLGetNextBestWeapon( pPlayer, pCurrentWeapon );
+	CBasePlayerItem *pCheck;
+	CBasePlayerItem *pBest = NULL;
+	int iBestWeight = -1;
+
+	if ( !pCurrentWeapon->CanHolster() )
+		return FALSE;
+
+	for ( int i = 0 ; i < MAX_ITEM_TYPES ; i++ )
+	{
+		pCheck = pPlayer->m_rgpPlayerItems[ i ];
+		while ( pCheck )
+		{
+			int w = pCheck->iWeight();
+			if ( w > -1 && w == pCurrentWeapon->iWeight() && pCheck != pCurrentWeapon )
+			{
+				// mesmo peso: troca direto
+				if ( pCheck->CanDeploy() && pPlayer->SwitchWeapon( pCheck ) )
+					return TRUE;
+			}
+			else if ( w > iBestWeight && pCheck != pCurrentWeapon && pCheck->CanDeploy() )
+			{
+				iBestWeight = w;
+				pBest = pCheck;
+			}
+			pCheck = pCheck->m_pNext;
+		}
+	}
+
+	if ( pBest )
+	{
+		pPlayer->SwitchWeapon( pBest );
+		return TRUE;
+	}
+	return FALSE;
 }
 
 // [SDK score 1.0] CHalfLifeMultiplay::ClientConnected
@@ -377,12 +408,6 @@ void CHalfLifeMultiplay :: PlayerKilled( CBasePlayer *pVictim, entvars_t *pKille
 		// let the killer paint another decal as soon as he'd like.
 		PK->m_flNextDecalTime = gpGlobals->time;
 	}
-#ifndef HLDEMO_BUILD
-	if ( pVictim->HasNamedPlayerItem("weapon_satchel") )
-	{
-		DeactivateSatchels( pVictim );
-	}
-#endif
 }
 
 // [SDK score 1.0] CHalfLifeMultiplay::DeathNotice
@@ -1449,40 +1474,6 @@ void CHalfLifeMultiplay :: SendMOTDToClient( edict_t *client )
 // Busters Gamerules
 //=========================================================
 //=========================================================
-
-#define EGON_BUSTING_TIME 10
-
-// [SDK NÃO CONFERIDA: função livre] 
-bool IsBustingGame()
-{
-	return sv_busters.value == 1;
-}
-
-// [SDK NÃO CONFERIDA: função livre] 
-bool IsPlayerBusting( CBaseEntity* pPlayer )
-{
-	if ( !pPlayer || !pPlayer->IsPlayer() || !IsBustingGame() )
-		return FALSE;
-
-	return ( (CBasePlayer*)pPlayer )->HasPlayerItemFromID( WEAPON_EGON );
-}
-
-// [SDK NÃO CONFERIDA: função livre] 
-BOOL BustingCanHaveItem( CBasePlayer* pPlayer, CBaseEntity* pItem )
-{
-	BOOL bIsWeaponOrAmmo = FALSE;
-
-	if ( strstr( STRING( pItem->pev->classname ), "weapon_" ) || strstr( STRING( pItem->pev->classname ), "ammo_" ) )
-	{
-		bIsWeaponOrAmmo = TRUE;
-	}
-
-	//Busting players can't have ammo nor weapons
-	if ( IsPlayerBusting( pPlayer ) && bIsWeaponOrAmmo )
-		return FALSE;
-
-	return TRUE;
-}
 
 // [fora desta etapa: diferente do SDK ou definida em outro arquivo] //========================================================= CMultiplayBusters::CMultiplayB
 

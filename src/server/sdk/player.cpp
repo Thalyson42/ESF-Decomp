@@ -56,7 +56,6 @@ extern void respawn(entvars_t *pev, BOOL fCopyCorpse);
 extern Vector VecBModelOrigin(entvars_t *pevBModel );
 extern edict_t *EntSelectSpawnPoint( CBaseEntity *pPlayer );
 
-extern bool IsBustingGame();
 
 // the world node graph
 extern CGraph	WorldGraph;

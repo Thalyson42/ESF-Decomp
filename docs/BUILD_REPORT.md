@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 144
-- simbolos fortes definidos: 3859
+- simbolos fortes definidos: 3856
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 46
+- indefinidos (fora libc/libstdc++): 42
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3239; ausentes: 722
-- definidos por nos e inexistentes no original (por nome): 513
+- definidos por nos e inexistentes no original (por nome): 510
 
 ## Duplicados
 
@@ -14,7 +14,6 @@
 
 - `CBasePlayer::Duck()` <- src_bot_bot_simple.cpp.o
 - `CBasePlayer::GiveAmmo(int, char*, int)` <- src_bot_bot_simple.cpp.o
-- `CBasePlayer::HasPlayerItemFromID(int)` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `CBasePlayer::OnDeathAnim()` <- src_server_player.cpp.o
 - `CBasePlayer::ResetAutoaim()` <- src_server_sdk_player.cpp.o
 - `CBasePlayer::TabulateAmmo()` <- src_server_sdk_player.cpp.o, src_server_sdk_weapons.cpp.o
@@ -34,18 +33,15 @@
 - `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
 - `ChangeClass__11CBasePlayerPCc` <- src_bot_bot_console.cpp.o, src_bot_bot_simple.cpp.o
 - `ClientCommand(edict_s*)` <- src_server_sdk_cbase.cpp.o
-- `DeactivateSatchels(CBasePlayer*)` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `EHANDLE::operator CBaseEntity*()` <- src_server_client_esf.cpp.o, src_server_gamerules_esf.cpp.o, src_server_player_spectator.cpp.o
 - `EHANDLE::operator int()` <- src_server_client_esf.cpp.o, src_server_esf_mods.cpp.o, src_server_player.cpp.o
 - `EHANDLE::operator->()` <- src_server_esf_mods.cpp.o, src_server_player.cpp.o, src_server_sdk_AI_BaseNPC_Schedule.cpp.o
-- `HLGetNextBestWeapon(CBasePlayer*, CBasePlayerItem*)` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
 - `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
 - `fgetc` <- src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
 - `isprint` <- src_server_client_esf.cpp.o
 - `strncat` <- src_bot_botmanager.cpp.o
-- `sv_busters` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `sv_pushable_fixed_tick_fudge` <- src_server_sdk_func_break.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
 - `typeinfo for CBasePlayer` <- src_bot_bot_simple.cpp.o, src_server_sdk_free_sdk.cpp.o
@@ -832,7 +828,6 @@
 - AllowAutoTargetCrosshair__10CGameRules
 - BotManager
 - BotWeaponInfoTable
-- BustingCanHaveItem
 - CAbsorbHealthTask::CAbsorbHealthTask
 - CAmbientGeneric::m_SaveData
 - CAscendComboEntry::CAscendComboEntry
@@ -997,8 +992,6 @@
 - GetIndexedTeamName__10CGameRulesi
 - GetTeamID__18CHalfLifeMultiplayP11CBaseEntity
 - GetTeamIndex__10CGameRulesPCc
-- IsBustingGame
-- IsPlayerBusting
 - IsTeamplay__10CGameRules
 - IsValidClass__10CGameRulesPCcP11CBasePlayer
 - IsValidClass__17CHalfLifeTeamplayPCcP11CBasePlayer
@@ -1229,6 +1222,9 @@
 - seed_table
 - shortest_path
 - simplemelee
+- slActiveIdle
+- slAlertFace
+- slAlertSmallFlinch
 
 ## Erros de compilacao
 

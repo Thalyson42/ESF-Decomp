@@ -58,8 +58,6 @@ MULTIDAMAGE gMultiDamage;
 
 #define TRACER_FREQ		4			// Tracers fire every fourth bullet
 
-extern bool IsBustingGame();
-extern bool IsPlayerBusting( CBaseEntity *pPlayer );
 
 // [SDK NÃO CONFERIDA: função livre] 
 //=========================================================
@@ -532,15 +530,6 @@ void CBasePlayerItem::FallThink ( void )
 	else if ( m_pPlayer != NULL )
 	{
 		SetThink( NULL );
-	}
-
-	//This weapon is an egon, it has no owner and we're in busting mode, so just remove it when it hits the ground
-	if ( IsBustingGame() && FNullEnt( pev->owner ) )
-	{
-		if ( !strcmp( "weapon_egon", STRING( pev->classname ) ) )
-		{
-			UTIL_Remove( this );
-		}
 	}
 }
 
