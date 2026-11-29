@@ -168,8 +168,7 @@ void CItem::Materialize( void )
 {
 	if ( pev->effects & EF_NODRAW )
 	{
-		// changing from invisible state to visible.
-		EMIT_SOUND_DYN( ENT(pev), CHAN_WEAPON, "items/suitchargeok1.wav", 1, ATTN_NORM, 0, 150 );
+		// [ESF] 71 bytes: sem o som "suitchargeok1.wav" do SDK
 		pev->effects &= ~EF_NODRAW;
 		pev->effects |= EF_MUZZLEFLASH;
 	}

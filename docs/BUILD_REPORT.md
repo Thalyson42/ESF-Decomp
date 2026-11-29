@@ -3,7 +3,7 @@
 - objetos compilados: 144
 - simbolos fortes definidos: 3859
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 48
+- indefinidos (fora libc/libstdc++): 46
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3239; ausentes: 722
 - definidos por nos e inexistentes no original (por nome): 513
 
@@ -32,8 +32,6 @@
 - `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
-- `CWeaponBox::PackAmmo(int, int)` <- src_server_sdk_player.cpp.o
-- `CWeaponBox::PackWeapon(CBasePlayerItem*)` <- src_server_sdk_player.cpp.o
 - `ChangeClass__11CBasePlayerPCc` <- src_bot_bot_console.cpp.o, src_bot_bot_simple.cpp.o
 - `ClientCommand(edict_s*)` <- src_server_sdk_cbase.cpp.o
 - `DeactivateSatchels(CBasePlayer*)` <- src_server_sdk_multiplay_gamerules.cpp.o
