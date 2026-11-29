@@ -139,8 +139,11 @@ void CGenericBeam::Shoot(void)
         Vector start = gun + gpGlobals->v_forward * 10;                          // [OK] 10.0
         Vector vel   = gpGlobals->v_forward * (float)m_iBeamSpeed;               // [OK] +0xe0
         float ratio  = GetPowerRatio();
-        // [?] argumentos extras (sprites +0xcc..+0xd4, f_1f8, m_iCharge/m_iMaxCharge) nao conferidos
-        CGenericBall::ShootGenericBall(m_pPlayer, &start, &vel, (int)(ratio * (m_iCharge * 3)));
+        CGenericBall::ShootGenericBall(m_pPlayer->pev, start, vel, (int)(ratio * (m_iCharge * 3)),   // [OK] dano = ratio * carga * 3
+                                       m_szWeaponName, (float)m_iCharge / (float)m_iMaxCharge,        // [OK] nome (+0xf4) e escala (+0xd8/+0xdc)
+                                       *(int *)((char *)this + 0x1fc),                                // [OK] tipo de explosao (+0x2d4 da bola)
+                                       m_usTrailSprite, m_usSpriteAStart, m_usSpriteBStart,           // [OK] +0xcc, +0xd2, +0xd4
+                                       m_usSpriteA, m_usSpriteB, f_0ec);                              // [OK] +0xce, +0xd0, +0xec (raio)
     }
     else
     {
@@ -186,4 +189,48 @@ void CGenericBeam::EmitChargeSound(void)
 void CGenericBeam::EmitShootSound(void)
 {
     EMIT_SOUND_DYN(ENT(m_pPlayer->pev), CHAN_WEAPON, "weapons/basicbeam_fire.wav", 1.0, 0.8, 0, 100);     // [OK]
+}
+
+
+extern int gmsgFlare;
+// [OK] 0xc5120 (1077 bytes), decomp_raw/CGenericBall
+CGenericBall *CGenericBall::ShootGenericBall(entvars_t *pevShooter, Vector vecOrigin, Vector vecVelocity, int iDamage, char *szClassname,
+                                             float flScale, int iExplosionType, short sTrail, short sAStart, short sBStart,
+                                             short sSpriteA, short sSpriteB, int iRadiusMult)
+{
+    CGenericBall *p = GetClassPtr((CGenericBall *)NULL);           // [OK]
+    p->Spawn();                                                    // [OK] vtable +8
+    p->pev->movetype = 5;                                          // [OK]
+    p->pev->solid = SOLID_TRIGGER;                                 // [OK]
+    SET_MODEL(ENT(p->pev), "sprites/null.spr");
+    if (iDamage > 9999) iDamage = 9999;
+    p->pev->dmg = (float)iDamage;                                  // [OK] +0x1e0
+    float flSize = 50.0 * flScale;                                 // [OK]
+    float flRadius = 0.25 * flSize;                                // [OK]
+    Vector vecDir = (vecVelocity.Length() == 0) ? Vector(0, 0, 1) : vecVelocity.Normalize();
+    UTIL_SetOrigin(p->pev, vecOrigin + vecDir * flRadius);
+    UTIL_SetSize(p->pev, Vector(-flRadius, -flRadius, -flRadius), Vector(flRadius, flRadius, flRadius));
+    p->pev->velocity = vecVelocity;
+    p->m_flSpeed = vecVelocity.Length();                           // [OK] +0x2a8
+    p->pev->angles = UTIL_VecToAngles(vecVelocity);
+    p->pev->owner = ENT(pevShooter);                               // [OK] +0x198
+    p->pev->classname = MAKE_STRING(szClassname);                  // [OK] ponteiro - pStringBase
+    p->SetTouch(&CExplodingAttack::ExplodeTouch);                  // [OK]
+    MESSAGE_BEGIN(MSG_ALL, gmsgFlare);                             // [OK]
+        WRITE_LONG(ENTINDEX(ENT(p->pev)));
+        WRITE_SHORT(sSpriteA);
+        WRITE_SHORT(sSpriteB);
+        WRITE_SHORT((int)(0.1 * flSize));
+        WRITE_SHORT(sTrail);
+        WRITE_SHORT((int)(flScale * 40.0));
+        WRITE_COORD(vecOrigin.x);
+        WRITE_COORD(vecOrigin.y);
+        WRITE_COORD(vecOrigin.z);
+    MESSAGE_END();
+    p->SetThink(&CMagicAttack::NormalThink);                       // [OK]
+    p->m_iRadiusMult = iRadiusMult;                                // [OK] +0x2d0
+    p->m_iExplosionType = iExplosionType;                          // [OK] +0x2d4
+    EMIT_SOUND_DYN(ENT(p->pev), CHAN_WEAPON, "weapons/beamhead.wav", 1.0, 0.8, 0, 100);   // [OK] canal 1
+    p->pev->nextthink = gpGlobals->time;                           // [OK] +0x104
+    return p;
 }

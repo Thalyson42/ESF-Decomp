@@ -1,7 +1,15 @@
 // genericbeam.h -- CGenericBeam (feixe basico, cor conforme aura). RECUPERADO de decomp_raw/CGenericBeam
 #pragma once
 #include "controlledweapon.h"
-class CGenericBall { public: static void ShootGenericBall(CBasePlayer *pPlayer, Vector *pvecStart, Vector *pvecVel, int iDamage); };  // [?] assinatura
+#include "explodingattack.h"
+// [OK] CGenericBall e a entidade-bola (GetClassPtr<CGenericBall>), base CExplodingAttack
+class CGenericBall : public CExplodingAttack
+{
+public:
+    static CGenericBall *ShootGenericBall(entvars_t *pevShooter, Vector vecOrigin, Vector vecVelocity, int iDamage, char *szClassname,
+                                          float flScale, int iExplosionType, short sTrail, short sAStart, short sBStart,
+                                          short sSpriteA, short sSpriteB, int iRadiusMult);   // __FP9entvars_sG6VectorT2iPcfisssssi
+};
 class CGenericBeam : public CControlledBeam
 {
 public:

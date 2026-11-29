@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 142
-- simbolos fortes definidos: 3826
+- simbolos fortes definidos: 3827
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 84
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3224; ausentes: 737
+- indefinidos (fora libc/libstdc++): 83
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3225; ausentes: 736
 - definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
@@ -38,7 +38,6 @@
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CGenericBall::ShootGenericBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_genericbeam.cpp.o
 - `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
 - `CHalfLifeMultiplay::CHalfLifeMultiplay()` <- src_server_sdk_gamerules.cpp.o
@@ -441,7 +440,6 @@
 - CGameText::MessageGet 46
 - CGameText::MessageSet 63
 - CGameText::MessageToAll 21
-- CGenericBall::ShootGenericBall 1077
 - CGenericBeam::iItemSlot 12
 - CGib::ObjectCaps 12
 - CGraph::InitGraph 239
