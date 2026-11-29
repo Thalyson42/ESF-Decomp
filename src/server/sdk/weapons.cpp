@@ -681,85 +681,38 @@ BOOL CanAttack( float attack_time, float curtime, BOOL isPredicted )
 // [SDK score 1.0] CBasePlayerWeapon::ItemPostFrame
 void CBasePlayerWeapon::ItemPostFrame( void )
 {
-	if ((m_fInReload) && ( m_pPlayer->m_flNextAttack <= UTIL_WeaponTimeBase() ) )
+	// [ESF] 0x1383d0 (558 bytes): sem recarga e sem troca automatica de arma; ataques bloqueados por estados do jogador
+	// (f_364 esperando doce, m_fBlocking, f_330, f_770, f_37c, f_478): nesses casos so roda WeaponIdle.
+	if ( (m_pPlayer->pev->button & IN_ATTACK2) && CanAttack( m_flNextSecondaryAttack, gpGlobals->time, UseDecrement() ) )   // [OK] vtable +0x154
 	{
-		// complete the reload. 
-		int j = min( iMaxClip() - m_iClip, m_pPlayer->m_rgAmmo[m_iPrimaryAmmoType]);	
+		if ( pszAmmo2() )
+			m_fFireOnEmpty = TRUE;                                    // [OK] +0x90, sem teste de municao
 
-		// Add them to the clip
-		m_iClip += j;
-		m_pPlayer->m_rgAmmo[m_iPrimaryAmmoType] -= j;
-
-		m_pPlayer->TabulateAmmo();
-
-		m_fInReload = FALSE;
-	}
-
-	if ( !(m_pPlayer->pev->button & IN_ATTACK ) )
-	{
-		m_flLastFireTime = 0.0f;
-	}
-
-	if ((m_pPlayer->pev->button & IN_ATTACK2) && CanAttack( m_flNextSecondaryAttack, gpGlobals->time, UseDecrement() ) )
-	{
-		if ( pszAmmo2() && !m_pPlayer->m_rgAmmo[SecondaryAmmoIndex()] )
-		{
-			m_fFireOnEmpty = TRUE;
-		}
-
-		m_pPlayer->TabulateAmmo();
-		SecondaryAttack();
-		m_pPlayer->pev->button &= ~IN_ATTACK2;
-	}
-	else if ((m_pPlayer->pev->button & IN_ATTACK) && CanAttack( m_flNextPrimaryAttack, gpGlobals->time, UseDecrement() ) )
-	{
-		if ( (m_iClip == 0 && pszAmmo1()) || (iMaxClip() == -1 && !m_pPlayer->m_rgAmmo[PrimaryAmmoIndex()] ) )
-		{
-			m_fFireOnEmpty = TRUE;
-		}
-
-		m_pPlayer->TabulateAmmo();
-		PrimaryAttack();
-	}
-	else if ( m_pPlayer->pev->button & IN_RELOAD && iMaxClip() != WEAPON_NOCLIP && !m_fInReload ) 
-	{
-		// reload when reload is pressed, or if no buttons are down and weapon is empty.
-		Reload();
-	}
-	else if ( !(m_pPlayer->pev->button & (IN_ATTACK|IN_ATTACK2) ) )
-	{
-		// no fire buttons down
-
-		m_fFireOnEmpty = FALSE;
-
-		if ( !IsUseable() && m_flNextPrimaryAttack < ( UseDecrement() ? 0.0 : gpGlobals->time ) ) 
-		{
-			// weapon isn't useable, switch.
-			if ( !(iFlags() & ITEM_FLAG_NOAUTOSWITCHEMPTY) && g_pGameRules->GetNextBestWeapon( m_pPlayer, this ) )
-			{
-				m_flNextPrimaryAttack = ( UseDecrement() ? 0.0 : gpGlobals->time ) + 0.3;
-				return;
-			}
-		}
+		if ( m_pPlayer->f_364 || m_pPlayer->m_fBlocking || m_pPlayer->f_330 || m_pPlayer->f_770 || m_pPlayer->f_37c || m_pPlayer->f_478 )
+			WeaponIdle();                                             // [OK] vtable +0x148
 		else
-		{
-			// weapon is useable. Reload if empty and weapon has waited as long as it has to after firing
-			if ( m_iClip == 0 && !(iFlags() & ITEM_FLAG_NOAUTORELOAD) && m_flNextPrimaryAttack < ( UseDecrement() ? 0.0 : gpGlobals->time ) )
-			{
-				Reload();
-				return;
-			}
-		}
+			SecondaryAttack();                                        // [OK] vtable +0x144
+	}
+	else if ( (m_pPlayer->pev->button & IN_ATTACK) && CanAttack( m_flNextPrimaryAttack, gpGlobals->time, UseDecrement() ) )
+	{
+		m_fFireOnEmpty = TRUE;                                        // [OK]
 
-		WeaponIdle( );
+		if ( !m_pPlayer->f_364 && !m_pPlayer->m_fBlocking && !m_pPlayer->f_330 && ( !m_pPlayer->f_770 || m_pPlayer->f_354 )
+			&& !( m_pPlayer->f_37c || m_pPlayer->f_508 || m_pPlayer->f_478 ) )
+			PrimaryAttack();                                          // [OK] vtable +0x140
+		else
+			WeaponIdle();
+	}
+	else if ( !( m_pPlayer->pev->button & ( IN_ATTACK | IN_ATTACK2 ) ) )   // [OK] mascara 0x801
+	{
+		m_fFireOnEmpty = FALSE;
+		WeaponIdle();
 		return;
 	}
-	
+
 	// catch all
-	if ( ShouldWeaponIdle() )
-	{
+	if ( ShouldWeaponIdle() )                                         // [OK] vtable +0x150
 		WeaponIdle();
-	}
 }
 
 // [SDK score 1.0] CBasePlayerItem::DestroyItem
