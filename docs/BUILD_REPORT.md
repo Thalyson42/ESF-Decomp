@@ -3,7 +3,7 @@
 - objetos compilados: 143
 - simbolos fortes definidos: 3838
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 70
+- indefinidos (fora libc/libstdc++): 69
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3234; ausentes: 727
 - definidos por nos e inexistentes no original (por nome): 508
 
@@ -60,7 +60,6 @@
 - `EHANDLE::operator CBaseEntity*()` <- src_server_client_esf.cpp.o, src_server_gamerules_esf.cpp.o, src_server_player_spectator.cpp.o
 - `EHANDLE::operator int()` <- src_server_client_esf.cpp.o, src_server_esf_mods.cpp.o, src_server_player.cpp.o
 - `EHANDLE::operator->()` <- src_server_esf_mods.cpp.o, src_server_player.cpp.o, src_server_sdk_AI_BaseNPC_Schedule.cpp.o
-- `ESF_MakeWish(void*, CBasePlayer*, char const*)` <- src_bot_bot_simple.cpp.o
 - `HLGetNextBestWeapon(CBasePlayer*, CBasePlayerItem*)` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o

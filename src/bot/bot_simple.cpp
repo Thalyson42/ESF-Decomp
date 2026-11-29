@@ -205,7 +205,6 @@ void CBot::GoToAnPreviousLocation(void)
 // ---- CBot::BotThink e CheckNecessarilyThings ----
 extern char BotManager[];   // [OK] objeto global CBotManager (0x10f8 bytes, ver globals_esf.cpp)
 #define g_pBotManager ((char *)BotManager)
-extern void ESF_MakeWish(void *pGameRules, CBasePlayer *pPlayer, const char *szWish);   // [?] g_pGameRules->+0x44 -> vfunc +0x60 (desejo do Shenron)
 #define BM_MSEC()   ((unsigned char)g_pBotManager[0xd38])          // [OK] (int)BotManager+3384 & 0xff
 
 void CBot::BotThink(void)
@@ -237,7 +236,7 @@ void CBot::BotThink(void)
         case 2: szWish = "strength";    break;
         case 3: szWish = "friendship";  break;
         }
-        ESF_MakeWish(g_pGameRules, this, szWish);
+        g_pGameRules->ClientCommand(this, szWish);   // [OK] g_pGameRules->vtable+0x60 = ClientCommand(CBasePlayer*, const char*): o bot "pede" o desejo ao CTDB
     }
     else
     {
