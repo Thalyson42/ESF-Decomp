@@ -16,7 +16,7 @@ extern int gmsgScoreInfo, gmsgTransform;
 // IsValidClass é virtual no original (vtable +0x100); ligação direta ao símbolo, como em bot_simple.cpp
 extern BOOL GameRules_IsValidClass(void *pRules, const char *szClass, CBasePlayer *pPlayer) asm("IsValidClass__10CGameRulesPCcP11CBasePlayer");
 
-void CBasePlayer::ChangeClass(const char *szClass)
+BOOL CBasePlayer::ChangeClass(const char *szClass)
 {
     int iOldClassify = m_pClass->Classify();
     CBaseClass *pNew;
@@ -36,19 +36,19 @@ void CBasePlayer::ChangeClass(const char *szClass)
             strcpy(szName, CBaseClass::GetName(RANDOM_LONG(1, 9)));
         } while (!GameRules_IsValidClass(g_pGameRules, szName, this));
         ChangeClass(szName);
-        return;
+        return TRUE;
     }
-    else return;
+    else return FALSE;
 
     if (g_pGameRules->IsTeamplay() && !pev->team) {
         ALERT(at_console, "Spectators have to pick a team first\n");
-        delete pNew; return;
+        delete pNew; return TRUE;
     }
     if (!GameRules_IsValidClass(g_pGameRules, szClass, this)) {
         ALERT(at_console, "Invalid class\n");
-        delete pNew; return;
+        delete pNew; return TRUE;
     }
-    if (f_4c4 || f_364 || f_728) { delete pNew; return; }            // [?] estados que impedem a troca
+    if (f_4c4 || f_364 || f_728) { delete pNew; return TRUE; }            // [?] estados que impedem a troca
 
     BOOL bWasSpectator = FALSE;
     if (pev->iuser1) { StopSpectator(); bWasSpectator = TRUE; }       // [OK] +0x244
@@ -57,11 +57,11 @@ void CBasePlayer::ChangeClass(const char *szClass)
 
     int iPL, iBasePL;
     if (iOldClassify && !bWasSpectator) {                             // trocando de personagem em jogo
-        if (f_798 + 2.0f > gpGlobals->time) { delete pNew; return; }   // [OK] espera 2 s entre trocas
+        if (f_798 + 2.0f > gpGlobals->time) { delete pNew; return TRUE; }   // [OK] espera 2 s entre trocas
         iPL = m_iMaxPowerLevel;
         iBasePL = (int)((float)iPL / f_370);                          // PL sem o multiplicador de forma
         if (f_328) StopObserving();
-        if (!IsAlive()) { delete pNew; return; }                       // [?] vfunc +0x8c (vivo?)
+        if (!IsAlive()) { delete pNew; return TRUE; }                       // [?] vfunc +0x8c (vivo?)
         edict_t *pWorld = INDEXENT(0);
         entvars_t *pevWorld = pWorld ? &pWorld->v : NULL;
         TakeDamage(pevWorld, pevWorld, 900.0f, 0x1000);               // [OK] morte por troca de classe
@@ -110,4 +110,5 @@ void CBasePlayer::ChangeClass(const char *szClass)
     f_370 = m_pClass->GetTransFromPLMultiplier();                     // [OK] guarda o multiplicador da nova forma
     f_6cc = 0;
     f_798 = gpGlobals->time;
+    return TRUE;
 }

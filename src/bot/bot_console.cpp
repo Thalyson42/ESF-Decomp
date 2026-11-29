@@ -18,7 +18,7 @@ extern CBotManager BotManager;
 extern int g_teamplay;
 extern void ClientKill(edict_t *pEntity);
 extern CGameRules *g_pGameRules;
-extern void Player_ChangeClass(CBasePlayer *pPlayer, const char *szClass) asm("ChangeClass__11CBasePlayerPCc");
+
 
 // Igual ao SDK (voice_gamemgr), mas exportada: procura o jogador pelo netname, sem diferenciar maiusculas
 CBasePlayer *FindPlayerByName(const char *pTestName)
@@ -272,7 +272,7 @@ void HandleNormalBotCommands(void)
             return;
         CBasePlayer *pBot = FindPlayerByName(arg1);
         if (UTIL_IsValidPlayer(pBot, 1, 1) && IsBot(pBot))
-            Player_ChangeClass(pBot, arg2);
+            pBot->ChangeClass(arg2);
         else
             std::cout << "Error, invalid bot\n";
         return;

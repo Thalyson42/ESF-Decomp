@@ -2061,7 +2061,7 @@ void CBot::ChargeMeleeCombo(void)
 #include <iostream>
 // ligacao direta aos simbolos originais (nao ha declaracao nos headers do SDK)  [?] IsValidClass e virtual no original (vtable +0x100)
 extern BOOL GameRules_IsValidClass(void *pRules, const char *szClass, CBasePlayer *pPlayer) asm("IsValidClass__10CGameRulesPCcP11CBasePlayer");
-extern void Player_ChangeClass(CBasePlayer *pPlayer, const char *szClass) asm("ChangeClass__11CBasePlayerPCc");
+
 
 // LetBotPickAClass: usa a classe preferida (+0x9f0, 1..9) se valida; senao sorteia entre as classes permitidas (peso 50 cada)
 void CBot::LetBotPickAClass(void)
@@ -2073,7 +2073,7 @@ void CBot::LetBotPickAClass(void)
         szClass = s_szClasses[sPref - 1];
 
     if (szClass && GameRules_IsValidClass(g_pGameRules, szClass, this))
-        Player_ChangeClass(this, szClass);
+        ChangeClass(szClass);
     else
     {
         int iTotal = 0;
@@ -2097,7 +2097,7 @@ void CBot::LetBotPickAClass(void)
                 break;
             }
         if (szClass && GameRules_IsValidClass(g_pGameRules, szClass, this))
-            Player_ChangeClass(this, szClass);
+            ChangeClass(szClass);
         else
             std::cout << "Error: Bot " << STRING(pev->netname) << " couldn't pick a class!\n";   // [OK]
     }
