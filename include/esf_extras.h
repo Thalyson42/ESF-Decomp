@@ -1,7 +1,6 @@
 // Gerado por tools/gen_extras.py: campos ainda sem nome ([?] tipo int por padrão) e globais usados pelo código recuperado.
 #pragma once
 extern int g_fGameOver;
-extern float g_flBlockPLDiv;
 extern float g_flIntermissionStartTime;
 extern int g_sRockGibs;
 extern int gmsgAddEffect;

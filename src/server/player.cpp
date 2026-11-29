@@ -448,15 +448,15 @@ void CBasePlayer::PreThink()
             pev->vuser4 = Vector(0, 0, 0);
             m_pBlockAttack->f_2b4 = 1;                   // [?] +0x2b4
         }
-        if (gpGlobals->time > f_734)                          // [OK] custo do block: 5 de ki a cada 0.2 s
+        if (gpGlobals->time > *(float *)&f_734)                          // [OK] custo do block: 5 de ki a cada 0.2 s
         {
             if (!UseKi(5))
                 StopBlock();
             else
             {
-                if (g_flBlockPLDiv)                           // [?] o decompilado lê *g_pGameRules; provável variável global
-                    f_730 = (int)((double)f_730 + (double)GetPowerLevel() / (double)g_flBlockPLDiv * 4.0);
-                f_734 = gpGlobals->time + 0.2f;
+                if (g_pGameRules->m_iHighestPL)               // [OK] int no inicio do objeto CGameRules (asm: [*g_pGameRules]); 0 = sem divisao
+                    f_730 = (int)((double)f_730 + (double)GetPowerLevel() / (double)g_pGameRules->m_iHighestPL * 4.0);   // [OK] fild/fdivp/fmul 4.0/faddp
+                *(float *)&f_734 = gpGlobals->time + 0.2f;
             }
         }
     }

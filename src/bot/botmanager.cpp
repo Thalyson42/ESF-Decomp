@@ -13,7 +13,10 @@
 
 extern CBotManager BotManager;
 extern CChatClass ChatClass;
-extern cvar_t sv_num_bots, sv_bot_skill;                                      // [OK] CBotManager::sv_num_bots / sv_bot_skill (estaticos)
+// [OK] CBotManager::sv_num_bots / sv_bot_skill sao estaticos da classe no original (.data 0x1cb304/0x1cb318, flags 4 = FCVAR_SERVER);
+// aqui sao globais com os mesmos valores iniciais (so o mangling difere).
+cvar_t sv_num_bots = { "sv_numbots", "0.0", FCVAR_SERVER };
+cvar_t sv_bot_skill = { "sv_botskill", "1.0", FCVAR_SERVER };
 extern void HandleNormalBotCommands(void);
 extern void ShowInGameBotHelpWindow(void);
 

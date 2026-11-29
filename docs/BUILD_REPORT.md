@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 143
-- simbolos fortes definidos: 3836
+- simbolos fortes definidos: 3838
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 73
+- indefinidos (fora libc/libstdc++): 70
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3234; ausentes: 727
-- definidos por nos e inexistentes no original (por nome): 506
+- definidos por nos e inexistentes no original (por nome): 508
 
 ## Duplicados
 
@@ -66,12 +66,9 @@
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
 - `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
 - `fgetc` <- src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
-- `g_flBlockPLDiv` <- src_server_player.cpp.o
 - `isprint` <- src_server_client_esf.cpp.o
 - `strncat` <- src_bot_botmanager.cpp.o
-- `sv_bot_skill` <- src_bot_botmanager.cpp.o
 - `sv_busters` <- src_server_sdk_multiplay_gamerules.cpp.o
-- `sv_num_bots` <- src_bot_botmanager.cpp.o
 - `sv_pushable_fixed_tick_fudge` <- src_server_sdk_func_break.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
 - `typeinfo for CBasePlayer` <- src_bot_bot_simple.cpp.o, src_server_sdk_free_sdk.cpp.o
