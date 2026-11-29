@@ -44,3 +44,60 @@ CVoiceGameMgr::CVoiceGameMgr()
 CVoiceGameMgr::~CVoiceGameMgr()
 {
 }
+
+// [SDK] 0xdf100 (239 bytes): ordem das liberacoes, campos zerados e offsets (+0x0 flags, +0xc nodes, +0x10 linkpool, +0x14 route,
+// +0x24 di, +0x20bc hash) conferidos contra o decompilado
+void CGraph :: InitGraph( void)
+{
+
+	// Make the graph unavailable
+	//
+	m_fGraphPresent = FALSE;
+	m_fGraphPointersSet = FALSE;
+	m_fRoutingComplete = FALSE;
+
+	// Free the link pool
+	//
+	if ( m_pLinkPool )
+	{
+		free ( m_pLinkPool );
+		m_pLinkPool = NULL;
+	}
+		
+	// Free the node info
+	//
+	if ( m_pNodes )
+	{
+		free ( m_pNodes );
+		m_pNodes = NULL;
+	}
+
+	if ( m_di )
+	{
+		free ( m_di );
+		m_di = NULL;
+	}
+
+	// Free the routing info.
+	//
+	if ( m_pRouteInfo )
+	{
+		free ( m_pRouteInfo );
+		m_pRouteInfo = NULL;
+	}
+
+	if (m_pHashLinks)
+	{
+		free(m_pHashLinks);
+		m_pHashLinks = NULL;
+	}
+
+	// Zero node and link counts
+	//
+	m_cNodes = 0;
+	m_cLinks = 0;
+	m_nRouteInfo = 0;
+
+	m_iLastActiveIdleSearch = 0;
+	m_iLastCoverSearch = 0;
+}

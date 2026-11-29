@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 144
-- simbolos fortes definidos: 3857
+- simbolos fortes definidos: 3858
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 55
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3237; ausentes: 724
+- indefinidos (fora libc/libstdc++): 54
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3238; ausentes: 723
 - definidos por nos e inexistentes no original (por nome): 513
 
 ## Duplicados
@@ -31,7 +31,6 @@
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
 - `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
 - `CMomentaryDoor::DoorMoveDone()` <- src_server_sdk_doors.cpp.o
 - `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
@@ -403,7 +402,6 @@
 - CGameText::MessageToAll 21
 - CGenericBeam::iItemSlot 12
 - CGib::ObjectCaps 12
-- CGraph::InitGraph 239
 - CGunTarget::BloodColor 12
 - CGunTarget::BodyTarget 39
 - CGunTarget::Classify 12
