@@ -27,6 +27,7 @@
 #include	"teamplay_gamerules.h"
 #include	"skill.h"
 #include	"game.h"
+#include	"ctdb.h"
 
 extern edict_t *EntSelectSpawnPoint( CBaseEntity *pPlayer );
 
@@ -120,44 +121,28 @@ BOOL CGameRules::CanHavePlayerItem( CBasePlayer *pPlayer, CBasePlayerItem *pWeap
 // instantiate the proper game rules object
 //=========================================================
 
+// [ESF] 0xc4de0 (378 bytes): o ESF escolhe o modo por mp_gamemode (0 = normal, 1 = teamplay, 2 = captura das Dragon Balls);
+// nao usa teamplay/sv_busters do SDK.
 CGameRules *InstallGameRules( void )
 {
 	SERVER_COMMAND( "exec game.cfg\n" );
 	SERVER_EXECUTE( );
 
-	if ( !gpGlobals->deathmatch )
+	int iGameMode = (int)CVAR_GET_FLOAT( "mp_gamemode" );   // [OK] truncado (fistp)
+	if ( iGameMode == 1 )
 	{
-		// generic half-life
-		g_teamplay = 0;
-		return new CHalfLifeRules;
+		g_teamplay = 1;
+		return new CHalfLifeTeamplay;                      // [OK] new 612 bytes
+	}
+	else if ( iGameMode == 2 )
+	{
+		g_teamplay = 1;
+		return new CHalfLifeCaptureTheDragonBalls;         // [OK] new 668 bytes
 	}
 	else
 	{
-		if ( teamplay.value > 0 )
-		{
-			// teamplay
-
-			g_teamplay = 1;
-			return new CHalfLifeTeamplay;
-		}
-
-		if ( sv_busters.value == 1 )
-		{
-			g_teamplay = 0;
-			return new CMultiplayBusters;
-		}
-		else if ((int)gpGlobals->deathmatch == 1)
-		{
-			// vanilla deathmatch
-			g_teamplay = 0;
-			return new CHalfLifeMultiplay;
-		}
-		else
-		{
-			// vanilla deathmatch??
-			g_teamplay = 0;
-			return new CHalfLifeMultiplay;
-		}
+		g_teamplay = 0;
+		return new CHalfLifeMultiplay;                     // [OK] new 88 bytes
 	}
 }
 

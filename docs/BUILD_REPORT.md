@@ -3,7 +3,7 @@
 - objetos compilados: 143
 - simbolos fortes definidos: 3836
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 75
+- indefinidos (fora libc/libstdc++): 73
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3234; ausentes: 727
 - definidos por nos e inexistentes no original (por nome): 506
 
@@ -37,12 +37,11 @@
 - `CHalfLifeMultiplay::ClientUserInfoChanged(CBasePlayer*, char*)` <- src_server_gamerules_esf.cpp.o
 - `CHalfLifeMultiplay::FAllowFlashlight()` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
 - `CHalfLifeMultiplay::RefreshSkillData()` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
-- `CHalfLifeRules::CHalfLifeRules()` <- src_server_sdk_gamerules.cpp.o
+- `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeTeamplay::ClientUserInfoChanged(CBasePlayer*, char*)` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
 - `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
 - `CMomentaryDoor::DoorMoveDone()` <- src_server_sdk_doors.cpp.o
-- `CMultiplayBusters::CMultiplayBusters()` <- src_server_sdk_gamerules.cpp.o
 - `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
@@ -71,11 +70,10 @@
 - `isprint` <- src_server_client_esf.cpp.o
 - `strncat` <- src_bot_botmanager.cpp.o
 - `sv_bot_skill` <- src_bot_botmanager.cpp.o
-- `sv_busters` <- src_server_sdk_gamerules.cpp.o, src_server_sdk_multiplay_gamerules.cpp.o
+- `sv_busters` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `sv_num_bots` <- src_bot_botmanager.cpp.o
 - `sv_pushable_fixed_tick_fudge` <- src_server_sdk_func_break.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
-- `teamplay` <- src_server_sdk_gamerules.cpp.o
 - `typeinfo for CBasePlayer` <- src_bot_bot_simple.cpp.o, src_server_sdk_free_sdk.cpp.o
 - `typeinfo for CGameRules` <- src_server_gamerules_esf.cpp.o
 - `vsprintf` <- src_server_sdk_util.cpp.o
