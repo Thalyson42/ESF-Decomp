@@ -12,6 +12,7 @@
 #include "esf_classes.h"
 #include "explodingattack.h"
 #include "powerstruggle.h"
+#include "esf_util.h"
 
 // CSprayCan: classe local do SDK (player.cpp), necessária para ImpulseCommands
 class CSprayCan : public CBaseEntity

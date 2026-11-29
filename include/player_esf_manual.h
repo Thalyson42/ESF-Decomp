@@ -17,7 +17,7 @@
     void  StopTurbo(void); void StartTurbo(void); int MakeCandy(const char *szName); void StartAscend(void); void StopBlock(void); void UpdateOldPositions(void); void Spectator_HandleButtons(void); \
     virtual void UpdateClientData_Hook(void);   /* [?] vtable +0x204 (slot 127) */ \
     void  PlayAnimation(void);                  /* [OK] ESF: no lugar de SetAnimation(PLAYER_WALK) */ \
-    void  CheckPowerups(entvars_t *pevVictim);  /* [?] assinatura */ \
+    /* CheckPowerups e funcao livre no original (esf_util.h) */ \
     void  ForceCorrectModels(void);             /* [OK] */ \
     void  WaitToBecomeCandy(CBasePlayer *pAttacker); /* [OK] Buu */ \
     float m_iRespawnFrames;                     /* [OK] +0x988 (float) */ \

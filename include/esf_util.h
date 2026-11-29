@@ -10,6 +10,7 @@ class CBasePlayer;
 bool   UTIL_IsValidPlayer(CBasePlayer *pPlayer, bool bFlag1, bool bFlag2);   // __FP11CBasePlayerbT1
 char   IsNull(edict_t *pEdict);                                              // __FP7edict_s
 char   IsNull(CBaseEntity *pEnt);                                            // __FP11CBaseEntity
+void CheckPowerups(entvars_t *pev);   // 0xf9d80: funcao livre vazia
 BOOL   FInViewCone(Vector *pOrigin, edict_t *pEdict);                        // __FP6VectorP7edict_s
 BOOL   EntIsInFieldOfView(CBaseEntity *pViewer, CBaseEntity *pTarget);       // __FP11CBaseEntityT0
 short  UTIL_GetHeadingPercentage(CBaseEntity *pSelf, CBaseEntity *pTarget);  // __FP11CBaseEntityT0  [?] retorno

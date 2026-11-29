@@ -27,6 +27,7 @@
 
 #include "cbase.h"
 #include "player.h"
+#include "playerbag.h"
 #include "trains.h"
 #include "nodes.h"
 #include "weapons.h"
@@ -376,239 +377,23 @@ int TrainSpeed(int iSpeed, int iMax)
 //
 // This is pretty brute force :(
 //=========================================================
+// [ESF] 0xf3840 (71 bytes): sem CWeaponBox; deixa uma CPlayerBag com os feijoes Sensu
+extern int gmsgSensuBean;
 void CBasePlayer::PackDeadPlayerItems( void )
 {
-	int iWeaponRules;
-	int iAmmoRules;
-	int i;
-	CBasePlayerWeapon *rgpPackWeapons[ 20 ];// 20 hardcoded for now. How to determine exactly how many weapons we have?
-	int iPackAmmo[ MAX_AMMO_SLOTS + 1];
-	int iPW = 0;// index into packweapons array
-	int iPA = 0;// index into packammo array
-
-	memset(rgpPackWeapons, 0, sizeof(rgpPackWeapons) );
-	memset(iPackAmmo, -1, sizeof(iPackAmmo) );
-
-	// get the game rules 
-	iWeaponRules = g_pGameRules->DeadPlayerWeapons( this );
- 	iAmmoRules = g_pGameRules->DeadPlayerAmmo( this );
-
-	if ( iWeaponRules == GR_PLR_DROP_GUN_NO && iAmmoRules == GR_PLR_DROP_AMMO_NO )
-	{
-		// nothing to pack. Remove the weapons and return. Don't call create on the box!
-		RemoveAllItems( TRUE );
-		return;
-	}
-
-// go through all of the weapons and make a list of the ones to pack
-	for ( i = 0 ; i < MAX_ITEM_TYPES ; i++ )
-	{
-		if ( m_rgpPlayerItems[ i ] )
-		{
-			// there's a weapon here. Should I pack it?
-			CBasePlayerItem *pPlayerItem = m_rgpPlayerItems[ i ];
-
-			while ( pPlayerItem )
-			{
-				switch( iWeaponRules )
-				{
-				case GR_PLR_DROP_GUN_ACTIVE:
-					if ( m_pActiveItem && pPlayerItem == m_pActiveItem )
-					{
-						CBasePlayerWeapon *pWeapon = (CBasePlayerWeapon*)pPlayerItem;
-						int nIndex = iPW++;
-
-						// this is the active item. Pack it.
-						rgpPackWeapons[nIndex] = pWeapon;
-
-						//Reload the weapon before dropping it if we have ammo
-						int j = min( pWeapon->iMaxClip() - pWeapon->m_iClip, m_rgAmmo[pWeapon->m_iPrimaryAmmoType] );
-
-						// Add them to the clip
-						pWeapon->m_iClip += j;
-						m_rgAmmo[pWeapon->m_iPrimaryAmmoType] -= j;
-
-						TabulateAmmo();
-					}
-					break;
-
-				case GR_PLR_DROP_GUN_ALL:
-					rgpPackWeapons[ iPW++ ] = (CBasePlayerWeapon *)pPlayerItem;
-					break;
-
-				default:
-					break;
-				}
-
-				pPlayerItem = pPlayerItem->m_pNext;
-			}
-		}
-	}
-
-// now go through ammo and make a list of which types to pack.
-	if ( iAmmoRules != GR_PLR_DROP_AMMO_NO )
-	{
-		for ( i = 0 ; i < MAX_AMMO_SLOTS ; i++ )
-		{
-			if ( m_rgAmmo[ i ] > 0 )
-			{
-				// player has some ammo of this type.
-				switch ( iAmmoRules )
-				{
-				case GR_PLR_DROP_AMMO_ALL:
-					iPackAmmo[ iPA++ ] = i;
-					break;
-
-				case GR_PLR_DROP_AMMO_ACTIVE:
-					if ( m_pActiveItem && i == m_pActiveItem->PrimaryAmmoIndex() ) 
-					{
-						// this is the primary ammo type for the active weapon
-						iPackAmmo[ iPA++ ] = i;
-					}
-					else if ( m_pActiveItem && i == m_pActiveItem->SecondaryAmmoIndex() ) 
-					{
-						// this is the secondary ammo type for the active weapon
-						iPackAmmo[ iPA++ ] = i;
-					}
-					break;
-
-				default:
-					break;
-				}
-			}
-		}
-	}
-
-// create a box to pack the stuff into.
-	CWeaponBox *pWeaponBox = (CWeaponBox *)CBaseEntity::Create( "weaponbox", pev->origin, pev->angles, edict() );
-
-	pWeaponBox->pev->angles.x = 0;// don't let weaponbox tilt.
-	pWeaponBox->pev->angles.z = 0;
-
-	pWeaponBox->SetThink( &CWeaponBox::Kill );
-	pWeaponBox->pev->nextthink = gpGlobals->time + 120;
-
-// back these two lists up to their first elements
-	iPA = 0;
-	iPW = 0;
-
-	if ( IsBustingGame() )
-	{
-		if ( HasNamedPlayerItem( "weapon_egon" ) )
-		{
-			for ( i = 0; i < MAX_ITEM_TYPES; i++ )
-			{
-				CBasePlayerItem *pItem = m_rgpPlayerItems[i];
-
-				if ( pItem )
-				{
-					if ( !strcmp( "weapon_egon", STRING( pItem->pev->classname ) ) )
-					{
-						pWeaponBox->PackWeapon( pItem );
-
-						SET_MODEL( ENT( pWeaponBox->pev ), "models/w_egon.mdl" );
-
-						pWeaponBox->pev->velocity = vec3_t( 0, 0, 0 );
-						pWeaponBox->pev->renderfx = kRenderFxGlowShell;
-						pWeaponBox->pev->renderamt = 25;
-						pWeaponBox->pev->rendercolor = Vector( 0, 75, 250 );
-
-						break;
-					}
-				}
-			}
-		}
-
-	
-	}
-	else
-	{
-		bool bPackItems = TRUE;
-
-		if ( iAmmoRules == GR_PLR_DROP_AMMO_ACTIVE && iWeaponRules == GR_PLR_DROP_GUN_ACTIVE )
-		{
-			if ( rgpPackWeapons[0] == nullptr 
-				|| ( FClassnameIs( rgpPackWeapons[0]->pev, "weapon_satchel" ) && ( iPackAmmo[0] == -1 || ( m_rgAmmo[iPackAmmo[0]] == 0 ) ) ) )
-			{
-				bPackItems = FALSE;
-			}
-		}
-
-		if ( bPackItems )
-		{
-			// pack the ammo
-			while ( iPackAmmo[iPA] != -1 )
-			{
-				pWeaponBox->PackAmmo( MAKE_STRING( CBasePlayerItem::AmmoInfoArray[iPackAmmo[iPA]].pszName ), m_rgAmmo[iPackAmmo[iPA]] );
-				iPA++;
-			}
-
-			// now pack all of the items in the lists
-			while ( rgpPackWeapons[iPW] )
-			{
-				// weapon unhooked from the player. Pack it into der box.
-				pWeaponBox->PackWeapon( rgpPackWeapons[iPW] );
-
-				iPW++;
-			}
-		}
-
-		pWeaponBox->pev->velocity = pev->velocity * 1.2;// weaponbox has player's velocity, then some.
-	}
-	
-	RemoveAllItems( TRUE );// now strip off everything that wasn't handled by the code above.
+	if ( m_iSensuBeans > 0 )                               // [OK] +0x75c
+		CPlayerBag::CreateBag( m_iSensuBeans, this );
+	RemoveAllItems( TRUE );
 }
 
 // [SDK score 1.0] CBasePlayer::RemoveAllItems
+// [ESF] 0xf3ab0 (124 bytes)
 void CBasePlayer::RemoveAllItems( BOOL removeSuit )
 {
-	if (m_pActiveItem)
-	{
-		ResetAutoaim( );
-		m_pActiveItem->Holster( );
-		m_pActiveItem = NULL;
-	}
-
-	m_pLastItem = NULL;
-
-	if ( m_pTank != NULL )
-	{
-		m_pTank->Use( this, this, USE_OFF, 0 );
-		m_pTank = NULL;
-	}
-
-	int i;
-	CBasePlayerItem *pPendingItem;
-	for (i = 0; i < MAX_ITEM_TYPES; i++)
-	{
-		m_pActiveItem = m_rgpPlayerItems[i];
-		while (m_pActiveItem)
-		{
-			pPendingItem = m_pActiveItem->m_pNext; 
-			m_pActiveItem->Drop( );
-			m_pActiveItem = pPendingItem;
-		}
-		m_rgpPlayerItems[i] = NULL;
-	}
-	m_pActiveItem = NULL;
-
-	pev->viewmodel		= 0;
-	pev->weaponmodel	= 0;
-	
-	if ( removeSuit )
-		pev->weapons = 0;
-	else
-		pev->weapons &= ~WEAPON_ALLWEAPONS;
-
-	for ( i = 0; i < MAX_AMMO_SLOTS;i++)
-		m_rgAmmo[i] = 0;
-
-	UpdateClientData();
-	// send Selected Weapon Message to our client
-	MESSAGE_BEGIN( MSG_ONE, gmsgCurWeapon, NULL, pev );
-		WRITE_BYTE(0);
-		WRITE_BYTE(0);
-		WRITE_BYTE(0);
+	RemoveAllWeapons( removeSuit );
+	m_iSensuBeans = 0;                                     // [OK] +0x75c
+	MESSAGE_BEGIN( MSG_ONE, gmsgSensuBean, NULL, pev->pContainingEntity );   // [OK] tipo 1
+		WRITE_BYTE( 0 );
 	MESSAGE_END();
 }
 
@@ -622,178 +407,14 @@ entvars_t *g_pevLastInflictor;  // [fora desta etapa: diferente do SDK ou defini
 
 // [SDK score 1.0] CBasePlayer::SetAnimation
 // Set the activity based on an event or current state
+// [ESF] 0xf57b0 (99 bytes): so guarda o estado e delega para PlayAnimation (f_778 = estado da animacao, f_784 = contador)
 void CBasePlayer::SetAnimation( PLAYER_ANIM playerAnim )
 {
-	int animDesired;
-	float speed;
-	char szAnim[64];
-
-	speed = pev->velocity.Length2D();
-
-	if (pev->flags & FL_FROZEN)
-	{
-		speed = 0;
-		playerAnim = PLAYER_IDLE;
-	}
-
-	switch (playerAnim) 
-	{
-	case PLAYER_JUMP:
-		m_IdealActivity = ACT_HOP;
-		break;
-	
-	case PLAYER_SUPERJUMP:
-		m_IdealActivity = ACT_LEAP;
-		break;
-	
-	case PLAYER_DIE:
-		m_IdealActivity = ACT_DIESIMPLE;
-		m_IdealActivity = GetDeathActivity( );
-		break;
-
-	case PLAYER_ATTACK1:	
-		switch( m_Activity )
-		{
-		case ACT_HOVER:
-		case ACT_SWIM:
-		case ACT_HOP:
-		case ACT_LEAP:
-		case ACT_DIESIMPLE:
-			m_IdealActivity = m_Activity;
-			break;
-		default:
-			m_IdealActivity = ACT_RANGE_ATTACK1;
-			break;
-		}
-		break;
-	case PLAYER_IDLE:
-	case PLAYER_WALK:
-		if ( !FBitSet( pev->flags, FL_ONGROUND ) && (m_Activity == ACT_HOP || m_Activity == ACT_LEAP) )	// Still jumping
-		{
-			m_IdealActivity = m_Activity;
-		}
-		else if ( pev->waterlevel > 1 )
-		{
-			if ( speed == 0 )
-				m_IdealActivity = ACT_HOVER;
-			else
-				m_IdealActivity = ACT_SWIM;
-		}
-		else
-		{
-			m_IdealActivity = ACT_WALK;
-		}
-		break;
-	}
-
-	switch (m_IdealActivity)
-	{
-	case ACT_HOVER:
-	case ACT_LEAP:
-	case ACT_SWIM:
-	case ACT_HOP:
-	case ACT_DIESIMPLE:
-	default:
-		if ( m_Activity == m_IdealActivity)
-			return;
-		m_Activity = m_IdealActivity;
-
-		animDesired = LookupActivity( m_Activity );
-		// Already using the desired animation?
-		if (pev->sequence == animDesired)
-			return;
-
-
-		//ALERT(at_console, "Set die animation to %d\n", animDesired);
-
-		pev->gaitsequence = 0;
-		pev->sequence		= animDesired;
-		pev->frame			= 0;
-		ResetSequenceInfo( );
-		return;
-
-	case ACT_RANGE_ATTACK1:
-		if ( FBitSet( pev->flags, FL_DUCKING ) )	// crouching
-			strcpy( szAnim, "crouch_shoot_" );
-		else
-			strcpy( szAnim, "ref_shoot_" );
-		strcat( szAnim, m_szAnimExtention );
-		animDesired = LookupSequence( szAnim );
-		if (animDesired == -1)
-			animDesired = 0;
-
-		if ( pev->sequence != animDesired || !m_fSequenceLoops )
-		{
-			pev->frame = 0;
-		}
-
-		if (!m_fSequenceLoops)
-		{
-			pev->effects |= EF_NOINTERP;
-		}
-
-		m_Activity = m_IdealActivity;
-
-		pev->sequence		= animDesired;
-		ResetSequenceInfo( );
-		break;
-
-	case ACT_WALK:
-		if (m_Activity != ACT_RANGE_ATTACK1 || m_fSequenceFinished)
-		{
-			if ( FBitSet( pev->flags, FL_DUCKING ) )	// crouching
-				strcpy( szAnim, "crouch_aim_" );
-			else
-				strcpy( szAnim, "ref_aim_" );
-			strcat( szAnim, m_szAnimExtention );
-			animDesired = LookupSequence( szAnim );
-			if (animDesired == -1)
-				animDesired = 0;
-			m_Activity = ACT_WALK;
-		}
-		else
-		{
-			animDesired = pev->sequence;
-		}
-	}
-
-	if ( FBitSet( pev->flags, FL_DUCKING ) )
-	{
-		if ( speed == 0)
-		{
-			pev->gaitsequence	= LookupActivity( ACT_CROUCHIDLE );
-			// pev->gaitsequence	= LookupActivity( ACT_CROUCH );
-		}
-		else
-		{
-			pev->gaitsequence	= LookupActivity( ACT_CROUCH );
-		}
-	}
-	else if ( speed > 220 )
-	{
-		pev->gaitsequence	= LookupActivity( ACT_RUN );
-	}
-	else if (speed > 0)
-	{
-		pev->gaitsequence	= LookupActivity( ACT_WALK );
-	}
-	else
-	{
-		// pev->gaitsequence	= LookupActivity( ACT_WALK );
-		pev->gaitsequence	= LookupSequence( "deep_idle" );
-	}
-
-
-	// Already using the desired animation?
-	if (pev->sequence == animDesired)
-		return;
-
-	//ALERT( at_console, "Set animation to %d\n", animDesired );
-
-	// Reset to first frame of desired animation
-	pev->sequence		= animDesired;
-	pev->frame			= 0;
-	ResetSequenceInfo( );
+	ResetSequenceInfo();                                   // [OK]
+	if ( f_778 != 9 && f_778 != 7 && f_778 != 8 )          // [OK] +0x778 (a0[478])
+		f_784 = 0;                                         // [OK] +0x784
+	f_778 = playerAnim;
+	PlayAnimation();                                       // [OK]
 }
 
 // [fora desta etapa: diferente do SDK ou definida em outro arquivo] /* =========== TabulateAmmo This function is used to find and store all the ammo we have i
@@ -934,74 +555,19 @@ BOOL CBasePlayer::IsOnLadder( void )
 // [fora desta etapa: diferente do SDK ou definida em outro arquivo] //========================================================= // StartDeathCam - find an int
 
 // [SDK score 1.0] CBasePlayer::StartObserver
+// [ESF] 0xf8080 (195 bytes): versao enxuta (sem mensagens/FOV/HUD do SDK)
 void CBasePlayer::StartObserver( Vector vecPosition, Vector vecViewAngle )
 {
-	// clear any clientside entities attached to this player
-	MESSAGE_BEGIN( MSG_PAS, SVC_TEMPENTITY, pev->origin );
-		WRITE_BYTE( TE_KILLPLAYERATTACHMENTS );
-		WRITE_BYTE( (BYTE)entindex() );
-	MESSAGE_END();
-
-	// Holster weapon immediately, to allow it to cleanup
-	if (m_pActiveItem)
-		m_pActiveItem->Holster( );
-
-	if ( m_pTank != NULL )
-	{
-		m_pTank->Use( this, this, USE_OFF, 0 );
-		m_pTank = NULL;
-	}
-
-	// clear out the suit message cache so we don't keep chattering
-	SetSuitUpdate(NULL, FALSE, 0);
-
-	// Tell Ammo Hud that the player is dead
-	MESSAGE_BEGIN( MSG_ONE, gmsgCurWeapon, NULL, pev );
-		WRITE_BYTE(0);
-		WRITE_BYTE(0XFF);
-		WRITE_BYTE(0xFF);
-	MESSAGE_END();
-
-	// reset FOV
-	m_iFOV = m_iClientFOV = 0;
-	pev->fov = m_iFOV;
-	MESSAGE_BEGIN( MSG_ONE, gmsgSetFOV, NULL, pev );
-		WRITE_BYTE(0);
-	MESSAGE_END();
-
-	// Setup flags
-	m_iHideHUD = (HIDEHUD_HEALTH | HIDEHUD_WEAPONS);
-	m_afPhysicsFlags |= PFLAG_OBSERVER;
-	pev->effects = EF_NODRAW;
-	pev->view_ofs = g_vecZero;
-	pev->angles = pev->v_angle = vecViewAngle;
-	pev->fixangle = TRUE;
-	pev->solid = SOLID_NOT;
-	pev->takedamage = DAMAGE_NO;
-	pev->movetype = MOVETYPE_NONE;
-	ClearBits( m_afPhysicsFlags, PFLAG_DUCKING );
-	ClearBits( pev->flags, FL_DUCKING );
-	pev->deadflag = DEAD_RESPAWNABLE;
-	pev->health = 1;
-
-	// Clear out the status bar
-	m_fInitHUD = TRUE;
-
-	pev->team =  0;
-	MESSAGE_BEGIN( MSG_ALL, gmsgTeamInfo );
-		WRITE_BYTE( ENTINDEX(edict()) );
-		WRITE_STRING( "" );
-	MESSAGE_END();
-
-	// Remove all the player's stuff
-	RemoveAllItems( FALSE );
-
-	// Move them to the new position
+	m_afPhysicsFlags |= PFLAG_OBSERVER;                    // [OK] +0x310 |= 32
+	pev->view_ofs = g_vecZero;                             // [OK] +0x174
+	pev->v_angle = vecViewAngle;                           // [OK] +0x74
+	pev->angles = pev->v_angle;                            // [OK] +0x50
+	pev->fixangle = 1;                                     // [OK] +0xa0
+	pev->solid = SOLID_NOT;                                // [OK] +0x10c
+	pev->takedamage = DAMAGE_NO;                           // [OK] +0x16c
+	pev->movetype = MOVETYPE_NONE;                         // [OK] +0x108
+	pev->effects = EF_NODRAW;                              // [OK] +0x118 = 128
 	UTIL_SetOrigin( pev, vecPosition );
-
-	// Find a player to watch
-	m_flNextObserverInput = 0;
-	Observer_SetMode( m_iObserverLastMode );
 }
 
 // 
@@ -1506,13 +1072,9 @@ Check for turning off powerups
 GLOBALS ASSUMED SET:  g_ulModelIndexPlayer
 ================
 */
-	static void
-CheckPowerups(entvars_t *pev)
+// [ESF] 0xf9d80 (7 bytes): funcao livre vazia (a do SDK, que trocava modelindex/rendermode, nao existe no ESF)
+void CheckPowerups(entvars_t *pev)
 {
-	if (pev->health <= 0)
-		return;
-
-	pev->modelindex = g_ulModelIndexPlayer;    // don't use eyes
 }
 
 

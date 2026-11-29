@@ -59,31 +59,10 @@ void CHalfLifeTeamplay :: UpdateGameMode( CBasePlayer *pPlayer )
 
 
 // [SDK score 1.0] CHalfLifeTeamplay::SetDefaultPlayerTeam
+// [ESF] 0x128190 (9 bytes): nao escolhe time aqui
 const char *CHalfLifeTeamplay::SetDefaultPlayerTeam( CBasePlayer *pPlayer )
 {
-	// copy out the team name from the model
-	char *mdls = g_engfuncs.pfnInfoKeyValue( g_engfuncs.pfnGetInfoKeyBuffer( pPlayer->edict() ), "model" );
-	strncpy( pPlayer->m_szTeamName, mdls, TEAM_NAME_LENGTH );
-
-	RecountTeams();
-
-	// update the current player of the team he is joining
-	if ( pPlayer->m_szTeamName[0] == '\0' || !IsValidTeam( pPlayer->m_szTeamName ) || defaultteam.value )
-	{
-		const char *pTeamName = NULL;
-		
-		if ( defaultteam.value )
-		{
-			pTeamName = team_names[0];
-		}
-		else
-		{
-			pTeamName = TeamWithFewestPlayers();
-		}
-		strncpy( pPlayer->m_szTeamName, pTeamName, TEAM_NAME_LENGTH );
-	}
-
-	return pPlayer->m_szTeamName;
+	return NULL;
 }
 
 

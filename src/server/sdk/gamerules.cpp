@@ -42,24 +42,9 @@ extern cvar_t sv_busters;
 // [SDK score 1.0] CGameRules::CanHaveAmmo
 //=========================================================
 //=========================================================
+// [ESF] 0xc4950 (9 bytes): sempre FALSE (o ESF nao usa municao do HL)
 BOOL CGameRules::CanHaveAmmo( CBasePlayer *pPlayer, const char *pszAmmoName, int iMaxCarry )
 {
-	int iAmmoIndex;
-
-	if ( pszAmmoName )
-	{
-		iAmmoIndex = pPlayer->GetAmmoIndex( pszAmmoName );
-
-		if ( iAmmoIndex > -1 )
-		{
-			if ( pPlayer->AmmoInventory( iAmmoIndex ) < iMaxCarry )
-			{
-				// player has room for more of this type of ammo
-				return TRUE;
-			}
-		}
-	}
-
 	return FALSE;
 }
 

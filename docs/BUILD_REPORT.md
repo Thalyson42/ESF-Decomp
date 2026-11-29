@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 144
-- simbolos fortes definidos: 3858
+- simbolos fortes definidos: 3859
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 53
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3238; ausentes: 723
+- indefinidos (fora libc/libstdc++): 48
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3239; ausentes: 722
 - definidos por nos e inexistentes no original (por nome): 513
 
 ## Duplicados
@@ -12,12 +12,9 @@
 
 ## Indefinidos (projeto)
 
-- `CBasePlayer::AmmoInventory(int)` <- src_server_sdk_gamerules.cpp.o
-- `CBasePlayer::CheckPowerups(entvars_s*)` <- src_server_player.cpp.o
 - `CBasePlayer::Duck()` <- src_bot_bot_simple.cpp.o
 - `CBasePlayer::GiveAmmo(int, char*, int)` <- src_bot_bot_simple.cpp.o
 - `CBasePlayer::HasPlayerItemFromID(int)` <- src_server_sdk_multiplay_gamerules.cpp.o
-- `CBasePlayer::Observer_SetMode(int)` <- src_server_sdk_player.cpp.o
 - `CBasePlayer::OnDeathAnim()` <- src_server_player.cpp.o
 - `CBasePlayer::ResetAutoaim()` <- src_server_sdk_player.cpp.o
 - `CBasePlayer::TabulateAmmo()` <- src_server_sdk_player.cpp.o, src_server_sdk_weapons.cpp.o
@@ -31,12 +28,10 @@
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
 - `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
-- `CWeaponBox::Kill()` <- src_server_sdk_player.cpp.o
 - `CWeaponBox::PackAmmo(int, int)` <- src_server_sdk_player.cpp.o
 - `CWeaponBox::PackWeapon(CBasePlayerItem*)` <- src_server_sdk_player.cpp.o
 - `ChangeClass__11CBasePlayerPCc` <- src_bot_bot_console.cpp.o, src_bot_bot_simple.cpp.o
@@ -501,7 +496,6 @@
 - CTestHull::ObjectCaps 9
 - CTriggerChangeTarget::ObjectCaps 9
 - CTriggerRelay::ObjectCaps 9
-- CheckPowerups 7
 - ClientCommand 3630
 - FindSelection__t12TMultiChoice1Z10EComboTypePQ2t12TMultiChoice1Z10EComboType12SMultiChoicei 28
 - FindSelection__t12TMultiChoice1Z14MELEE_STRENGTHPQ2t12TMultiChoice1Z14MELEE_STRENGTH12SMultiChoicei 28
