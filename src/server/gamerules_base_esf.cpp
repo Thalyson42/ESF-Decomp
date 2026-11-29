@@ -40,8 +40,8 @@ float *GameRules_GetMeleeSkillValues(void *pThis)
 }
 
 // Troca o modelo se o cliente pediu um da lista; com mp_lockmodels forca o modelo da classe atual.
-void GameRules_ClientUserInfoChanged(void *pThis, CBasePlayer *pPlayer, char *infobuffer) asm("ClientUserInfoChanged__10CGameRulesP11CBasePlayerPc");
-void GameRules_ClientUserInfoChanged(void *pThis, CBasePlayer *pPlayer, char *infobuffer)
+// [OK] 0xc4b00 (486 bytes) CGameRules::ClientUserInfoChanged, vtable +0x64 (nenhuma subclasse sobrescreve)
+void CGameRules::ClientUserInfoChanged(CBasePlayer *pPlayer, char *infobuffer)
 {
     char *szModel = g_engfuncs.pfnInfoKeyValue(infobuffer, "model");
     if (strcasecmp((char *)pPlayer + 0x5a0, szModel)) {          // +0x5a0: modelo atual (string)

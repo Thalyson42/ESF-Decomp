@@ -67,6 +67,24 @@ k=t.index('public:',t.index('class CHalfLifeTeamplay'))+7
 t=t[:k]+'\n\tconst char *WeakestTeam(CBasePlayer *pPlayer);   // [?] ESF\n\tvoid JoinTeam(CBasePlayer *pPlayer, const char *pTeamName);   // [OK] ESF\n'+t[k:]
 open(g,'w').write(t)
 PY
+  # o vtable do ESF nao tem RefreshSkillData/FAllowFlashlight; ClientUserInfoChanged e so de CGameRules (fora de linha) [OK vtable +0x64]
+  python3 - "$B/dlls/gamerules.h" "$B/dlls/teamplay_gamerules.h" <<'PY'
+import sys,re
+for p in sys.argv[1:]:
+    t=open(p).read()
+    t=re.sub(r'[ \t]*virtual void RefreshSkillData\( void \);[^\n]*\n','',t)
+    t=re.sub(r'[ \t]*virtual BOOL FAllowFlashlight\( void \)[^\n]*\n','',t)
+    if p.endswith('teamplay_gamerules.h'):
+        t=re.sub(r'[ \t]*virtual void ClientUserInfoChanged\([^\n]*\n','',t)
+    else:
+        first=t.index('virtual void ClientUserInfoChanged')
+        head,tail=t[:first+10],t[first+10:]
+        tail=re.sub(r'[ \t]*virtual void ClientUserInfoChanged\([^\n]*\n','',tail)
+        head=re.sub(r'(virtual void ClientUserInfoChanged\( CBasePlayer \*pPlayer, char \*infobuffer \)) \{\}','\\1;',head) if False else head
+        t=head+tail
+        t=t.replace('virtual void ClientUserInfoChanged( CBasePlayer *pPlayer, char *infobuffer ) {}','virtual void ClientUserInfoChanged( CBasePlayer *pPlayer, char *infobuffer );   // [ESF] fora de linha (gamerules_base_esf.cpp)')
+    open(p,'w').write(t)
+PY
   # PM_Init/PM_Move/PM_FindTextureType tem linkage C no original (simbolos sem mangling, ver symbols/free_fns.txt)
   sed -i -E 's/^(void PM_Init|void PM_Move|char PM_FindTextureType)/extern "C" \1/' $B/pm_shared/pm_shared.h
   # VectorMA tambem tem linkage C no original (simbolo "VectorMA" sem mangling)

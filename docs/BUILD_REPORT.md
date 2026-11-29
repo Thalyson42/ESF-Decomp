@@ -3,9 +3,9 @@
 - objetos compilados: 143
 - simbolos fortes definidos: 3838
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 69
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3234; ausentes: 727
-- definidos por nos e inexistentes no original (por nome): 508
+- indefinidos (fora libc/libstdc++): 64
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3235; ausentes: 726
+- definidos por nos e inexistentes no original (por nome): 507
 
 ## Duplicados
 
@@ -34,12 +34,8 @@
 - `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
 - `CHalfLifeMultiplay::CHalfLifeMultiplay()` <- src_server_sdk_gamerules.cpp.o
-- `CHalfLifeMultiplay::ClientUserInfoChanged(CBasePlayer*, char*)` <- src_server_gamerules_esf.cpp.o
-- `CHalfLifeMultiplay::FAllowFlashlight()` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
-- `CHalfLifeMultiplay::RefreshSkillData()` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
 - `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
-- `CHalfLifeTeamplay::ClientUserInfoChanged(CBasePlayer*, char*)` <- src_server_ctdb.cpp.o, src_server_gamerules_esf.cpp.o
 - `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
 - `CMomentaryDoor::DoorMoveDone()` <- src_server_sdk_doors.cpp.o
 - `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
@@ -71,7 +67,6 @@
 - `sv_pushable_fixed_tick_fudge` <- src_server_sdk_func_break.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
 - `typeinfo for CBasePlayer` <- src_bot_bot_simple.cpp.o, src_server_sdk_free_sdk.cpp.o
-- `typeinfo for CGameRules` <- src_server_gamerules_esf.cpp.o
 - `vsprintf` <- src_server_sdk_util.cpp.o
 - `vtable for CBasePlayer` <- src_bot_botmanager.cpp.o, src_server_client_esf.cpp.o, src_server_entity_links.cpp.o
 - `vtable for CEyelaser` <- src_server_entity_links.cpp.o
@@ -87,7 +82,7 @@
 - CBaseEntity: 50
 - CBaseMonster: 38
 - CBeam: 27
-- CGameRules: 24
+- CGameRules: 23
 - CBasePlayerItem: 22
 - CBaseClass: 18
 - CGameCounter: 10
@@ -385,7 +380,6 @@
 - CGameRules::AllowAutoTargetCrosshair 12
 - CGameRules::ChangePlayerTeam 7
 - CGameRules::ClientCommand 9
-- CGameRules::ClientUserInfoChanged 486
 - CGameRules::DragonBallDrop 7
 - CGameRules::DragonBallPickUp 7
 - CGameRules::EndMultiplayerGame 7
@@ -999,7 +993,6 @@
 - ChangePlayerTeam__10CGameRulesP11CBasePlayerPCcii
 - ChatClass
 - ClientCommand__10CGameRulesP11CBasePlayerPCc
-- ClientUserInfoChanged__10CGameRulesP11CBasePlayerPc
 - DragonBallDrop__10CGameRulesiP11CDragonBall
 - DragonBallPickUp__10CGameRulesii
 - DrawDBSpots
@@ -1257,6 +1250,7 @@
 - slAlertSmallFlinch
 - slAlertStand
 - slAmbush
+- slArmWeapon
 
 ## Erros de compilacao
 
