@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 143
-- simbolos fortes definidos: 3838
+- simbolos fortes definidos: 3840
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 64
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3235; ausentes: 726
-- definidos por nos e inexistentes no original (por nome): 507
+- indefinidos (fora libc/libstdc++): 63
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3237; ausentes: 724
+- definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
 
@@ -33,7 +33,6 @@
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
 - `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
-- `CHalfLifeMultiplay::CHalfLifeMultiplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
@@ -82,8 +81,8 @@
 - CBaseEntity: 50
 - CBaseMonster: 38
 - CBeam: 27
-- CGameRules: 23
 - CBasePlayerItem: 22
+- CGameRules: 21
 - CBaseClass: 18
 - CGameCounter: 10
 - CSprite: 9
@@ -387,7 +386,6 @@
 - CGameRules::FlHEVChargerRechargeTime 9
 - CGameRules::GetGameDescription 27
 - CGameRules::GetIndexedTeamName 27
-- CGameRules::GetMeleeSkillValues 89
 - CGameRules::GetTeamIndex 12
 - CGameRules::IsTeamplay 9
 - CGameRules::IsValidClass 12
@@ -396,7 +394,6 @@
 - CGameRules::PlayTextureSounds 12
 - CGameRules::PlayerUses 9
 - CGameRules::SetDefaultPlayerTeam 27
-- CGameRules::SetMeleeSettings 141
 - CGameRules::ShouldAutoAim 12
 - CGameRules::UpdateGameMode 7
 - CGameRules::UpdatePlayerStats 7
@@ -933,6 +930,7 @@
 - CGlobalState::m_SaveData
 - CGlow::m_SaveData
 - CGunTarget::m_SaveData
+- CHalfLifeMultiplay::CHalfLifeMultiplay
 - CHuntEnemyTask::CHuntEnemyTask
 - CIdleTask::CIdleTask
 - CJumpOffGroundTask::CJumpOffGroundTask
@@ -1009,7 +1007,6 @@
 - GetGameDescription__17CHalfLifeTeamplay
 - GetGameDescription__18CHalfLifeMultiplay
 - GetIndexedTeamName__10CGameRulesi
-- GetMeleeSkillValues__10CGameRules
 - GetTeamID__18CHalfLifeMultiplayP11CBaseEntity
 - GetTeamIndex__10CGameRulesPCc
 - IsBustingGame
@@ -1035,7 +1032,6 @@
 - Primes
 - PrintingInGameHelp
 - SetDefaultPlayerTeam__10CGameRulesP11CBasePlayer
-- SetMeleeSettings__10CGameRules
 - ShouldAutoAim__10CGameRulesP11CBasePlayerP7edict_s
 - UpdateGameMode__10CGameRulesP11CBasePlayer
 - UpdatePlayerStats__10CGameRules
@@ -1251,6 +1247,7 @@
 - slAlertStand
 - slAmbush
 - slArmWeapon
+- slBarnacleVictimChomp
 
 ## Erros de compilacao
 

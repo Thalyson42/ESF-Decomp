@@ -20,23 +20,21 @@ static const char g_szModelList[20][32] = {
 // ---- Metodos com logica ----
 
 // +8: 3 niveis (am_skill 0..2) x 5 multiplicadores de dano/tempo de melee [OK] valores lidos do asm
-void GameRules_SetMeleeSettings(void *pThis) asm("SetMeleeSettings__10CGameRules");
-void GameRules_SetMeleeSettings(void *pThis)
+void CGameRules::SetMeleeSettings(void)
 {
     static const float k[15] = {
         0.4f,  0.7f, 1.1f, 1.5f,  0.85f,     // skill 0
         0.3f,  0.5f, 0.9f, 1.35f, 0.75f,     // skill 1
         0.2f,  0.4f, 0.7f, 1.0f,  0.5f };    // skill 2
-    memcpy((char *)pThis + 8, k, sizeof(k));
+    memcpy(m_afMeleeSettings, k, sizeof(k));
 }
 
-float *GameRules_GetMeleeSkillValues(void *pThis) asm("GetMeleeSkillValues__10CGameRules");
-float *GameRules_GetMeleeSkillValues(void *pThis)
+float *CGameRules::GetMeleeSkillValues(void)
 {
     int iSkill = (int)melee_skill.value;
     if (iSkill < 0) iSkill = 0;
     else if (iSkill > 2) iSkill = 2;
-    return (float *)((char *)pThis + 8 + iSkill * 20);
+    return m_afMeleeSettings + iSkill * 5;
 }
 
 // Troca o modelo se o cliente pediu um da lista; com mp_lockmodels forca o modelo da classe atual.

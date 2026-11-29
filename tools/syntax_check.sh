@@ -67,6 +67,15 @@ k=t.index('public:',t.index('class CHalfLifeTeamplay'))+7
 t=t[:k]+'\n\tconst char *WeakestTeam(CBasePlayer *pPlayer);   // [?] ESF\n\tvoid JoinTeam(CBasePlayer *pPlayer, const char *pTeamName);   // [OK] ESF\n'+t[k:]
 open(g,'w').write(t)
 PY
+  python3 - "$B/dlls/gamerules.h" <<'PY'
+import sys
+p=sys.argv[1]; t=open(p).read()
+k=t.index('public:',t.index('class CGameRules'))+7
+t=t[:k]+'\n\tfloat m_afMeleeSettings[15];   // [OK] +0x8\n\tvoid SetMeleeSettings(void);   // [OK] 0xc4ac0\n\tfloat *GetMeleeSkillValues(void);   // [OK]\n'+t[k:]
+k=t.index('protected:',t.index('class CHalfLifeMultiplay'))+10
+t=t[:k]+'\n\tfloat m_fAllowSpectator;   // [OK] +0x50\n\tfloat m_fCharacterLimit;   // [OK] +0x54\n'+t[k:]
+open(p,'w').write(t)
+PY
   # o vtable do ESF nao tem RefreshSkillData/FAllowFlashlight; ClientUserInfoChanged e so de CGameRules (fora de linha) [OK vtable +0x64]
   python3 - "$B/dlls/gamerules.h" "$B/dlls/teamplay_gamerules.h" <<'PY'
 import sys,re

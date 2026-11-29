@@ -79,6 +79,44 @@ public:
 };
 static CMultiplayGameMgrHelper g_GameMgrHelper;
 
+extern cvar_t allowspectator, characterlimit;
+// [ESF] 0xdb6e0 (322 bytes): ctor da CHalfLifeMultiplay. Diferenca para o SDK: copia mp_allowspectator/mp_characterlimit,
+// executa servercfgfile/lservercfgfile e chama SetMeleeSettings (sem RefreshSkillData).
+CHalfLifeMultiplay :: CHalfLifeMultiplay()
+{
+	g_VoiceGameMgr.Init( &g_GameMgrHelper, gpGlobals->maxClients );   // [OK]
+
+	m_flIntermissionEndTime = 0;                                      // [OK] +0x48
+	g_flIntermissionStartTime = 0;
+	m_fAllowSpectator = allowspectator.value;                         // [OK] +0x50
+	m_fCharacterLimit = characterlimit.value;                         // [OK] +0x54
+
+	if ( IS_DEDICATED_SERVER() )
+	{
+		const char *servercfgfile = CVAR_GET_STRING( "servercfgfile" );
+		if ( servercfgfile && servercfgfile[0] )
+		{
+			char szCommand[256];
+			ALERT( at_console, "Executing dedicated server config file\n" );
+			sprintf( szCommand, "exec %s\n", servercfgfile );
+			SERVER_COMMAND( szCommand );
+		}
+	}
+	else
+	{
+		const char *lservercfgfile = CVAR_GET_STRING( "lservercfgfile" );
+		if ( lservercfgfile && lservercfgfile[0] )
+		{
+			char szCommand[256];
+			ALERT( at_console, "Executing listen server config file\n" );
+			sprintf( szCommand, "exec %s\n", lservercfgfile );
+			SERVER_COMMAND( szCommand );
+		}
+	}
+	SetMeleeSettings();                                               // [OK] CGameRules::SetMeleeSettings
+}
+
+
 // [fora desta etapa: diferente do SDK ou definida em outro arquivo] //********************************************************* // Rules for the half-life mul
 
 // [SDK score 1.0] CHalfLifeMultiplay::ClientCommand
