@@ -3,7 +3,7 @@
 - objetos compilados: 145
 - simbolos fortes definidos: 3860
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 24
+- indefinidos (fora libc/libstdc++): 19
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3240; ausentes: 721
 - definidos por nos e inexistentes no original (por nome): 509
 
@@ -12,11 +12,6 @@
 
 ## Indefinidos (projeto)
 
-- `CBasePlayerWeapon::AddDuplicate(CBasePlayerItem*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
-- `CBasePlayerWeapon::CanDeploy()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
-- `CBasePlayerWeapon::ExtractAmmo(CBasePlayerWeapon*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
-- `CBasePlayerWeapon::ExtractClipAmmo(CBasePlayerWeapon*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
-- `CBasePlayerWeapon::IsUseable()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
 - `CBaseToggle::PlayScriptedSentence(char const*, float, float, float, int, CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o

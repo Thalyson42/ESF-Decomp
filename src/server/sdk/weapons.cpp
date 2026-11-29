@@ -765,11 +765,15 @@ void CBasePlayerItem::AttachToPlayer ( CBasePlayer *pPlayer )
 
 
 // [SDK score 1.0] CBasePlayerWeapon::AddToPlayer
+extern int gmsgWeaponUpdate;
 int CBasePlayerWeapon::AddToPlayer( CBasePlayer *pPlayer )
 {
-	int bResult = CBasePlayerItem::AddToPlayer( pPlayer );
+	// [ESF] 0x138810 (219 bytes): avisa o cliente (gmsgWeaponUpdate) e nao usa AddWeapon/ExtractAmmo; sempre retorna TRUE
+	CBasePlayerItem::AddToPlayer( pPlayer );
 
-	pPlayer->pev->weapons |= (1<<m_iId);
+	MESSAGE_BEGIN( MSG_ONE, gmsgWeaponUpdate, NULL, pPlayer->pev->pContainingEntity );
+		WRITE_CHAR( m_iId );
+	MESSAGE_END();
 
 	if ( !m_iPrimaryAmmoType )
 	{
@@ -777,10 +781,7 @@ int CBasePlayerWeapon::AddToPlayer( CBasePlayer *pPlayer )
 		m_iSecondaryAmmoType = pPlayer->GetAmmoIndex( pszAmmo2() );
 	}
 
-
-	if (bResult)
-		return AddWeapon( );
-	return FALSE;
+	return TRUE;
 }
 
 // [SDK score 1.0] CBasePlayerWeapon::UpdateClientData

@@ -44,6 +44,22 @@ k=t.index('virtual void Touch(')
 t=t[:k]+'virtual void TouchedByPlayer(class CBasePlayer *) {}   // [?] ESF vtable +0xb4\n\t'+t[k:]
 open(p,'w').write(t)
 PY
+  python3 - "$B/dlls/weapons.h" <<'PY'
+import sys,re
+p=sys.argv[1]; t=open(p).read()
+a=t.index('class CBasePlayerWeapon : public CBasePlayerItem')
+b=t.index('\n};',a)
+body=t[a:b]
+for pat in (r'\tvirtual int AddDuplicate\( CBasePlayerItem \*pItem \);\n',
+            r'\tvirtual int ExtractAmmo\([^\n]*\n',
+            r'\tvirtual int ExtractClipAmmo\([^\n]*\n',
+            r'\tvirtual int AddWeapon\( void \)[^\n]*\n',
+            r'\tvirtual BOOL CanDeploy\( void \);\n',
+            r'\tvirtual BOOL IsUseable\( void \);\n'):
+    body=re.sub(pat,'',body)   # [OK] o CBasePlayerWeapon do ESF herda AddDuplicate/CanDeploy do CBasePlayerItem e nao tem Extract*/AddWeapon/IsUseable
+t=t[:a]+body+t[b:]
+open(p,'w').write(t)
+PY
   python3 - "$B/dlls/weapons.h" "$B/dlls/cbase.h" <<'PY'
 import sys
 w=sys.argv[1]; t=open(w).read()
