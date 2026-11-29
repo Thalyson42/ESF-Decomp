@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 142
-- simbolos fortes definidos: 3827
+- simbolos fortes definidos: 3828
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 83
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3225; ausentes: 736
+- indefinidos (fora libc/libstdc++): 82
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3226; ausentes: 735
 - definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
@@ -57,7 +57,6 @@
 - `CQueuePriority::CQueuePriority()` <- src_server_sdk_nodes.cpp.o
 - `CSaveRestoreBuffer::CSaveRestoreBuffer(saverestore_s*)` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
 - `CSaveRestoreBuffer::~CSaveRestoreBuffer()` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
-- `CSpecialBeamCannonAttack::ShootSbc(CBasePlayer*, Vector*, Vector*, int, ...)` <- src_server_specialbeamcannon.cpp.o
 - `CVoiceGameMgr::CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `CVoiceGameMgr::~CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `CWeaponBox::Kill()` <- src_server_sdk_player.cpp.o
@@ -523,7 +522,6 @@
 - CSoundEnt::ObjectCaps 12
 - CSpeaker::ObjectCaps 9
 - CSpecialBeamCannon::iItemSlot 12
-- CSpecialBeamCannonAttack::ShootSbc 1127
 - CSpiritBomb::iItemSlot 12
 - CSprayCan::ObjectCaps 12
 - CSprite::AnimateAndDie 88

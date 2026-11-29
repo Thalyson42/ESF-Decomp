@@ -96,7 +96,48 @@ void CSpecialBeamCannon::ShootAttack(void)
     Vector start = gun + gpGlobals->v_forward * 10;    // [OK] 10.0
     Vector vel   = gpGlobals->v_forward * 1700;        // [OK] 1700.0
     float ratio  = GetPowerRatio();
-    // [?] a ordem exata dos argumentos extras (4 e os 6 sprites) nao foi conferida
-    CSpecialBeamCannonAttack::ShootSbc(m_pPlayer, &start, &vel, (int)(ratio * (m_iCharge * 6)),
-        4, m_usOrbitB, m_usOrbitA, m_usOrbitTrail, m_usSpriteB, m_usSpriteA, m_usTrail);
+    CSpecialBeamCannonAttack::ShootSbc(m_pPlayer->pev, start, vel, (int)(ratio * (m_iCharge * 6)),   // [OK] ordem conferida no asm
+        m_usTrail, m_usSpriteA, m_usSpriteB, m_usOrbitTrail, m_usOrbitA, m_usOrbitB, 4);   // [OK] +0x1d8,+0x1dc,+0x1de,+0x1da,+0x1e0,+0x1e2; raio 4
+}
+
+
+extern int gmsgSBCTrail;
+// [OK] 0x11f520 (1127 bytes), decomp_raw/CSpecialBeamCannonAttack
+CSpecialBeamCannonAttack *CSpecialBeamCannonAttack::ShootSbc(entvars_t *pevShooter, Vector vecOrigin, Vector vecVelocity, int iDamage,
+    short sTrail, short sSpriteA, short sSpriteB, short sOrbitTrail, short sOrbitA, short sOrbitB, int iRadiusMult)
+{
+    CSpecialBeamCannonAttack *p = GetClassPtr((CSpecialBeamCannonAttack *)NULL);   // [OK]
+    p->Spawn();                                                    // [OK] vtable +8
+    p->pev->movetype = 5;                                          // [OK]
+    p->pev->solid = SOLID_TRIGGER;                                 // [OK]
+    SET_MODEL(ENT(p->pev), "sprites/null.spr");
+    p->m_iRadiusMult = iRadiusMult;                                // [OK] +0x2d0
+    p->m_iExplosionType = 2;                                       // [OK] +0x2d4
+    if (iDamage > 9999) iDamage = 9999;
+    p->pev->dmg = (float)iDamage;                                  // [OK] +0x1e0
+    Vector vecDir = (vecVelocity.Length() == 0) ? Vector(0, 0, 1) : vecVelocity.Normalize();
+    UTIL_SetOrigin(p->pev, vecOrigin + vecDir * 32.0f);            // [OK] 32.0 a frente
+    p->pev->velocity = vecVelocity;
+    p->m_flSpeed = vecVelocity.Length();                           // [OK] +0x2a8
+    p->pev->angles = UTIL_VecToAngles(vecVelocity);
+    p->pev->owner = ENT(pevShooter);                               // [OK] +0x198
+    p->pev->classname = MAKE_STRING("Special Beam Cannon");        // [OK] string em 0x1a8cea
+    UTIL_SetSize(p->pev, Vector(-32, -32, -32), Vector(32, 32, 32));   // [OK]
+    MESSAGE_BEGIN(MSG_ALL, gmsgSBCTrail);                          // [OK]
+        WRITE_BYTE(ENTINDEX(ENT(pevShooter)));                     // [OK] indice do atirador (via pContainingEntity)
+        WRITE_LONG(ENTINDEX(ENT(p->pev)));
+        WRITE_BYTE(1);
+        WRITE_SHORT(sSpriteA);
+        WRITE_SHORT(sSpriteB);
+        WRITE_SHORT(sTrail);
+        WRITE_BYTE(2);
+        WRITE_SHORT(sOrbitA);
+        WRITE_SHORT(sOrbitB);
+        WRITE_SHORT(sOrbitTrail);
+        WRITE_BYTE(1);
+    MESSAGE_END();
+    p->SetTouch(&CExplodingAttack::ExplodeTouch);                  // [OK]
+    p->SetThink(&CMagicAttack::NormalThink);                       // [OK]
+    p->pev->nextthink = gpGlobals->time;                           // [OK] +0x104
+    return p;
 }

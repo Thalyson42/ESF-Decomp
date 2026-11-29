@@ -1,7 +1,14 @@
 // specialbeamcannon.h -- RECUPERADO de decomp_raw/CSpecialBeamCannon (Piccolo/Cell). Derivada de CChargedAttack.
 #pragma once
 #include "chargedattack.h"
-class CSpecialBeamCannonAttack { public: static void ShootSbc(CBasePlayer *pPlayer, Vector *pvecStart, Vector *pvecVel, int iDamage, ...); };  // [?] assinatura (recebe tambem 6 sprites/shorts + 4)
+#include "explodingattack.h"
+// [OK] entidade do ataque (GetClassPtr<CSpecialBeamCannonAttack>), base CExplodingAttack
+class CSpecialBeamCannonAttack : public CExplodingAttack
+{
+public:
+    static CSpecialBeamCannonAttack *ShootSbc(entvars_t *pevShooter, Vector vecOrigin, Vector vecVelocity, int iDamage,
+        short sTrail, short sSpriteA, short sSpriteB, short sOrbitTrail, short sOrbitA, short sOrbitB, int iRadiusMult);   // __FP9entvars_sG6VectorT2issssssi
+};
 class CSpecialBeamCannon : public CChargedAttack
 {
 public:
