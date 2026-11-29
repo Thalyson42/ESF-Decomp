@@ -473,7 +473,12 @@ edict_t * EHANDLE::Set( edict_t *pent )
 };
 
 
-// [fora desta etapa: diferente do SDK ou definida em outro arquivo] EHANDLE :: operator CBaseEntity *();
+// [SDK, 0x9cd80 49 bytes] EHANDLE::operator CBaseEntity *
+EHANDLE :: operator CBaseEntity *()
+{
+	return (CBaseEntity *)GET_PRIVATE( Get( ) );
+}
+
 
 
 CBaseEntity * EHANDLE :: operator = (CBaseEntity *pEntity)
@@ -492,9 +497,19 @@ CBaseEntity * EHANDLE :: operator = (CBaseEntity *pEntity)
 	return pEntity;
 }
 
-// [fora desta etapa: diferente do SDK ou definida em outro arquivo] EHANDLE :: operator int ()
+// [SDK, 0x9ce00 48 bytes] EHANDLE::operator int
+EHANDLE :: operator int ()
+{
+	return Get( ) != NULL;
+}
 
-// [fora desta etapa: diferente do SDK ou definida em outro arquivo] CBaseEntity * EHANDLE :: operator -> ()
+
+// [SDK, 0x9ce30 49 bytes] EHANDLE::operator ->
+CBaseEntity * EHANDLE :: operator -> ()
+{
+	return (CBaseEntity *)GET_PRIVATE( Get( ) );
+}
+
 
 
 // [SDK score 1.0] CBaseEntity::TakeHealth

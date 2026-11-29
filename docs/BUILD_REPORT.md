@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 145
-- simbolos fortes definidos: 3853
+- simbolos fortes definidos: 3856
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 31
+- indefinidos (fora libc/libstdc++): 28
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3240; ausentes: 721
-- definidos por nos e inexistentes no original (por nome): 506
+- definidos por nos e inexistentes no original (por nome): 509
 
 ## Duplicados
 
@@ -25,9 +25,6 @@
 - `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
-- `EHANDLE::operator CBaseEntity*()` <- src_server_client_esf.cpp.o, src_server_gamerules_esf.cpp.o, src_server_player_spectator.cpp.o
-- `EHANDLE::operator int()` <- src_server_client_esf.cpp.o, src_server_esf_mods.cpp.o, src_server_player.cpp.o
-- `EHANDLE::operator->()` <- src_server_esf_mods.cpp.o, src_server_player.cpp.o, src_server_sdk_AI_BaseNPC_Schedule.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
 - `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
@@ -826,6 +823,7 @@
 - CBaseButton::m_SaveData
 - CBaseDelay::m_SaveData
 - CBaseDoor::m_SaveData
+- CBaseEntity*
 - CBaseEntity::m_SaveData
 - CBaseMonster::m_SaveData
 - CBaseMonster::m_scheduleList
@@ -962,6 +960,7 @@
 - DragonBallDrop__10CGameRulesiP11CDragonBall
 - DragonBallPickUp__10CGameRulesii
 - DrawDBSpots
+- EHANDLE::operator->
 - EHANDLE::operator=
 - EndMultiplayerGame__10CGameRules
 - EndMultiplayerGame__18CHalfLifeMultiplay
@@ -1159,6 +1158,7 @@
 - grgchTextureType
 - grgszTextureName
 - gszallsentencenames
+- int
 - item_antidote
 - item_battery
 - item_longjump
@@ -1210,9 +1210,6 @@
 - slActiveIdle
 - slAlertFace
 - slAlertSmallFlinch
-- slAlertStand
-- slAmbush
-- slArmWeapon
 
 ## Erros de compilacao
 
