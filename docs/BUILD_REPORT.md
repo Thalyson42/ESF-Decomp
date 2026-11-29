@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 144
-- simbolos fortes definidos: 3856
+- simbolos fortes definidos: 3852
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 42
+- indefinidos (fora libc/libstdc++): 41
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3239; ausentes: 722
-- definidos por nos e inexistentes no original (por nome): 510
+- definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
 
@@ -51,7 +51,6 @@
 - `vtable for CRenzoku` <- src_server_entity_links.cpp.o
 - `vtable for CShieldAttack` <- src_server_entity_links.cpp.o
 - `vtable for CTriggerCamera` <- src_server_sdk_triggers.cpp.o
-- `vtable for CWeaponBox` <- src_server_sdk_weapons.cpp.o
 - `vtable for __cxxabiv1::__class_type_info` <- src_bot_basetask.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
 - `vtable for __cxxabiv1::__si_class_type_info` <- src_bot_bot_simple.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
 
@@ -968,9 +967,6 @@
 - CVoiceGameMgr::CVoiceGameMgr
 - CVoiceGameMgr::~CVoiceGameMgr
 - CWallJumpTask::CWallJumpTask
-- CWeaponBox::Restore
-- CWeaponBox::Save
-- CWeaponBox::m_SaveData
 - ChangePlayerTeam__10CGameRulesP11CBasePlayerPCcii
 - ChatClass
 - ClientCommand__10CGameRulesP11CBasePlayerPCc
@@ -1225,6 +1221,9 @@
 - slActiveIdle
 - slAlertFace
 - slAlertSmallFlinch
+- slAlertStand
+- slAmbush
+- slArmWeapon
 
 ## Erros de compilacao
 

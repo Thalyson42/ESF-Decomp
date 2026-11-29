@@ -999,17 +999,6 @@ void CBasePlayerWeapon::RetireWeapon( void )
 // weaponbox code:
 //*********************************************************
 
-LINK_ENTITY_TO_CLASS( weaponbox, CWeaponBox );
-
-TYPEDESCRIPTION	CWeaponBox::m_SaveData[] = 
-{
-	DEFINE_ARRAY( CWeaponBox, m_rgAmmo, FIELD_INTEGER, MAX_AMMO_SLOTS ),
-	DEFINE_ARRAY( CWeaponBox, m_rgiszAmmo, FIELD_STRING, MAX_AMMO_SLOTS ),
-	DEFINE_ARRAY( CWeaponBox, m_rgpPlayerItems, FIELD_CLASSPTR, MAX_ITEM_TYPES ),
-	DEFINE_FIELD( CWeaponBox, m_cAmmoTypes, FIELD_INTEGER ),
-};
-
-IMPLEMENT_SAVERESTORE( CWeaponBox, CBaseEntity );
 
 // [fora desta etapa: diferente do SDK ou definida em outro arquivo] //========================================================= // //=========================
 
