@@ -1055,11 +1055,7 @@ void CMomentaryDoor::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYP
 	// play the sound when it starts moving (not yet thinking)
 	if ( pev->nextthink < pev->ltime || pev->nextthink == 0 )
 		EMIT_SOUND(ENT(pev), CHAN_STATIC, (char*)STRING(pev->noiseMoving), 1, ATTN_NORM);
-	// If we already moving to designated point, return
-	else if (move == m_vecFinalDest)
-		return;
-	
-	SetMoveDone( &CMomentaryDoor::DoorMoveDone );
+	// [ESF] versao antiga do SDK: sem o teste "ja indo para o destino" e sem SetMoveDone (CMomentaryDoor::DoorMoveDone nao existe no original)
 	LinearMove( move, speed );
 }
 

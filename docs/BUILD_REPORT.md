@@ -3,7 +3,7 @@
 - objetos compilados: 144
 - simbolos fortes definidos: 3858
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 54
+- indefinidos (fora libc/libstdc++): 53
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3238; ausentes: 723
 - definidos por nos e inexistentes no original (por nome): 513
 
@@ -32,7 +32,6 @@
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
 - `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
-- `CMomentaryDoor::DoorMoveDone()` <- src_server_sdk_doors.cpp.o
 - `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
