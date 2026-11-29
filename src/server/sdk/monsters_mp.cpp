@@ -145,3 +145,148 @@ float CBaseMonster::ChangeYaw ( int yawSpeed )
 
 	return move;
 }
+
+// [SDK, monsters.cpp] ESF 0xd3f60 (817 bytes): estrutura/constantes conferidas contra o decompilado; resto igual ao SDK [?] o decompilado perdeu o teste de FL_NOTARGET e o switch; confirmar no asm se necessario
+void CBaseMonster :: Look ( int iDistance )
+{
+	int	iSighted = 0;
+
+	// DON'T let visibility information from last frame sit around!
+	ClearConditions(bits_COND_SEE_HATE | bits_COND_SEE_DISLIKE | bits_COND_SEE_ENEMY | bits_COND_SEE_FEAR | bits_COND_SEE_NEMESIS | bits_COND_SEE_CLIENT);
+
+	m_pLink = NULL;
+
+	CBaseEntity	*pSightEnt = NULL;// the current visible entity that we're dealing with
+
+	// See no evil if prisoner is set
+	if ( !FBitSet( pev->spawnflags, SF_MONSTER_PRISONER ) )
+	{
+		CBaseEntity *pList[100];
+
+		Vector delta = Vector( iDistance, iDistance, iDistance );
+
+		// Find only monsters/clients in box, NOT limited to PVS
+		int count = UTIL_EntitiesInBox( pList, 100, pev->origin - delta, pev->origin + delta, FL_CLIENT|FL_MONSTER );
+		for ( int i = 0; i < count; i++ )
+		{
+			pSightEnt = pList[i];
+			// !!!temporarily only considering other monsters and clients, don't see prisoners
+			if ( pSightEnt != this												&& 
+				 !FBitSet( pSightEnt->pev->spawnflags, SF_MONSTER_PRISONER )	&& 
+				 pSightEnt->pev->health > 0 )
+			{
+				// the looker will want to consider this entity
+				// don't check anything else about an entity that can't be seen, or an entity that you don't care about.
+				if ( IRelationship( pSightEnt ) != R_NO && FInViewCone( pSightEnt ) && !FBitSet( pSightEnt->pev->flags, FL_NOTARGET ) && FVisible( pSightEnt ) )
+				{
+					if ( pSightEnt->IsPlayer() )
+					{
+						if ( pev->spawnflags & SF_MONSTER_WAIT_TILL_SEEN )
+						{
+							CBaseMonster *pClient;
+
+							pClient = pSightEnt->MyMonsterPointer();
+							// don't link this client in the list if the monster is wait till seen and the player isn't facing the monster
+							if ( pSightEnt && !pClient->FInViewCone( this ) )
+							{
+								// we're not in the player's view cone. 
+								continue;
+							}
+							else
+							{
+								// player sees us, become normal now.
+								pev->spawnflags &= ~SF_MONSTER_WAIT_TILL_SEEN;
+							}
+						}
+
+						// if we see a client, remember that (mostly for scripted AI)
+						iSighted |= bits_COND_SEE_CLIENT;
+					}
+
+					pSightEnt->m_pLink = m_pLink;
+					m_pLink = pSightEnt;
+
+					if ( pSightEnt == m_hEnemy )
+					{
+						// we know this ent is visible, so if it also happens to be our enemy, store that now.
+						iSighted |= bits_COND_SEE_ENEMY;
+					}
+
+					// don't add the Enemy's relationship to the conditions. We only want to worry about conditions when
+					// we see monsters other than the Enemy.
+					switch ( IRelationship ( pSightEnt ) )
+					{
+					case	R_NM:
+						iSighted |= bits_COND_SEE_NEMESIS;		
+						break;
+					case	R_HT:		
+						iSighted |= bits_COND_SEE_HATE;		
+						break;
+					case	R_DL:
+						iSighted |= bits_COND_SEE_DISLIKE;
+						break;
+					case	R_FR:
+						iSighted |= bits_COND_SEE_FEAR;
+						break;
+					case    R_AL:
+						break;
+					default:
+						ALERT ( at_aiconsole, "%s can't assess %s\n", STRING(pev->classname), STRING(pSightEnt->pev->classname ) );
+						break;
+					}
+				}
+			}
+		}
+	}
+	
+	SetConditions( iSighted );
+}
+
+// [SDK, monsters.cpp] ESF 0xd8200 (500 bytes): estrutura/constantes conferidas contra o decompilado; resto igual ao SDK
+CBaseEntity *CBaseMonster :: BestVisibleEnemy ( void )
+{
+	CBaseEntity	*pReturn;
+	CBaseEntity	*pNextEnt;
+	int			iNearest;
+	int			iDist;
+	int			iBestRelationship;
+
+	iNearest = 8192;// so first visible entity will become the closest.
+	pNextEnt = m_pLink;
+	pReturn = NULL;
+	iBestRelationship = R_NO;
+
+	while ( pNextEnt != NULL )
+	{
+		if ( pNextEnt->IsAlive() )
+		{
+			if ( IRelationship( pNextEnt) > iBestRelationship )
+			{
+				// this entity is disliked MORE than the entity that we 
+				// currently think is the best visible enemy. No need to do 
+				// a distance check, just get mad at this one for now.
+				iBestRelationship = IRelationship ( pNextEnt );
+				iNearest = ( pNextEnt->pev->origin - pev->origin ).Length();
+				pReturn = pNextEnt;
+			}
+			else if ( IRelationship( pNextEnt) == iBestRelationship )
+			{
+				// this entity is disliked just as much as the entity that
+				// we currently think is the best visible enemy, so we only
+				// get mad at it if it is closer.
+				iDist = ( pNextEnt->pev->origin - pev->origin ).Length();
+				
+				if ( iDist <= iNearest )
+				{
+					iNearest = iDist;
+					iBestRelationship = IRelationship ( pNextEnt );
+					pReturn = pNextEnt;
+				}
+			}
+		}
+
+		pNextEnt = pNextEnt->m_pLink;
+	}
+
+	return pReturn;
+}
