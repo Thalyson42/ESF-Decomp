@@ -1,7 +1,13 @@
 // deathball.h -- RECUPERADO de decomp_raw/CDeathBall (Frieza). Derivada de CChargedAttack
 #pragma once
 #include "chargedattack.h"
-class CDeathBallAttack { public: static void ShootDeathBall(CBasePlayer *pPlayer, Vector *pvecStart, Vector *pvecVel, int iDamage); };  // [?] assinatura
+#include "explodingattack.h"
+// [OK] CDeathBallAttack e uma entidade de ataque (GetClassPtr<CDeathBallAttack>), nao uma arma: base CExplodingAttack.
+class CDeathBallAttack : public CExplodingAttack
+{
+public:
+    static CDeathBallAttack *ShootDeathBall(entvars_t *pevShooter, Vector vecOrigin, Vector vecVelocity, int iDamage, float flScale, short sSprite);   // __FP9entvars_sG6VectorT2ifs
+};
 class CDeathBall : public CChargedAttack
 {
 public:

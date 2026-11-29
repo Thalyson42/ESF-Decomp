@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 142
-- simbolos fortes definidos: 3825
+- simbolos fortes definidos: 3826
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 85
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3223; ausentes: 738
+- indefinidos (fora libc/libstdc++): 84
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3224; ausentes: 737
 - definidos por nos e inexistentes no original (por nome): 506
 
 ## Duplicados
@@ -38,7 +38,6 @@
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CDeathBallAttack::ShootDeathBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_deathball.cpp.o
 - `CGenericBall::ShootGenericBall(CBasePlayer*, Vector*, Vector*, int)` <- src_server_genericbeam.cpp.o
 - `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
@@ -356,7 +355,6 @@
 - CCorpse::ObjectCaps 12
 - CDeadHEV::Classify 12
 - CDeathBall::iItemSlot 12
-- CDeathBallAttack::ShootDeathBall 838
 - CDestructoDisc::HolsterWhenMeleed 12
 - CDestructoDisc::iItemSlot 12
 - CDiscAttack::Classify 12

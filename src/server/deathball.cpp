@@ -98,5 +98,42 @@ void CDeathBall::ShootAttack(void)
     Vector start = gun + Vector(0, 0, 30) + gpGlobals->v_forward * 10;   // [OK] 30.0 e 10.0
     Vector vel   = gpGlobals->v_forward * 1900;                           // [OK]
     float ratio  = GetPowerRatio();
-    CDeathBallAttack::ShootDeathBall(m_pPlayer, &start, &vel, (int)(ratio * m_iCharge * 4.0));   // [?] dano
+    CDeathBallAttack::ShootDeathBall(m_pPlayer->pev, start, vel, (int)(ratio * m_iCharge * 4.0),   // [OK] dano
+                                     ((CSprite *)f_1d4)->pev->scale, (short)f_1d8);   // [OK] escala do sprite de carga (pev+0x144) e modelo (this+0x1d8)
+}
+
+
+// [OK] 0xa8d20 (838 bytes), decomp_raw/CDeathBallAttack. Mesmo molde de CKiAttack::ShootKiAttack, com gmsgBall.
+extern int gmsgBall;
+CDeathBallAttack *CDeathBallAttack::ShootDeathBall(entvars_t *pevShooter, Vector vecOrigin, Vector vecVelocity, int iDamage, float flScale, short sSprite)
+{
+    CDeathBallAttack *p = GetClassPtr((CDeathBallAttack *)NULL);   // [OK]
+    p->Spawn();                                                    // [OK] vtable +8
+    MESSAGE_BEGIN(MSG_ALL, gmsgBall);                              // [OK] tipo 2
+        WRITE_SHORT(ENTINDEX(ENT(p->pev)));
+        WRITE_SHORT(sSprite);
+        WRITE_SHORT(26);                                           // [OK] 0x1a
+    MESSAGE_END();
+    SET_MODEL(ENT(p->pev), "sprites/null.spr");
+    p->m_iRadiusMult = 5;                                          // [OK] +0x2d0
+    p->m_iExplosionType = 5;                                       // [OK] +0x2d4
+    p->pev->owner = ENT(pevShooter);                               // [OK] +0x198
+    p->pev->classname = MAKE_STRING("Death Ball");                 // [OK] string em 0x19c6ee
+    p->pev->movetype = 5;                                          // [OK]
+    p->pev->solid = SOLID_TRIGGER;                                 // [OK] 1
+    if (iDamage > 9999) iDamage = 9999;
+    p->pev->dmg = (float)iDamage;                                  // [OK] +0x1e0
+    p->pev->velocity = vecVelocity;                                // [OK] +0x20
+    p->m_flSpeed = vecVelocity.Length();                           // [OK] +0x2a8
+    p->pev->angles = UTIL_VecToAngles(vecVelocity);                // [OK] +0x50
+    p->pev->scale = flScale;                                       // [OK] +0x144
+    float flRadius = 80.0 * flScale * 0.5;                         // [OK]
+    Vector vecDir = (vecVelocity.Length() == 0) ? Vector(0, 0, 1) : vecVelocity.Normalize();   // [OK] zero -> (0,0,1)
+    vecOrigin = vecOrigin + vecDir * flRadius;                     // [OK]
+    UTIL_SetOrigin(p->pev, vecOrigin);
+    UTIL_SetSize(p->pev, Vector(-flRadius, -flRadius, -flRadius), Vector(flRadius, flRadius, flRadius));
+    p->SetTouch(&CExplodingAttack::ExplodeTouch);                  // [OK]
+    p->SetThink(&CMagicAttack::NormalThink);                       // [OK]
+    p->pev->nextthink = gpGlobals->time;                           // [OK] +0x104
+    return p;
 }
