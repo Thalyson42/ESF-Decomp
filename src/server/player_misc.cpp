@@ -94,7 +94,7 @@ void CBasePlayer::RemoveAllWeapons(int iFlag)
     pev->viewmodel = 0;
     pev->weaponmodel = 0;
     if (iFlag) pev->weapons = 0;
-    UpdateClientData_Hook();                                      // [?] vtable +0x204
+    UpdateClientData();                                      // [?] vtable +0x204
     MESSAGE_BEGIN(MSG_ONE, gmsgCurWeapon, NULL, pev);
         WRITE_BYTE(0); WRITE_BYTE(0); WRITE_BYTE(0);
     MESSAGE_END();

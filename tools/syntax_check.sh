@@ -24,6 +24,19 @@ for n in names:
     t=re.sub(r'(\b%s\s*\([^)]*\))\s*(const)?\s*\{[^{}]*\}'%n, r'\1;', t)
 open(p,'w').write(t)
 PY
+  python3 - "$B/dlls/player.h" <<'PY'
+import sys
+p=sys.argv[1]; t=open(p).read()
+t=t.replace('\tvirtual void Duck( void );\n','')   # [OK] CBasePlayer::Duck nao existe na vtable do ESF
+t=t.replace('\tint  GiveAmmo( int iAmount, char *szName, int iMax );\n','')   # [OK] GiveAmmo nao existe na vtable do ESF
+open(p,'w').write(t)
+PY
+  python3 - "$B/dlls/cbase.h" <<'PY'
+import sys
+p=sys.argv[1]; t=open(p).read()
+t=t.replace('\tvirtual int \tGiveAmmo( int iAmount, char *szName, int iMax ) { return -1; };\n','')
+open(p,'w').write(t)
+PY
   python3 - "$B/dlls/cbase.h" <<'PY'
 import sys
 p=sys.argv[1]; t=open(p).read()

@@ -3,7 +3,7 @@
 - objetos compilados: 145
 - simbolos fortes definidos: 3853
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 39
+- indefinidos (fora libc/libstdc++): 31
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3240; ausentes: 721
 - definidos por nos e inexistentes no original (por nome): 506
 
@@ -12,12 +12,6 @@
 
 ## Indefinidos (projeto)
 
-- `CBasePlayer::Duck()` <- src_bot_bot_simple.cpp.o
-- `CBasePlayer::GiveAmmo(int, char*, int)` <- src_bot_bot_simple.cpp.o
-- `CBasePlayer::OnDeathAnim()` <- src_server_player.cpp.o
-- `CBasePlayer::ResetAutoaim()` <- src_server_sdk_player.cpp.o
-- `CBasePlayer::TabulateAmmo()` <- src_server_sdk_player.cpp.o, src_server_sdk_weapons.cpp.o
-- `CBasePlayer::UpdateClientData_Hook()` <- src_bot_bot_simple.cpp.o
 - `CBasePlayerWeapon::AddDuplicate(CBasePlayerItem*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
 - `CBasePlayerWeapon::CanDeploy()` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
 - `CBasePlayerWeapon::ExtractAmmo(CBasePlayerWeapon*)` <- src_server_bigbang.cpp.o, src_server_bodypart.cpp.o, src_server_burningattack.cpp.o
@@ -42,9 +36,7 @@
 - `strncat` <- src_bot_botmanager.cpp.o
 - `sv_pushable_fixed_tick_fudge` <- src_server_sdk_func_break.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
-- `typeinfo for CBasePlayer` <- src_bot_bot_simple.cpp.o, src_server_sdk_free_sdk.cpp.o
 - `vsprintf` <- src_server_sdk_util.cpp.o
-- `vtable for CBasePlayer` <- src_bot_botmanager.cpp.o, src_server_client_command.cpp.o, src_server_client_esf.cpp.o
 - `vtable for CEyelaser` <- src_server_entity_links.cpp.o
 - `vtable for CRenzoku` <- src_server_entity_links.cpp.o
 - `vtable for CShieldAttack` <- src_server_entity_links.cpp.o

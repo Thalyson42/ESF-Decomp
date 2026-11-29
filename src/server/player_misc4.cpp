@@ -51,7 +51,7 @@ void CBasePlayer::ForceClientDllUpdate(void)
     m_fKnownItem = FALSE;                                           // +0x308
     m_fInitHUD = TRUE;                                              // +0x8fc
     PFI(0x374) = 1;                                                 // [?] nome desconhecido (extra do ESF)
-    UpdateClientData_Hook();                                        // vtable +0x204
+    UpdateClientData();                                        // vtable +0x204
 }
 
 int CBasePlayer::Illumination(void)

@@ -319,7 +319,7 @@ void CBasePlayer::PreThink()
     UTIL_MakeVectors(pev->v_angle);
     ItemPreFrame();
     WaterMove();
-    UpdateClientData_Hook();                                  // [?] virtual +0x204 (slot 127), sem nome
+    UpdateClientData();                                       // [OK] virtual +0x204 = UpdateClientData__11CBasePlayer (0xfd3d0)
     CheckTimeBasedDamage();
 
     if (pev->iuser1)                                          // [OK] espectador
@@ -583,7 +583,7 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
 
     if ((pev->health >= -40 || iGib == GIB_NEVER) && iGib != GIB_ALWAYS)
     {
-        OnDeathAnim();                                        // [?] virtual +0x1e4 (slot 119)
+        DeathSound();                                          // [OK] virtual +0x1e4 = DeathSound__11CBasePlayer (0xf2e40)
         pev->angles.x = 0;
         pev->angles.z = 0;
         ESF_PEV_RAW_INT(pev, 0x14c) = 0x437f0000;             // [?] 255.0f (renderamt)

@@ -6,7 +6,7 @@
     void GetWallJumpAnim(char *szPrefix, Vector vecDir, char *szOut); void GetWallJumpAnim(char *szGrab, char *szOut); void ResetWallJumpVars(void); BOOL ChangeClass(const char *szClass); void StopSpectator(void); void StartSpectator(Vector vecPos, Vector vecAng); void Spectator_FindNextPlayer(bool bReverse); void StopObserving(void); int GetUpperBodyAnimation(int &iFrame); int GetLowerBodyAnimation(void); int PlayFullBodyAnimation(void); void RemoveAnimationTriggers(void); BOOL CanPlayForwardWalk(void); int GetAuraDirection(void); void EnableWallJump(Vector vecWall); void DisableWallJump(void); /* [?] +0x370 mult de PL, +0x6cc estado, +0x768 proxima forma */ \
     int f_76c;                                  /* [?] +0x76c (aura/carregando) */ \
     CSwoop m_Swoop;                             /* [OK] +0x504 */ \
-    void  RemoveSpecialModes(void); void OnDeathAnim(void); void StopAniTrigger(int iTrigger); \
+    void  RemoveSpecialModes(void); void StopAniTrigger(int iTrigger); \
     void Teleport(void);        /* [?] declaracao so para o bot (decomp_raw/CBasePlayer/Teleport) */ \
     void StartPowerUp(void);    /* [?] idem */ \
     void StartBlock(void); void StopAscending(void); void TransformFX(float f); void SetBodyPart(float flTime, int iBody); void AddClientAfterFX(void); \
@@ -15,7 +15,6 @@
     void Swoop(void); void CheckWallJump(void); void CheckSubModelStatus(void); void ReleaseCandy(void); \
     void  RemoveAllWeapons(int iFlag); void Descend(int iFlag); void Ascend(void); \
     void  StopTurbo(void); void StartTurbo(void); int MakeCandy(const char *szName); void StartAscend(void); void StopBlock(void); void UpdateOldPositions(void); void Spectator_HandleButtons(void); \
-    virtual void UpdateClientData_Hook(void);   /* [?] vtable +0x204 (slot 127) */ \
     void  PlayAnimation(void);                  /* [OK] ESF: no lugar de SetAnimation(PLAYER_WALK) */ \
     /* CheckPowerups e funcao livre no original (esf_util.h) */ \
     void  ForceCorrectModels(void);             /* [OK] */ \

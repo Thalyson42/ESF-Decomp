@@ -1402,7 +1402,6 @@ int CBasePlayer::Restore( CRestore &restore )
 	RenewItems();
 
 	//Resync ammo data so you can reload - Solokiller
-	TabulateAmmo();
 
 #if defined( CLIENT_WEAPONS )
 	// HACK:	This variable is saved/restored in CBaseMonster as a time variable, but we're using it
@@ -1446,7 +1445,6 @@ void CBasePlayer::SelectNextItem( int iItem )
 		m_rgpPlayerItems[ iItem ] = pItem;
 	}
 
-	ResetAutoaim( );
 
 	// FIX, this needs to queue them up and delay
 	if (m_pActiveItem)
@@ -1496,7 +1494,6 @@ void CBasePlayer::SelectItem(const char *pstr)
 	if (pItem == m_pActiveItem)
 		return;
 
-	ResetAutoaim( );
 
 	// FIX, this needs to queue them up and delay
 	if (m_pActiveItem)
@@ -1526,7 +1523,6 @@ void CBasePlayer::SelectLastItem(void)
 		return;
 	}
 
-	ResetAutoaim( );
 
 	// FIX, this needs to queue them up and delay
 	if (m_pActiveItem)
@@ -1986,7 +1982,6 @@ int CBasePlayer::RemovePlayerItem( CBasePlayerItem *pItem )
 {
 	if (m_pActiveItem == pItem)
 	{
-		ResetAutoaim( );
 		pItem->Holster( );
 		pItem->pev->nextthink = 0;// crowbar may be trying to swing again, etc.
 		pItem->SetThink( NULL );
