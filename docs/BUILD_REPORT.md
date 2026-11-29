@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
-- objetos compilados: 143
-- simbolos fortes definidos: 3842
+- objetos compilados: 144
+- simbolos fortes definidos: 3857
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 61
+- indefinidos (fora libc/libstdc++): 55
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3237; ausentes: 724
-- definidos por nos e inexistentes no original (por nome): 507
+- definidos por nos e inexistentes no original (por nome): 513
 
 ## Duplicados
 
@@ -31,7 +31,6 @@
 - `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
-- `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
 - `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
 - `CMomentaryDoor::DoorMoveDone()` <- src_server_sdk_doors.cpp.o
@@ -39,11 +38,6 @@
 - `CPlayerMelee::GetMoveCountFinishedOnly(melee_move_s*)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::MeleeHudFlags(int, int, float)` <- src_server_playermelee.cpp.o
 - `CPlayerMelee::StopThrow()` <- src_server_player_misc.cpp.o, src_server_playermelee.cpp.o
-- `CQueuePriority::CQueuePriority()` <- src_server_sdk_nodes.cpp.o
-- `CSaveRestoreBuffer::CSaveRestoreBuffer(saverestore_s*)` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
-- `CSaveRestoreBuffer::~CSaveRestoreBuffer()` <- src_server_sdk_cbase.cpp.o, src_server_sdk_triggers.cpp.o, src_server_sdk_world.cpp.o
-- `CVoiceGameMgr::CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
-- `CVoiceGameMgr::~CVoiceGameMgr()` <- src_server_sdk_multiplay_gamerules.cpp.o
 - `CWeaponBox::Kill()` <- src_server_sdk_player.cpp.o
 - `CWeaponBox::PackAmmo(int, int)` <- src_server_sdk_player.cpp.o
 - `CWeaponBox::PackWeapon(CBasePlayerItem*)` <- src_server_sdk_player.cpp.o
@@ -925,6 +919,7 @@
 - CGamePlayerZone::m_SaveData
 - CGameText::m_SaveData
 - CGibShooter::m_SaveData
+- CGlobalState::CGlobalState
 - CGlobalState::m_SaveData
 - CGlow::m_SaveData
 - CGunTarget::m_SaveData
@@ -956,11 +951,14 @@
 - CPowerupComboEntry::CPowerupComboEntry
 - CPushable::m_SaveData
 - CPushable::m_soundNames
+- CQueuePriority::CQueuePriority
 - CRecoverHPTask::CRecoverHPTask
 - CRecoverMeleeTask::CRecoverMeleeTask
 - CRegeneration::StopRegen
 - CRevertSaved::m_SaveData
 - CRuleEntity::m_SaveData
+- CSaveRestoreBuffer::CSaveRestoreBuffer
+- CSaveRestoreBuffer::~CSaveRestoreBuffer
 - CScriptedSentence::m_SaveData
 - CShootCandyTask::CShootCandyTask
 - CShootLaser1Task::CShootLaser1Task
@@ -983,6 +981,8 @@
 - CTriggerCamera::m_SaveData
 - CTriggerChangeTarget::m_SaveData
 - CTriggerRelay::m_SaveData
+- CVoiceGameMgr::CVoiceGameMgr
+- CVoiceGameMgr::~CVoiceGameMgr
 - CWallJumpTask::CWallJumpTask
 - CWeaponBox::Restore
 - CWeaponBox::Save
@@ -1240,12 +1240,6 @@
 - seed_table
 - shortest_path
 - simplemelee
-- slActiveIdle
-- slAlertFace
-- slAlertSmallFlinch
-- slAlertStand
-- slAmbush
-- slArmWeapon
 
 ## Erros de compilacao
 
