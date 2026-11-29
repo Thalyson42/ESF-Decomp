@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 143
-- simbolos fortes definidos: 3840
+- simbolos fortes definidos: 3842
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 63
+- indefinidos (fora libc/libstdc++): 61
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3237; ausentes: 724
-- definidos por nos e inexistentes no original (por nome): 506
+- definidos por nos e inexistentes no original (por nome): 507
 
 ## Duplicados
 
@@ -33,8 +33,6 @@
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
 - `CGlobalState::CGlobalState()` <- src_server_sdk_world.cpp.o
 - `CGraph::InitGraph()` <- src_server_esf_mods.cpp.o
-- `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
-- `CHalfLifeTeamplay::CHalfLifeTeamplay()` <- src_server_sdk_gamerules.cpp.o
 - `CHalfLifeTeamplay::TeamWithFewestPlayers()` <- src_server_sdk_teamplay_gamerules.cpp.o
 - `CMomentaryDoor::DoorMoveDone()` <- src_server_sdk_doors.cpp.o
 - `CPlayerMelee::GetAnimForMove(int, MELEE_STRENGTH, char*)` <- src_server_playermelee.cpp.o
@@ -931,6 +929,7 @@
 - CGlow::m_SaveData
 - CGunTarget::m_SaveData
 - CHalfLifeMultiplay::CHalfLifeMultiplay
+- CHalfLifeTeamplay::CHalfLifeTeamplay
 - CHuntEnemyTask::CHuntEnemyTask
 - CIdleTask::CIdleTask
 - CJumpOffGroundTask::CJumpOffGroundTask
@@ -1247,7 +1246,6 @@
 - slAlertStand
 - slAmbush
 - slArmWeapon
-- slBarnacleVictimChomp
 
 ## Erros de compilacao
 

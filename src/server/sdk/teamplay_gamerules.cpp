@@ -95,6 +95,46 @@ const char *CHalfLifeTeamplay::SetDefaultPlayerTeam( CBasePlayer *pPlayer )
 
 // [fora desta etapa: diferente do SDK ou definida em outro arquivo] //========================================================= // ClientUserInfoChanged //===
 
+// [ESF] 0x127750 (354 bytes): ctor da CHalfLifeTeamplay = ctor do SDK + m_fAllowSpectator (+0x50, copia de mp_allowspectator)
+CHalfLifeTeamplay :: CHalfLifeTeamplay()
+{
+	m_DisableDeathMessages = FALSE;          // [OK] +0x58
+	m_DisableDeathPenalty = FALSE;           // [OK] +0x5c
+
+	memset( team_names, 0, sizeof(team_names) );    // [OK] 0x200
+	memset( team_scores, 0, sizeof(team_scores) );  // [OK] 0x80
+	num_teams = 0;
+
+	// Copy over the team from the server config
+	m_szTeamList[0] = 0;                     // [OK] +0x64
+
+	// Cache this because the team code doesn't want to deal with changing this in the middle of a game
+	strncpy( m_szTeamList, teamlist.string, TEAMPLAY_TEAMLISTLENGTH );
+
+	edict_t *pWorld = INDEXENT(0);
+	if ( pWorld && pWorld->v.team )
+	{
+		if ( teamoverride.value )
+		{
+			const char *pTeamList = STRING(pWorld->v.team);
+			if ( pTeamList && strlen(pTeamList) )
+			{
+				strncpy( m_szTeamList, pTeamList, TEAMPLAY_TEAMLISTLENGTH );
+			}
+		}
+	}
+
+	m_fAllowSpectator = allowspectator.value;   // [OK] +0x50 (de novo, depois do ctor base)
+
+	// Has the server set teams
+	if ( strlen( m_szTeamList ) )
+		m_teamLimit = TRUE;                  // [OK] +0x60
+	else
+		m_teamLimit = FALSE;
+
+	RecountTeams();
+}
+
 extern int gmsgDeathMsg;
 
 // [SDK score 1.0] CHalfLifeTeamplay::DeathNotice
