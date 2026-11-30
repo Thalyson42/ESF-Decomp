@@ -3,7 +3,7 @@
 - objetos compilados: 145
 - simbolos fortes definidos: 3863
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 16
+- indefinidos (fora libc/libstdc++): 15
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3243; ausentes: 718
 - definidos por nos e inexistentes no original (por nome): 509
 
@@ -19,7 +19,6 @@
 - `fgetc` <- src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
 - `isprint` <- src_server_client_esf.cpp.o
 - `strncat` <- src_bot_botmanager.cpp.o
-- `sv_pushable_fixed_tick_fudge` <- src_server_sdk_func_break.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
 - `vsprintf` <- src_server_sdk_util.cpp.o
 - `vtable for CEyelaser` <- src_server_entity_links.cpp.o
