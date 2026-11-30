@@ -1,0 +1,452 @@
+# Comparacao estrutural de chamadas (tools/compare_calls.py)
+
+- funcoes comparadas: 2686; com divergencia: 446
+
+Formato: funcao -- falta (original chama, nos nao) | sobra (nos chamamos, original nao)
+
+- `CLightning::BeamUpdateVars` -- falta: - | sobra: CBaseEntity::Instance, CBeam::SetEndPos, CBeam::SetFlags, CBeam::SetFrame, CBeam::SetNoise, CBeam::SetScrollRate, CBeam::SetStartPos, CBeam::SetTexture, CBeam::SetType, CBeam::SetWidth
+- `CBasePlayer::Spawn` -- falta: CBaseClass::CBaseClass, CBaseClass::SetModel, CBasePlayer::GetMaxSpeed, CBasePlayer::SetMaxPowerLevel, CBasePlayer::SetPowerLevel, CPlayerMelee::Reset, CPlayerMelee::SetAttacker, CSwoop::Reset | sobra: CBaseEntity::edict
+- `CBaseMonster::Move` -- falta: CBaseMonster::SetConditions | sobra: CBaseEntity::Instance, CBaseEntity::edict, CBaseMonster::HasMemory, CBaseMonster::MovementIsComplete, CBaseMonster::Remember, CBaseMonster::TaskFail
+- `CBaseMonster::RunTask` -- falta: CBaseMonster::HasConditions, CBaseMonster::SetConditions | sobra: CBaseEntity::edict, CBaseMonster::MovementIsComplete, CBaseMonster::StopAnimation, CBaseMonster::TaskComplete, CBaseMonster::TaskFail
+- `CBaseMonster::StartTask` -- falta: CBaseMonster::HasConditions, CBaseMonster::SetConditions | sobra: CBaseEntity::Instance, CBaseMonster::Forget, CBaseMonster::Remember, CBaseMonster::TaskComplete, CBaseMonster::TaskFail
+- `CBeam::BeamInit` -- falta: - | sobra: CBeam::SetBrightness, CBeam::SetColor, CBeam::SetFrame, CBeam::SetNoise, CBeam::SetScrollRate, CBeam::SetTexture, CBeam::SetWidth
+- `CGameCounter::Use` -- falta: - | sobra: CGameCounter::CountDown, CGameCounter::CountUp, CGameCounter::HitLimit, CGameCounter::RemoveOnFire, CGameCounter::ResetCount, CGameCounter::ResetOnFire, CGameCounter::SetCountValue
+- `CTalkMonster::RunTask` -- falta: CBaseMonster::HasConditions, CBaseMonster::SetConditions | sobra: CBaseMonster::MovementIsComplete, CBaseMonster::TaskComplete, CBaseMonster::TaskFail, CBaseMonster::TaskIsComplete
+- `CBaseMonster::Killed` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::Instance, CBaseMonster::HasMemory, CBaseMonster::Remember, CBaseMonster::SetConditions
+- `CBeam::HoseInit` -- falta: - | sobra: CBeam::SetEndAttachment, CBeam::SetEndPos, CBeam::SetStartAttachment, CBeam::SetStartPos, CBeam::SetType
+- `CBeam::PointsInit` -- falta: - | sobra: CBeam::SetEndAttachment, CBeam::SetEndPos, CBeam::SetStartAttachment, CBeam::SetStartPos, CBeam::SetType
+- `CRevertSaved::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue, CRevertSaved::SetDuration, CRevertSaved::SetHoldTime, CRevertSaved::SetLoadTime, CRevertSaved::SetMessageTime
+- `CShake::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue, CShake::SetAmplitude, CShake::SetDuration, CShake::SetFrequency, CShake::SetRadius
+- `CBeam::PointEntInit` -- falta: - | sobra: CBeam::SetEndAttachment, CBeam::SetStartAttachment, CBeam::SetStartPos, CBeam::SetType
+- `CChatClass::LetBotTaunt` -- falta: CChatClass::FillInNames, CChatClass::HumanizeName, CChatClass::MakeChatSentence, CChatClass::StoreRecentUsedSentence | sobra: -
+- `CChatClass::LetBotWhine` -- falta: CChatClass::FillInNames, CChatClass::HumanizeName, CChatClass::MakeChatSentence, CChatClass::StoreRecentUsedSentence | sobra: -
+- `CControlledBeam::CheckWallJump` -- falta: EMIT_SOUND_DYN | sobra: CControlledBeam::SilenceBodySounds, CControlledBeam::SilenceVoice, CControlledBeam::SilenceWeaponSounds
+- `CControlledBeam::Holster` -- falta: EMIT_SOUND_DYN | sobra: CControlledBeam::SilenceBodySounds, CControlledBeam::SilenceVoice, CControlledBeam::SilenceWeaponSounds
+- `CControlledBeam::Shoot` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::edict, CControlledBeam::SilenceVoice, CControlledBeam::SilenceWeaponSounds
+- `CFingerLaser::PrimaryAttack` -- falta: CBeam::BeamCreate, CBeam::PointEntInit | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CLaser::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue, CBeam::SetNoise, CBeam::SetScrollRate, CBeam::SetWidth
+- `CShake::Use` -- falta: - | sobra: CShake::Amplitude, CShake::Duration, CShake::Frequency, CShake::Radius
+- `CTalkMonster::StartTask` -- falta: CBaseMonster::HasConditions, CBaseMonster::SetConditions | sobra: CBaseMonster::TaskComplete, CBaseMonster::TaskFail
+- `CTestEffect::TestThink` -- falta: - | sobra: CBeam::SetBrightness, CBeam::SetColor, CBeam::SetScrollRate, CBeam::SetWidth
+- `DecalGunshot` -- falta: - | sobra: CBaseEntity::Instance, DamageDecal, UTIL_DecalTrace, UTIL_GunshotDecalTrace
+- `GetFurthestCollision` -- falta: UTIL_MakeVectors, UTIL_TraceHull, UTIL_WrapAngle, WrapAngles | sobra: -
+- `GetNearestCollision` -- falta: UTIL_MakeVectors, UTIL_TraceHull, UTIL_WrapAngle, WrapAngles | sobra: -
+- `CBaseMonster::CheckEnemy` -- falta: - | sobra: CBaseMonster::ClearConditions, CBaseMonster::HasConditions, CBaseMonster::SetConditions
+- `CBaseMonster::GetEnemy` -- falta: - | sobra: CBaseEntity::GetMonsterPointer, CBaseMonster::HasConditions, CBaseMonster::SetConditions
+- `CBaseMonster::GetSchedule` -- falta: - | sobra: CBaseMonster::ClearConditions, CBaseMonster::HasConditions, CBaseMonster::HasMemory
+- `CBaseMonster::MaintainSchedule` -- falta: - | sobra: CBaseMonster::HasConditions, CBaseMonster::TaskBegin, CBaseMonster::TaskIsComplete
+- `CBaseMonster::TakeDamage` -- falta: - | sobra: CBaseEntity::Instance, CBaseMonster::HasConditions, CBaseMonster::SetConditions
+- `CBasePlayer::Killed` -- falta: IsNull | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CBeam::EntsInit` -- falta: - | sobra: CBeam::SetEndAttachment, CBeam::SetStartAttachment, CBeam::SetType
+- `CBigBangAttack::ShootBigBang` -- falta: UTIL_SetOrigin, UTIL_SetSize, UTIL_VecToAngles | sobra: -
+- `CBlood::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue, CBlood::SetBloodAmount, CBlood::SetColor
+- `CChatClass::CreateResponseList` -- falta: - | sobra: CChatClass::KeyTokenIsInNodeList, CChatClass::KeyWordIsInNodeList, CChatClass::MakeSentenceChoiceList2
+- `CControlledBeam::StopAiming` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::edict, CControlledBeam::SilenceBodySounds
+- `CEnvModel::Lift` -- falta: UTIL_MakeVectors, UTIL_TraceLine, UTIL_VecToAngles | sobra: -
+- `CEnvModel::RotateThink` -- falta: UTIL_MakeVectors, UTIL_TraceLine, UTIL_VecToAngles | sobra: -
+- `CFade::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue, CFade::SetDuration, CFade::SetHoldTime
+- `CFingerLaser::SecondaryAttack` -- falta: CBeam::BeamCreate, CBeam::PointEntInit | sobra: CBaseEntity::Instance
+- `CFinishingBusterAttack::ShootFinishingBuster` -- falta: UTIL_SetOrigin, UTIL_SetSize, UTIL_VecToAngles | sobra: -
+- `CFuncTrackChange::HitBottom` -- falta: CPathTrack::Nearest | sobra: CFuncTrackChange::EnableUse, CFuncTrackTrain::SetTrack
+- `CFuncTrackChange::HitTop` -- falta: CPathTrack::Nearest | sobra: CFuncTrackChange::EnableUse, CFuncTrackTrain::SetTrack
+- `CGamePlayerTeam::Use` -- falta: - | sobra: CGamePlayerTeam::RemoveOnFire, CGamePlayerTeam::ShouldGibPlayer, CGamePlayerTeam::ShouldKillPlayer
+- `CGameScore::Use` -- falta: - | sobra: CGameScore::AllowNegativeScore, CGameScore::AwardToTeam, CGameScore::Points
+- `CHalfLifeMultiplay::DeathNotice` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict, CBasePlayerItem::pszName
+- `CLightning::StrikeThink` -- falta: CBeam::BeamDamage | sobra: CBaseEntity::entindex, CBeam::BeamDamageInstant
+- `CMessage::Use` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CRevertSaved::Use` -- falta: - | sobra: CRevertSaved::Duration, CRevertSaved::HoldTime, CRevertSaved::MessageTime
+- `CVoiceGameMgr::ClientCommand` -- falta: VoiceServerDebug, sscanf | sobra: CBaseEntity::entindex
+- `UTIL_HudMessage` -- falta: FixedSigned16, FixedUnsigned16 | sobra: CBaseEntity::edict
+- `AngleIMatrix` -- falta: cos, sin | sobra: -
+- `AngleMatrix` -- falta: cos, sin | sobra: -
+- `AngleVectors` -- falta: cos, sin | sobra: -
+- `AngleVectorsTranspose` -- falta: cos, sin | sobra: -
+- `CBaseAnimating::SetSequenceBox` -- falta: cos, sin | sobra: -
+- `CBaseButton::TakeDamage` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::Instance
+- `CBaseDelay::SUB_UseTargets` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CBaseEntity::Create` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CBaseMonster::CheckAttacks` -- falta: - | sobra: CBaseMonster::ClearConditions, CBaseMonster::SetConditions
+- `CBaseMonster::CineCleanup` -- falta: - | sobra: CBaseMonster::SetConditions, CBaseMonster::StopAnimation
+- `CBaseMonster::Listen` -- falta: - | sobra: CBaseMonster::ClearConditions, CBaseMonster::SetConditions
+- `CBaseMonster::Look` -- falta: - | sobra: CBaseMonster::ClearConditions, CBaseMonster::SetConditions
+- `CBaseMonster::MovementComplete` -- falta: CBaseMonster::HasConditions | sobra: CBaseMonster::TaskComplete
+- `CBaseMonster::OpenDoorAndWait` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::IsLockedByMaster
+- `CBaseMonster::RunAI` -- falta: - | sobra: CBaseEntity::edict, CBaseMonster::ClearConditions
+- `CBasePlayer::CheatImpulseCommands` -- falta: - | sobra: CBaseEntity::edict, CBasePlayer::GiveNamedItem
+- `CBasePlayer::PlayerUse` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::Instance
+- `CBasePlayer::TakeDamage` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CBasePlayerWeapon::AddToPlayer` -- falta: - | sobra: CBasePlayerItem::pszAmmo1, CBasePlayerItem::pszAmmo2
+- `CBeam::GetEndPos` -- falta: - | sobra: CBeam::GetEndEntity, CBeam::GetType
+- `CBeam::GetStartPos` -- falta: - | sobra: CBeam::GetStartEntity, CBeam::GetType
+- `CBlood::Use` -- falta: - | sobra: CBlood::BloodAmount, CBlood::Color
+- `CBot::BotPerformTasks` -- falta: - | sobra: CBaseTask::GetTaskDelay, CBaseTask::GetTaskState
+- `CBotManager::CreateBot` -- falta: ClientConnect, ClientPutInServer | sobra: -
+- `CBotManager::CreateBotPersonalities` -- falta: fgetc, strcat | sobra: -
+- `CBotManager::CreateDBGatherSpots` -- falta: IsNull | sobra: CBaseEntity::edict
+- `CBotManager::CreateSuperBot` -- falta: ClientConnect, ClientPutInServer | sobra: -
+- `CBotManager::CreateSuperbotSettings` -- falta: fgetc, strcat | sobra: -
+- `CBreakable::Die` -- falta: - | sobra: CBaseEntity::edict, CBreakable::Explodable
+- `CCandyAttack::Deploy` -- falta: - | sobra: CBaseEntity::edict, CBeam::SetEndAttachment
+- `CChangeLevel::ChangeLevelNow` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CChangeLevel::ChangeList` -- falta: CSaveRestoreBuffer::CSaveRestoreBuffer | sobra: CBaseEntity::Instance
+- `CChatClass::AddNormalChatSentence` -- falta: AddSentence__Q210CChatClass9CChatNodePCc, __Q210CChatClass9CChatNodePCcQ210CChatClass8EKeyType | sobra: -
+- `CChatClass::AddTauntChatSentence` -- falta: AddSentence__Q210CChatClass9CChatNodePCc, __Q210CChatClass9CChatNodePCcQ210CChatClass8EKeyType | sobra: -
+- `CChatClass::AddWhineChatSentence` -- falta: AddSentence__Q210CChatClass9CChatNodePCc, __Q210CChatClass9CChatNodePCcQ210CChatClass8EKeyType | sobra: -
+- `CChatClass::PrintChatSentences` -- falta: - | sobra: CChatClass::PrintChatNode, CChatClass::PrintChatSentence
+- `CChatClass::ReadChatFile` -- falta: AddSentence__Q210CChatClass9CChatNodePCc, strcat | sobra: -
+- `CChocolate::CreateChocolate` -- falta: UTIL_SetOrigin, UTIL_SetSize | sobra: -
+- `CCineMonster::Activate` -- falta: - | sobra: CBaseEntity::GetMonsterPointer, CBaseEntity::edict
+- `CCookie::CreateCookie` -- falta: UTIL_SetOrigin, UTIL_SetSize | sobra: -
+- `CDonut::CreateDonut` -- falta: UTIL_SetOrigin, UTIL_SetSize | sobra: -
+- `CEnvModel::SetBoundingBox` -- falta: cos, sin | sobra: -
+- `CExplodingAttack::Explode` -- falta: - | sobra: CBaseEntity::Instance, CExplodingAttack::DrawExplosionFX
+- `CExplodingAttack::ExplodeTouch` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CEyelaser::CreateLaser` -- falta: - | sobra: CBaseEntity::edict, CBeam::SetEndAttachment
+- `CFade::Use` -- falta: - | sobra: CFade::Duration, CFade::HoldTime
+- `CFuncTrackAuto::Use` -- falta: - | sobra: CFuncTrackChange::DisableUse, CFuncTrackChange::UseEnabled
+- `CFuncTrackChange::Use` -- falta: EMIT_SOUND_DYN | sobra: CFuncTrackChange::DisableUse
+- `CFuncTrain::Next` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::edict
+- `CFuncTrain::Wait` -- falta: EMIT_SOUND_DYN | sobra: CBaseEntity::edict
+- `CGameCounter::Spawn` -- falta: - | sobra: CGameCounter::CountValue, CGameCounter::SetInitialValue
+- `CGameRules::CanHavePlayerItem` -- falta: - | sobra: CBasePlayerItem::iMaxAmmo1, CBasePlayerItem::pszAmmo1
+- `CGameTeamSet::Use` -- falta: - | sobra: CGameTeamSet::RemoveOnFire, CGameTeamSet::ShouldClearTeam
+- `CGameText::Use` -- falta: - | sobra: CGameText::MessageGet, CGameText::MessageToAll
+- `CGib::SpawnHeadGib` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CHalfLifeMultiplay::ClientDisconnected` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CHalfLifeMultiplay::InitHUD` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CHalfLifeMultiplay::PlayerKilled` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CHalfLifeTeamplay::ChangePlayerTeam` -- falta: - | sobra: CBaseEntity::edict, CBaseEntity::entindex
+- `CHalfLifeTeamplay::DeathNotice` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `CHalfLifeTeamplay::InitHUD` -- falta: - | sobra: CBaseEntity::edict, CBaseEntity::entindex
+- `CHalfLifeTeamplay::ShouldAutoAim` -- falta: - | sobra: CBaseEntity::Instance, CGameRules::ShouldAutoAim
+- `CKiAttack::ShootCurvedKiAttack` -- falta: cos, sin | sobra: -
+- `CNormalMovementTask::CheckFOV` -- falta: UTIL_MakeVectors, UTIL_TraceHull | sobra: -
+- `CPlayerMelee::Block` -- falta: CSwoop::DirectionsToFlags | sobra: CPlayerMelee::DirectionsToFlags
+- `CPlayerMelee::GetEnemyPrepunch` -- falta: CSwoop::GetCurrentDirection | sobra: UTIL_MakeVectors
+- `CPushable::Move` -- falta: EMIT_SOUND_DYN | sobra: CPushable::MaxSpeed
+- `CRevertSaved::MessageThink` -- falta: - | sobra: CRevertSaved::LoadTime, CRevertSaved::MessageTime
+- `CRock::CreateRock` -- falta: cos, sin | sobra: -
+- `CRock::RotateThink` -- falta: cos, sin | sobra: -
+- `CRuleEntity::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue, CRuleEntity::SetMaster
+- `CShield::ExpandShieldThink` -- falta: CShield::GetOwner, UTIL_SetOrigin | sobra: -
+- `CShield::ShieldThink` -- falta: CShield::GetOwner, UTIL_SetOrigin | sobra: -
+- `CShootScatterShotsTask::GetFurthestScatterShot` -- falta: IsNull | sobra: CBaseEntity::edict
+- `CTalkMonster::Killed` -- falta: - | sobra: CBaseEntity::Instance, CTalkMonster::StopTalking
+- `FindEntityForward` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `Host_Say` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `NMenu::ShowMenu` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `PM_InitTextureTypes` -- falta: __ctype_b_loc, __ctype_toupper_loc | sobra: -
+- `PM_PlayerFlyMove` -- falta: VectorMA, VectorScale | sobra: -
+- `PM_PlayerSwoopMove` -- falta: VectorMA, VectorScale | sobra: -
+- `SENTENCEG_Init` -- falta: isdigit, memfgets | sobra: -
+- `UTIL_FindEntityByString` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `UTIL_FindEntityInSphere` -- falta: - | sobra: CBaseEntity::Instance, CBaseEntity::edict
+- `UTIL_SayText` -- falta: - | sobra: CBaseEntity::edict, CBaseEntity::entindex
+- `UTIL_ScreenShake` -- falta: FixedUnsigned16 | sobra: CBaseEntity::edict
+- `AngleBetweenVectors` -- falta: acos | sobra: -
+- `CAmbientGeneric::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CAura::RemoveThink` -- falta: - | sobra: CBaseEntity::Instance
+- `CBaseButton::ButtonActivate` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseButton::ButtonBackHome` -- falta: - | sobra: CBaseEntity::Instance
+- `CBaseButton::ButtonTouch` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseButton::ButtonUse` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseClass::SetModel` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseDMStart::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CBaseDelay::DelayThink` -- falta: - | sobra: CBaseEntity::Instance
+- `CBaseDelay::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CBaseDoor::DoorGoDown` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseDoor::DoorGoUp` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseDoor::DoorHitBottom` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseDoor::DoorHitTop` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseEntity::GetMonsterPointer` -- falta: - | sobra: CBaseEntity::Instance
+- `CBaseEntity::GetNextTarget` -- falta: - | sobra: CBaseEntity::Instance
+- `CBaseEntity::SetObjectCollisionBox` -- falta: SetObjectCollisionBox | sobra: -
+- `CBaseEntity::entindex` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::BuildNearestRoute` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::CheckLocalMove` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::CheckTraceHullAttack` -- falta: - | sobra: CBaseEntity::Instance
+- `CBaseMonster::DeadTakeDamage` -- falta: - | sobra: CBaseEntity::Instance
+- `CBaseMonster::DropItem` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::FCheckAITrigger` -- falta: - | sobra: CBaseMonster::HasConditions
+- `CBaseMonster::FTriangulate` -- falta: - | sobra: CrossProduct
+- `CBaseMonster::FadeMonster` -- falta: - | sobra: CBaseMonster::StopAnimation
+- `CBaseMonster::GetDeathActivity` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::GibMonster` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseMonster::HandleAnimEvent` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::MonsterThink` -- falta: - | sobra: CBaseMonster::MovementIsComplete
+- `CBaseMonster::NextScheduledTask` -- falta: - | sobra: CBaseMonster::SetConditions
+- `CBaseMonster::PlaySentence` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::RouteClear` -- falta: - | sobra: CBaseMonster::Forget
+- `CBaseMonster::SentenceStop` -- falta: - | sobra: CBaseEntity::edict
+- `CBaseMonster::StartMonster` -- falta: - | sobra: CBaseEntity::Instance
+- `CBasePlayer::AddClientAfterFX` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::AddPoints` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::AddPointsToTeam` -- falta: - | sobra: CBaseEntity::entindex
+- `CBasePlayer::ChangeClass` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::CheckTimeBasedDamage` -- falta: - | sobra: CBasePlayer::SetSuitUpdate
+- `CBasePlayer::Descend` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::DisableWallJump` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::ForceCorrectModels` -- falta: sscanf | sobra: -
+- `CBasePlayer::Jump` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBasePlayer::PlayerDeathThink` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBasePlayer::PostThink` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBasePlayer::RemoveSpecialModes` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::RemoveWallJump` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::Restore` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::Spectator_FindNextPlayer` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::Spectator_SetMode` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StartAscend` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StartDeathCam` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StartObserving` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StartPowerUp` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StartSpectator` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StopAscending` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StopPowerUp` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::StopSpectator` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::Teleport` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::TransformFX` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::UpdateClientData` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::UpdatePlayerSound` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayer::WaterMove` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBasePlayerItem::AttachToPlayer` -- falta: - | sobra: CBaseEntity::edict
+- `CBasePlayerItem::Materialize` -- falta: - | sobra: EMIT_SOUND_DYN
+- `CBasePlayerWeapon::ItemPostFrame` -- falta: - | sobra: CBasePlayerItem::pszAmmo2
+- `CBasePlayerWeapon::PlayEmptySound` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseToggle::LinearMoveDone` -- falta: - | sobra: CBaseToggle::LinearMove
+- `CBaseTrigger::ActivateMultiTrigger` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBaseTrigger::HurtTouch` -- falta: - | sobra: CBaseEntity::entindex
+- `CBeam::BeamDamage` -- falta: - | sobra: CBaseEntity::Instance
+- `CBeam::TriggerTouch` -- falta: - | sobra: CBaseEntity::Instance
+- `CBeamAttack::AddEntEntTrail` -- falta: - | sobra: CBaseEntity::edict
+- `CBeamAttack::Remove` -- falta: - | sobra: CBaseEntity::edict
+- `CBlob::CreateBlob` -- falta: - | sobra: CBaseEntity::edict
+- `CBlob::Remove` -- falta: - | sobra: CBaseEntity::Instance
+- `CBlood::BloodPosition` -- falta: - | sobra: CBaseEntity::edict
+- `CBodySlice::SpawnBodySlices` -- falta: - | sobra: CBaseEntity::Instance
+- `CBot::BotCombatMovement` -- falta: WrapAngles | sobra: -
+- `CBot::GetNearestHostileAttack` -- falta: - | sobra: CBaseEntity::edict
+- `CBot::MakeAttackAvoidChainSwoop` -- falta: CheckForCollide | sobra: -
+- `CBot::MakeAttackChainSwoop` -- falta: CheckForCollide | sobra: -
+- `CBot::MakeAwayChainSwoop` -- falta: CheckForCollide | sobra: -
+- `CBot::MakeCombo` -- falta: - | sobra: CBot::DeleteCombos
+- `CBot::MakeNormalChainSwoop` -- falta: CheckForCollide | sobra: -
+- `CBot::MakeTask` -- falta: CBaseTask::CBaseTask | sobra: -
+- `CBot::SearchDragonBall` -- falta: - | sobra: CBaseEntity::edict
+- `CBot::SearchGatheredSpot` -- falta: - | sobra: CBaseEntity::edict
+- `CBot::SenseSurroundingAttacks` -- falta: IsNull | sobra: -
+- `CBot::Touch` -- falta: - | sobra: CBaseEntity::Touch
+- `CBotManager::BotCFGFileThink` -- falta: strcat | sobra: -
+- `CBotManager::CreateSkillData` -- falta: fgetc | sobra: -
+- `CBotManager::HandleNonDedBotCommands` -- falta: IsNull | sobra: -
+- `CBotManager::InitCustomGatherDBSpots` -- falta: strcat | sobra: -
+- `CBotManager::KickBots` -- falta: sprintf | sobra: -
+- `CBotManager::KickLastBot` -- falta: sprintf | sobra: -
+- `CBotManager::MapInit` -- falta: strcat | sobra: -
+- `CBotManager::OpenBotCFGFile` -- falta: strcat | sobra: -
+- `CBotManager::SaveCustomGatherDBSpots` -- falta: strcat | sobra: -
+- `CBreakable::KeyValue` -- falta: - | sobra: CBreakable::ExplosionSetMagnitude
+- `CBreakable::MaterialSoundRandom` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBreakable::TraceAttack` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CBubbling::FizzThink` -- falta: - | sobra: CBaseEntity::edict
+- `CBubbling::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CButtonTarget::TakeDamage` -- falta: - | sobra: CBaseEntity::Instance
+- `CCandyAttack::PrimaryAttack` -- falta: - | sobra: CBaseEntity::Instance
+- `CChangeLevel::InTransitionVolume` -- falta: - | sobra: CBaseEntity::Instance
+- `CChatClass::LetBotSayAWelcomeSentence` -- falta: - | sobra: CChatClass::MakeSentenceChoiceList3
+- `CChatClass::LetBotSaySomething` -- falta: - | sobra: CChatClass::MakeSentenceChoiceList
+- `CChatClass::PrintChatNode` -- falta: - | sobra: CChatClass::PrintChatSentence
+- `CCineMonster::CancelScript` -- falta: - | sobra: CBaseEntity::edict
+- `CCineMonster::FindEntity` -- falta: - | sobra: CBaseEntity::GetMonsterPointer
+- `CCombatTask::GetMinDistForAttackById` -- falta: - | sobra: CCombatTask::GetMinDistForAttackByTableIndex
+- `CControlledBeam::StartBeamJump` -- falta: - | sobra: CBaseEntity::edict
+- `CDecal::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CDiscAttack::AuraCheck` -- falta: - | sobra: CBaseEntity::Instance
+- `CDragonBall::PickupTouch` -- falta: - | sobra: CBaseEntity::Instance
+- `CDragonBall::SpreadThink` -- falta: - | sobra: CBaseEntity::edict
+- `CEnvBeverage::Use` -- falta: - | sobra: CBaseEntity::edict
+- `CEnvExplosion::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CEnvGlobal::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CEnvGlobal::Spawn` -- falta: CGlobalState::Find | sobra: -
+- `CEnvGlobal::Use` -- falta: CGlobalState::Find | sobra: -
+- `CEnvLight::KeyValue` -- falta: sscanf | sobra: -
+- `CEnvModel::Spawn` -- falta: pow | sobra: -
+- `CEnvSound::Think` -- falta: - | sobra: CBaseEntity::edict
+- `CEnvSpark::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CExplodingAttack::DrawExplosionFX` -- falta: - | sobra: CBaseEntity::edict
+- `CExplodingAttack::Release` -- falta: - | sobra: CBaseEntity::edict
+- `CEyelaser::Deploy` -- falta: - | sobra: CBeam::SetStartAttachment
+- `CEyelaser::ShootLaser` -- falta: - | sobra: CBaseEntity::Instance
+- `CFinalFlash::InitChargeSprite` -- falta: - | sobra: CSprite::SetAttachment
+- `CFrictionModifier::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CFuncPlat::Blocked` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CFuncPlat::GoDown` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CFuncPlat::GoUp` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CFuncPlat::HitBottom` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CFuncPlat::HitTop` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CFuncPlat::Precache` -- falta: PlatSpawnInsideTrigger | sobra: -
+- `CFuncRotating::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CFuncTrackChange::Spawn` -- falta: - | sobra: CFuncTrackChange::EnableUse
+- `CFuncTrackTrain::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CFuncTrackTrain::Next` -- falta: FixupAngles | sobra: -
+- `CFuncTrackTrain::StopSound` -- falta: - | sobra: CBaseEntity::edict
+- `CFuncTrackTrain::UpdateSound` -- falta: - | sobra: CBaseEntity::edict
+- `CFuncTrain::Use` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CGallitGun::InitChargeSprite` -- falta: - | sobra: CSprite::SetAttachment
+- `CGameCounterSet::Use` -- falta: - | sobra: CGameCounterSet::RemoveOnFire
+- `CGamePlayerEquip::Touch` -- falta: - | sobra: CGamePlayerEquip::UseOnly
+- `CGamePlayerHurt::Use` -- falta: - | sobra: CGamePlayerHurt::RemoveOnFire
+- `CGamePlayerZone::Use` -- falta: - | sobra: CBaseEntity::edict
+- `CGameRules::ClientUserInfoChanged` -- falta: - | sobra: CBaseEntity::edict
+- `CGameScore::KeyValue` -- falta: - | sobra: CGameScore::SetPoints
+- `CGameTeamMaster::TeamMatch` -- falta: - | sobra: CGameTeamMaster::AnyTeam
+- `CGameTeamMaster::Use` -- falta: - | sobra: CGameTeamMaster::RemoveOnFire
+- `CGib::BounceGibTouch` -- falta: - | sobra: CBaseEntity::edict
+- `CGib::SpawnRandomGibs` -- falta: - | sobra: CBaseEntity::Instance
+- `CGib::SpawnStickyGibs` -- falta: - | sobra: CBaseEntity::Instance
+- `CGraph::HandleLinkEnt` -- falta: - | sobra: CBaseEntity::Instance
+- `CGuidedAttack::FollowThink` -- falta: - | sobra: CBaseEntity::Instance
+- `CGuidedAttack::StopTouch` -- falta: - | sobra: CBaseEntity::Instance
+- `CHalfLifeCaptureTheDragonBalls::DragonBallDrop` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeCaptureTheDragonBalls::DragonBallsGathered` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeCaptureTheDragonBalls::FinishWish` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeCaptureTheDragonBalls::InitHUD` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeCaptureTheDragonBalls::PlayerUses` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeCaptureTheDragonBalls::SpawnDragonBalls` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeMultiplay::CanHavePlayerItem` -- falta: - | sobra: CBasePlayerItem::iFlags
+- `CHalfLifeMultiplay::ClientCommand` -- falta: - | sobra: CGameRules::ClientCommand
+- `CHalfLifeMultiplay::FShouldSwitchWeapon` -- falta: - | sobra: CBasePlayerItem::iWeight
+- `CHalfLifeMultiplay::FlWeaponRespawnTime` -- falta: - | sobra: CBasePlayerItem::iFlags
+- `CHalfLifeMultiplay::FlWeaponTryRespawn` -- falta: - | sobra: CBasePlayerItem::iFlags
+- `CHalfLifeMultiplay::GetNextBestWeapon` -- falta: - | sobra: CBasePlayerItem::iWeight
+- `CHalfLifeMultiplay::UpdateGameMode` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeTeamplay::JoinTeam` -- falta: - | sobra: CBaseEntity::edict
+- `CHalfLifeTeamplay::RecountTeams` -- falta: - | sobra: CBaseEntity::entindex
+- `CHalfLifeTeamplay::UpdateGameMode` -- falta: - | sobra: CBaseEntity::edict
+- `CItemSoda::CanThink` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CItemSuit::MyTouch` -- falta: - | sobra: CBaseEntity::edict
+- `CKameTorpTask::CountTorps` -- falta: - | sobra: CBaseEntity::edict
+- `CKameTorpTask::SetMoveAwayDir` -- falta: CheckForCollide | sobra: -
+- `CKamehameha::InitChargeSprite` -- falta: - | sobra: CSprite::SetAttachment
+- `CKiAttack::DrawExplosionFX` -- falta: - | sobra: CBaseEntity::Instance
+- `CLaser::FireAtPoint` -- falta: - | sobra: CBeam::SetEndPos
+- `CLaser::Spawn` -- falta: - | sobra: CSprite::SetTransparency
+- `CLight::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CLightning::Activate` -- falta: - | sobra: CLightning::ServerSide
+- `CLightning::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CLightning::Spawn` -- falta: - | sobra: CLightning::ServerSide
+- `CMasenko::InitChargeSprite` -- falta: - | sobra: CSprite::SetAttachment
+- `CMessage::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CMomentaryDoor::Use` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CMomentaryRotButton::PlaySound` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CMomentaryRotButton::UpdateAllButtons` -- falta: - | sobra: CMomentaryRotButton::Instance
+- `CMomentaryRotButton::UpdateTarget` -- falta: - | sobra: CBaseEntity::Instance
+- `CMonsterMaker::MakeMonster` -- falta: - | sobra: CBaseEntity::edict
+- `CMonsterMaker::Precache` -- falta: - | sobra: CBaseEntity::Precache
+- `CMouthblast::InitChargeSprite` -- falta: - | sobra: CSprite::SetAttachment
+- `CMultiManager::ManagerThink` -- falta: - | sobra: CMultiManager::IsClone
+- `CMultiManager::ManagerUse` -- falta: - | sobra: CMultiManager::ShouldClone
+- `CMultiSource::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CMultiSource::Register` -- falta: - | sobra: CBaseEntity::Instance
+- `CNodeEnt::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CNodeEnt::Spawn` -- falta: - | sobra: CBaseEntity::edict
+- `CPathCorner::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CPathTrack::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CPendulum::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CPendulum::RopeTouch` -- falta: - | sobra: CBaseEntity::edict
+- `CPlayerMelee::CanThrow` -- falta: - | sobra: CBaseEntity::Instance
+- `CPlayerMelee::CheckForObsticales` -- falta: - | sobra: CBaseEntity::Instance
+- `CPlayerMelee::MakeCreater` -- falta: - | sobra: CBaseEntity::Instance
+- `CPlayerMelee::Powerhit` -- falta: - | sobra: CBaseEntity::Instance
+- `CPlayerMelee::StartToss` -- falta: - | sobra: CPlayerMelee::ApplyVelocity
+- `CPowerBeam::InitChargeSprite` -- falta: - | sobra: CSprite::SetAttachment
+- `CPowerStruggle::PSThink` -- falta: acos | sobra: -
+- `CQueue::Insert` -- falta: printf | sobra: -
+- `CQueuePriority::Insert` -- falta: printf | sobra: -
+- `CRegeneration::Holster` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CRegeneration::WeaponIdle` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CRestore::ReadField` -- falta: - | sobra: CBaseEntity::Instance
+- `CRock::ExplodeTouch` -- falta: - | sobra: CBaseEntity::Instance
+- `CRuleBrushEntity::Spawn` -- falta: - | sobra: CBaseEntity::edict
+- `CScriptedSentence::FindEntity` -- falta: - | sobra: CBaseEntity::Instance
+- `CShenlong::Spawn` -- falta: - | sobra: CBaseEntity::edict
+- `CShenlong::Touch` -- falta: - | sobra: CBaseEntity::Instance
+- `CShield::CreateShield` -- falta: - | sobra: CBaseEntity::edict
+- `CShield::GetOwner` -- falta: - | sobra: CBaseEntity::Instance
+- `CShield::ShieldTouch` -- falta: - | sobra: CBaseEntity::edict
+- `CShootCandyTask::TaskThink` -- falta: - | sobra: CBaseEntity::edict
+- `CShower::Spawn` -- falta: - | sobra: CBaseEntity::edict
+- `CSpeaker::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CSpiritBomb::Holster` -- falta: - | sobra: CBaseEntity::edict
+- `CSpiritBomb::PrimaryAttack` -- falta: - | sobra: CBaseEntity::edict
+- `CSpiritBomb::Shoot1` -- falta: - | sobra: CBaseEntity::edict
+- `CSprayCan::Spawn` -- falta: EMIT_SOUND_DYN | sobra: -
+- `CSprite::Precache` -- falta: - | sobra: CSprite::SetAttachment
+- `CStack::Push` -- falta: printf | sobra: -
+- `CStripWeapons::Use` -- falta: - | sobra: CBaseEntity::Instance
+- `CSwoop::SetSwoopAnim` -- falta: strcat | sobra: -
+- `CTalkMonster::CanFollow` -- falta: - | sobra: CTalkMonster::IsFollowing
+- `CTalkMonster::CanPlaySentence` -- falta: - | sobra: CBaseMonster::CanPlaySentence
+- `CTalkMonster::FOkToSpeak` -- falta: - | sobra: CBaseEntity::edict
+- `CTalkMonster::GetScheduleOfType` -- falta: - | sobra: CBaseMonster::HasConditions
+- `CTalkMonster::PlayScriptedSentence` -- falta: - | sobra: CBaseMonster::ClearConditions
+- `CTalkMonster::PlaySentence` -- falta: - | sobra: CBaseEntity::edict
+- `CTalkMonster::StartFollowing` -- falta: - | sobra: CBaseMonster::ClearConditions
+- `CTalkMonster::StopFollowing` -- falta: - | sobra: CTalkMonster::IsFollowing
+- `CTalkMonster::Touch` -- falta: - | sobra: CBaseMonster::SetConditions
+- `CTalkMonster::TrySmellTalk` -- falta: - | sobra: CBaseMonster::HasConditions
+- `CTargetCDAudio::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CTestHull::DropDelay` -- falta: UTIL_ClientPrintAll | sobra: -
+- `CTriggerHurt::RadiationThink` -- falta: - | sobra: CBaseEntity::edict
+- `CVoiceGameMgr::PlayerHasBlockedPlayer` -- falta: - | sobra: CBaseEntity::entindex
+- `CWorld::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CWorldItem::KeyValue` -- falta: - | sobra: CBaseEntity::KeyValue
+- `CWorldItem::Spawn` -- falta: - | sobra: CBaseEntity::edict
+- `ClientKill` -- falta: - | sobra: CBaseEntity::Instance
+- `CmdEnd` -- falta: - | sobra: CBaseEntity::Instance
+- `CmdStart` -- falta: - | sobra: CBaseEntity::Instance
+- `DispatchObjectCollsionBox` -- falta: SetObjectCollisionBox | sobra: -
+- `DispatchRestore` -- falta: CSaveRestoreBuffer::CSaveRestoreBuffer | sobra: -
+- `DispatchSave` -- falta: CSaveRestoreBuffer::CSaveRestoreBuffer | sobra: -
+- `DoSpark` -- falta: EMIT_SOUND_DYN | sobra: -
+- `EntIsInFieldOfView` -- falta: - | sobra: CBaseEntity::Instance
+- `EntSelectSpawnPoint` -- falta: - | sobra: CBaseEntity::edict
+- `EntityHeadsToPlayer` -- falta: - | sobra: CBaseEntity::Instance
+- `FindGlobalEntity` -- falta: - | sobra: CBaseEntity::Instance
+- `FindPlayerByName` -- falta: - | sobra: CBaseEntity::Instance
+- `FireTargets` -- falta: - | sobra: CBaseEntity::Instance
+- `FixupAngles` -- falta: Fix | sobra: -
+- `IsBeamAttack` -- falta: IsNull | sobra: -
+- `IsNonBeamAttack` -- falta: IsNull | sobra: -
+- `IsNull` -- falta: - | sobra: CBaseEntity::Instance
+- `IsOtherAttack` -- falta: IsNull | sobra: -
+- `PlayLockSounds` -- falta: EMIT_SOUND_DYN | sobra: -
+- `RadiusDamage` -- falta: - | sobra: CBaseEntity::edict
+- `RestoreGlobalState` -- falta: CSaveRestoreBuffer::CSaveRestoreBuffer | sobra: -
+- `SENTENCEG_Stop` -- falta: EMIT_SOUND_DYN | sobra: -
+- `SaveGlobalState` -- falta: CSaveRestoreBuffer::CSaveRestoreBuffer | sobra: -
+- `SaveReadFields` -- falta: CSaveRestoreBuffer::CSaveRestoreBuffer | sobra: -
+- `SaveWriteFields` -- falta: CSaveRestoreBuffer::CSaveRestoreBuffer | sobra: -
+- `ServerActivate` -- falta: - | sobra: CBaseEntity::Instance
+- `TEXTURETYPE_Init` -- falta: memfgets | sobra: -
+- `TEXTURETYPE_PlaySound` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_CreateEnt` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_DecalTrace` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_EntitiesInBox` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_IsMasterTriggered` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_MonstersInSphere` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_PlayerByIndex` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_PrecacheOther` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_PrecacheOtherWeapon` -- falta: - | sobra: CBaseEntity::Instance
+- `UTIL_SayTextAll` -- falta: - | sobra: CBaseEntity::entindex
+- `UTIL_ScreenFadeBuild` -- falta: FixedUnsigned16 | sobra: -
+- `UTIL_ScreenFadeWrite` -- falta: - | sobra: CBaseEntity::edict
+- `UTIL_ShowMessage` -- falta: - | sobra: CBaseEntity::edict
+- `WaypointAdd` -- falta: - | sobra: EMIT_SOUND_DYN
+- `WaypointAddAiming` -- falta: - | sobra: EMIT_SOUND_DYN
+- `WaypointCreatePath` -- falta: - | sobra: EMIT_SOUND_DYN
+- `WaypointDebug` -- falta: fprintf | sobra: -
+- `WaypointDelete` -- falta: - | sobra: EMIT_SOUND_DYN
+- `WaypointLoad` -- falta: strcat | sobra: -
+- `WaypointRemovePath` -- falta: - | sobra: EMIT_SOUND_DYN
+- `WaypointSave` -- falta: strcat | sobra: -
+- `WrapAngles` -- falta: - | sobra: UTIL_WrapAngle
