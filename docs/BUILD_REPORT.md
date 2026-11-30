@@ -1,11 +1,11 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 145
-- simbolos fortes definidos: 3863
+- simbolos fortes definidos: 3859
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 11
+- indefinidos (fora libc/libstdc++): 10
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3243; ausentes: 718
-- definidos por nos e inexistentes no original (por nome): 509
+- definidos por nos e inexistentes no original (por nome): 505
 
 ## Duplicados
 
@@ -20,7 +20,6 @@
 - `strncat` <- src_bot_botmanager.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
 - `vsprintf` <- src_server_sdk_util.cpp.o
-- `vtable for CTriggerCamera` <- src_server_sdk_triggers.cpp.o
 - `vtable for __cxxabiv1::__class_type_info` <- src_bot_basetask.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
 - `vtable for __cxxabiv1::__si_class_type_info` <- src_bot_bot_simple.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
 
@@ -926,9 +925,6 @@
 - CTalkMonster::m_szFriends
 - CTeleportComboEntry::CTeleportComboEntry
 - CTeleportTask::CTeleportTask
-- CTriggerCamera::Restore
-- CTriggerCamera::Save
-- CTriggerCamera::m_SaveData
 - CTriggerChangeTarget::m_SaveData
 - CTriggerRelay::m_SaveData
 - CVoiceGameMgr::CVoiceGameMgr
@@ -1190,6 +1186,9 @@
 - slActiveIdle
 - slAlertFace
 - slAlertSmallFlinch
+- slAlertStand
+- slAmbush
+- slArmWeapon
 
 ## Erros de compilacao
 
