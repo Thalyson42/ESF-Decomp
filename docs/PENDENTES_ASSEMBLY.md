@@ -17,8 +17,8 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
 - [ ] CBeam::BeamInit, CLightning::BeamUpdateVars (setters inline no original; conferir valores/ordem)
 - [x] CBotManager::CreateBotPersonalities (0x1728e0) e CreateSuperbotSettings (0x140120) — conferidos contra o decompilado (30/11): mesma normalização de linha (tab→espaço, espaços repetidos colapsados, CR/LF), mesmas chaves na mesma ordem, faixas (percent 0..100, default_personality 0..8, ki_gain -1..1000, health_gain -1..250, powerlevel 650000..99999999, transparency -1 ou 1..255, laser 0..100), offsets (+3408+60*idx+2*k, sbot +4292 em blocos de 16) e fallback aleatório. Única diferença: nosso fgets limita a linha a 255 bytes (o original não tem limite, buffer overflow).
 - [ ] CChangeLevel::ChangeList (construtor de CSaveRestoreBuffer no original)
-- [ ] CVoiceGameMgr::ClientCommand (VoiceServerDebug, sscanf)
-- [ ] UTIL_HudMessage (FixedSigned16/FixedUnsigned16 no original — inline aqui?)
+- [x] CVoiceGameMgr::ClientCommand (0x18c2b0) — conferido (30/11): mesmas mensagens/ramos (vban com limite de 1 DWORD, VModEnable, índice inválido), strcasecmp, sscanf "%x"; igual ao SDK.
+- [x] UTIL_HudMessage (0x132590) — conferido no asm (30/11): IsNetClient (virtual +0xa4), MSG_ONE/SVC_TEMPENTITY(23), TE_TEXTMESSAGE(29), FixedSigned16(x/y, 8192), FixedUnsigned16(…, 256) na ordem fadein/fadeout/hold, fxTime só com effect==2, mensagem truncada em 511; igual ao SDK (FixedSigned16/Unsigned16 são funções reais no original, inline aqui).
 - [ ] AngleMatrix/AngleVectors/AngleIMatrix/AngleVectorsTranspose, CBaseAnimating::SetSequenceBox (original chama cos/sin; nós usamos sincos/builtin?) — só checar se há diferença numérica.
 
 ## 4. Valores perdidos no x87 (marcados [?] no código)
