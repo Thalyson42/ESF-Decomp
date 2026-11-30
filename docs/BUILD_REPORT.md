@@ -3,7 +3,7 @@
 - objetos compilados: 145
 - simbolos fortes definidos: 3863
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 15
+- indefinidos (fora libc/libstdc++): 14
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3243; ausentes: 718
 - definidos por nos e inexistentes no original (por nome): 509
 
@@ -12,7 +12,6 @@
 
 ## Indefinidos (projeto)
 
-- `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
 - `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o

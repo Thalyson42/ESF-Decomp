@@ -147,7 +147,7 @@ public:
     BOOL IsValidEnemy(CBasePlayer *pPlayer);
     void AimAtEnemy(CBasePlayer *pPlayer);
     void ChargeMeleeCombo(void);
-    BOOL CanReachPoint(const Vector &vecPoint);   // [?] vtable +0xe4
+    BOOL CanReachPoint(const Vector &vecPoint) { return FVisible(vecPoint); }   // [OK] vtable +0xe4 = slot 55 = FVisible(const Vector&) (CBaseEntity)
     BOOL ReachedGoalWP(void);
     BOOL CurrentWPIsValid(void);
     BOOL HeadToWaypoint(void);
