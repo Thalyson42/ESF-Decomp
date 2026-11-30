@@ -9,10 +9,10 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
   Como fazer: ler a tabela de saltos em .rodata (relocs R_386_32 / offsets relativos à GOT, base 0x213adc), listar o alvo de cada caso e comparar com o switch do SDK; casos acima do último task do SDK 2.3 são específicos do ESF.
 
 ## 2. Falta conferir EMIT_SOUND_DYN
-- [ ] CBaseMonster::Killed — o compare diz que o original chama EMIT_SOUND_DYN e nós não. Ver o asm para achar o som, canal e condição.
+- [x] CBaseMonster::Killed — conferido (30/11): som "common/null.wav" canal 1 (CHAN_WEAPON), vol 1.0, atten 0.8; idêntico ao SDK; nosso EMIT_SOUND chama EMIT_SOUND_DYN. Fechado.
 
 ## 3. Funções do SDK que o compare marcou como divergentes sem explicação de inline (conferir no asm se algo escapou)
-- [ ] CBaseMonster::Move (falta SetConditions; vários Remember/HasMemory a mais do nosso lado)
+- [x] CBaseMonster::Move — conferido (30/11) contra o decompilado inteiro: mesmas ramificações, constantes (200, 3.0, 0.2, 0.1), slots virtuais (ChangeYaw, CheckLocalMove, Stop, FTriangulate, ShouldAdvanceRoute, MoveExecute) e memória MOVE_FAILED; diferenças só de inline. Fechado.
 - [ ] CGameCounter::Use (nosso lado chama CountUp/CountDown/HitLimit/...; o original inlinou — conferir a ordem e as condições)
 - [ ] CBeam::BeamInit, CLightning::BeamUpdateVars (setters inline no original; conferir valores/ordem)
 - [ ] CBotManager::CreateBotPersonalities / CreateSuperbotSettings (fgetc/strcat no original; nosso lado usa fgets) — conferir o parser linha a linha
