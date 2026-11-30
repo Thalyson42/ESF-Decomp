@@ -1,6 +1,6 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
-- objetos compilados: 145
+- objetos compilados: 146
 - simbolos fortes definidos: 3859
 - duplicados (conflito de link): 0
 - indefinidos (fora libc/libstdc++): 10

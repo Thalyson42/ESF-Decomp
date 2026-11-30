@@ -8,23 +8,23 @@ class CBaseClass {   // [?] layout: +0 CBasePlayer*, +4 vptr (GCC 2.95); vtable:
 public:
     CBaseClass(CBasePlayer *pPlayer) : m_pPlayer(pPlayer) {}
     virtual ~CBaseClass() {}
-    virtual const char *GetSoundDir() = 0;
-    virtual int GetStartSpeed() = 0;
-    virtual int GetStartHealth() = 0;
-    virtual int GetStartPowerLevel() = 0;
-    virtual int KiCost() { return 1; }                           // [?] padrão
+    virtual const char *GetSoundDir() { return "er"; }              // [OK] 0x9f280 (literal compartilhado no binario)
+    virtual int GetStartSpeed() { return 200; }                     // [OK] 0x9f2a0
+    virtual int GetStartHealth() { return 100; }                    // [OK] 0x9f2b0
+    virtual int GetStartPowerLevel() { return 100000; }             // [OK] 0x9f2c0
+    virtual int KiCost() { return 0; }                           // [OK] 0x99b10
     virtual CBaseClass *GetAscendedClass() { return 0; }
     virtual int CanDescend() { return 0; }
     virtual CBaseClass *GetDescendedClass() { return 0; }
-    virtual int GetTransFormPowerLevel() = 0;
+    virtual int GetTransFormPowerLevel() { return 0; }              // [OK] 0x9f2e0
     virtual float GetTransFromPLMultiplier() { return 1.0f; }    // [?] padrão
-    virtual void AddAllAttacks() = 0;
-    virtual int Classify() = 0;
-    virtual int GetAuraSkin() = 0;
-    virtual const char *GetModelName() = 0;
-    virtual float GetKiEfficiency() = 0;
+    virtual void AddAllAttacks() {}                                 // [OK] 0x9f2f0
+    virtual int Classify() { return 0; }                            // [OK] 0x9f300
+    virtual int GetAuraSkin() { return 0; }                         // [OK] 0x9f310
+    virtual const char *GetModelName() { return "ta"; }             // [OK] 0x9f320 (literal compartilhado no binario)
+    virtual float GetKiEfficiency() { return 1.0f; }                // [OK] 0x9f340
     virtual int CanTeleportWhileCharging() { return 0; }
-    virtual int GetNumBodySlices() = 0;
+    virtual int GetNumBodySlices() { return 0; }                    // [OK] 0x9f350
     virtual int HasSword() { return 0; }
     static const char *GetName(int iClass);   // class_names[]: base,buu,goku,gohan,krillin,frieza,piccolo,trunks,vegeta,cell
     void SetModel();

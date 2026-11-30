@@ -1,11 +1,10 @@
 # Comparacao estrutural de chamadas (tools/compare_calls.py)
 
-- funcoes comparadas: 2686; com divergencia: 446
+- funcoes comparadas: 2688; com divergencia: 445
 
 Formato: funcao -- falta (original chama, nos nao) | sobra (nos chamamos, original nao)
 
 - `CLightning::BeamUpdateVars` -- falta: - | sobra: CBaseEntity::Instance, CBeam::SetEndPos, CBeam::SetFlags, CBeam::SetFrame, CBeam::SetNoise, CBeam::SetScrollRate, CBeam::SetStartPos, CBeam::SetTexture, CBeam::SetType, CBeam::SetWidth
-- `CBasePlayer::Spawn` -- falta: CBaseClass::CBaseClass, CBaseClass::SetModel, CBasePlayer::GetMaxSpeed, CBasePlayer::SetMaxPowerLevel, CBasePlayer::SetPowerLevel, CPlayerMelee::Reset, CPlayerMelee::SetAttacker, CSwoop::Reset | sobra: CBaseEntity::edict
 - `CBaseMonster::Move` -- falta: CBaseMonster::SetConditions | sobra: CBaseEntity::Instance, CBaseEntity::edict, CBaseMonster::HasMemory, CBaseMonster::MovementIsComplete, CBaseMonster::Remember, CBaseMonster::TaskFail
 - `CBaseMonster::RunTask` -- falta: CBaseMonster::HasConditions, CBaseMonster::SetConditions | sobra: CBaseEntity::edict, CBaseMonster::MovementIsComplete, CBaseMonster::StopAnimation, CBaseMonster::TaskComplete, CBaseMonster::TaskFail
 - `CBaseMonster::StartTask` -- falta: CBaseMonster::HasConditions, CBaseMonster::SetConditions | sobra: CBaseEntity::Instance, CBaseMonster::Forget, CBaseMonster::Remember, CBaseMonster::TaskComplete, CBaseMonster::TaskFail
