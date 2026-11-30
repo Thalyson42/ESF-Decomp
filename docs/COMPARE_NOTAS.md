@@ -17,3 +17,7 @@ Ainda a conferir de verdade: CFingerLaser::Primary/SecondaryAttack, CFuncTrackCh
 - CLightning::StrikeThink: o original inlinou BeamDamageInstant (dmg=dmg; dmgtime=time-1; BeamDamage). Equivalente. Falso positivo.
 - CFingerLaser::Primary/SecondaryAttack: BeamCreate/PointEntInit estão no helper MakeBeam (original inlinou). Falso positivo.
 Conclusão: os alvos "reais" listados acima são, na maioria, inline vs. helper. O compare_calls só serve como triagem; restam CChatClass::LetBot*, CBotManager::CreateBot/CreateSuperBot e os EMIT_SOUND_DYN faltando.
+- CChatClass::LetBotTaunt/LetBotWhine: o corpo comum está em BotReactToPlayer (chat.cpp); bate com o decompilado (chave "All", MakeSentenceChoiceList, StoreRecentUsedSentence, delay 5 s + rand(0,5), HumanizeName/MakeChatSentence/FillInNames). Falso positivo.
+- CBotManager::CreateBot/CreateSuperBot: ClientConnect/ClientPutInServer estão em SpawnFakeBot; fluxo igual ao decompilado. Falso positivo.
+- EMIT_SOUND_DYN "faltando" (CMessage::Use, CBaseButton::TakeDamage, CBasePlayer::PlayerUse): nosso código usa EMIT_SOUND (inline que chama EMIT_SOUND_DYN); parâmetros iguais ao original (canal, volume, atenuação, pitch 100). Artefato do nome no compare.
+Resultado: nenhuma divergência real de lógica encontrada nesta triagem.
