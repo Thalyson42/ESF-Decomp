@@ -14,3 +14,4 @@ CBigBangAttack::ShootBigBang / CFinishingBusterAttack::ShootFinishingBuster (UTI
 - CEnvModel::Lift / RotateThink: a mira (MakeVectors/TraceLine/VecToAngles) está em AimAtPlayer; o original inlinou. Bate.
 Ainda a conferir de verdade: CFingerLaser::Primary/SecondaryAttack, CFuncTrackChange::HitBottom/HitTop, CLightning::StrikeThink, CChatClass::LetBot*, CBotManager::CreateBot/CreateSuperBot, e as chamadas EMIT_SOUND_DYN faltando (CBaseMonster::Killed, CMessage::Use, CBaseButton::TakeDamage, CBasePlayer::PlayerUse).
 - CFuncTrackChange::HitBottom/HitTop: o original inlinou SetTrack (ppath = track->Nearest(origin)) e EnableUse; lógica igual ao SDK. Falso positivo.
+- CLightning::StrikeThink: o original inlinou BeamDamageInstant (dmg=dmg; dmgtime=time-1; BeamDamage). Equivalente. Falso positivo.
