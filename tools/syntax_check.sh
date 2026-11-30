@@ -44,6 +44,17 @@ k=t.index('virtual void Touch(')
 t=t[:k]+'virtual void TouchedByPlayer(class CBasePlayer *) {}   // [?] ESF vtable +0xb4\n\t'+t[k:]
 open(p,'w').write(t)
 PY
+  python3 - "$B/dlls" <<'PY'
+import sys,re
+d=sys.argv[1]
+p=d+'/cbase.h'; t=open(p).read()
+t=re.sub(r'\t// monsters use this, but so could buttons for instance\n\tvirtual void PlaySentence[^\n]*\n\tvirtual void PlayScriptedSentence[^\n]*\n\tvirtual void SentenceStop\(void\);\n\tvirtual BOOL IsAllowedToSpeak\(\) \{ return FALSE; \}\n','',t)   # [OK] no ESF as sentencas sao de CBaseMonster
+open(p,'w').write(t)
+p=d+'/basemonster.h'; t=open(p).read()
+t=t.replace('\t\tvirtual int CanPlaySentence( BOOL fDisregardState ) { return IsAllowedToSpeak(); }\n\t\tvirtual BOOL IsAllowedToSpeak() { return IsAlive(); }\n',
+ '\t\tvirtual int CanPlaySentence( BOOL fDisregardState ) { return IsAlive(); }   // [OK] 0xda800\n\t\tvirtual void PlaySentence( const char *pszSentence, float duration, float volume, float attenuation );\n\t\tvirtual void PlayScriptedSentence( const char *pszSentence, float duration, float volume, float attenuation, BOOL bConcurrent, CBaseEntity *pListener );\n\t\tvirtual void SentenceStop( void );\n')
+open(p,'w').write(t)
+PY
   python3 - "$B/dlls/weapons.h" <<'PY'
 import sys,re
 p=sys.argv[1]; t=open(p).read()

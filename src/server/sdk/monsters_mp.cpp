@@ -290,3 +290,28 @@ CBaseEntity *CBaseMonster :: BestVisibleEnemy ( void )
 
 	return pReturn;
 }
+
+// [ESF] CBaseMonster::PlaySentence 0xd9d00 (134 bytes)
+void CBaseMonster :: PlaySentence( const char *pszSentence, float duration, float volume, float attenuation )
+{
+	if ( !pszSentence )
+		return;
+	if ( !IsAlive() )                                    // vtable +0x8c
+		return;
+	if ( pszSentence[0] == '!' )
+		EMIT_SOUND_DYN( edict(), CHAN_VOICE, pszSentence, volume, attenuation, 0, PITCH_NORM );
+	else
+		SENTENCEG_PlayRndSz( edict(), pszSentence, volume, attenuation, 0, PITCH_NORM );
+}
+
+// [ESF] 0xd9d90 (75 bytes): ignora bConcurrent/pListener
+void CBaseMonster :: PlayScriptedSentence( const char *pszSentence, float duration, float volume, float attenuation, BOOL bConcurrent, CBaseEntity *pListener )
+{
+	PlaySentence( pszSentence, duration, volume, attenuation );
+}
+
+// [ESF] 0xd9de0 (76 bytes): decomp mostra flags 0 (o SDK usa SND_STOP) [?]
+void CBaseMonster :: SentenceStop( void )
+{
+	EMIT_SOUND_DYN( edict(), CHAN_VOICE, "common/null.wav", 1.0, ATTN_IDLE, 0, PITCH_NORM );
+}

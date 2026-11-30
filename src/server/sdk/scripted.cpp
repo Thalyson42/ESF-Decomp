@@ -965,7 +965,7 @@ public:
 
 	CBaseToggle *FindEntity( void );
 	BOOL AcceptableSpeaker( CBaseToggle *pTarget );
-	BOOL StartSentence( CBaseToggle *pTarget );
+	BOOL StartSentence( CBaseMonster *pTarget );
 
 
 private:
@@ -1160,13 +1160,6 @@ BOOL CScriptedSentence :: AcceptableSpeaker( CBaseToggle *pTarget )
 		if ( pMonster->CanPlaySentence( override ) )
 			return TRUE;
 	}
-	else
-	{
-		// targeting something other than a monster, sure it can speak
-		if( pTarget && pTarget->IsAllowedToSpeak() )
-			return TRUE;
-	}
-
 
 	return FALSE;
 }
@@ -1218,7 +1211,7 @@ CBaseToggle *CScriptedSentence :: FindEntity( void )
 
 
 // [SDK score 1.0] CScriptedSentence::StartSentence
-BOOL CScriptedSentence :: StartSentence( CBaseToggle *pTarget )
+BOOL CScriptedSentence :: StartSentence( CBaseMonster *pTarget )
 {
 	if ( !pTarget )
 	{

@@ -1,10 +1,10 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 145
-- simbolos fortes definidos: 3860
+- simbolos fortes definidos: 3863
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 19
-- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3240; ausentes: 721
+- indefinidos (fora libc/libstdc++): 16
+- funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3243; ausentes: 718
 - definidos por nos e inexistentes no original (por nome): 509
 
 ## Duplicados
@@ -12,9 +12,6 @@
 
 ## Indefinidos (projeto)
 
-- `CBaseToggle::PlayScriptedSentence(char const*, float, float, float, int, CBaseEntity*)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
-- `CBaseToggle::PlaySentence(char const*, float, float, float)` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
-- `CBaseToggle::SentenceStop()` <- src_bot_bot_simple.cpp.o, src_server_bigbang.cpp.o, src_server_bodypart.cpp.o
 - `CBot::CanReachPoint(Vector const&)` <- src_bot_bot_simple.cpp.o, src_bot_tasks_simple.cpp.o
 - `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
 - `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
@@ -35,7 +32,7 @@
 ## Ausentes do original por classe (top 40)
 
 - CBaseEntity: 50
-- CBaseMonster: 38
+- CBaseMonster: 35
 - CBeam: 27
 - CBasePlayerItem: 22
 - CGameRules: 21
@@ -176,12 +173,9 @@
 - CBaseMonster::MovementIsComplete 25
 - CBaseMonster::MyMonsterPointer 10
 - CBaseMonster::PainSound 7
-- CBaseMonster::PlayScriptedSentence 75
-- CBaseMonster::PlaySentence 134
 - CBaseMonster::PrescheduleThink 7
 - CBaseMonster::Remember 19
 - CBaseMonster::ScheduleChange 7
-- CBaseMonster::SentenceStop 76
 - CBaseMonster::SetConditions 19
 - CBaseMonster::SetYawSpeed 7
 - CBaseMonster::Stop 53
