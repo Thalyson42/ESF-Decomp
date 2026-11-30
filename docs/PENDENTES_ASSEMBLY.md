@@ -22,7 +22,7 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
 - [ ] AngleMatrix/AngleVectors/AngleIMatrix/AngleVectorsTranspose, CBaseAnimating::SetSequenceBox (original chama cos/sin; nós usamos sincos/builtin?) — só checar se há diferença numérica.
 
 ## 4. Valores perdidos no x87 (marcados [?] no código)
-- [ ] CFingerLaser::SecondaryAttack — fator de potência em iDmg ("perdeu-se no x87"); ler o asm.
+- [x] CFingerLaser::SecondaryAttack (0xbe010) — conferido no asm (30/11): iDmg = (int)(GetPowerRatio() * 15.0f * f); f = 1.0, 0.0 se o alvo é jogador em estado 3/4/5 (+0x3e4), 0.5 em outro estado != 0; RadiusDamage(iDmg, iDmg*2, 0, 0x800000); explosão MSG_ALL com (int)(iDmg*2.5), byte 3; próximo ataque = WeaponTimeBase + 0.3. Só mudou 15.0 → 15.0f.
 - [ ] CPlayerMelee/CBasePlayer: constantes de comparações x87 listadas em docs/VERIFICAR.md.
 - [ ] CBasePlayer::Spawn — [?] restantes (ver comentários em player_spawn.cpp).
 

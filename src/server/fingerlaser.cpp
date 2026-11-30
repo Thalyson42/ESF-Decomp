@@ -115,7 +115,7 @@ void CFingerLaser::SecondaryAttack(void)
     float f = 1.0f;
     if (tr.flFraction < 1.0f && tr.pHit)
         f = FingerLaserFactor(pHit);
-    int iDmg = (int)(GetPowerRatio() * 15.0 * f);       // [?] o fator de potencia perdeu-se no x87
+    int iDmg = (int)(GetPowerRatio() * 15.0f * f);      // [OK] 0xbe338: float 15.0, fator f (1.0 / 0.5 / 0.0 por estado +0x3e4)
     ::RadiusDamage(tr.vecEndPos, m_pPlayer->pev, m_pPlayer->pev, (float)iDmg, (float)(iDmg * 2), CLASS_NONE, 0x800000);   // [OK]
     MESSAGE_BEGIN(MSG_ALL, gmsgExplosion);              // [OK] modo 2 = MSG_ALL
     WRITE_COORD(tr.vecEndPos.x); WRITE_COORD(tr.vecEndPos.y); WRITE_COORD(tr.vecEndPos.z);
