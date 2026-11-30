@@ -8,3 +8,8 @@ O diff estrutural gera falsos positivos por diferenças de inline entre GCC 2.95
 
 Divergências provavelmente reais (original chama algo que não chamamos, sem explicação de inline) — alvos da próxima rodada:
 CBigBangAttack::ShootBigBang / CFinishingBusterAttack::ShootFinishingBuster (UTIL_SetOrigin, UTIL_SetSize, UTIL_VecToAngles), CEnvModel::Lift/RotateThink (MakeVectors, TraceLine, VecToAngles), CFingerLaser::PrimaryAttack/SecondaryAttack (BeamCreate, PointEntInit), CFuncTrackChange::HitBottom/HitTop (CPathTrack::Nearest), CLightning::StrikeThink (BeamDamage vs BeamDamageInstant), CChatClass::LetBotTaunt/LetBotWhine, CBaseMonster::Killed e CMessage::Use/CBaseButton::TakeDamage/CBasePlayer::PlayerUse (EMIT_SOUND_DYN), CBotManager::CreateBot/CreateSuperBot (ClientConnect/ClientPutInServer).
+
+## Conferido em 30/11 (falsos positivos, lógica [OK])
+- ShootBigBang / ShootFinishingBuster: o corpo comum está no template ShootBallAttack (bigbang.cpp); bate com o decompilado (movetype 5, solid 1, dmg<=9999, esfera 70/50, flare 2).
+- CEnvModel::Lift / RotateThink: a mira (MakeVectors/TraceLine/VecToAngles) está em AimAtPlayer; o original inlinou. Bate.
+Ainda a conferir de verdade: CFingerLaser::Primary/SecondaryAttack, CFuncTrackChange::HitBottom/HitTop, CLightning::StrikeThink, CChatClass::LetBot*, CBotManager::CreateBot/CreateSuperBot, e as chamadas EMIT_SOUND_DYN faltando (CBaseMonster::Killed, CMessage::Use, CBaseButton::TakeDamage, CBasePlayer::PlayerUse).
