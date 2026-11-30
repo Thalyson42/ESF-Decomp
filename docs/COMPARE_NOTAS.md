@@ -13,3 +13,4 @@ CBigBangAttack::ShootBigBang / CFinishingBusterAttack::ShootFinishingBuster (UTI
 - ShootBigBang / ShootFinishingBuster: o corpo comum está no template ShootBallAttack (bigbang.cpp); bate com o decompilado (movetype 5, solid 1, dmg<=9999, esfera 70/50, flare 2).
 - CEnvModel::Lift / RotateThink: a mira (MakeVectors/TraceLine/VecToAngles) está em AimAtPlayer; o original inlinou. Bate.
 Ainda a conferir de verdade: CFingerLaser::Primary/SecondaryAttack, CFuncTrackChange::HitBottom/HitTop, CLightning::StrikeThink, CChatClass::LetBot*, CBotManager::CreateBot/CreateSuperBot, e as chamadas EMIT_SOUND_DYN faltando (CBaseMonster::Killed, CMessage::Use, CBaseButton::TakeDamage, CBasePlayer::PlayerUse).
+- CFuncTrackChange::HitBottom/HitTop: o original inlinou SetTrack (ppath = track->Nearest(origin)) e EnableUse; lógica igual ao SDK. Falso positivo.
