@@ -15,3 +15,5 @@ CBigBangAttack::ShootBigBang / CFinishingBusterAttack::ShootFinishingBuster (UTI
 Ainda a conferir de verdade: CFingerLaser::Primary/SecondaryAttack, CFuncTrackChange::HitBottom/HitTop, CLightning::StrikeThink, CChatClass::LetBot*, CBotManager::CreateBot/CreateSuperBot, e as chamadas EMIT_SOUND_DYN faltando (CBaseMonster::Killed, CMessage::Use, CBaseButton::TakeDamage, CBasePlayer::PlayerUse).
 - CFuncTrackChange::HitBottom/HitTop: o original inlinou SetTrack (ppath = track->Nearest(origin)) e EnableUse; lógica igual ao SDK. Falso positivo.
 - CLightning::StrikeThink: o original inlinou BeamDamageInstant (dmg=dmg; dmgtime=time-1; BeamDamage). Equivalente. Falso positivo.
+- CFingerLaser::Primary/SecondaryAttack: BeamCreate/PointEntInit estão no helper MakeBeam (original inlinou). Falso positivo.
+Conclusão: os alvos "reais" listados acima são, na maioria, inline vs. helper. O compare_calls só serve como triagem; restam CChatClass::LetBot*, CBotManager::CreateBot/CreateSuperBot e os EMIT_SOUND_DYN faltando.
