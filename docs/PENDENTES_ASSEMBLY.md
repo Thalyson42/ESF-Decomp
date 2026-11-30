@@ -3,8 +3,8 @@
 O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini> <fim>` (endereços do `nm`, sem 0x) e `objdump -d -M intel`; comparar com nosso código e marcar [OK] / corrigir.
 
 ## 1. Switches por tabela de saltos (decompilado só mostra `goto *`)
-- [ ] CBaseMonster::StartTask (0x112a90, 5573 bytes) — 89 casos (task 1..89), "No StartTask entry for %d".
-- [ ] CBaseMonster::RunTask (0x112120, 2272 bytes) — 89 casos.
+- [~] CBaseMonster::StartTask (0x112a90, 5573 bytes) — tabela em 0x112ad0 lida com tools/jumptable.py (30/11): 89 tasks (mesmo enum do SDK, nenhuma task nova do ESF); as 11 tasks sem tratamento (GET_PATH_TO_LEADER, CROUCH, STAND, GUARD, STEP_*, DODGE_*, FIND_LATERAL_COVER_FROM_ENEMY) são exatamente as que nosso switch não trata; agrupamento de casos idêntico. FALTA: conferir o corpo de cada caso no asm.
+- [~] CBaseMonster::RunTask (0x112120, 2272 bytes) — tabela em 0x112160: 34 tasks tratadas, as mesmas do nosso switch; única diferença: TASK_WAIT_INDEFINITE cai no default no original (nosso case vazio, efeito igual). FALTA: conferir o corpo de cada caso no asm.
 - [ ] CTalkMonster::StartTask (0x124cd0, 1175 bytes) e CTalkMonster::RunTask (0x125170, 1308 bytes) — só os casos ESF; o resto delega à CBaseMonster.
   Como fazer: ler a tabela de saltos em .rodata (relocs R_386_32 / offsets relativos à GOT, base 0x213adc), listar o alvo de cada caso e comparar com o switch do SDK; casos acima do último task do SDK 2.3 são específicos do ESF.
 
