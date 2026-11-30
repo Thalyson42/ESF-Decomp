@@ -15,7 +15,7 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
 - [x] CBaseMonster::Move — conferido (30/11) contra o decompilado inteiro: mesmas ramificações, constantes (200, 3.0, 0.2, 0.1), slots virtuais (ChangeYaw, CheckLocalMove, Stop, FTriangulate, ShouldAdvanceRoute, MoveExecute) e memória MOVE_FAILED; diferenças só de inline. Fechado.
 - [x] CGameCounter::Use — conferido no asm (30/11): tabela de saltos OFF→-1, ON→+1, SET→(int)value, TOGGLE→+1; depois HitLimit/UseTargets(TOGGLE)/Remove/Reset como no SDK. Fechado.
 - [ ] CBeam::BeamInit, CLightning::BeamUpdateVars (setters inline no original; conferir valores/ordem)
-- [ ] CBotManager::CreateBotPersonalities / CreateSuperbotSettings (fgetc/strcat no original; nosso lado usa fgets) — conferir o parser linha a linha
+- [x] CBotManager::CreateBotPersonalities (0x1728e0) e CreateSuperbotSettings (0x140120) — conferidos contra o decompilado (30/11): mesma normalização de linha (tab→espaço, espaços repetidos colapsados, CR/LF), mesmas chaves na mesma ordem, faixas (percent 0..100, default_personality 0..8, ki_gain -1..1000, health_gain -1..250, powerlevel 650000..99999999, transparency -1 ou 1..255, laser 0..100), offsets (+3408+60*idx+2*k, sbot +4292 em blocos de 16) e fallback aleatório. Única diferença: nosso fgets limita a linha a 255 bytes (o original não tem limite, buffer overflow).
 - [ ] CChangeLevel::ChangeList (construtor de CSaveRestoreBuffer no original)
 - [ ] CVoiceGameMgr::ClientCommand (VoiceServerDebug, sscanf)
 - [ ] UTIL_HudMessage (FixedSigned16/FixedUnsigned16 no original — inline aqui?)
