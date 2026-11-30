@@ -69,7 +69,7 @@ void CRenzoku::PrimaryAttack(void)
 {
     if (m_iBarrage > 0)
     {
-        vf_148();                            // [OK] vtable +0x148: rajada em andamento
+        WeaponIdle();                            // [OK] vtable +0x148 = WeaponIdle: rajada em andamento
         return;
     }
     if (m_pPlayer->f_33c)
@@ -129,7 +129,7 @@ void CRenzoku::SecondaryAttack(void)
     if (m_pPlayer->f_334)
         return;                                              // [OK] nao durante a carga
     if (m_iBarrage > 0)
-        vf_148();                                            // [OK]
+        WeaponIdle();                                            // [OK]
     m_iBarrage = 0;
     m_pPlayer->f_33c = 0;
     if (m_pPlayer->UseKi(15))                                // [OK] 15 de ki: tiro unico forte

@@ -92,7 +92,7 @@ void CShieldAttack::PrimaryAttack(void)
     float flNext;
     if (m_iState > 1)
     {
-        vf_148();                            // [OK] vtable +0x148
+        WeaponIdle();                            // [OK] vtable +0x148 = WeaponIdle
         flNext = UTIL_WeaponTimeBase();
     }
     else if (m_iState == 1)                  // escudo erguido: gasta 8 de ki por tick
@@ -129,7 +129,7 @@ void CShieldAttack::PrimaryAttack(void)
 void CShieldAttack::SecondaryAttack(void)
 {
     if (m_iState != 1)
-        vf_148();                            // [OK]
+        WeaponIdle();                            // [OK]
     float flNow = UTIL_WeaponTimeBase();
     m_iDamage = (int)m_pShield->pev->dmg;   // [OK] pev+0x1e0 do escudo: forca acumulada
     RemoveShield();

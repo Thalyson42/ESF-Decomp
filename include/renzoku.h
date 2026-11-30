@@ -8,7 +8,6 @@ public:
     int m_iBarrage;                  // +0x1d4 [OK] disparos restantes da rajada
     int m_fHand;                     // +0x1d8 [OK] alterna a mao a cada tiro
     unsigned short m_usSpriteA, m_usSpriteB, m_usSpriteTrail;   // +0x1dc,+0x1de,+0x1e0 [OK]
-    virtual void vf_148(void);       // [?] slot 0x148
     void Spawn(void);
     void Precache(void);
     int  GetItemInfo(ItemInfo *p);

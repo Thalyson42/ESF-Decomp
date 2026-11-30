@@ -106,7 +106,7 @@ void CEyelaser::WeaponIdle(void)
 
 void CEyelaser::SecondaryAttack(void)
 {
-    vf_148();                                   // [OK] vtable +0x148
+    WeaponIdle();                                   // [OK] vtable +0x148 = WeaponIdle
 }
 
 void CEyelaser::PrimaryAttack(void)
@@ -138,7 +138,7 @@ void CEyelaser::PrimaryAttack(void)
         ShootLaser(m_pBeam2, vecStart2, vecTarget2);
         if (m_iShots > 4)
         {
-            vf_148();                                                // [OK] limite de 5 disparos seguidos
+            WeaponIdle();                                                // [OK] limite de 5 disparos seguidos
             return;
         }
         m_flNextPrimaryAttack = UTIL_WeaponTimeBase() + 0.2;         // [OK]

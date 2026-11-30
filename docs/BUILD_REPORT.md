@@ -3,7 +3,7 @@
 - objetos compilados: 145
 - simbolos fortes definidos: 3863
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 14
+- indefinidos (fora libc/libstdc++): 11
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3243; ausentes: 718
 - definidos por nos e inexistentes no original (por nome): 509
 
@@ -20,9 +20,6 @@
 - `strncat` <- src_bot_botmanager.cpp.o
 - `system` <- src_bot_waypoint.cpp.o
 - `vsprintf` <- src_server_sdk_util.cpp.o
-- `vtable for CEyelaser` <- src_server_entity_links.cpp.o
-- `vtable for CRenzoku` <- src_server_entity_links.cpp.o
-- `vtable for CShieldAttack` <- src_server_entity_links.cpp.o
 - `vtable for CTriggerCamera` <- src_server_sdk_triggers.cpp.o
 - `vtable for __cxxabiv1::__class_type_info` <- src_bot_basetask.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
 - `vtable for __cxxabiv1::__si_class_type_info` <- src_bot_bot_simple.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
