@@ -426,12 +426,12 @@ void CBaseMonster :: RunTask ( Task_t *pTask )
 				TaskFail();
 			else
 			{
-				distance = ( m_vecMoveGoal - pev->origin ).Length2D();
+				distance = ( m_vecMoveGoal - pev->origin ).Length();   // ESF: Length() 3D (0x112535), não Length2D do SDK
 				// Re-evaluate when you think your finished, or the target has moved too far
 				if ( (distance < pTask->flData) || (m_vecMoveGoal - m_hTargetEnt->pev->origin).Length() > pTask->flData * 0.5 )
 				{
 					m_vecMoveGoal = m_hTargetEnt->pev->origin;
-					distance = ( m_vecMoveGoal - pev->origin ).Length2D();
+					distance = ( m_vecMoveGoal - pev->origin ).Length();
 					FRefreshRoute();
 				}
 
