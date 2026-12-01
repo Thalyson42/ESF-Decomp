@@ -84,7 +84,7 @@ void CFingerLaser::PrimaryAttack(void)
         CBaseEntity *pHit = CBaseEntity::Instance(tr.pHit);
         float f = FingerLaserFactor(pHit);
         if (pHit && (pHit->pev->owner ? CBaseEntity::Instance(pHit->pev->owner) : NULL) != m_pPlayer)
-            pHit->TakeDamage(m_pPlayer->pev, m_pPlayer->pev, GetPowerRatio() * 25.0 * f, 0x800000);   // [?] bits (g_800000)
+            pHit->TakeDamage(m_pPlayer->pev, m_pPlayer->pev, GetPowerRatio() * 25.0f * f, 0x800000);   // [OK] 0xbdf89: bits 0x800000 literal, dano 25.0f*f
         pIgnore = pHit ? pHit->edict() : pIgnore;
         vecStart = tr.vecEndPos;
     } while (tr.flFraction < 1.0f);

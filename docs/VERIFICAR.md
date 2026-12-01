@@ -2,13 +2,11 @@
 
 Itens em que a recuperação ficou ambígua. Marcar como resolvido ao confirmar.
 
-## CBotManager::CreateSkillData (0x140cc0) — chave desconhecida
-- No decompilado, uma chave sem correspondência (nenhum `strcasecmp` bate) cai no final comum que grava
-  `*(float *)(ponteiro + idx*4) = valor` com `v19`/`idx` não inicializados.
-- Na versão recuperada, chave desconhecida é **ignorada**. Verificar no assembly (perto de 0x5410xx) se há `jmp`
-  de saída ou se o original realmente grava num endereço indefinido (provável bug do original).
-- Os `strcasecmp` de `uses_turbo`/`uses_meleecombos`/`uses_chainswoop` aparecem invertidos no pseudo-C; assumi
-  `!strcasecmp` (igual) para os três. Confirmar polaridade dos saltos.
+## CBotManager::CreateSkillData (0x140cc0) — [RESOLVIDO via assembly 0x1413a1-0x14155d]
+- Os 3 testes de flag usam `strcasecmp` SEM `!` no binário (provável bug do original): qualquer chave que NÃO seja
+  "uses_turbo" grava `valor!=0` em +62; só "uses_turbo" cai no teste seguinte (grava em +63); idem meleecombos -> +64.
+  Replicado fielmente em botmanager.cpp. Consequência prática: chaves desconhecidas e as próprias uses_* escrevem no
+  flag +62 em vez de ponteiro não inicializado. O `else` final (as 3 batendo) é inalcançável.
 
 ## CBotManager::InitSkillDate (0x1408f0) — escritas duplicadas
 - O assembly grava duas vezes o mesmo endereço, com valores diferentes, em:

@@ -820,11 +820,14 @@ void CBotManager::CreateSkillData(void)
             continue;
         if (!strcasecmp(szNorm, "random_combo_button_percent"))
             *(short *)(pE + 60) = (short)(int)flVal;
-        else if (!strcasecmp(szNorm, "uses_turbo"))
+        // [OK] 0x140cc0: o binário usa strcasecmp SEM '!' nestas 3 chaves (bug do original):
+        // qualquer chave != "uses_turbo" grava em +62; só "uses_turbo" cai no teste seguinte
+        // (grava em +63); idem meleecombos -> +64. Replicado fielmente.
+        else if (strcasecmp(szNorm, "uses_turbo"))
             *(char *)(pE + 62) = (flVal != 0.0f);
-        else if (!strcasecmp(szNorm, "uses_meleecombos"))
+        else if (strcasecmp(szNorm, "uses_meleecombos"))
             *(char *)(pE + 63) = (flVal != 0.0f);
-        else if (!strcasecmp(szNorm, "uses_chainswoop"))
+        else if (strcasecmp(szNorm, "uses_chainswoop"))
             *(char *)(pE + 64) = (flVal != 0.0f);
     }
     fclose(fp);
