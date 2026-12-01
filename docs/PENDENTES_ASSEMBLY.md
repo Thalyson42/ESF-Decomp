@@ -27,7 +27,7 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
 - [ ] CBasePlayer::Spawn — [?] restantes (ver comentários em player_spawn.cpp).
 
 ## 5. Outliers do tools/size_ratio.py (podem esconder código faltando)
-- [ ] CBasePlatTrain::Precache, CBaseToggle::AxisDir, LinearMoveDone, EntityFlagsSet, BufferRewind, FCanCheckAttacks.
+- [~] AxisDir (OK), LinearMoveDone (CORRIGIDO 1/12: original sem teste de erro/LinearMove retry), AngularMoveDone (OK) conferidos. Faltam: CBasePlatTrain::Precache, EntityFlagsSet, BufferRewind, FCanCheckAttacks.
 
 ## 6. Já conferidos e fechados nesta triagem (não repetir)
 ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange::HitBottom/HitTop, CLightning::StrikeThink, CFingerLaser::Primary/SecondaryAttack (fluxo), CChatClass::LetBotTaunt/LetBotWhine, CBotManager::CreateBot/CreateSuperBot, GetNearest/FurthestCollision, CBasePlayer::Killed, CMessage::Use/CBaseButton::TakeDamage/CBasePlayer::PlayerUse (sons).
