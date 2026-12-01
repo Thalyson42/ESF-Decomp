@@ -22,8 +22,8 @@ Itens em que a recuperação ficou ambígua. Marcar como resolvido ao confirmar.
 - CBotManager::GetRandomDBSpotIndex: valor de retorno final não visível no decompilado.
 - CBotManager::CreateBot/CreateSuperBot: campos +0x4 (contador) e +0x28 (guarda mp_plcatchup) com semântica incerta.
 
-- CBotManager::DisconnectPlayer: condição para restaurar `mp_plcatchup` ao sair o último SBot (assumido `f_02c <= 0`; no pseudo-C aparece como `_ccall(4,19,f_02c-1,...)`).
-- CBotManager::BotCFGFileThink: assumido que linhas iniciadas por `#` e vazias são ignoradas (outros parsers do mod fazem isso; no pseudo-C deste não aparece).
+- CBotManager::DisconnectPlayer: [RESOLVIDO] 0x13faef `dec byte; jne` -> restaura mp_plcatchup só quando f_02c chega a 0; f_028 é float (fstp em 0x13f16d), tipo corrigido.
+- CBotManager::BotCFGFileThink: [RESOLVIDO] 0x1419db compara 0x23 ('#') e 0 e pula a linha.
 - CBotManager::MapInit: o caminho `esf\\maps\\<mapa>_bot.cfg\\` (com barras invertidas e `\\` final) nunca abre no Linux; na prática só OpenBotCFGFile abre.
 
 ## CBot::SenseSurroundingAttacks (0x1750f0)

@@ -19,7 +19,7 @@ public:
     float f_020;  // +0x20 (32)
     char f_024;  // +0x24 (36)
     char f_025;  // +0x25 (37)
-    int f_028;  // +0x28 (40)
+    float f_028;  // +0x28 (40)
     char f_02c;  // +0x2c (44)
     float f_030;  // +0x30 (48)
     float f_034;  // +0x34 (52)

@@ -517,7 +517,7 @@ void CBotManager::CreateSuperBot(short sClass, const char *szName, short sSkill,
     f_010 = gpGlobals->time + 5.0f;
     if (!f_02c)
     {
-        f_028 = (int)CVAR_GET_FLOAT("mp_plcatchup");                          // [?] valor guardado em +0x28
+        f_028 = CVAR_GET_FLOAT("mp_plcatchup");                               // [OK] 0x13f16d: fstp float em +0x28
         CVAR_SET_FLOAT("mp_plcathcup", 0);                                    // grafia do original
     }
     f_02c++;
@@ -1171,7 +1171,7 @@ void CBotManager::BotCFGFileThink(void)
                 p++;
         }
     }
-    if (*pCmd == '#' || !*pCmd)                                               // [?] comentarios/linha vazia
+    if (*pCmd == '#' || !*pCmd)                                               // [OK] 0x1419db: cmp 0x23 / cmp 0 -> pula
         return;
 
     if (!strcmp(pCmd, "addbot"))
@@ -1353,8 +1353,8 @@ void CBotManager::DisconnectPlayer(edict_t *pEdict)
     if (sSBot > 0)
     {
         f_02c--;
-        if (f_02c <= 0)                                                       // [?] ultimo SBot: restaura mp_plcatchup
-            CVAR_SET_FLOAT("mp_plcatchup", (float)f_028);
+        if (f_02c == 0)                                                       // [OK] 0x13faef: dec byte; jne -> restaura só quando chega a 0
+            CVAR_SET_FLOAT("mp_plcatchup", f_028);
     }
 
     if (!*(int *)((char *)pBot + 0xa08))                                      // nao foi expulso -> guardar para restaurar
