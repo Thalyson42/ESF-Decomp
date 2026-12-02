@@ -146,8 +146,10 @@ float CPlayerMelee::GetBlockRatio(int a, int b)
 float CPlayerMelee::GetPowerRatio(CBasePlayer *pOther)
 {
     if (!pOther) return 1.0;                                  // [OK]
-    float r = (float)m_pAttacker->GetPowerLevel() / (float)pOther->GetPowerLevel();
-    return r <= 2.0 ? 0.5 : 2.0;                              // [OK] (sic: o decompilado devolve só 0.5 ou 2.0)
+    double r = (double)m_pAttacker->GetPowerLevel() / (double)pOther->GetPowerLevel();
+    if (r > 2.0) return 2.0f;                                 // [OK] 0x10334c: fcom 2.0 -> maior = 2.0
+    if (r < 0.5) return 0.5f;                                 // [OK] fcom 0.5 -> menor = 0.5
+    return (float)r;                                          // [OK] senão devolve a própria razão (clamp 0.5..2.0)
 }
 
 int CPlayerMelee::CanInflictDamage(CBasePlayer *pPlayer, int bitsDamage)

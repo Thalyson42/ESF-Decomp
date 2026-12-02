@@ -50,4 +50,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [ ] Build completa não rodada desde 1/12; .so não testado em servidor; bytes diferem (GCC 2.95 x g++ moderno).
 - [ ] Compatibilidade glibc: __isoc23_* exigem glibc >= 2.38.
 - [ ] Listas "ausentes" (718) e "extras" (505) do compare.
-- [ ] proximos-passos.md do Project: incluir correções do melee (2/12).
+- [x] proximos-passos.md do Project atualizado (2/12).
