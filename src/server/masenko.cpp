@@ -74,7 +74,7 @@ void CMasenko::InitChargeSprite(void)
     m_pChargeSprite->TurnOff();
 }
 
-void CMasenko::GrowChargeSprite(void)           { m_pChargeSprite->pev->scale = m_iCharge * 0.015f; }   // [OK]
+void CMasenko::GrowChargeSprite(void)           { m_pChargeSprite->pev->scale = m_iCharge * 0.015; }   // [OK]
 void CMasenko::EnableChargeSprite(void)         { m_pChargeSprite->TurnOn(); }                          // [OK]
 void CMasenko::DisableChargeSprite(void)        { m_pChargeSprite->TurnOff(); }                         // [OK]
 void CMasenko::RemoveChargeSprite(void)         { UTIL_Remove(m_pChargeSprite); }                       // [OK]

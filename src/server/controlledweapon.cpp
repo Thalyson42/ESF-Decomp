@@ -274,7 +274,7 @@ static void SendStruggleRatio(CBasePlayer *pPlayer, CExplodingAttack *pBeam)
 
 void CControlledBeam::PrimaryAttack(void)
 {
-    float tNext = UTIL_WeaponTimeBase() + 0.2f;
+    float tNext = UTIL_WeaponTimeBase() + 0.2;
     m_flNextPrimaryAttack = tNext;                                         // [OK] +0x9c
 
     if (m_iAttackState == 2 && m_pBeam)
@@ -322,7 +322,7 @@ void CControlledBeam::SecondaryAttack(void)
     // [OK] botão secundário solta o feixe, exceto durante uma disputa
     if (m_pBeam && m_iAttackState == 2 && !m_pBeam->m_fInStruggle && !m_pBeam->m_fInBlockStruggle)
         ReleaseAttack();
-    float t = UTIL_WeaponTimeBase() + 0.2f;
+    float t = UTIL_WeaponTimeBase() + 0.2;
     m_flNextSecondaryAttack = t;
     m_flNextPrimaryAttack = t;
 }
@@ -381,5 +381,5 @@ void CControlledBeam::WeaponIdle(void)
         }
     }
     if (UTIL_WeaponTimeBase() > m_flTimeWeaponIdle)                        // [OK] reagenda o idle em +0.2 s
-        m_flTimeWeaponIdle = UTIL_WeaponTimeBase() + 0.2f;
+        m_flTimeWeaponIdle = UTIL_WeaponTimeBase() + 0.2;
 }

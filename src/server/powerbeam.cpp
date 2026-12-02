@@ -74,7 +74,7 @@ void CPowerBeam::InitChargeSprite(void)
     m_pChargeSprite->TurnOff();
 }
 
-void CPowerBeam::GrowChargeSprite(void)           { m_pChargeSprite->pev->scale = m_iCharge * 0.015f; }   // [OK]
+void CPowerBeam::GrowChargeSprite(void)           { m_pChargeSprite->pev->scale = m_iCharge * 0.015; }   // [OK]
 void CPowerBeam::EnableChargeSprite(void)         { m_pChargeSprite->TurnOn(); }                          // [OK]
 void CPowerBeam::DisableChargeSprite(void)        { m_pChargeSprite->TurnOff(); }                         // [OK]
 void CPowerBeam::RemoveChargeSprite(void)         { UTIL_Remove(m_pChargeSprite); }                       // [OK]

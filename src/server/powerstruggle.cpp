@@ -133,7 +133,7 @@ void CPowerStruggle::PSThink(void)
         }
         if (vel.Length() < 5.0f)                                        // [OK] empate
         {
-            m_flStalemateTime += 0.2f;
+            m_flStalemateTime += 0.2;
             if (m_flStalemateTime > 5.0f)                               // [OK] 5 s de empate
             {
                 Remove();      // [OK] (o decompilado chama o virtual slot 125 = Remove) encerra a disputa
@@ -143,7 +143,7 @@ void CPowerStruggle::PSThink(void)
         else
             m_flStalemateTime = 0;
     }
-    pev->nextthink = gpGlobals->time + 0.2f;                            // [OK]
+    pev->nextthink = gpGlobals->time + 0.2;                            // [OK]
 }
 
 // ---- CExplodingAttack ----

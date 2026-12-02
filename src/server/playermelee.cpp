@@ -980,8 +980,8 @@ void CPlayerMelee::ManageToss(void)
 float CPlayerMelee::GetStunPerPunch(void)
 {
     float *pSkill = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [?] tabela de skill; +0x10 = stun por soco
-    if (m_pDefenderMelee->f_0d8) return pSkill[4] * 1.2f;     // [OK]
-    if (m_pDefenderMelee->f_0d4) return pSkill[4] * 0.65f;    // [OK]
+    if (m_pDefenderMelee->f_0d8) return pSkill[4] * 1.2;     // [OK]
+    if (m_pDefenderMelee->f_0d4) return pSkill[4] * 0.65;    // [OK]
     return pSkill[4];
 }
 
@@ -989,7 +989,7 @@ float CPlayerMelee::GetDmgPerPunch(void)
 {
     float f = m_pDefenderMelee->f_0d0 ? 2.0f : 1.0f;          // [OK]
     if (m_pDefenderMelee->f_0d4)      f *= 0.5f;
-    else if (m_pDefenderMelee->f_0d8) f *= 1.2f;
+    else if (m_pDefenderMelee->f_0d8) f *= 1.2;
     f *= GetPowerRatio(m_pDefender);                          // [OK] 0x108ffe: fmul pelo retorno de GetPowerRatio (constantes 2.0/0.5/1.2/5.0 conferidas)
     if (f < 1.0f) f = 1.0f;                                   // [OK] limites 1..5
     else if (f > 5.0f) f = 5.0f;
@@ -1412,7 +1412,7 @@ void CPlayerMelee::HandleGrabAttack(void)
                         {
                             float f = m_pDefenderMelee->f_0d8 ? 0.8f : 0.6f;
                             float flPR = GetPowerRatio(m_pAttacker);
-                            f -= ((flPR - 1.25f) / 1.25f) * 0.1f;
+                            f -= ((flPR - 1.25f) / 1.25f) * 0.1;
                             flAdd *= f;
                         }
                     }
@@ -1530,7 +1530,7 @@ void CPlayerMelee::Throw(CBasePlayer *pTarget, int iSpeed, float flArg, Vector v
     EMIT_SOUND_DYN(ENT(pTarget->pev), CHAN_WEAPON, "weapons/swoophit.wav", 1.0, 0.8, 0, 100);
     if (m_pAttacker->m_pActiveItem)                           // [OK] +0x3c8: trava a arma por 0,9 s
     {
-        float f = gpGlobals->time + 0.9f;
+        float f = gpGlobals->time + 0.9;
         ((CBasePlayerWeapon *)m_pAttacker->m_pActiveItem)->m_flNextPrimaryAttack = f;
         ((CBasePlayerWeapon *)m_pAttacker->m_pActiveItem)->m_flNextSecondaryAttack = f;
     }
@@ -2252,13 +2252,13 @@ int CPlayerMelee::Powerhit(int bAnim, CBasePlayer *pVictim, Vector vecDir, int i
         bBlocked = 1;                                         // bloqueou: a arma dele só volta em 0,8 s
         if (pVictim->m_pActiveItem)
         {
-            float f = gpGlobals->time + 0.8f;
+            float f = gpGlobals->time + 0.8;
             ((CBasePlayerWeapon *)pVictim->m_pActiveItem)->m_flNextPrimaryAttack = f;
             ((CBasePlayerWeapon *)pVictim->m_pActiveItem)->m_flNextSecondaryAttack = f;
         }
     }
     if (!pItem) return bBlocked;
-    float f = gpGlobals->time + (bBlocked ? 1.0f : 0.65f);    // [OK] recarga do atacante: 1 s se bloqueado, senão 0,65 s
+    float f = gpGlobals->time + (bBlocked ? 1.0f : 0.65);    // [OK] recarga do atacante: 1 s se bloqueado, senão 0,65 s
     ((CBasePlayerWeapon *)pItem)->m_flNextPrimaryAttack = f;
     ((CBasePlayerWeapon *)pItem)->m_flNextSecondaryAttack = f;
     return bBlocked;
@@ -3004,7 +3004,7 @@ int CPlayerMelee::CanUseTrunksSword(CBasePlayer *pVictim)
     if (e->m_iStrength != 2) return 0;
     if (!(e->f_20 & 1)) return 0;                             // só soco forte
     float flMax = (float)pVictim->m_pClass->GetStartHealth();       // [?] vida máxima
-    return (pVictim->pev->health / flMax < 0.2f) ? 1 : 0;     // [OK] vítima abaixo de 20%
+    return (pVictim->pev->health / flMax < 0.2) ? 1 : 0;     // [OK] vítima abaixo de 20%
 }
 
 int CPlayerMelee::ContinueBlockStun(int &iAmt, MELEE_STRENGTH cur, MELEE_STRENGTH next)

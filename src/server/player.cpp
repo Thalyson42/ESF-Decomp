@@ -376,7 +376,7 @@ void CBasePlayer::PreThink()
         f_378 = 0;
     }
 
-    if (gpGlobals->time - f_318 > 0.2f)                       // [OK] tick de ki a cada 0.2 s
+    if (gpGlobals->time - f_318 > 0.2)                       // [OK] tick de ki a cada 0.2 s
     {
         float flDrain = m_pClass->KiCost();                 // [?] custo base por tick do personagem
         if (flDrain < pev->fuser4)
@@ -457,7 +457,7 @@ void CBasePlayer::PreThink()
             {
                 if (g_pGameRules->m_iHighestPL)               // [OK] int no inicio do objeto CGameRules (asm: [*g_pGameRules]); 0 = sem divisao
                     f_730 = (int)((double)f_730 + (double)GetPowerLevel() / (double)g_pGameRules->m_iHighestPL * 4.0);   // [OK] fild/fdivp/fmul 4.0/faddp
-                f_734 = gpGlobals->time + 0.2f;
+                f_734 = gpGlobals->time + 0.2;
             }
         }
     }
@@ -590,7 +590,7 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
         ESF_PEV_RAW_INT(pev, 0x148) = 2;                      // [?]
         ESF_PEV_RAW_INT(pev, 0x15c) = 0;
         SetThink(&CBasePlayer::PlayerDeathThink);
-        pev->nextthink = gpGlobals->time + 0.1f;
+        pev->nextthink = gpGlobals->time + 0.1;
         return;
     }
 

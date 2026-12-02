@@ -27,9 +27,9 @@ void CBasePlayer::GetWallJumpAnim(char *szPrefix, Vector vecDir, char *szOut)
     vecDir = vecDir.Normalize();
 
     const char *pszDir;
-    if ((fwd - vecDir).Length() <= 0.8f)         pszDir = "back";
-    else if ((right - vecDir).Length() <= 0.8f)  pszDir = "left";
-    else if ((left - vecDir).Length() <= 0.8f)   pszDir = "right";
+    if ((fwd - vecDir).Length() <= 0.8)         pszDir = "back";
+    else if ((right - vecDir).Length() <= 0.8)  pszDir = "left";
+    else if ((left - vecDir).Length() <= 0.8)   pszDir = "right";
     else                                         pszDir = "forward";
     strcat(szOut, pszDir);
 }
@@ -107,7 +107,7 @@ void CBasePlayer::DisableWallJump(void)
     EMIT_SOUND_DYN(edict(), CHAN_WEAPON /*4*/, "weapons/walljumps.wav", 1.0f, 0.8f, 0, 100);
     if (m_pActiveItem) {
         CBasePlayerWeapon *pWeapon = (CBasePlayerWeapon *)m_pActiveItem->GetWeaponPtr();   // [?] vfunc +300
-        if (pWeapon) pWeapon->m_flNextPrimaryAttack = pWeapon->m_flNextSecondaryAttack = gpGlobals->time + 0.2f;
+        if (pWeapon) pWeapon->m_flNextPrimaryAttack = pWeapon->m_flNextSecondaryAttack = gpGlobals->time + 0.2;
     }
     ResetWallJumpVars();
 }

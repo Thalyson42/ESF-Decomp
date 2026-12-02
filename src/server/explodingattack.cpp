@@ -85,13 +85,13 @@ void CExplodingAttack::ExplodeTouch(CBaseEntity *pOther)
         if (m_fInStruggle) return;
         if (m_fInBlockStruggle) return;
         if (pAtk->m_fStuck || m_fStuck) return;
-        if (pAtk->pev->dmg / pev->dmg < 0.2f)                 // [OK] o outro é <20% de mim: ele vaporiza
+        if (pAtk->pev->dmg / pev->dmg < 0.2)                 // [OK] o outro é <20% de mim: ele vaporiza
         {
             if (!pAtk->m_fInStruggle && !pAtk->m_fInBlockStruggle)
                 pAtk->Vaporize();
             return;
         }
-        if (pev->dmg / pAtk->pev->dmg < 0.2f)                 // [OK] eu sou <20% dele: eu vaporizo
+        if (pev->dmg / pAtk->pev->dmg < 0.2)                 // [OK] eu sou <20% dele: eu vaporizo
         {
             Vaporize();
             return;
@@ -314,7 +314,7 @@ void CExplodingAttack::BlockStruggleThink(void)
 
     if (f_2b4 && m_flStruggleRatio > 0)                       // [?] f_2b4: o ataque está "machucando" o jogador
     {
-        f_2d8 += m_flStruggleRatio * pev->dmg * 0.1f;         // [OK] dano acumulado
+        f_2d8 += m_flStruggleRatio * pev->dmg * 0.1;         // [OK] dano acumulado
         int iDmg = (int)f_2d8;
         if (iDmg > 3)
         {

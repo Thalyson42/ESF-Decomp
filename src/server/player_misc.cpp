@@ -116,7 +116,7 @@ BOOL CBasePlayer::CanMelee(CBasePlayer *pOther)
 // Guarda a posição a cada 0.2 s quando o jogador andou mais de 200 unidades (histórico de 5 pontos em +0x6d4, 16 bytes cada).
 void CBasePlayer::UpdateOldPositions(void)
 {
-    PFF(0x724) = gpGlobals->time + 0.2f;
+    PFF(0x724) = gpGlobals->time + 0.2;
     Vector cur = pev->origin;
     Vector last(PFF(0x6d4), PFF(0x6d8), PFF(0x6dc));
     if ((cur - last).Length() <= 200.0f) return;

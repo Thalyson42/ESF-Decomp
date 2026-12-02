@@ -60,7 +60,7 @@ void CMagicAttack::NormalThink(void)
     {
         DrawBubbles();
         AnimateSprite();
-        pev->nextthink = gpGlobals->time + 0.4f;              // [OK]
+        pev->nextthink = gpGlobals->time + 0.4;              // [OK]
     }
     else
         Remove();                                             // [OK] slot 125
@@ -102,7 +102,7 @@ void CBeamAttack::AddEntEntTrail(int a1, int a2, int a3, int a4, int a5, int a6,
 // ---------------- CGuidedAttack ----------------
 void CGuidedAttack::PowerStruggleThink(void)
 {
-    pev->nextthink = gpGlobals->time + 0.2f;                  // [OK] (a CExplodingAttack usa 0.5)
+    pev->nextthink = gpGlobals->time + 0.2;                  // [OK] (a CExplodingAttack usa 0.5)
 }
 
 void CGuidedAttack::Release(void)
@@ -225,7 +225,7 @@ void CGuidedAttack::FollowThink(void)
         UTIL_TraceLine(vecStart, vecEnd, dont_ignore_monsters, pev->owner, &tr);   // [OK] arg=0
         Vector vecToAim = tr.vecEndPos - pev->origin;                               // [OK]
 
-        if (m_flSpeed * 0.05f < vecToAim.Length())                                  // [OK] já chegou? então não corrige
+        if (m_flSpeed * 0.05 < vecToAim.Length())                                  // [OK] já chegou? então não corrige
         {
             Vector vecCur = pev->velocity.Normalize() * (1.0f - m_flTurnRate) * m_flSpeed;   // [OK]
             Vector vecNew = vecToAim.Normalize() * m_flSpeed * m_flTurnRate;                 // [OK]
@@ -238,7 +238,7 @@ void CGuidedAttack::FollowThink(void)
 
     DrawBubbles();                                            // [OK]
     if (IsInWorld())                                          // [OK] slot 37
-        pev->nextthink = gpGlobals->time + 0.05f;             // [OK]
+        pev->nextthink = gpGlobals->time + 0.05;             // [OK]
     else
         Vaporize();                                           // [OK]
 }

@@ -66,10 +66,10 @@ void CMelee::SecondaryAttack(void)
         {
             Vector vecDir = ((CSwoop *)((char *)pMe + 0x504))->GetCurrentDirection();   // [?]
             pMelee->SimpleMeleePowerhit(pEnemy, vecDir, MP(pMe, int, 0x504));
-            flDelay = 0.9f;                       // [OK]
+            flDelay = 0.9;                       // [OK]
         }
         else
-            flDelay = 0.1f;
+            flDelay = 0.1;
     }
     else
     {
@@ -89,10 +89,10 @@ void CMelee::SecondaryAttack(void)
                 Vector vecDir = ((CSwoop *)((char *)pMe + 0x504))->GetCurrentDirection();   // [?]
                 bHit = pMelee->Powerhit(pEnemy, vecDir, MP(pMe, int, 0x504));
             }
-            flDelay = bHit ? 0.9f : 0.65f;        // [OK]
+            flDelay = bHit ? 0.9 : 0.65;        // [OK]
         }
         else
-            flDelay = 0.1f;
+            flDelay = 0.1;
     }
     m_flNextSecondaryAttack = m_flNextPrimaryAttack = UTIL_WeaponTimeBase() + flDelay;   // [OK] +0xa0 e +0x9c
 }

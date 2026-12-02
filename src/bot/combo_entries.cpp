@@ -88,7 +88,7 @@ void CFallDownComboEntry::Think(void)                               // 0x15c3b0 
     if (BPL(0x320))                                                  // voando
         ((CBasePlayer *)m_pBot)->StopFly();
     BOTF(m_pBot, char, 0xa10) = 0;
-    BOTF(m_pBot, float, 0xa14) = 1.2f + gpGlobals->time;             // [?] proximo instante de reavaliar o voo
+    BOTF(m_pBot, float, 0xa14) = 1.2 + gpGlobals->time;             // [?] proximo instante de reavaliar o voo
     if (m_flDuration >= gpGlobals->time && !(BPEV->flags & FL_ONGROUND))
         return;
     m_iStatus = 2;

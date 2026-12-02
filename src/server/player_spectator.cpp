@@ -46,15 +46,15 @@ void CBasePlayer::Spectator_HandleButtons(void)
         int m = pev->iuser1;
         int iNext = (m >= 1 && m <= 5) ? m + 1 : 1;
         Spectator_SetMode(iNext);
-        m_flNextObserverInput = gpGlobals->time + 0.2f;
+        m_flNextObserverInput = gpGlobals->time + 0.2;
     }
     if ((m_afButtonPressed & IN_ATTACK) && pev->iuser1 != 3) {         // próximo alvo
         Spectator_FindNextPlayer(false);
-        m_flNextObserverInput = gpGlobals->time + 0.2f;
+        m_flNextObserverInput = gpGlobals->time + 0.2;
     }
     if ((m_afButtonPressed & IN_ATTACK2) && pev->iuser1 != 3) {        // alvo anterior (0x800 = byte1 & 8)
         Spectator_FindNextPlayer(true);
-        m_flNextObserverInput = gpGlobals->time + 0.2f;
+        m_flNextObserverInput = gpGlobals->time + 0.2;
     }
 }
 

@@ -36,7 +36,7 @@ CSpiritBombAttack *CSpiritBombAttack::CreateSpiritBomb(entvars_t *pevShooter, Ve
 
 void CSpiritBombAttack::Grow(void)
 {
-    pev->scale += 0.02f;                                             // [OK]
+    pev->scale += 0.02;                                             // [OK]
 }
 
 void CSpiritBombAttack::ShootSpiritBomb(Vector vecVelocity, int iDamage)

@@ -76,7 +76,7 @@ void CMouthblast::InitChargeSprite(void)
     m_pChargeSprite->TurnOff();
 }
 
-void CMouthblast::GrowChargeSprite(void)           { m_pChargeSprite->pev->scale = m_iCharge * 0.015f; }   // [OK]
+void CMouthblast::GrowChargeSprite(void)           { m_pChargeSprite->pev->scale = m_iCharge * 0.015; }   // [OK]
 void CMouthblast::EnableChargeSprite(void)         { m_pChargeSprite->TurnOn(); }                          // [OK]
 void CMouthblast::DisableChargeSprite(void)        { m_pChargeSprite->TurnOff(); }                         // [OK]
 void CMouthblast::RemoveChargeSprite(void)         { UTIL_Remove(m_pChargeSprite); }                       // [OK]

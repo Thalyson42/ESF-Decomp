@@ -934,7 +934,7 @@ void CBot::CheckStrafe(void)
     if (flNext > gpGlobals->time)
         return;
     iStrafe = 2;
-    flNext = gpGlobals->time + 0.8f;                                          // [OK]
+    flNext = gpGlobals->time + 0.8;                                          // [OK]
 
     BOOL bA = CheckForCollide(pev->pContainingEntity, 2, 70.0f);              // [OK] 0x428c0000 = 70.0
     BOOL bB = CheckForCollide(pev->pContainingEntity, 4, 70.0f);
@@ -1893,7 +1893,7 @@ void CBot::ShootHealthBeam(CBasePlayer *pTarget)
         return;
     if (BOTF(this, float, 0xbb8) < gpGlobals->time)
     {
-        BOTF(this, float, 0xbb8) = gpGlobals->time + 0.1f;                    // [OK]
+        BOTF(this, float, 0xbb8) = gpGlobals->time + 0.1;                    // [OK]
         UseKi(110);
         pev->health += 2.0f;
         UTIL_DamagePlayer(this, pTarget, "Super bot laser", 2.0f);            // [OK]

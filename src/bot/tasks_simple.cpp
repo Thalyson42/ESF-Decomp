@@ -2465,9 +2465,9 @@ float CCombatTask::GetMinDistForAttackByTableIndex(int iIndex)
     float flMin = BotWeaponInfoTable[iIndex].flMinDist;
     int iLevel = *(int *)(SW_SKILL2(m_pBot) + 0x34);                // [OK] nivel de habilidade
     if (iLevel == 0)
-        return flMin * 0.8f;
+        return flMin * 0.8;
     if (iLevel == 2)
-        return flMin * 1.2f;
+        return flMin * 1.2;
     return flMin;
 }
 
