@@ -1161,7 +1161,7 @@ void CHuntEnemyTask::TaskThink(void)
                             continue;                           // [OK] ja foi ate la
                         if (!m_pBot->CanReachPoint(vecTrail))   // [?] vtable +0xe4 do bot
                             continue;
-                        int iScore = 1;                         // [?] o decompilado soma 1 por "mais perto" em dois acumuladores iguais
+                        int iScore = 1;                         // [OK] asm tem 2 acumuladores (ebp-0x7c/-0x80) iniciados e atualizados iguais: score 1 ou 3
                         if (flTrailDist < flNearest) { flNearest = flTrailDist; iScore = 3; }
                         if (iScore >= iBestScore) { iBestScore = iScore; iBest = i; }
                     }
