@@ -1797,7 +1797,7 @@ int CPlayerMelee::CheckForObsticales(void)                    // 1 = bateu em al
         else
         {
             RemoveStruggleBar();
-            if (flDot > 0.8f && flPitch < 115.0f && flPitch > 65.0f)       // [OK] caiu de cabeça no chão
+            if (flDot > 0.8 && flPitch < 115.0f && flPitch > 65.0f)       // [OK] caiu de cabeça no chão
             {
                 MakeCreater();
                 EMIT_SOUND_DYN(ENT(m_pAttacker->pev), CHAN_WEAPON, "weapons/wallhit.wav", 1.0, 0.8, 0, 100);
@@ -1810,7 +1810,7 @@ int CPlayerMelee::CheckForObsticales(void)                    // 1 = bateu em al
                     return 1;
                 }
             }
-            if (flDot > 0.7f && flPitch < 45.0f && flPitch > -45.0f)       // [OK] bateu de frente na parede
+            if (flDot > 0.7 && flPitch < 45.0f && flPitch > -45.0f)       // [OK] bateu de frente na parede
             {
                 MakeCreater();
                 EMIT_SOUND_DYN(ENT(m_pAttacker->pev), CHAN_WEAPON, "weapons/wallhit.wav", 1.0, 0.8, 0, 100);
