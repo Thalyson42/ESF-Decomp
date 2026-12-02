@@ -1585,7 +1585,7 @@ void CNormalMovementTask::BotTurnAtWall(Vector *pvecWallNormal)
 static BOOL NormalMoveCanJump(CNormalMovementTask *pTask, edict_t *pEdict, float flAhead)
 {
     char *pv = (char *)&pEdict->v;
-    if (!(0.1f < *(float *)(pv + 0x11c) && *(int *)(pv + 0x1c0) != 3 && !(*(unsigned char *)(pv + 0x1a5) & 2)))   // [?] campos do entvars ESF (edict+0x19c/+0x240/+0x225)
+    if (!(0.1 < *(float *)(pv + 0x11c) && *(int *)(pv + 0x1c0) != 3 && !(*(unsigned char *)(pv + 0x1a5) & 2)))   // [?] campos do entvars ESF (edict+0x19c/+0x240/+0x225)
         return FALSE;
     UTIL_MakeVectors(pEdict->v.v_angle);
     Vector vecStart = pEdict->v.origin + Vector(0, 0, 200);       // [OK] traca 200 un. acima: o obstaculo e baixo?
@@ -1679,7 +1679,7 @@ BOOL CDBTask::CheckThrowToDBSpot(void)
     float flDist = (vecSpot - m_pEdict->v.origin).Length();
     if (flDist >= 150.0f)
         return FALSE;
-    if (0.1f < *(float *)((char *)&m_pEdict->v + 0x11c) && (*(unsigned char *)((char *)&m_pEdict->v + 0x1a5) & 2))   // [?] voando
+    if (0.1 < *(float *)((char *)&m_pEdict->v + 0x11c) && (*(unsigned char *)((char *)&m_pEdict->v + 0x1a5) & 2))   // [?] voando
     {
         m_pEdict->v.button |= 0x800;                              // [OK] solta a esfera
         return TRUE;
