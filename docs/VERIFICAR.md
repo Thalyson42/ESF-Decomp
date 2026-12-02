@@ -73,12 +73,14 @@ Campos do jogador lidos por offset cru: +0x400 (modo), +0x380 (CPlayerMelee), +0
 - `PM_MakeJump`: o multiplicador e a constante 0.0 no binario (fldz); o parametro nao e usado.
 - PM_PlayerToss/PM_RideBeam: corpos identicos (velocity = vuser4); sentido de vuser4 incerto.
 
-## movetype 16 em PM_Physics_Toss
-Onde o SDK compara com MOVETYPE_BOUNCEMISSILE (11), pm_shared do binario usa o literal 16, enquanto o codigo do dll (CBot etc.) compara com 11. Conferir o const.h do ESF (movetype extra?). Tambem: PM_WallJump testa movetype 14 e PM_UpdateStepSound movetype 15.
+## movetype 16/14/15 em pm_shared — [RESOLVIDO 1/12 por consistência com a tabela de nomes do binário]
+A tabela de nomes de UTIL_PrintEntity do original deixa 11, 14 e 15 sem nome e põe BOUNCEMISSILE em 16: o ESF renumerou
+(11 = voo, 16 = BOUNCEMISSILE). Os literais 14/15/16 em pm_shared/pm_esf são os do binário. Continuam sem nome: 14 (PM_WallJump)
+e 15 (sem som de passos); nomes reais só com o const.h do ESF.
 
 - CBasePlayer::Descend: a chamada em g_pGameRules vtable +0xf0 é UpdatePlayerStats (identificada pelos headers em src/headers/CGameRules.h). Como IsValidClass (ChangeClass), é virtual no original mas está ligada diretamente ao símbolo da base CGameRules; ao compilar de verdade tem de virar chamada virtual (CHalfLifeMultiplay sobrescreve ambas).
-- CBasePlayer::Ascend/Descend: `f_3a4` é gravado com gpGlobals->time (float no binário; aqui int por causa da declaração em esf_extras.h).
-- CBasePlayer::StartAscend: `f_774` é float no binário (src/headers/CBasePlayer.h), mas esf_extras.h o declara como int; a checagem de sintaxe passa por conversão implícita. Corrigir a declaração em esf_extras.h para float antes de compilar de verdade.
+- CBasePlayer::Ascend/Descend: [RESOLVIDO 1/12] `f_3a4` agora float em esf_extras.h.
+- CBasePlayer::StartAscend: [RESOLVIDO 1/12] `f_774` (e +0x318,31c,724,72c,734,73c,988) agora float em esf_extras.h.
 - player_walljump.cpp: (1) GetWallJumpAnim(prefix, vec, out) compara v_forward/v_right/-v_right com a normal da parede (limiar 0.8); o decompilado calcula -v_forward mas não o usa na comparação (reproduzido assim). (2) em EnableWallJump o caminho de falha chama ResetWallJumpVars e restaura m_flSpeedMult, mas não zera +0x6c4. (3) vfunc +300 do item ativo (m_pActiveItem) foi assumida como GetWeaponPtr e +0x9c/+0xa0 como m_flNextPrimary/SecondaryAttack — conferir. (4) f_3a8 (+0x3a8) bloqueia o wall jump em CheckWallJump: nome/uso desconhecido.
 - player_anim.cpp: PlayFullBodyAnimation no ramo f_37c (preso/wall jump) só chama SetSwoopAnim/SetThrowAnim se +0x508 / +0x3a8; senão `buf` fica vazio (o binário usa buf sem inicializar nesse caso). +0x144 de CPlayerMelee e +0x338, +0x360, +0x9ac (sufixo "ref_charge_"/"ref_control_") ainda sem nome. CSwoop::SetSwoopAnim declarado em swoop.h mas sem corpo.
 - ChangeClass (player_class.cpp): f_798 (+0x798) é o instante da última troca (cooldown 2 s); f_4c4/f_364/f_728 bloqueiam a troca (nomes desconhecidos); quando o jogador tinha classe e não era espectador, a troca o mata com TakeDamage(world, world, 900, 0x1000) antes de aplicar a nova classe; f_738 vai na ScoreInfo (campo desconhecido).
