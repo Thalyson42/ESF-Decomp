@@ -157,7 +157,7 @@ int CPlayerMelee::CanInflictDamage(CBasePlayer *pPlayer, int bitsDamage)
     return 1;
 }
 
-int CPlayerMelee::CanSwitch(void) { return (double)m_iStruggleTies < melee_maxextanges->value + 12; }    // [?] constante global desconhecida
+int CPlayerMelee::CanSwitch(void) { return (double)m_iStruggleTies < melee_maxextanges->value; }    // [OK] 0x103410: fild [+0xc4]; fcomp [cvar+0xc]; and ah,5 -> menor; SEM +12 (era erro do decompilado)
 
 int CPlayerMelee::SpecialLaserReduction(void)
 {
@@ -767,9 +767,9 @@ int CPlayerMelee::LetGoDirection(melee_move_s *pMove)         // retorna 1 se o 
             pMove->m_flEnd = flStun - TotalCmbTimeNC() + pMove->m_flStart;
             iCut = 1;
         }
-        if (!iCut && flStun - flTotal < *(float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this))   // [?] tabela de skill +0
+        if (!iCut && flStun - flTotal < *(float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this))   // [OK] 0x105d7c: diff < skill[0]
             iCut = 1;
-        MeleeHudFlags(5, pMove->m_iDirection, GetCmbTime(pMove));    // [?] 3º arg float
+        MeleeHudFlags(5, pMove->m_iDirection, GetCmbTime(pMove));    // [OK] 3º arg float (asm)
     }
     if (IsDirectionless(pMove->m_iDirection)) return iCut;
     if (f_0ec)       SendBlockFlash(m_pAttackerOther, pMove);
