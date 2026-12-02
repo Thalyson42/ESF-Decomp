@@ -41,3 +41,13 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [x] Corrigidos lendo o asm: CanEXECombo (divisão INTEIRA), GetCurrentAnim (`end <= time`), HoldDirection (`stun < total`), CanSwitch (sem +12), HandlePrepunchAttack (clamp do stun total < 0 que faltava).
 - [x] Conferidos OK: LetGoDirection, GetDmgPerPunch (2.0/0.5/1.2/5.0 e limites 1..5).
 - [ ] Ainda com `[?]` em playermelee.cpp: linhas de vtables/HUD/Model_* (argumentos extras perdidos no decompilado), f_0d0/f_0d4 (nomes), DMG 0x2000000, UTIL_VecToAngles em MeleeStruggle, GetKiEfficiency (+0x40), PredictBlockRatio (sobrecarga), iBest (lixo).
+
+## 9. Pendências gerais (registradas 2/12; não repetir no chat)
+- [ ] AngleVectorsTranspose; PM_MakeJump / PM_PlayerSwoopMove (asm completo); ramos mortos de SenseSurrounding*; InitSkillDate (campos sem padrão).
+- [ ] Constantes/comparações x87 de CBasePlayer; demais funções de CPlayerMelee (decompilado errou sentido de comparações com frequência).
+- [ ] Varredura float vs int nas classes do SDK; salvar o script em tools/.
+- [ ] Funções "SDK idênticas" podem ter acréscimos do SDK 2.3 ausentes no original (ESF usa SDK 2.0) — como LinearMoveDone.
+- [ ] Build completa não rodada desde 1/12; .so não testado em servidor; bytes diferem (GCC 2.95 x g++ moderno).
+- [ ] Compatibilidade glibc: __isoc23_* exigem glibc >= 2.38.
+- [ ] Listas "ausentes" (718) e "extras" (505) do compare.
+- [ ] proximos-passos.md do Project: incluir correções do melee (2/12).
