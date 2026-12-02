@@ -51,3 +51,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [ ] Compatibilidade glibc: __isoc23_* exigem glibc >= 2.38.
 - [ ] Listas "ausentes" (718) e "extras" (505) do compare.
 - [x] proximos-passos.md do Project atualizado (2/12).
+- [ ] CPlayerMelee::EmitDamage: só conferido até o cálculo de dano e condições de saída (fim: direção do arremesso/StartToss não conferido).
