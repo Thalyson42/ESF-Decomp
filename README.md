@@ -9,7 +9,6 @@ Recuperação (engenharia reversa / decomp) do código-fonte C++ do mod ESF.
 | Servidor / gameplay (`hl_i386.so` com símbolos: 3.961 funções; `hl.dll`) | `linuxdlls/hl_i386.so` + `dlls/hl.dll` | **Recuperado** (~65 mil linhas em `src/server/`, 131 arquivos) e **bot embutido no servidor** (`CBotManager`, `CBot`, tarefas, combos, chat; ~12 mil linhas em `src/bot/`, 16 arquivos). Os **146 arquivos compilam e linkam** (`g++ -m32 -shared`, 0 erros, 0 símbolos duplicados; só sobram símbolos de libc/libstdc++). **Ainda não foi testado num servidor** e o binário gerado não é idêntico ao original (outro compilador: GCC 2.95 original x g++ moderno) |
 | Bot externo (`esf_bot.dll`) | `esf_bot/esf_bot.dll` | Pendente (projeto separado, "ESF Bot 4.0") |
 | Cliente (`client.dll`) | `cl_dlls/client.dll` | Pendente |
-| `fmod.dll`, `esfdll.dll` | — | **Não fazem parte do mod** (biblioteca de áudio de terceiros e helper do instalador; ver docs/FINDINGS.md) |
 
 Versão que as strings dos binários dizem ser: **"ESF Beta 1.2.1, Public Version"** (ver FINDINGS).
 
