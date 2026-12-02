@@ -57,3 +57,5 @@ for f in files:
         hit=[x for x in hit if struct.unpack('<f',struct.pack('<f',x))[0]!=x]
         hit=[x for x in hit if round(struct.unpack('<f',struct.pack('<f',x))[0],6) not in fc]
         if hit: print(f,name,hit)
+
+if '--rev' in sys.argv: pass
