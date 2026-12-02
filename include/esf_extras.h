@@ -62,7 +62,7 @@ extern cvar_t * nomeleehittime;
     int f_374; \
     int f_378; \
     int f_37c; \
-    int f_3a4; \
+    float f_3a4; \
     int f_3a8; \
     int f_3e4; \
     int f_478; \

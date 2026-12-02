@@ -156,7 +156,7 @@ void CBasePlayer::Ascend(void)
     m_pClass->SetModel();
     if (f_76c) ((CAura *)(size_t)f_76c)->SetColor();
     if (f_6cc == 1) f_6cc = 2;                        // [?]
-    f_3a4 = (int)gpGlobals->time;                     // [?] +0x3a4 tipo float no binário
+    f_3a4 = gpGlobals->time;                          // [OK] 0xf16b3: fld/fstp float em +0x3a4
 }
 
 void CBasePlayer::Descend(int iFlag)
