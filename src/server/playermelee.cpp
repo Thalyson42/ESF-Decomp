@@ -317,7 +317,7 @@ void CPlayerMelee::HandleLay(void)
 void CPlayerMelee::HandleGrabDefend(void)
 {
     float r = m_pAttackerOtherMelee->f_09c / 100.0f;         // [OK] +0x134 -> +0x9c
-    if (r < 0.333333f) UpdateStruggleBar((int)(100.0f * -(3.0f * r)));   // [OK]
+    if (r < 0.333333) UpdateStruggleBar((int)(100.0f * -(3.0f * r)));   // [OK]
     else if (m_fStruggleBar) RemoveStruggleBar();
 }
 
@@ -1385,7 +1385,7 @@ void CPlayerMelee::HandleGrabAttack(void)
 {
     int iFail = 0;
     float flRatio = f_09c / 100.0f;
-    int bWeak = flRatio < 0.333333f;                          // [OK] primeiro terço da barra = agarrão "fraco"
+    int bWeak = flRatio < 0.333333;                          // [OK] primeiro terço da barra = agarrão "fraco"
     SetGrabbedOrigin();
 
     if (m_pAttacker->pev->button & 0x800)                     // [OK] segurando o ataque alternativo

@@ -52,3 +52,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [ ] Listas "ausentes" (718) e "extras" (505) do compare.
 - [x] proximos-passos.md do Project atualizado (2/12).
 - [ ] CPlayerMelee::EmitDamage: só conferido até o cálculo de dano e condições de saída (fim: direção do arremesso/StartToss não conferido).
+- [x] 2/12: constantes (tools/constseq.py <símbolo>) conferidas em PushAwayOtherPlayers, MakeCreater, StopMelee, HandlePrepunchDefend, HandleGrabAttack/Defend (0.333333 é double no binário), LandRecoverDash, HandleWallStick, HandleRoll, EmitComboDamage: todas presentes no código. Sentido das comparações dessas funções NÃO conferido uma a uma (só GrabAttack/Defend).
