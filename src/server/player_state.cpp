@@ -227,7 +227,7 @@ void CBasePlayer::StartAscend(void)
     if (!pNext) return;
     float flNext = (float)pNext->GetTransFormPowerLevel();
 
-    if ((float)m_iPowerLevel >= flNext && pNext->CanDescend()) {   // [?] vfunc +0x20 da forma nova
+    if ((float)m_iPowerLevel >= flNext && pNext->CanDescend()) {   // [OK] vfunc +0x20 da forma nova
         Ascend();
         TransformFX(-1.0f);
         plrmelee_anim_s *pAnim = m_Melee.AddAnimation(false, gpGlobals->time, 1, "change_finish");

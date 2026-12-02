@@ -208,7 +208,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
     CBaseEntity *pAttacker  = CBaseEntity::Instance(ENT(pevAttacker));
 
     if (!g_pGameRules->FPlayerCanTakeDamage(this, pAttacker)) return 0;   // [OK] slot 0x40
-    if (f_34c) return 0;                                      // [?] +0x34c: invulnerável
+    if (f_34c) return 0;                                      // [OK] +0x34c: invulnerável
     if (f_4c4)                                                // [?] +0x4c4: em melee avançado
     {
         if (!(bitsDamageType & 0x2400000)) return 0;          // só dano de melee/powerhit passa
@@ -427,7 +427,7 @@ void CBasePlayer::PreThink()
             TakeDamage(VARS(INDEXENT(0)), VARS(INDEXENT(0)), 900.0f, 0x1000);   // [OK] morre sem PL
     }
 
-    if (f_770 && gpGlobals->time - f_774 > 0.0f)              // [?]
+    if (f_770 && gpGlobals->time - f_774 > 0.0f)              // [OK]
         Ascend();
 
     if (f_358 && m_pBlockAttack)                              // [?] segurando um ataque de block
