@@ -31,3 +31,8 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
 
 ## 6. Já conferidos e fechados nesta triagem (não repetir)
 ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange::HitBottom/HitTop, CLightning::StrikeThink, CFingerLaser::Primary/SecondaryAttack (fluxo), CChatClass::LetBotTaunt/LetBotWhine, CBotManager::CreateBot/CreateSuperBot, GetNearest/FurthestCollision, CBasePlayer::Killed, CMessage::Use/CBaseButton::TakeDamage/CBasePlayer::PlayerUse (sons).
+
+## 7. Varredura float vs int (1/12)
+- [x] Campos de jogador (+0x318,31c,724,72c,734,73c,774,988,3a4) corrigidos para float.
+- [x] Varredura por classe (script ad hoc: fstp/fld em offsets de campos tipados int) em CBot, CBotManager, CPlayerMelee, CRock, CMagicAttack, CTelekinesis: sem divergências (os campos já usam float/acessores tipados; src/headers/*.h são referência gerada e desatualizada, não compilada).
+- [ ] Não varridos: classes SDK (monstros/armas) cujos campos têm nome do SDK — risco baixo.
