@@ -660,7 +660,7 @@ void CBasePlayer::PlayerDeathThink()
     if (pev->deadflag == DEAD_DYING)
         pev->deadflag = DEAD_DEAD;
 
-    if (ESF_PEV_RAW_INT(pev, 0x14c) > 0)                      // [?] renderamt: some aos poucos (corpo)
+    if (*(float *)((char *)pev + 0x14c) > 0.0f)               // [OK] campo float (fldz/fcomp, fsubr 1.0): some aos poucos
         *(float *)((char *)pev + 0x14c) -= 1.0f;
 
     BOOL fAnyButtonDown = (pev->button & ~IN_SCORE);          // [OK] SDK
