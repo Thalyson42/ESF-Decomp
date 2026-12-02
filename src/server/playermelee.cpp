@@ -1153,7 +1153,7 @@ void CPlayerMelee::StartPrePunchAttack(void)                  // this = melee do
     Vector vecPos = m_pDefender->pev->origin - vecDir * 11.0f;              // [OK] atacante nasce 11 u atrás do defensor
     UTIL_SetOrigin(m_pAttacker->pev, vecPos);
     Vector vecAng = UTIL_VecToAngles(vecDir);                               // [?]
-    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);   // [?]
+    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);   // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
     EMIT_SOUND_DYN(GetSoundEdict(), CHAN_BODY, "weapons/prepunch1.wav", 1.0, 0.8, 0, 100);   // [OK]
 }
 
@@ -1276,7 +1276,7 @@ void CPlayerMelee::StartChargedAttack(void)
         UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [?]
         Vector vecBack(-m_vecDir[0], -m_vecDir[1], -m_vecDir[2]);
         Vector vecAng = UTIL_VecToAngles(vecBack);
-        UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);   // [?]
+        UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);   // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
     }
     if (!f_0ec)
     {
@@ -2000,7 +2000,7 @@ void CPlayerMelee::StartStruggleAttack(void)
     m_flNextArrow = gpGlobals->time + melee_struggle_startdelay->value;               // [OK]
     Vector vecDir(m_vecDir[0], m_vecDir[1], m_vecDir[2]);
     Vector vecAng = UTIL_VecToAngles(-vecDir);
-    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);       // [?]
+    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);       // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
     // afasta o atacante 11 u para trás se houver espaço
     Vector vecBack = m_pAttacker->pev->origin - vecDir * 11.0f;
     TraceResult tr;
@@ -2114,7 +2114,7 @@ void CPlayerMelee::StartBurstStruggleAttack(void)             // struggle "burst
     Vector vecPos = m_pDefender->pev->origin + vecBack * 9.0f;                  // [OK] atacante nasce 9 u atrás do defensor
     UTIL_SetOrigin(m_pAttacker->pev, vecPos);
     Vector vecAng = UTIL_VecToAngles(vecBack);
-    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng); // [?]
+    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng); // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
 }
 
 void CPlayerMelee::StopStruggleAttack(void)
@@ -2139,7 +2139,7 @@ void CPlayerMelee::WinStruggle(void)                          // o vencedor ganh
     UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [?]
     Vector vecDir(m_vecDir[0], m_vecDir[1], m_vecDir[2]);
     Vector vecAng = UTIL_VecToAngles(f_140 ? vecDir : -vecDir);                 // [OK]
-    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng); // [?]
+    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng); // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
     m_pExeHead = NULL;                                        // zera a lista de combos
     m_pExeCur = NULL;
     melee_execution_s *p = AddExeMove(SetupCombo(1));
@@ -2176,7 +2176,7 @@ void CPlayerMelee::StartKnockPreStruggle(void)
     Vector vecPos = m_pDefender->pev->origin + vecBack * 9.0f;                     // [OK] 9 u atrás do oponente
     UTIL_SetOrigin(m_pAttacker->pev, vecPos);
     Vector vecAng = UTIL_VecToAngles(vecBack);
-    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);    // [?]
+    UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);    // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
     MeleeText(15, 0);
     MeleeText(16, 0);
     m_pDefenderMelee->MeleeText(15, 0);
