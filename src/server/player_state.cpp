@@ -34,7 +34,7 @@ void CBasePlayer::StartBlock(void)
     if (f_330) StopPowerUp();                                     // [OK] +0x330 = powerup ligado
     m_flSpeedMult = 0;                                            // [OK] +0x754
     m_fBlocking = 1;                                              // [OK] +0x32c
-    *(float *)&f_734 = gpGlobals->time;                           // [OK] +0x734 (float) início do block
+    f_734 = gpGlobals->time;                           // [OK] +0x734 (float) início do block
 }
 
 void CBasePlayer::StopBlock(void)

@@ -42,8 +42,8 @@ extern cvar_t * nomeleehittime;
     int f_1f8; \
     int f_1fc; \
     int f_24c; \
-    int f_318; \
-    int f_31c; \
+    float f_318; \
+    float f_31c; \
     int f_324; \
     int f_328; \
     int f_330; \
@@ -71,18 +71,18 @@ extern cvar_t * nomeleehittime;
     int f_5a0; \
     int f_6bc; \
     int f_6c8; \
-    int f_724; \
+    float f_724; \
     int f_728; \
-    int f_72c; \
+    float f_72c; \
     int f_730; \
-    int f_734; \
+    float f_734; \
     int f_738; \
-    int f_73c; \
+    float f_73c; \
     int f_74c; \
     int f_750; \
     float f_754; \
     int f_770; \
-    int f_774; \
+    float f_774; \
     int f_778; \
     int f_78; \
     int f_784; \
@@ -90,7 +90,7 @@ extern cvar_t * nomeleehittime;
     int f_8d4; \
     int f_930; \
     int f_968; \
-    int f_988; \
+    float f_988; \
     int f_b84; \
     int f_c; \
 

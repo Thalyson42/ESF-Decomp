@@ -159,7 +159,7 @@ int CBasePlayer::PlayFullBodyAnimation(void)
         }
     } else if (f_770 && !f_33c) {                                        // transformando
         iType = 1;
-        float flLeft = *(float *)&f_774 - gpGlobals->time;               // f_774 é float no binário
+        float flLeft = f_774 - gpGlobals->time;               // f_774 é float no binário
         const char *psz; int act;
         int st = f_580;
         if (st == 2)       { if (flLeft > 1.0f) goto normal; goto fin; }
