@@ -2071,7 +2071,7 @@ int CPlayerMelee::CheckStruggleArrows(void)                   // compara quanto 
         StopMelee(0);                                         // [?] argumento
         return 0;
     }
-    if (f1 > f2)                                              // [?] sentido da comparação pelo decompilado
+    if (f1 > f2)                                              // [OK] 0x10b511: fucomp igual; fcomp f2 vs f1, ah==1 -> f2 < f1
     {
         MeleeText(12, 0);                                     // atacante vence
         m_pDefenderMelee->MeleeText(13, 0);
