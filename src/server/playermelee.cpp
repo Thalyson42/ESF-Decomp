@@ -988,7 +988,7 @@ float CPlayerMelee::GetDmgPerPunch(void)
     float f = m_pDefenderMelee->f_0d0 ? 2.0f : 1.0f;          // [OK]
     if (m_pDefenderMelee->f_0d4)      f *= 0.5f;
     else if (m_pDefenderMelee->f_0d8) f *= 1.2f;
-    f *= GetPowerRatio(m_pDefender);                          // [?] o decompilado perde o valor retornado: o dano base vem do ratio de poder
+    f *= GetPowerRatio(m_pDefender);                          // [OK] 0x108ffe: fmul pelo retorno de GetPowerRatio (constantes 2.0/0.5/1.2/5.0 conferidas)
     if (f < 1.0f) f = 1.0f;                                   // [OK] limites 1..5
     else if (f > 5.0f) f = 5.0f;
     return f;

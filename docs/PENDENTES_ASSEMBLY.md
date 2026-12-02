@@ -36,3 +36,8 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [x] Campos de jogador (+0x318,31c,724,72c,734,73c,774,988,3a4) corrigidos para float.
 - [x] Varredura por classe (script ad hoc: fstp/fld em offsets de campos tipados int) em CBot, CBotManager, CPlayerMelee, CRock, CMagicAttack, CTelekinesis: sem divergências (os campos já usam float/acessores tipados; src/headers/*.h são referência gerada e desatualizada, não compilada).
 - [ ] Não varridos: classes SDK (monstros/armas) cujos campos têm nome do SDK — risco baixo.
+
+## 8. CPlayerMelee — comparações/constantes x87 (2/12)
+- [x] Corrigidos lendo o asm: CanEXECombo (divisão INTEIRA), GetCurrentAnim (`end <= time`), HoldDirection (`stun < total`), CanSwitch (sem +12), HandlePrepunchAttack (clamp do stun total < 0 que faltava).
+- [x] Conferidos OK: LetGoDirection, GetDmgPerPunch (2.0/0.5/1.2/5.0 e limites 1..5).
+- [ ] Ainda com `[?]` em playermelee.cpp: linhas de vtables/HUD/Model_* (argumentos extras perdidos no decompilado), f_0d0/f_0d4 (nomes), DMG 0x2000000, UTIL_VecToAngles em MeleeStruggle, GetKiEfficiency (+0x40), PredictBlockRatio (sobrecarga), iBest (lixo).
