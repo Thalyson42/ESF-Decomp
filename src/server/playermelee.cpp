@@ -363,7 +363,7 @@ plrmelee_anim_s *CPlayerMelee::GetCurrentAnim(void)
     float flBest = 0;
     plrmelee_anim_s *pBest = NULL;
     for (plrmelee_anim_s *p = m_pAnimList; p; p = p->m_pNext)
-        if (p->m_flEndTime > flBest && p->m_flEndTime > gpGlobals->time)   // [?] o decompilado do fcom está ambíguo
+        if (p->m_flEndTime > flBest && p->m_flEndTime <= gpGlobals->time)  // [OK] 0x100462: fcom st(1) -> > melhor; fcom [time], dec ah, jae -> só pega se <= time
         {
             flBest = p->m_flEndTime;
             pBest = p;
@@ -637,8 +637,9 @@ int CPlayerMelee::CanEXECombo(melee_execution_s *p)           // percorre o hist
         if (p->f_54 == 1) iBlocked++;
         if (p->m_iStatus == 1) break;                         // [OK] chegou no início do combo
     }
-    float r = (float)iBlocked / (float)iTotal;                // [?] divisão inteira ou float
-    return r <= melee_percentblocked->value;                  // [?] cvar em +0x0c
+    if (!iTotal) return 1;                                    // (o original dividiria por zero; só ocorre com p == NULL)
+    int r = iBlocked / iTotal;                                // [OK] 0x105290: idiv (divisão INTEIRA), depois fild
+    return (float)r <= melee_percentblocked->value;           // [OK] fcomp [cvar+0xc]; igual ou menor -> 1
 }
 
 // AddMove(idx, tipo, n, valor1, dir1, valor2, dir2...) -- acrescenta um nó (80 bytes) à lista de golpes da direção idx
@@ -786,7 +787,7 @@ int CPlayerMelee::HoldDirection(melee_move_s *pMove)
         float flTotal = TotalCmbTime();
         float flStun = m_pDefenderMelee->GetStunTime();
         int iFlags = 0;
-        if (flTotal < flStun)                                 // [?] sentido da comparação pelo decompilado
+        if (flStun < flTotal)                                 // [OK] 0x105c5b: fcomp [total] com st0=stun, cmp ah,1 (C0) -> stun < total
         {
             LetGoDirection(pMove);
             return 1;
