@@ -1097,12 +1097,12 @@ void CPlayerMelee::HandlePrepunchAttack(void)
             return;
         }
         float flDmg = GetDmgPerPunch();
-        if (m_pDefenderMelee->f_0d4)                                  // [?] defensor em contra-ataque automático
+        if (m_pDefenderMelee->f_0d4)                                  // [OK] 0x1093f0: [defensor+0xd4] -> UseKi; falha = contra-ataque
         {
             if (!m_pDefender->UseKi(m_pDefenderMelee->f_0d0 ? 30 : 20))
             {
                 m_pDefenderMelee->f_0d4 = 0;
-                m_pDefender->TakeDamage(m_pAttacker->pev, m_pAttacker->pev, flDmg, DMG_PREVENT_PHYSICS_FORCE /*0x2000000 [?]*/);
+                m_pDefender->TakeDamage(m_pAttacker->pev, m_pAttacker->pev, flDmg, 0x2000000 /* [OK] push 0x2000000 no asm */);
                 m_pDefenderMelee->AddAnimation(true, gpGlobals->time, 1, "ref_autopunch_hit");
             }
         }
