@@ -18,7 +18,7 @@ void UTIL_SetPlayerModel(CBasePlayer *pPlayer, const char *szModel);
 void CBasePlayer::Teleport(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;
-    if (PFF(0x59c) + 0.2f > gpGlobals->time) return;              // [OK] espera 0.2 s entre teleportes
+    if (PFF(0x59c) + 0.2 > gpGlobals->time) return;               // [OK] espera 0.2 s (constante double no binario)
     if (PFI(0x364)) return;                                       // [?]
     if (f_328) return;                                            // observador
     if (!IsAlive()) return;                                        // [?] vfunc +0x8c
