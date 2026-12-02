@@ -1080,8 +1080,13 @@ void CPlayerMelee::HandlePrepunchAttack(void)
                 d->m_flTotalStun = d->m_flStunEnd;
                 d->m_flStunEnd += gpGlobals->time;
             }
-            d->m_flTotalStun -= GetStunPerPunch() * 0.5f;             // [?]
-            d->m_flStunEnd   -= GetStunPerPunch() * 0.5f;             // [?]
+            d->m_flTotalStun -= GetStunPerPunch() * 0.5f;             // [OK] 0x109310: fmul 0.5; fsubr
+            d->m_flStunEnd   -= GetStunPerPunch() * 0.5f;             // [OK]
+            if (d->m_flTotalStun < 0.0f)                              // [OK] 0x109323: fldz; fcomp -> só se total < 0
+            {
+                d->m_flStunEnd -= d->m_flTotalStun;                   // devolve o excesso negativo ao fim do stun
+                d->m_flTotalStun = 0.0f;
+            }
             iKi = f_100 ? 37 : 25;
         }
         if (!m_pAttacker->UseKi(iKi))                                 // [OK] sem ki: o atacante é empurrado de volta
