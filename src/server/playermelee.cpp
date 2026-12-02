@@ -1170,12 +1170,12 @@ void CPlayerMelee::HandlePrepunchDefend(void)                 // this = melee do
         {
             f_0d0 = 1;
             pevDef->vuser4 = Vector(0, 0, 0);
-            Vector vecAngles = UTIL_VecToAngles(tr.vecPlaneNormal);    // [?] normal da parede
-            if (fabs(vecAngles.x) <= 45)                               // [?]
+            Vector vecAngles = UTIL_VecToAngles(tr.vecPlaneNormal);    // [OK] 0x10985f: arg = normal da parede (tr+0x24)
+            if (abs((int)vecAngles.x) <= 45)                           // [OK] fistp + neg + cmp 0x2d; jg
             {
-                vecAngles.z = -vecAngles.z;
-                UTIL_VecToAngles(vecAngles);
-                UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttackerOther->pev)), vecAngles);   // [?]
+                Vector vecFlip(tr.vecPlaneNormal.x, tr.vecPlaneNormal.y, -tr.vecPlaneNormal.z);   // [OK] copia a NORMAL e inverte z
+                Vector vecOut = UTIL_VecToAngles(vecFlip);             // [OK] 2º VecToAngles sobre a normal invertida
+                UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttackerOther->pev)), vecOut);   // [OK] resultado do 2º vai ao Anglefix
             }
             if (!f_0d4 && !f_0d8)
                 AddAnimation(true, gpGlobals->time, 1, "wall_autopunched");   // [OK]
