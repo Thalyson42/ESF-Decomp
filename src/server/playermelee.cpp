@@ -2886,7 +2886,7 @@ int CPlayerMelee::EmitComboDamage(melee_combo_hit_s *pHit)    // pHit aponta par
     h->f_0c = 1;                                          // [OK] hit já disparado
     if (h->m_flValue != 0.0f)
     {
-        float dmg = h->m_flValue * GetPowerRatio(m_pDefender);   // [?] o decompilado perde o produto
+        float dmg = h->m_flValue * GetPowerRatio(m_pDefender);   // [OK] 0x1036c0: fmul; clamps 1.0 e 6.0 conferidos
         if (dmg < 1.0f) dmg = 1.0f;
         if (dmg > 6.0f) dmg = 6.0f;
         m_pDefender->TakeDamage(m_pAttacker->pev, m_pAttacker->pev, dmg, 0x2000000);   // [OK] slot 13
