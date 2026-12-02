@@ -47,7 +47,7 @@ void CBasePlayer::Spawn(void)
     g_engfuncs.pfnSetPhysicsKeyValue(PEDICT, "slj", "0");
     g_engfuncs.pfnSetPhysicsKeyValue(PEDICT, "hl", "1");
     PFI(0x938) = 0;                             // m_iFOV
-    PEI(0x214) = 0;                             // pev->fov  [?] (pev+0x214 = v12[133])
+    PEI(0x214) = 0;                             // pev->fov [OK] 0xfaff4; offsetof(entvars_t,fov)==0x214 no SDK
     PFI(0x93c) = -1;                            // m_iClientFOV
     PFI(0x998) = 0;
     PFI(0x7ac) = 0;

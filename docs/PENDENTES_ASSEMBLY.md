@@ -24,7 +24,7 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
 ## 4. Valores perdidos no x87 (marcados [?] no código)
 - [x] CFingerLaser::SecondaryAttack (0xbe010) — conferido no asm (30/11): iDmg = (int)(GetPowerRatio() * 15.0f * f); f = 1.0, 0.0 se o alvo é jogador em estado 3/4/5 (+0x3e4), 0.5 em outro estado != 0; RadiusDamage(iDmg, iDmg*2, 0, 0x800000); explosão MSG_ALL com (int)(iDmg*2.5), byte 3; próximo ataque = WeaponTimeBase + 0.3. Só mudou 15.0 → 15.0f.
 - [ ] CPlayerMelee/CBasePlayer: constantes de comparações x87 listadas em docs/VERIFICAR.md.
-- [ ] CBasePlayer::Spawn — [?] restantes (ver comentários em player_spawn.cpp).
+- [x] CBasePlayer::Spawn — único [?] (pev+0x214) = pev->fov, confirmado por offsetof no SDK e no asm (0xfaff4) em 1/12.
 
 ## 5. Outliers do tools/size_ratio.py (podem esconder código faltando)
 - [x] Outliers conferidos 1/12: AxisDir, AngularMoveDone, EntityFlagsSet, BufferRewind, FCanCheckAttacks, CBasePlatTrain::Precache (13 sons de movimento + 8 de parada, ordem e strings idênticas) = OK. LinearMoveDone CORRIGIDO (original sem teste de erro/retry do SDK posterior).
