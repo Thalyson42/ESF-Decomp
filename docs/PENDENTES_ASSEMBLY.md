@@ -19,7 +19,7 @@ O decompilado não basta para estes itens. Método: `tools/annotate_asm.py <ini>
 - [x] CChangeLevel::ChangeList (construtor de CSaveRestoreBuffer no original) — conferido 1/12 (0x12dfd0): fluxo, limite 512, offsets de LEVELLIST e flags batem com o SDK
 - [x] CVoiceGameMgr::ClientCommand (0x18c2b0) — conferido (30/11): mesmas mensagens/ramos (vban com limite de 1 DWORD, VModEnable, índice inválido), strcasecmp, sscanf "%x"; igual ao SDK.
 - [x] UTIL_HudMessage (0x132590) — conferido no asm (30/11): IsNetClient (virtual +0xa4), MSG_ONE/SVC_TEMPENTITY(23), TE_TEXTMESSAGE(29), FixedSigned16(x/y, 8192), FixedUnsigned16(…, 256) na ordem fadein/fadeout/hold, fxTime só com effect==2, mensagem truncada em 511; igual ao SDK (FixedSigned16/Unsigned16 são funções reais no original, inline aqui).
-- [ ] AngleMatrix/AngleVectors/AngleIMatrix/AngleVectorsTranspose, CBaseAnimating::SetSequenceBox (original chama cos/sin; nós usamos sincos/builtin?) — só checar se há diferença numérica.
+- [x] AngleVectors/AngleMatrix/AngleIMatrix (ordem yaw/pitch/roll, constante double pi/180, layout da matriz) e CBaseAnimating::SetSequenceBox (constantes 9999/-9999, ordem cos/sin) conferidos no asm 1/12: iguais. AngleVectorsTranspose não conferido item a item.
 
 ## 4. Valores perdidos no x87 (marcados [?] no código)
 - [x] CFingerLaser::SecondaryAttack (0xbe010) — conferido no asm (30/11): iDmg = (int)(GetPowerRatio() * 15.0f * f); f = 1.0, 0.0 se o alvo é jogador em estado 3/4/5 (+0x3e4), 0.5 em outro estado != 0; RadiusDamage(iDmg, iDmg*2, 0, 0x800000); explosão MSG_ALL com (int)(iDmg*2.5), byte 3; próximo ataque = WeaponTimeBase + 0.3. Só mudou 15.0 → 15.0f.
