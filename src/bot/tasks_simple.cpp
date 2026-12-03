@@ -2573,7 +2573,7 @@ void CCombatTask::PrepareAttack(int iAttack, EComboUse eUse)
             }
             else
             {
-                if (flDist < 500.0f)        flChance *= 1.25;
+                if (flDist < 500.0f)        flChance *= 1.25f;
                 else if (flDist < 1000.0f)  flChance *= 1.05f;
                 else if (flDist < 1750.0f)  flChance *= 0.85f;
                 else                        flChance = 0;
