@@ -736,7 +736,7 @@ int CBaseEntity :: IsDormant( void )
 	return FBitSet( pev->flags, FL_DORMANT );
 }
 
-// [SDK score 0.33] CBaseEntity::IsInWorld
+// [OK] CBaseEntity::IsInWorld (comparacoes conferidas no asm)
 BOOL CBaseEntity :: IsInWorld( void )
 {
 	// position 
