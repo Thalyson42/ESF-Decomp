@@ -1800,7 +1800,8 @@ void CDBTask::TaskThink(void)
 extern BOOL IsBeamAttack(edict_t *pEnt);                              // [?]
 extern BOOL IsNonBeamAttack(edict_t *pEnt);                           // [?]
 
-#define CB_RELEASE() (m_pEdict->v.button |= 0x800)                    // [OK] solta o botao do raio (button+1 |= 8)
+#define CB_RELEASE() (m_pEdict->v.button |= 0x800)                    // [OK] solta o botao do raio (button+1 |= 8); ReactOnDanger so faz isso (asm 0x1793a5)
+#define CB_RELEASE_DONE() do { CB_RELEASE(); TASK_DONE(); } while (0)   // [OK] TaskThink: asm 0x1517d3 = or [..+0x201],8 + m_iState = 2
 #define CB_AIM(vec) do { Vector _a = m_pBot->GetAimAngles(vec); \
     BOTF(m_pBot, float, 0xc10) = _a.x; BOTF(m_pBot, float, 0xc14) = _a.y; BOTF(m_pBot, float, 0xc18) = _a.z; } while (0)
 
@@ -1857,7 +1858,7 @@ void CControlBeamTask::TaskThink(void)
     }
     if (TASKF(float, 0x18) < gpGlobals->time)
     {
-        CB_RELEASE();
+        CB_RELEASE_DONE();
         return;
     }
     CBasePlayer *pEnemy = BOT_ENEMY(m_pBot);
@@ -1869,7 +1870,7 @@ void CControlBeamTask::TaskThink(void)
             if (TASKF(float, 0x18) - gpGlobals->time >= 9.0)
                 m_pBot->AimAtEnemy(pEnemy);
             else
-                TASK_DONE();
+                CB_RELEASE_DONE();                                         // [OK] asm 0x1512be -> 0x1517d3
             return;
         }
         entvars_t *pEnemyAtk = UTIL_GetLastAttackFromPlayer(pEnemy);
@@ -1884,7 +1885,7 @@ void CControlBeamTask::TaskThink(void)
         float flDistEnemy = (pOwn->origin - pEnemy->pev->origin).Length();
         if (BOTF(m_pBot, char, 0xb14) && flDistEnemy <= BOTF(m_pBot, float *, 0xa00)[0x38 / 4])   // [OK]
         {
-            CB_RELEASE();                                              // raio ja chegou perto o bastante
+            CB_RELEASE_DONE();                                              // raio ja chegou perto o bastante
             return;
         }
         float flDistEdict = (pOwn->origin - m_pEdict->v.origin).Length();
@@ -1896,14 +1897,14 @@ void CControlBeamTask::TaskThink(void)
                 m_pBot->AimAtEnemy(pEnemy);
             return;
         }
-        CB_RELEASE();
+        CB_RELEASE_DONE();
         return;
     }
 
     // sem inimigo valido: desvia do proprio raio
     if (!pOwn)
     {
-        CB_RELEASE();
+        CB_RELEASE_DONE();
         return;
     }
     float flReach = pOwn->dmg * 12.0;                                  // [OK]
