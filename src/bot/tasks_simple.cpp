@@ -1564,7 +1564,7 @@ void CNormalMovementTask::BotTurnAtWall(Vector *pvecWallNormal)
     if (flWall < 0.0f) flWall += 360.0f;
     float flLeft = flWall - 90.0f;
     if (RANDOM_LONG(1, 100) <= 50)
-        flLeft -= RANDOM_FLOAT(5.0, 20.0);                         // [?] o decompilado perdeu o retorno do RandomFloat (usa 5.0)
+        flLeft -= RANDOM_FLOAT(5.0, 20.0);                         // [OK] RANDOM_FLOAT(5,20): fsubr (esq) / fadd (dir) conferido no asm
     if (flLeft < 0.0f) flLeft += 360.0f;
     float flRight = flWall + 90.0f;
     if (RANDOM_LONG(1, 100) <= 50)
