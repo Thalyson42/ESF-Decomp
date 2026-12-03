@@ -1152,10 +1152,10 @@ BOOL CBot::CheckForHuntEnemy(void)
         {
             float *pPos = &BOTF(pPl, float, 0x6d4 + k * 16);
             Vector vecTrail(pPos[0], pPos[1], pPos[2]);
-            if (gpGlobals->time - 15.0f > pPos[3])
+            if (gpGlobals->time - 15.0 > pPos[3])
                 continue;
             float flD = (vecTrail - vecMe).Length();
-            if (flD > 6000.0f || flD < 300.0f)
+            if (flD > 6000.0 || flD < 300.0)
                 continue;
             unsigned short sScore = 1;
             if (flD < flBest)      { flBest = flD; sScore = 2; }
@@ -2002,7 +2002,7 @@ void CBot::ChargeMeleeCombo(void)
                 if (flStun > 0.0f)
                 {
                     CPlayerMelee *pMe = (CPlayerMelee *)((char *)this + 0x380);
-                    float flLeft = flStun - pMe->TotalCmbTime();              // [?] resultado do FPU perdido; assume-se TotalCmbTime
+                    float flLeft = flStun - pMe->TotalCmbTime();              // [OK] asm 0x156200: fsubr -> flStun - TotalCmbTime
                     float *pVals = (float *)pMe->GetSkillValues();
                     if (flLeft <= pVals[3])
                         w2 = 150;
@@ -2146,7 +2146,7 @@ EComboType CBot::AvoidAttacksWhileSwoop(void)
     if (BOTF(this, int, 0xbe4) != 1)
     {
         if (!BOTF(this, int, 0xff0))
-            flYaw = UTIL_WrapAngle(RANDOM_FLOAT(85.0f, 95.0f) + flYaw);       // [?] RandomFloat(85,95) perdido pelo decompilador
+            flYaw = UTIL_WrapAngle(RANDOM_FLOAT(85.0f, 95.0f) + flYaw);       // [OK] asm 0x154d8e: ff0==0 soma, senao subtrai
         else
             flYaw = UTIL_WrapAngle(flYaw - RANDOM_FLOAT(85.0f, 95.0f));
     }
