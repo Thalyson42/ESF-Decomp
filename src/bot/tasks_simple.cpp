@@ -480,7 +480,7 @@ void CLookAroundTask::TaskThink(void)
         Vector vecEnd = m_pEdict->v.origin + gpGlobals->v_forward * 10000.0;
         UTIL_TraceHull(m_pEdict->v.origin, vecEnd, ignore_monsters, human_hull, m_pEdict, &tr);   // [OK] hull 1
         pLook[TASKF(int, 0x48) - 1] = tr.vecEndPos;                    // [OK]
-        TASKF(float, 0x4c) = gpGlobals->time + RANDOM_FLOAT(0.4, 0.8); // [?] decompilado soma mais 2x um valor perdido
+        TASKF(float, 0x4c) = gpGlobals->time + RANDOM_FLOAT(0.4, 0.8); // [OK] asm 0x1842a5 soma ainda 2*[ebp-0x84], variavel local NUNCA inicializada (lixo da pilha): omitido de proposito
     }
     m_pBot->ResetMoveSpeed();
     if (RANDOM_LONG(0, 5) > 4)

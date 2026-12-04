@@ -1260,7 +1260,7 @@ void CBot::BotCombatMovement(void)
             }
         }
         sDirMask = 0;
-        flNext = gpGlobals->time + RANDOM_FLOAT(0.8f, 1.2f);                  // [?] resultado do RandomFloat perdido
+        flNext = gpGlobals->time + RANDOM_FLOAT(0.8f, 1.2f);                  // [OK] asm 0x1715ff: random + time -> +0xb64
         if (iBestI == 1)      sDirMask |= 0x20;
         else if (iBestI == 2) sDirMask |= 0x40;
         switch (iBestJ)                                                       // [OK] tabela de salto 0x171650
