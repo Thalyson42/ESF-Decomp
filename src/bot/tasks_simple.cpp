@@ -2328,7 +2328,7 @@ void CSwoopTask::TaskThink(void)
                     if (iMode)
                     {
                         float flMin = (iMode == 2) ? 200.0f : 750.0f, flMax = (iMode == 2) ? 1700.0f : 2200.0f;
-                        if (flMin < flEnemyDist && flMax >= flEnemyDist)
+                        if (flMin <= flEnemyDist && flMax >= flEnemyDist)   // [OK] asm 0x14e1c6: dec ah/jae => min <= dist
                         {
                             Vector vecAng = m_pBot->GetAimAngles(m_pEnemy->pev->origin);
                             BOTF(m_pBot, Vector, 0xc10) = vecAng;
@@ -2364,7 +2364,7 @@ void CSwoopTask::TaskThink(void)
                 fFinish = TRUE;
             else
             {
-                RANDOM_FLOAT(0.2f, 0.5f);                            // [?] resultado descartado
+                RANDOM_FLOAT(0.2f, 0.5f);                            // [OK] resultado descartado no original
                 TASKF(float, 0x2c) = gpGlobals->time + 0.2;
                 float flDist = 9999.9f;
                 BOOL fFall = TRUE;                                   // cai em L54de54 (checa a trajetoria)
