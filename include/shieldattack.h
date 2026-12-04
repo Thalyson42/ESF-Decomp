@@ -1,7 +1,7 @@
 // shieldattack.h -- CShieldAttack (barreira de ki do Gohan) + CShield/CShieldAtk. RECUPERADO de decomp_raw/CShieldAttack, CShield, CShieldAtk
 #pragma once
 #include "explodingattack.h"
-class CShield : public CBaseEntity     // classname "Shield" [OK]; Classify() = 16
+class CShield : public CBaseEntity     // classname "kishield" [OK]; Classify() = 16
 {
 public:
     int  m_iSize;                      // +0x64 [OK] raio da bolha (40 -> 110); tambem enviado ao cliente

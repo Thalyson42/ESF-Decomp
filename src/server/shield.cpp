@@ -35,8 +35,8 @@ CShield *CShield::CreateShield(CBasePlayer *pPlayer)
     p->Spawn();                                    // [OK] vtable slot 0
     p->pev->velocity = Vector(0, 0, 0);            // [OK]
     p->pev->origin = pPlayer->pev->origin;         // [OK]
-    p->pev->classname = MAKE_STRING("Shield");     // [?] endereco 0x5a7ebd nao bate com string legivel no .so; nome adivinhado
-    *((int *)p->pev + 120) = 0;                    // [?] pev+0x1e0 = 0 (forca inicial)
+    p->pev->classname = MAKE_STRING("kishield");   // [OK] asm 0x118b5c: string em 0x1a7f3d
+    *((int *)p->pev + 120) = 0;                    // [OK] asm 0x118b6c: pev+0x1e0 = 0 (dmg inicial)
     p->m_iSize = 40;                               // [OK]
     p->m_flNextGain = 0;
     p->m_fBroken = 0;
@@ -168,11 +168,11 @@ CShieldAtk *CShieldAtk::ShootShield(entvars_t *pevShooter, Vector vecOrigin, Vec
     p->m_flSpeed = vecVelocity.Length();               // [OK] +0x2a8
     p->pev->angles = UTIL_VecToAngles(vecVelocity);
     p->pev->owner = ENT(pevShooter);                   // [OK] +0x198
-    p->pev->classname = MAKE_STRING("Shield Attack");  // [?] endereco 0x5a7e96 cai numa lista de nomes de modelo (trunks); nome adivinhado
-    p->pev->fuser2 = 1.0;                              // [?] pev+0x144 = 1.0
+    p->pev->classname = MAKE_STRING("shieldattack");  // [OK] asm 0x1188e3: string em 0x1a7f16
+    p->pev->fuser2 = 1.0;                              // [OK] asm 0x1188f3: pev+0x144 = 1.0
     p->pev->origin = vecOrigin + vecVelocity.Normalize() * 16.0;   // [OK]
     UTIL_SetOrigin(p->pev, p->pev->origin);
-    UTIL_SetSize(p->pev, Vector(-17, -17, -17), Vector(17, 17, 17));   // [?] max do decompilado ilegivel (-0x11 = -17)
+    UTIL_SetSize(p->pev, Vector(-16, -16, -16), Vector(16, 16, 16));   // [OK] asm 0x1189d8-0x1189f9: mins -16 (neg 0x10), maxs 16
     p->SetTouch(&CExplodingAttack::ExplodeTouch);      // [OK]
     p->SetThink(&CMagicAttack::NormalThink);           // [OK]
     p->pev->nextthink = gpGlobals->time;               // [OK] +0x104
