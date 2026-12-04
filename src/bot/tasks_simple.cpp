@@ -378,7 +378,7 @@ void CShootScatterShotsTask::TaskThink(void)
     else
     {
         CBaseEntity *pShot = NULL;
-        if (!(TASKF(float, 0x1c) + 0.55 > gpGlobals->time) && (pShot = GetFurthestScatterShot()) != NULL)   // [OK]
+        if (!(TASKF(float, 0x1c) + 0.55f > gpGlobals->time) && (pShot = GetFurthestScatterShot()) != NULL)   // [OK]
         {
             float flShotDist  = (pShot->pev->origin - m_pBot->pev->origin).Length();
             float flEnemyDist = (pEnemy->pev->origin - m_pBot->pev->origin).Length();
@@ -527,9 +527,9 @@ void CBlockTask::TaskThink(void)
             {
                 Vector vecAng = UTIL_VecToAngles(pOwner->v.origin - m_pEdict->v.origin);
                 vecAng = WrapAngles(vecAng);
-                float flYaw   = UTIL_WrapAngle(pAtk->v.angles.y + 180.0);   // [OK]
-                float flPitch = UTIL_WrapAngle(pAtk->v.angles.x + 180.0);
-                if (20.0 > fabs(flYaw - vecAng.y) && 20.0 > fabs(flPitch - vecAng.x))
+                float flYaw   = UTIL_WrapAngle(pAtk->v.angles.y + 180.0f);   // [OK]
+                float flPitch = UTIL_WrapAngle(pAtk->v.angles.x + 180.0f);
+                if (20.0f > fabs(flYaw - vecAng.y) && 20.0f > fabs(flPitch - vecAng.x))   // [OK] constantes float (asm 0x1839bc)
                 {
                     // o atacante ja esta mirando de volta: acompanha o dono do ataque
                     BOTF(m_pBot, float, 0xc10) = vecAng.x;
@@ -1330,7 +1330,7 @@ void CFinishMeleeTask::TaskThink(void)
                 // modo arremesso
                 if (TASKF(short, 0x28) != 2 && BOTF(m_pBot, int, 0x49c) != 5)
                     return;
-                if (BOTF(m_pBot, float, 0x41c) * 100.0 >= 30.0)    // [?] +0x41c = fracao/forca do golpe
+                if (BOTF(m_pBot, float, 0x41c) * 100.0f >= 30.0f)    // [OK] asm 0x14a190: constantes float; +0x41c = fracao/forca do golpe
                 {
                     CBasePlayer *pVictim = TASKF(CBasePlayer *, 0x2c);
                     if (!m_pBot->IsValidEnemy(pVictim) || !IsValidThrowVictim(pVictim))
