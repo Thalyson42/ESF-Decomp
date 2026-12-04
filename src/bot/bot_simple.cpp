@@ -1229,8 +1229,7 @@ void CBot::BotCombatMovement(void)
     BOOL bCanPitch = !BOTF(this, int, 0x320);                                 // [?]
     if (flNext < gpGlobals->time)
     {
-        BOOL bClose = 1300.0f > flDist;                                       // [OK] RandomFloat(1300,1600) descartado no original
-        RANDOM_FLOAT(1300.0f, 1600.0f);
+        BOOL bClose = RANDOM_FLOAT(1300.0f, 1600.0f) > flDist;                // [OK] asm 0x1711a4: fcomp + sete (sorteio > distancia)
         Vector vecOrigin = pev->origin;                                       // [?] vfunc +0xd0
 
         static const float s_flYaw[5] = { -90.0f, -45.0f, 0.0f, 45.0f, 90.0f };   // [OK] tabela de salto
@@ -1251,7 +1250,7 @@ void CBot::BotCombatMovement(void)
                                        : vecOrigin + gpGlobals->v_forward * 10000.0f;   // [?] o decompilado acumula no mesmo temporario
                 TraceResult tr;
                 UTIL_TraceHull(pev->origin + pev->view_ofs, vecEnd, ignore_monsters, 1, pev->pContainingEntity, &tr);   // [OK]
-                float flFree = (pev->origin - tr.vecEndPos).Length();
+                float flFree = (tr.vecEndPos - vecOrigin).Length();                 // [OK] asm 0x1714f8: usa o vetor salvo (vfunc +0xd0)
                 if (flFree > flBest)
                 {
                     flBest = flFree;
