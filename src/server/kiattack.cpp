@@ -94,7 +94,7 @@ void CKiAttack::CurveThink(void)
 {
     float dt = gpGlobals->time - KI_STARTTIME(this);                   // [OK]
     pev->velocity = (KI_BASEVEL(this) + KI_CURVE(this)) - KI_DECAY(this) * dt;   // [OK] o desvio lateral diminui linearmente
-    // [?] angulos recalculados a partir da velocidade (o decompilado le pev->velocity mas descarta o resultado)
+    // [OK] asm 0xcc714: o original copia pev->velocity para um local e nao usa (nada a fazer)
     CMagicAttack::NormalThink();                                       // [OK]
     pev->nextthink = gpGlobals->time + 0.05;                           // [OK] 0.05
 }
