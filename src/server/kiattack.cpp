@@ -66,20 +66,25 @@ CKiAttack *CKiAttack::ShootCurvedKiAttack(entvars_t *pevShooter, Vector vecOrigi
                                           short sSpriteA, short sSpriteB, short sSpriteTrail)
 {
     CKiAttack *p = ShootKiAttack(pevShooter, vecOrigin, vecVelocity, iDamage, sSpriteA, sSpriteB, sSpriteTrail);   // [OK]
-    float flAngle = RANDOM_FLOAT(10.0, 20.0) * 6.283185307179586 / 360.0;   // [OK] desvio de 10..20 graus
-    float flAmp = cos(flAngle) * p->m_flSpeed;                         // [?] amplitude lateral (o decompilado calcula sin e cos; usa o produto com a velocidade)
+    float flAngle = RANDOM_FLOAT(10.0, 20.0) * 6.283185307179586 / 360.0;   // [OK] asm 0xcc063: desvio de 10..20 graus
+    float flSideAmp = sin(flAngle) * p->m_flSpeed;                     // [OK] asm 0xcc0b7: componente lateral
+    float flFwdAmp = cos(flAngle) * p->m_flSpeed;                      // [OK] asm 0xcc0da: componente para frente (reescala a velocidade)
     UTIL_MakeVectors(p->pev->angles);                                  // [OK]
-    Vector vecCurve = gpGlobals->v_right * (flAmp * RANDOM_FLOAT(-1, 1)) + gpGlobals->v_up * (flAmp * RANDOM_FLOAT(-1, 1));   // [OK] sorteio lateral +-1
-    KI_CURVE(p) = vecCurve;                                            // [OK] +0x2dc
+    Vector vecRand = gpGlobals->v_up * RANDOM_FLOAT(-1, 1);            // [OK] asm 0xcc111/0xcc123: 1o sorteio com v_up (+0x40)
+    vecRand = vecRand + gpGlobals->v_forward * RANDOM_FLOAT(-1, 1);    // [OK] asm 0xcc157: 2o sorteio com v_forward (+0x34)
+    KI_CURVE(p) = vecRand;                                             // [OK] +0x2dc (provisorio; asm 0xcc19a)
+    KI_CURVE(p) = KI_CURVE(p).Normalize() * flSideAmp;                 // [OK] asm 0xcc1bb-0xcc267: direcao unitaria * sin * velocidade
     // distancia livre a frente (ate 4096) define em quanto tempo o desvio se anula
     TraceResult tr;
-    UTIL_TraceLine(p->pev->origin, p->pev->origin + vecVelocity.Normalize() * 4096, ignore_monsters, NULL, &tr);   // [OK] 4096.0
-    float flDist = (tr.vecEndPos - p->pev->origin).Length();
-    float flTime = 0.5 * flDist / vecVelocity.Length();                // [OK] 0.5 * dist / velocidade
-    KI_DECAY(p) = vecCurve * (1.0 / flTime);                           // [OK] +0x2f4
+    UTIL_TraceLine(p->pev->origin, p->pev->origin + vecVelocity.Normalize() * 4096, dont_ignore_monsters, NULL, &tr);   // [OK] asm 0xcc382: igmon=0
+    float flDist = (tr.vecEndPos - p->pev->origin).Length();           // [OK] asm 0xcc39a
+    float flVelLen = vecVelocity.Length();                             // [OK] velocidade ANTES de ser reescalada
+    float flTime = 0.5 * flDist / flVelLen;                            // [OK] asm 0xcc447
+    KI_DECAY(p) = KI_CURVE(p) * (1.0 / flTime);                        // [OK] +0x2f4
     p->SetThink(&CKiAttack::CurveThink);                               // [OK]
-    p->pev->nextthink = gpGlobals->time;
-    p->pev->velocity = vecVelocity + vecCurve;                         // [OK] velocidade inicial ja desviada
+    p->pev->nextthink = gpGlobals->time;                               // [OK] asm 0xcc4d7
+    vecVelocity = vecVelocity.Normalize() * flFwdAmp;                  // [OK] asm 0xcc577: o ARGUMENTO e reescalado (cos * velocidade)
+    p->pev->velocity = vecVelocity + KI_CURVE(p);                      // [OK] asm 0xcc5d1
     KI_STARTTIME(p) = gpGlobals->time;                                 // [OK] +0x300
     KI_BASEVEL(p) = vecVelocity;                                       // [OK] +0x2e8
     return p;
