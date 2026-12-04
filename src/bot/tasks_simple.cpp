@@ -233,6 +233,7 @@ void CShootNonChargebleTask::TaskThink(void)
         return;
     }
     m_pBot->BotCombatMovement();                                       // [OK]
+    (pEnemy->pev->origin - m_pBot->pev->origin).Length();              // [OK] asm 0x14d55b-0x14d5c6: distancia calculada e descartada
     BOOL fReady = BOTF(m_pBot, float, 0xb78) <= gpGlobals->time;       // [OK] atraso entre tiros acabou
     BOOL fCanAttack = TRUE;
     if ((int)m_pBot->pev->fuser4 > 14)                                 // [OK] ki minimo
