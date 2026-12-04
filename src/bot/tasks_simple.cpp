@@ -1974,9 +1974,9 @@ void CDrainEntsTask::DrainPlayer(CBasePlayer *pVictim)
     float flSpeed = pVictim->pev->velocity.Length();
     if (flSpeed > 10.0f)
     {
-        float flFrac = 0.05f;                                  // [?] valor inicial (o decompilador perdeu)
+        float flFrac = 0.95f;                                  // [OK] asm 0x1531cc: valor inicial 0.95 (mesma constante do limite)
         if (iBotPL - iVictimPL > 0)
-            flFrac = (float)(iBotPL - iVictimPL) / 10000000.0;
+            flFrac = (float)(iBotPL - iVictimPL) / 10000000.0f;   // fdiv float (asm 0x1531e5)
         if (flFrac < 0.05) flFrac = 0.05f;                      // [OK] limites
         else if (flFrac > 0.95f) flFrac = 0.95f;
         pVictim->pev->velocity = pVictim->pev->velocity - pVictim->pev->velocity.Normalize() * (flSpeed * flFrac);   // freia a vitima
