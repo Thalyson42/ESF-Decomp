@@ -140,9 +140,9 @@ void CMagicAttack::SwatAway(CBasePlayer *pPlayer, int iDir)
     if (iDir)
     {
         float r = RANDOM_FLOAT(-1.0f, 1.0f);                  // [OK]
-        vecDir = (gpGlobals->v_forward + gpGlobals->v_right * -r).Normalize();   // [OK] lado aleatório
+        vecDir = (gpGlobals->v_right * r + gpGlobals->v_forward).Normalize();   // [OK] asm 0xce87d: r * v_right (+0x40) somado a v_forward (+0x28), sinal +r
         EMIT_SOUND_DYN(ENT(pPlayer->pev), CHAN_WEAPON, "weapons/reflect.wav", 1.0, 0.8, 0, 100);   // [OK]
-        iAnim = (r < 0) ? 7 : 8;                              // [?] a comparação no decompile perdeu o valor de r
+        iAnim = (r < 0) ? 7 : 8;                              // [OK] asm 0xce98d: fldz; fcomp r; 0 > r -> 7
     }
     else
     {

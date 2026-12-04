@@ -70,8 +70,8 @@ CKiAttack *CKiAttack::ShootCurvedKiAttack(entvars_t *pevShooter, Vector vecOrigi
     float flSideAmp = sin(flAngle) * p->m_flSpeed;                     // [OK] asm 0xcc0b7: componente lateral
     float flFwdAmp = cos(flAngle) * p->m_flSpeed;                      // [OK] asm 0xcc0da: componente para frente (reescala a velocidade)
     UTIL_MakeVectors(p->pev->angles);                                  // [OK]
-    Vector vecRand = gpGlobals->v_up * RANDOM_FLOAT(-1, 1);            // [OK] asm 0xcc111/0xcc123: 1o sorteio com v_up (+0x40)
-    vecRand = vecRand + gpGlobals->v_forward * RANDOM_FLOAT(-1, 1);    // [OK] asm 0xcc157: 2o sorteio com v_forward (+0x34)
+    Vector vecRand = gpGlobals->v_right * RANDOM_FLOAT(-1, 1);         // [OK] asm 0xcc111/0xcc123: 1o sorteio com v_right (globalvars+0x40)
+    vecRand = vecRand + gpGlobals->v_up * RANDOM_FLOAT(-1, 1);         // [OK] asm 0xcc157: 2o sorteio com v_up (globalvars+0x34)
     KI_CURVE(p) = vecRand;                                             // [OK] +0x2dc (provisorio; asm 0xcc19a)
     KI_CURVE(p) = KI_CURVE(p).Normalize() * flSideAmp;                 // [OK] asm 0xcc1bb-0xcc267: direcao unitaria * sin * velocidade
     // distancia livre a frente (ate 4096) define em quanto tempo o desvio se anula
