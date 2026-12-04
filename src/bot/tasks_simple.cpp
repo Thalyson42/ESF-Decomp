@@ -1914,7 +1914,7 @@ void CControlBeamTask::TaskThink(void)
     UTIL_MakeVectors(pOwn->angles);
     Vector vecEnd = pOwn->origin + gpGlobals->v_forward * 800.0;
     TraceResult tr;
-    UTIL_TraceHull(pOwn->origin, vecEnd, ignore_monsters, point_hull, pOwn->pContainingEntity, &tr);   // [OK]
+    UTIL_TraceHull(pOwn->origin, vecEnd, ignore_monsters, human_hull, pOwn->pContainingEntity, &tr);   // [OK] asm 0x151475: hull 1
     if (tr.flFraction * 800.0 >= 800.0f)
         return;                                                        // nada no caminho
     if (m_pBot->BotCanBeamJump(1))

@@ -1443,7 +1443,7 @@ void CBotManager::HandleNonDedBotCommands(void)
         Vector vecStart = pHost->pev->origin;
         Vector vecEnd = vecStart + gpGlobals->v_forward * 10000.0f;
         TraceResult tr;
-        UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, head_hull, pHostEdict, &tr);
+        UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, human_hull, pHostEdict, &tr);
         edict_t *pHit = tr.pHit;
         if (FNullEnt(pHit))
             return;

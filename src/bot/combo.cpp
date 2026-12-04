@@ -128,7 +128,7 @@ bool CBotCombo::MakeRandomTeleports(ETeleDir eSide, ETeleDir eDepth, ETeleDir eH
         Vector vecEnd = vecPos + flSign * 400.0f * gpGlobals->v_forward;
 
         TraceResult tr;
-        UTIL_TraceHull(vecPos, vecEnd, dont_ignore_monsters, head_hull, pevBot->pContainingEntity, &tr);
+        UTIL_TraceHull(vecPos, vecEnd, dont_ignore_monsters, human_hull, pevBot->pContainingEntity, &tr);
         if (tr.flFraction >= 1.0f) {
             Add(new CTeleportComboEntry(m_pBot, 0.4f, iMask, true, true, false));
             vecPos = tr.vecEndPos;

@@ -1165,7 +1165,7 @@ void CPlayerMelee::HandlePrepunchDefend(void)                 // this = melee do
         Vector vecDir(m_vecDir[0], m_vecDir[1], m_vecDir[2]);
         Vector vecEnd = pevDef->origin + vecDir * 5.5f;       // [OK]
         TraceResult tr;
-        UTIL_TraceHull(pevDef->origin, vecEnd, ignore_monsters, head_hull /*1*/, ENT(pevDef), &tr);   // [OK] hull 1
+        UTIL_TraceHull(pevDef->origin, vecEnd, ignore_monsters, human_hull, ENT(pevDef), &tr);   // [OK] hull 1
         if (tr.flFraction < 1.0f)                             // bateu numa parede: o defensor para de ser arrastado
         {
             f_0d0 = 1;
@@ -1505,7 +1505,7 @@ int CPlayerMelee::CanThrow(int iDist, Vector &vecOut)         // [OK] testa se h
     Vector vecStart = m_pAttacker->pev->origin;
     Vector vecEnd = vecStart + gpGlobals->v_forward * (float)iDist;
     TraceResult tr;
-    UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, head_hull /*1*/, ENT(m_pAttacker->pev), &tr);
+    UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, human_hull, ENT(m_pAttacker->pev), &tr);
     vecOut = tr.vecEndPos;
     if (tr.flFraction >= 1.0f) return 1;
 
@@ -1516,7 +1516,7 @@ int CPlayerMelee::CanThrow(int iDist, Vector &vecOut)         // [OK] testa se h
         vecBack = vecStart + tr.vecPlaneNormal * ((float)iDist * (1.0f - tr.flFraction));
     else                                                      // outro jogador/objeto: recua para trás
         vecBack = vecStart - gpGlobals->v_forward * ((float)iDist * (1.0f - tr.flFraction));
-    UTIL_TraceHull(vecStart, vecBack, dont_ignore_monsters, head_hull, ENT(m_pAttacker->pev), &tr);
+    UTIL_TraceHull(vecStart, vecBack, dont_ignore_monsters, human_hull, ENT(m_pAttacker->pev), &tr);
     if (tr.flFraction < 1.0f) return 0;                       // sem espaço nem recuando
     m_pAttacker->pev->origin = tr.vecEndPos;
     UTIL_SetOrigin(m_pAttacker->pev, m_pAttacker->pev->origin);
@@ -1777,7 +1777,7 @@ int CPlayerMelee::CheckForObsticales(void)                    // 1 = bateu em al
     Vector vecDir(m_vecTossDir[0], m_vecTossDir[1], m_vecTossDir[2]);
     Vector vecStart = m_pAttacker->pev->origin;
     TraceResult tr;
-    UTIL_TraceHull(vecStart, vecStart + vecDir * 32.0f, dont_ignore_monsters, head_hull, ENT(m_pAttacker->pev), &tr);   // [OK] 32 u à frente
+    UTIL_TraceHull(vecStart, vecStart + vecDir * 32.0f, dont_ignore_monsters, human_hull, ENT(m_pAttacker->pev), &tr);   // [OK] 32 u à frente
     if (tr.flFraction >= 1.0f) return 0;
 
     CBaseEntity *pHit = CBaseEntity::Instance(tr.pHit);
@@ -2004,7 +2004,7 @@ void CPlayerMelee::StartStruggleAttack(void)
     // afasta o atacante 11 u para trás se houver espaço
     Vector vecBack = m_pAttacker->pev->origin - vecDir * 11.0f;
     TraceResult tr;
-    UTIL_TraceHull(m_pAttacker->pev->origin, vecBack, dont_ignore_monsters, head_hull, ENT(m_pAttacker->pev), &tr);
+    UTIL_TraceHull(m_pAttacker->pev->origin, vecBack, dont_ignore_monsters, human_hull, ENT(m_pAttacker->pev), &tr);
     if (tr.flFraction == 1.0f)
         UTIL_SetOrigin(m_pAttacker->pev, tr.vecEndPos);
     EMIT_SOUND_DYN(GetSoundEdict(), CHAN_BODY, "weapons/meleestruggleinit.wav", 1.0, 0.8, 0, 100);
@@ -2276,7 +2276,7 @@ int CPlayerMelee::Powerhit(CBasePlayer *pVictim, Vector vecDir, int iType)      
     if (pev->flags & FL_ONGROUND)                             // [OK] atacante no chão: olha 16 u abaixo
     {
         TraceResult tr;
-        UTIL_TraceHull(pev->origin, pev->origin + Vector(0, 0, -16), dont_ignore_monsters, head_hull, ENT(pev), &tr);
+        UTIL_TraceHull(pev->origin, pev->origin + Vector(0, 0, -16), dont_ignore_monsters, human_hull, ENT(pev), &tr);
         if (tr.flFraction < 1.0f)
         {
             CBaseEntity *pHit = CBaseEntity::Instance(tr.pHit);
@@ -2363,13 +2363,13 @@ void CPlayerMelee::StopMelee(int bToss)
             Vector vecStart = (f_140 ? m_pDefender : m_pAttacker)->pev->origin;
             Vector vecEnd = vecStart + vecBack * 68.0f;
             TraceResult tr;
-            UTIL_TraceHull(vecStart, vecEnd, ignore_monsters, head_hull, ENT(pRef->pev), &tr);
+            UTIL_TraceHull(vecStart, vecEnd, ignore_monsters, human_hull, ENT(pRef->pev), &tr);
             UTIL_SetOrigin(pMoved->pev, tr.vecEndPos);
             if (tr.flFraction != 1.0f)                        // [OK] bateu na parede: empurra o outro para compensar
             {
                 float flLeft = 1.0f - tr.flFraction;
                 Vector vecComp = pRef->pev->origin - vecBack * (68.0f * flLeft);
-                UTIL_TraceHull(vecStart, vecComp, ignore_monsters, head_hull, ENT(pMoved->pev), &tr);
+                UTIL_TraceHull(vecStart, vecComp, ignore_monsters, human_hull, ENT(pMoved->pev), &tr);
                 UTIL_SetOrigin(pRef->pev, tr.vecEndPos);
             }
         }

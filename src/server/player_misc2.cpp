@@ -35,7 +35,7 @@ void CBasePlayer::Teleport(void)
     else            vecDir = pev->velocity * (1.0f / flLen);
     Vector vecEnd = pev->origin + vecDir * 400.0f;
     TraceResult tr;
-    UTIL_TraceHull(pev->origin, vecEnd, dont_ignore_monsters, head_hull, edict(), &tr);
+    UTIL_TraceHull(pev->origin, vecEnd, dont_ignore_monsters, human_hull, edict(), &tr);
     UTIL_SetOrigin(pev, tr.vecEndPos);
     PFF(0x59c) = gpGlobals->time;                                 // [?] mesmo campo do cooldown
 }

@@ -67,7 +67,7 @@ char CheckForCollide(edict_t *pEdict, int iFlags, float fDist)
         Vector vecEnd = d.sign > 0 ? vecStart + vecAxis * fDist : vecStart - vecAxis * fDist;
 
         TraceResult tr;
-        UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, head_hull, pEdict, &tr);
+        UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, human_hull, pEdict, &tr);
         if (tr.flFraction < 1.0f)
             return 1;
     }
@@ -97,8 +97,8 @@ static void CollideProbe(CBaseEntity *pEntity, float fDist, int iPitch, int iYaw
     Vector vecBack = pEntity->pev->origin - gpGlobals->v_forward * fDist;
 
     TraceResult tr1, tr2;
-    UTIL_TraceHull(pEntity->pev->origin, vecFront, ignore_monsters, head_hull, pEntity->pev->pContainingEntity, &tr1);
-    UTIL_TraceHull(pEntity->pev->origin, vecBack, ignore_monsters, head_hull, pEntity->pev->pContainingEntity, &tr2);
+    UTIL_TraceHull(pEntity->pev->origin, vecFront, ignore_monsters, human_hull, pEntity->pev->pContainingEntity, &tr1);
+    UTIL_TraceHull(pEntity->pev->origin, vecBack, ignore_monsters, human_hull, pEntity->pev->pContainingEntity, &tr2);
 
     p1 = tr1.vecEndPos;  frac1 = tr1.flFraction;  d1 = (tr1.vecEndPos - pEntity->pev->origin).Length();
     p2 = tr2.vecEndPos;  frac2 = tr2.flFraction;  d2 = (tr2.vecEndPos - pEntity->pev->origin).Length();

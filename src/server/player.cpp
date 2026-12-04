@@ -442,7 +442,7 @@ void CBasePlayer::PreThink()
         }
         TraceResult tr;
         Vector vecEnd = pev->origin + vecFwd * 32.0f;
-        UTIL_TraceHull(pev->origin, vecEnd, dont_ignore_monsters, head_hull, ENT(pevAtk), &tr);
+        UTIL_TraceHull(pev->origin, vecEnd, dont_ignore_monsters, human_hull, ENT(pevAtk), &tr);
         if (tr.flFraction < 1.0f)                             // [OK] bateu na parede: para
         {
             pevAtk->velocity = Vector(0, 0, 0);

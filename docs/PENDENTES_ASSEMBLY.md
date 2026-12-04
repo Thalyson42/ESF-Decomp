@@ -60,5 +60,6 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [x] 2/12: HandlePrepunchDefend corrigido (2º VecToAngles sobre a normal com z invertido → Anglefix); demais call-sites de UTIL_Model_MeleeStruggle_Anglefix conferidos (PrePunch, Charged, Struggle, Burst, KnockPreStruggle, WinStruggle). Sem conferir o vetor exato passado em Burst/KnockPre/PrePunch (edi) além de coerência.
 
 - [x] Varredura float vs double (2/12): tools/dblsweep.py achou 32 literais float que o binario usa como double (QWORD) e foram convertidos. tools/fltsweep.py (inverso) so devolve ruido (literais double passados a parametros float, equivalentes).
+- TraceHull: o original usa hull 1 (human_hull) em todos os pontos do ESF; o codigo usava head_hull (=3 no SDK). Corrigido em 8 arquivos; BotCombatMovement tambem passa dont_ignore_monsters (asm 0x17146e).
 - BotAim/BotChange{Pitch,Yaw}: RESOLVIDO — retornam |atual-alvo| (st0 residual, asm 0x170492); +0xc28/+0xc2c guardam esse erro e HeadToWaypoint compara com 15.
 - CLookAroundTask::TaskThink: o original soma 2*(local nao inicializado ebp-0x84) ao proximo instante (+0x4c); omitido (lixo de pilha, valor imprevisivel).

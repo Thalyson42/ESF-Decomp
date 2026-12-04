@@ -96,7 +96,7 @@ void TelePortPlayerToPlayer(edict_t *pA, edict_t *pB)
     Vector vecEnd = vecStart + gpGlobals->v_forward * 100;
 
     TraceResult tr;
-    UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, head_hull, pA, &tr);   // hull 1 [OK]
+    UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, human_hull, pA, &tr);   // hull 1 [OK]
 
     if (tr.flFraction >= 1.0)                              // [OK] fcomp 1.0
         SET_ORIGIN(pB, vecEnd);
@@ -322,7 +322,7 @@ Vector PredictEntityPos(CBaseEntity *pEntity, float fTime, bool bTrace)
     if (bTrace)
     {
         TraceResult tr;
-        UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, head_hull, pEntity->pev->pContainingEntity, &tr);
+        UTIL_TraceHull(vecStart, vecEnd, dont_ignore_monsters, human_hull, pEntity->pev->pContainingEntity, &tr);
         return tr.vecEndPos;
     }
     return vecEnd;

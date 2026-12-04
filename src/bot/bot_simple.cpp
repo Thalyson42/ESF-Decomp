@@ -1249,7 +1249,7 @@ void CBot::BotCombatMovement(void)
                 Vector vecEnd = bClose ? vecOrigin - gpGlobals->v_forward * 10000.0f
                                        : vecOrigin + gpGlobals->v_forward * 10000.0f;   // [?] o decompilado acumula no mesmo temporario
                 TraceResult tr;
-                UTIL_TraceHull(pev->origin + pev->view_ofs, vecEnd, ignore_monsters, 1, pev->pContainingEntity, &tr);   // [OK]
+                UTIL_TraceHull(pev->origin + pev->view_ofs, vecEnd, dont_ignore_monsters, human_hull, pev->pContainingEntity, &tr);   // [OK]
                 float flFree = (tr.vecEndPos - vecOrigin).Length();                 // [OK] asm 0x1714f8: usa o vetor salvo (vfunc +0xd0)
                 if (flFree > flBest)
                 {
@@ -2177,13 +2177,13 @@ short CBot::GetBestEscapeSwoopDir(bool bBack)
     Vector vUp = gpGlobals->v_up, vRight = gpGlobals->v_right, vFwd = gpGlobals->v_forward;
 
     int iUp, iDown, iRight, iLeft, iBackScore = 0;
-    UTIL_TraceHull(vecMe, vecMe + vUp * 750.0f, dont_ignore_monsters, 1, pev->pContainingEntity, &tr);     iUp = (int)(10.0 * tr.flFraction);
-    UTIL_TraceHull(vecMe, vecMe - vUp * 750.0f, dont_ignore_monsters, 1, pev->pContainingEntity, &tr);     iDown = (int)(10.0 * tr.flFraction);
-    UTIL_TraceHull(vecMe, vecMe + vRight * 750.0f, dont_ignore_monsters, 1, pev->pContainingEntity, &tr);  iRight = (int)(10.0 * tr.flFraction);
-    UTIL_TraceHull(vecMe, vecMe - vRight * 750.0f, dont_ignore_monsters, 1, pev->pContainingEntity, &tr);  iLeft = (int)(10.0 * tr.flFraction);
+    UTIL_TraceHull(vecMe, vecMe + vUp * 750.0f, dont_ignore_monsters, human_hull, pev->pContainingEntity, &tr);     iUp = (int)(10.0 * tr.flFraction);
+    UTIL_TraceHull(vecMe, vecMe - vUp * 750.0f, dont_ignore_monsters, human_hull, pev->pContainingEntity, &tr);     iDown = (int)(10.0 * tr.flFraction);
+    UTIL_TraceHull(vecMe, vecMe + vRight * 750.0f, dont_ignore_monsters, human_hull, pev->pContainingEntity, &tr);  iRight = (int)(10.0 * tr.flFraction);
+    UTIL_TraceHull(vecMe, vecMe - vRight * 750.0f, dont_ignore_monsters, human_hull, pev->pContainingEntity, &tr);  iLeft = (int)(10.0 * tr.flFraction);
     if (bBack)
     {
-        UTIL_TraceHull(vecMe, vecMe - vFwd * 750.0f, dont_ignore_monsters, 1, pev->pContainingEntity, &tr);
+        UTIL_TraceHull(vecMe, vecMe - vFwd * 750.0f, dont_ignore_monsters, human_hull, pev->pContainingEntity, &tr);
         iBackScore = (int)(10.0 * tr.flFraction);
     }
 
