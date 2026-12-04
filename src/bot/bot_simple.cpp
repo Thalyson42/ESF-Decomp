@@ -483,13 +483,13 @@ void CBot::CheckBotMiscThings(void)
         {
             if (iRoll <= SKILL_S(this, 0x18))
                 ChatClass.LetBotCheckForReply(this);
-            BOTF(this, float, 0xd5c) = RANDOM_FLOAT(5.5f, 15.0f) + gpGlobals->time;   // [?]
+            BOTF(this, float, 0xd5c) = RANDOM_FLOAT(5.5f, 15.0f) + gpGlobals->time;   // [OK]
         }
         if (BOTF(this, float, 0xd4c) < gpGlobals->time)
         {
             if (iRoll <= SKILL_S(this, 0x18))
                 ChatClass.LetBotSaySomething(this);
-            BOTF(this, float, 0xd4c) = RANDOM_FLOAT(15.0f, 40.0f) + gpGlobals->time;  // [?]
+            BOTF(this, float, 0xd4c) = RANDOM_FLOAT(15.0f, 40.0f) + gpGlobals->time;  // [OK]
         }
     }
     if (((iMask & 16) || fAll) && CheckForHuntEnemy())
