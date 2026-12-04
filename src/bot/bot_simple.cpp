@@ -513,9 +513,10 @@ void CBot::CheckBotMiscThings(void)
 
 // ---- mira do bot ----
 // Aproxima o angulo atual (cur) do alvo pelo caminho mais curto, com passo limitado. [OK] casos lidos dos gotos do decompilado.
-static float BotApproachAngle(float flCur, float flTarget, float flSpeed)
+static float BotApproachAngle(float flCur, float flTarget, float flSpeed, float *pDiff)
 {
     float flDiff = fabs(flCur - flTarget);
+    *pDiff = flDiff;                                                 // [OK] o original deixa |cur-alvo| em st0 (retorno de BotChangePitch/Yaw)
     float flStep = flSpeed * *(float *)(g_pBotManager + 0xd40);      // [OK] BotManager+3392 (escala de tempo)
     if (flStep > flDiff)
         flStep = flDiff;
@@ -536,14 +537,19 @@ static float BotApproachAngle(float flCur, float flTarget, float flSpeed)
     return flNew;
 }
 
-void CBot::BotChangePitch(float flSpeed, float flTarget)
+// Retorno: |angulo atual - alvo| antes do passo (asm 0x170492: o st0 que sobra apos o fstp; BotAim guarda em +0xc2c/+0xc28 e HeadToWaypoint compara com 15)
+float CBot::BotChangePitch(float flSpeed, float flTarget)
 {
-    pev->v_angle.x = BotApproachAngle(-pev->v_angle.x, flTarget, flSpeed);   // [OK] pitch usa o sinal invertido
+    float flDiff;
+    pev->v_angle.x = BotApproachAngle(-pev->v_angle.x, flTarget, flSpeed, &flDiff);   // [OK] pitch usa o sinal invertido
+    return flDiff;
 }
 
-void CBot::BotChangeYaw(float flSpeed, float flTarget)
+float CBot::BotChangeYaw(float flSpeed, float flTarget)
 {
-    pev->v_angle.y = BotApproachAngle(pev->v_angle.y, flTarget, flSpeed);
+    float flDiff;
+    pev->v_angle.y = BotApproachAngle(pev->v_angle.y, flTarget, flSpeed, &flDiff);
+    return flDiff;
 }
 
 void CBot::BotAim(void)
@@ -579,10 +585,8 @@ void CBot::BotAim(void)
         vecIdeal.y = UTIL_WrapAngle(flNoiseY + vecIdeal.y);
         BOTF(this, float, 0xc34) = BOTF(this, float, 0xc2c);         // guarda o erro anterior
         BOTF(this, float, 0xc30) = BOTF(this, float, 0xc28);
-        BotChangePitch(flRateP, vecIdeal.x);
-        BOTF(this, float, 0xc2c) = vecIdeal.x;         // asm 0x1701d9: o original guarda o retorno de BotChangePitch (funcao sem return: lixo da FPU); mantido o alvo
-        BotChangeYaw(flRateY, vecIdeal.y);
-        BOTF(this, float, 0xc28) = vecIdeal.y;         // idem (asm 0x1701f7)
+        BOTF(this, float, 0xc2c) = BotChangePitch(flRateP, vecIdeal.x);   // [OK] asm 0x1701d9: guarda o retorno (erro de angulo)
+        BOTF(this, float, 0xc28) = BotChangeYaw(flRateY, vecIdeal.y);       // [OK] asm 0x1701f7
     }
     pev->angles.x = pev->v_angle.x / 3.0f;                           // [OK]
     pev->angles.y = pev->v_angle.y;
