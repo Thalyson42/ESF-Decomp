@@ -1084,8 +1084,8 @@ BOOL CAbsorbHealthTask::ShootAbsorbHealthBeams(void)
         float flFrac = 0.95f;                                      // [OK] "33s?" = 0x3f733333
         int iDiff = BOTF(m_pBot, int, 0x744) - *(int *)((char *)pTarget + 0x744);   // [?] contador do jogador (+0x744)
         if (iDiff > 0)
-            flFrac = (float)((double)iDiff / 10000000.0);
-        if (flFrac < 0.05f) flFrac = 0.05f;                        // [OK] limita entre 5% e 95%
+            flFrac = (float)iDiff / 10000000.0f;                      // asm 0x14fe31: fdiv com constante float
+        if (flFrac < 0.05) flFrac = 0.05f;                          // [OK] limita entre 5% e 95%
         else if (flFrac > 0.95f) flFrac = 0.95f;
         Vector vecVel = pTarget->pev->velocity;
         float flSpeed = vecVel.Length();
@@ -1977,7 +1977,7 @@ void CDrainEntsTask::DrainPlayer(CBasePlayer *pVictim)
         float flFrac = 0.05f;                                  // [?] valor inicial (o decompilador perdeu)
         if (iBotPL - iVictimPL > 0)
             flFrac = (float)(iBotPL - iVictimPL) / 10000000.0;
-        if (flFrac < 0.05f) flFrac = 0.05f;                    // [OK] limites
+        if (flFrac < 0.05) flFrac = 0.05f;                      // [OK] limites
         else if (flFrac > 0.95f) flFrac = 0.95f;
         pVictim->pev->velocity = pVictim->pev->velocity - pVictim->pev->velocity.Normalize() * (flSpeed * flFrac);   // freia a vitima
     }
