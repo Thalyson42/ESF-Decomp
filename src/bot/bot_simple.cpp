@@ -580,9 +580,9 @@ void CBot::BotAim(void)
         BOTF(this, float, 0xc34) = BOTF(this, float, 0xc2c);         // guarda o erro anterior
         BOTF(this, float, 0xc30) = BOTF(this, float, 0xc28);
         BotChangePitch(flRateP, vecIdeal.x);
-        BOTF(this, float, 0xc2c) = vecIdeal.x;
+        BOTF(this, float, 0xc2c) = vecIdeal.x;         // asm 0x1701d9: o original guarda o retorno de BotChangePitch (funcao sem return: lixo da FPU); mantido o alvo
         BotChangeYaw(flRateY, vecIdeal.y);
-        BOTF(this, float, 0xc28) = vecIdeal.y;
+        BOTF(this, float, 0xc28) = vecIdeal.y;         // idem (asm 0x1701f7)
     }
     pev->angles.x = pev->v_angle.x / 3.0f;                           // [OK]
     pev->angles.y = pev->v_angle.y;
@@ -696,7 +696,7 @@ void CBot::ManageEnemyList(void)
         if (flDist < flBest)
         {
             float flDiff = flBest - flDist;
-            iPri = (flDiff > 300.0f ? iPri + 1 : flDiff > 800.0f ? iPri + 2 : iPri + 3);   // [OK] literal do decompilado
+            iPri = (flDiff > 300.0f ? iPri + 1 : flDiff > 800.0f ? iPri + 2 : iPri + 3);   // [OK] asm 0x154180: diff>300 +1; senao (>800 inalcancavel) +2; senao +3
             flBest = flDist;
         }
         if (flDist < 400.0f)
