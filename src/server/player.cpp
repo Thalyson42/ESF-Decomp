@@ -586,7 +586,7 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
         DeathSound();                                          // [OK] virtual +0x1e4 = DeathSound__11CBasePlayer (0xf2e40)
         pev->angles.x = 0;
         pev->angles.z = 0;
-        ESF_PEV_RAW_INT(pev, 0x14c) = 0x437f0000;             // [?] 255.0f (renderamt)
+        ESF_PEV_RAW_INT(pev, 0x14c) = 0x437f0000;             // [OK] 255.0f (renderamt) conferido
         ESF_PEV_RAW_INT(pev, 0x148) = 2;                      // [?]
         ESF_PEV_RAW_INT(pev, 0x15c) = 0;
         SetThink(&CBasePlayer::PlayerDeathThink);
