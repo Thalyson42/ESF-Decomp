@@ -124,8 +124,8 @@ void CHalfLifeMultiplay::InitHUD(CBasePlayer *pl)
     if (!(!pl->IsNetClient() && (pl->pev->flags & FL_FAKECLIENT)))   // [OK] bots não recebem o MOTD
         SendMOTDToClient(pl->edict());
 
+    edict_t *pFog = FIND_ENTITY_BY_STRING(NULL, "classname", "fog");   // [OK] a busca vem ANTES do MESSAGE_BEGIN (asm 0xdc2ec..0xdc38e)
     MESSAGE_BEGIN(MSG_ONE, gmsgFog, NULL, pl->edict());       // [OK] neblina do mapa (entidade "fog")
-    edict_t *pFog = FIND_ENTITY_BY_CLASSNAME(NULL, "fog");
     if (!FNullEnt(pFog))
     {
         CFog *pF = (CFog *)CBaseEntity::Instance(pFog);       // [?] classe do env_fog do ESF
