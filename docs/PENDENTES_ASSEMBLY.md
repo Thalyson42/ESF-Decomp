@@ -64,3 +64,5 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - BotAim/BotChange{Pitch,Yaw}: RESOLVIDO — retornam |atual-alvo| (st0 residual, asm 0x170492); +0xc28/+0xc2c guardam esse erro e HeadToWaypoint compara com 15.
 - CLookAroundTask::TaskThink: o original soma 2*(local nao inicializado ebp-0x84) ao proximo instante (+0x4c); omitido (lixo de pilha, valor imprevisivel).
 - TraceLine: WaypointFindNearest/WaypointFindReachable passam o flag igmon em variavel (nao imediato) no asm; conferir o valor real.
+
+- [OK] strcheck/funcstrings: AddAllAttacks de todas as classes conferido; CSSJGoku sem weapon_spiritbomb; CMagicAttack::Spawn globalname = "magic_attack"; StrangleThink sem ALERT (string inexistente no asm).

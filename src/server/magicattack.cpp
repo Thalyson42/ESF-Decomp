@@ -15,7 +15,7 @@ void CMagicAttack::Spawn(void)
 {
     Precache();                                               // [OK] slot 1
     pev->gravity    = 0.000001f;                              // [OK] 9.99999997e-07: quase sem gravidade (+0x11c)
-    pev->globalname = MAKE_STRING("wav");                     // [?] string_t constante (+4); o endereço aponta para "wav"
+    pev->globalname = MAKE_STRING("magic_attack");            // [OK] string_t = end - pStringBase (+4), string "magic_attack" (strcheck)
     pev->rendermode = kRenderTransAdd;                        // [OK] 5 (+0x148)
     pev->renderamt  = 254;                                    // [OK] (+0x14c)
     pev->effects   |= EF_DIMLIGHT;                            // [OK] bit 4 (+0x118)

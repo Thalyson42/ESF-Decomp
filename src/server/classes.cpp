@@ -54,7 +54,6 @@ void CSSJGoku::AddAllAttacks()
     m_pPlayer->GiveNamedItem("weapon_kiblast");
     m_pPlayer->GiveNamedItem("weapon_genericbeam");
     m_pPlayer->GiveNamedItem("weapon_kamehameha");
-    m_pPlayer->GiveNamedItem("weapon_spiritbomb");
     m_pPlayer->GiveNamedItem("weapon_solarflare");
     m_pPlayer->GiveNamedItem("weapon_kametorpedo");
     m_pPlayer->GiveNamedItem("weapon_sensu");

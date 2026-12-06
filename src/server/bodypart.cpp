@@ -64,7 +64,7 @@ void CBodyPart::PrimaryAttack(void)
 void CBodyPartAttack::Spawn(void)
 {
     Precache();                                                  // [OK] vtable slot 1
-    pev->globalname = MAKE_STRING("magic_attack");               // [?] o binario grava em pev+4 (globalname), nao em classname
+    pev->globalname = MAKE_STRING("magic_attack");               // [OK] o binario grava em pev+4 (globalname), nao em classname
 }
 
 CBodyPartAttack *CBodyPartAttack::ShootBodyPart(entvars_t *pevOwner, Vector vecStart, Vector vecVelocity)
@@ -149,7 +149,6 @@ void CBodyPartAttack::StrangleThink(void)
     }
     if (750.0f < m_pVictim->pev->fuser4)                         // [OK] ki acima de 750 escapa
     {
-        ALERT(at_console, "unstrangled\n");
         m_pVictim->m_fStrangled = 0;
         Remove();                                                // [OK] vtable slot 125
     }
