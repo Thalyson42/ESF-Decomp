@@ -69,3 +69,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 
 - [OK] DefaultDeploy: o original tem 2 overloads. As 17 armas ESF chamam DefaultDeploy(char*) (0x138b10: CanDeploy, strcpy em player+0x9ac, nextattack +0.5, idle +1.0). O de 4 args (0x138bc0, ESF) não tem chamador no mod; falta conferir seu corpo contra o SDK (SendWeaponAnim virtual) -- ver sdk/weapons.cpp.
 - DefaultDeploy 4 args (0x138bc0): diferenças do SDK -- SendWeaponAnim é virtual (vtable +0x13c) e não há `m_flLastFireTime = 0`; sem chamador no mod, só afeta fidelidade de sdk/weapons.cpp.
+- [OK] GetWallJumpAnim (2 overloads): strings e limiar 0.8 conferidos com funcstrings/constseq.

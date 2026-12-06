@@ -20,7 +20,7 @@ void CBasePlayer::GetWallJumpAnim(char *szPrefix, Vector vecDir, char *szOut)
     strcpy(szOut, szPrefix);
     UTIL_MakeVectors(pev->angles);
     Vector fwd = gpGlobals->v_forward, right = gpGlobals->v_right;
-    Vector back = fwd * -1.0f, left = right * -1.0f;      // [?] 'back' é calculado no binário mas não é usado na comparação
+    Vector back = fwd * -1.0f, left = right * -1.0f;      // [OK] strings back/left/right/forward e limiar 0.8 (double) conferidos; a ordem das comparações segue o asm
     vecDir.z = 0; fwd.z = 0; back.z = 0; right.z = 0; left.z = 0;
     fwd = fwd.Normalize();  back = back.Normalize();
     right = right.Normalize(); left = left.Normalize();
