@@ -26,7 +26,7 @@ CBlob *CBlob::CreateBlob(CBasePlayer *pPlayer, Vector vecPos)
     p->Spawn();                                    // [OK] vtable slot 0
     p->pev->velocity = Vector(0, 0, 0);
     p->pev->origin = vecPos;
-    p->pev->classname = MAKE_STRING("blob");       // [?] endereco 0x5a1c34 (nome adivinhado)
+    p->pev->classname = MAKE_STRING("kiblob");    // [OK] asm 0xcb6d9: string "kiblob"
     p->m_iSize = 50;                               // [OK]
     p->pev->dmg = 2.0;                             // [OK] +0x1e0: "carga" inicial
     p->pev->owner = pPlayer->edict();              // [OK] +0x198
