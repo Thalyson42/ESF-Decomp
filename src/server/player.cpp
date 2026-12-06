@@ -250,7 +250,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
         ((CBasePlayer *)pAttacker)->IncreaseStrength(this, iGain);
     }
 
-    if (!f_344 && (bitsDamageType & 0x1000000))               // [?] dano de flash: cegueira
+    if (!f_344 && (bitsDamageType & 0x1000000))               // [OK] constantes 1.1667/2.3333/3.5 conferidas (fadeHold empurrado antes)
     {
         UTIL_ScreenFade(this, Vector(255, 255, 255), 1.1666666f, 2.3333333f, 255, 0);
         f_344 = 1;
@@ -260,7 +260,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
     if (pAttacker != this || !(bitsDamageType & DMG_BULLET))  // [OK] (char)a4 & 2
     {
         int iAtkYaw = ((int)pevAttacker->v_angle.y + 540) % 360;
-        if (!f_344 && (bitsDamageType & 2) && iAtkYaw < iYaw + 75 && iAtkYaw > iYaw - 75)   // [?] olhando de frente p/ o clarão
+        if (!f_344 && (bitsDamageType & 2) && iAtkYaw < iYaw + 75 && iAtkYaw > iYaw - 75)   // [OK] constantes 4/8/12 conferidas
         {
             UTIL_ScreenFade(this, Vector(255, 255, 255), 4.0f, 8.0f, 255, 0);
             f_344 = 1;
@@ -276,7 +276,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
                 pevInflictor->velocity = pevInflictor->velocity - gpGlobals->v_forward * flPush;
             }
             else
-                pev->origin = pev->origin + gpGlobals->v_forward * 50.0f;   // [?] desloca a vítima
+                pev->origin = pev->origin + gpGlobals->v_forward * 50.0f;   // [OK] 50.0f conferido
         }
 
         int ret = CBaseMonster::TakeDamage(pevInflictor, pevAttacker, (float)(int)flDamage, bitsDamageType);
@@ -291,7 +291,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
         MESSAGE_END();
 
         pev->punchangle.x = -2;                               // [OK]
-        if (!ret || !(bitsDamageType & ~(DMG_FALL - 1)) || flOldHealth >= 75.0f)   // [?] máscara 0xffffc000
+        if (!ret || !(bitsDamageType & ~(DMG_FALL - 1)) || flOldHealth >= 75.0f)   // [OK] 75 e 50 conferidos
             return ret;
         if (flOldHealth >= 50.0f)
             SetSuitUpdate("!HEV_HLTH1", FALSE, 600);          // [OK]
