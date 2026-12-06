@@ -346,7 +346,7 @@ void CBasePlayer::PreThink()
     }
 
     CheckWallJump();
-    if (!(pev->flags & 0x4000000))                            // [?] flag ESF (byte +0x1a7 & 4)
+    if (!(pev->flags & 0x4000000))                            // [OK] test byte [pev+0x1a7],4 = flags & 0x4000000
         m_Swoop.ManageSwoop();
     CheckSubModelStatus();
 
