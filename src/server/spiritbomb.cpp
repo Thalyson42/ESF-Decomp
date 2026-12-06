@@ -49,7 +49,7 @@ BOOL CSpiritBomb::Deploy(void)
 {
     m_fShoot1 = 0;  m_fShoot2 = 0;  f_0d8 = 0;  m_pBomb = NULL;   // [OK] +0xcc,+0xd0,+0xd8,+0xc8
     InitChargeSprite();                                           // [OK] +0x15c
-    return DefaultDeploy("spiritbomb", "", 0, "");                // [?] so o 1o argumento aparece
+    return DefaultDeploy("spiritbomb");                // [OK] overload de 1 arg (0x138b10)
 }
 
 void CSpiritBomb::InitChargeSprite(void)

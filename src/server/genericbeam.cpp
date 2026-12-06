@@ -96,7 +96,7 @@ BOOL CGenericBeam::Deploy(void)
     // [?] ha uma jump table por cor; o ramo visivel (c>4) faz o mesmo que se supoe para 0..4
     sprintf(m_szWeaponName, "%sattack", g_pAuraColorString[c]);   // [OK] +0xf4
     m_iAttackState = 0;
-    return DefaultDeploy("genericbeam", "", 0, "");      // [?] so o 1o argumento aparece
+    return DefaultDeploy("genericbeam");      // [OK] overload de 1 arg (0x138b10)
 }
 
 void CGenericBeam::PrimaryAttack(void)

@@ -50,7 +50,7 @@ BOOL CEyelaser::Deploy(void)
     m_pBeam1->SetStartAttachment(3);            // [OK] pev+0x128: (x & 0xfff) | 0x3000
     m_pBeam2->SetStartAttachment(2);            // [OK] (x & 0xfff) | 0x2000
     m_iShots = 0;                               // [OK] +0xd0
-    return DefaultDeploy("eyelaser", "", 0, "");   // [?] so o 1o argumento aparece
+    return DefaultDeploy("eyelaser");   // [OK] overload de 1 arg (0x138b10)
 }
 
 void CEyelaser::Holster(int skiplocal)

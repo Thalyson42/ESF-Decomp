@@ -43,7 +43,7 @@ BOOL CControlledBeam::Deploy(void)
     m_fBeamJumpFlying = 0;                    // +0x208
     m_fBeamJumping    = 0;                    // +0x204
     m_iAttackState    = 0;                    // +0xc4
-    return DefaultDeploy(m_szWeaponName, "", 0, "");   // [?] só o 1º argumento é visível no decompilado
+    return DefaultDeploy(m_szWeaponName);   // [OK] overload de 1 arg (0x138b10): anim ext = weapon+0xf4
 }
 
 BOOL CControlledBeam::CanHolster(void)

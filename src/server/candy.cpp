@@ -167,7 +167,7 @@ BOOL CSensuBean::Deploy(void)
 {
     m_fPrimaryDone = 0;
     m_fSecondaryDone = 0;
-    return DefaultDeploy("bean", "", 0, "");                     // [?] so o 1o argumento aparece
+    return DefaultDeploy("bean");                     // [OK] overload de 1 arg (0x138b10)
 }
 
 void CSensuBean::WeaponIdle(void)
@@ -272,7 +272,7 @@ BOOL CCandyAttack::Deploy(void)
     m_pSprite->pev->scale = 0.2;                                 // [OK] +0x144
     m_pSprite->TurnOff();
     m_fSoundPlayed = 0;
-    return DefaultDeploy("candyattack", "", 0, "");              // [?] so o 1o argumento aparece
+    return DefaultDeploy("candyattack");              // [OK] overload de 1 arg (0x138b10)
 }
 
 void CCandyAttack::Holster(int skiplocal)

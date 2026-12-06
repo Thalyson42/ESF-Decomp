@@ -238,7 +238,7 @@ BOOL CCariedDragonBall::Deploy(void)
     // [OK] modelo de terceira pessoa depende do numero da esfera
     m_pPlayer->pev->weaponmodel = MAKE_STRING(dragonball_pmodels[PF(m_pPlayer, int, 0x760) - 1]);
     m_flNextPrimaryAttack = m_flNextSecondaryAttack = UTIL_WeaponTimeBase() + 0.75;   // [OK] +0x9c/+0xa0
-    return DefaultDeploy("dragonball", "", 0, "");
+    return DefaultDeploy("dragonball");
 }
 
 void CCariedDragonBall::Holster(int skiplocal)

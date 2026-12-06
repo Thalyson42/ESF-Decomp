@@ -66,3 +66,5 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - TraceLine: WaypointFindNearest/WaypointFindReachable passam o flag igmon em variavel (nao imediato) no asm; conferir o valor real.
 
 - [OK] strcheck/funcstrings: AddAllAttacks de todas as classes conferido; CSSJGoku sem weapon_spiritbomb; CMagicAttack::Spawn globalname = "magic_attack"; StrangleThink sem ALERT (string inexistente no asm).
+
+- [OK] DefaultDeploy: o original tem 2 overloads. As 17 armas ESF chamam DefaultDeploy(char*) (0x138b10: CanDeploy, strcpy em player+0x9ac, nextattack +0.5, idle +1.0). O de 4 args (0x138bc0, ESF) não tem chamador no mod; falta conferir seu corpo contra o SDK (SendWeaponAnim virtual) -- ver sdk/weapons.cpp.

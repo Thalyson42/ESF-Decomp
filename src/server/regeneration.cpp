@@ -29,7 +29,7 @@ int CRegeneration::GetItemInfo(ItemInfo *p)
     p->iFlags = 0; p->iWeight = -1;                   // [OK] a1[10] = 0xffffffff
     return 1;
 }
-BOOL CRegeneration::Deploy(void) { return DefaultDeploy("regeneration", "", 0, ""); }
+BOOL CRegeneration::Deploy(void) { return DefaultDeploy("regeneration"); }
 void CRegeneration::StopRegen(void)
 {
     if (RP(m_pPlayer, int, REGEN_ACTIVE))

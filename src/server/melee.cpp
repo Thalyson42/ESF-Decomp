@@ -47,7 +47,7 @@ int CMelee::GetItemInfo(ItemInfo *p)
 }
 
 BOOL CMelee::CanDeploy(void) { return meleeallowed != 0.0f; }   // [OK]
-BOOL CMelee::Deploy(void)    { return DefaultDeploy("melee", "", 0, ""); }
+BOOL CMelee::Deploy(void)    { return DefaultDeploy("melee"); }
 
 void CMelee::PrimaryAttack(void)
 {
@@ -118,5 +118,5 @@ int CSword::GetItemInfo(ItemInfo *p)
     p->iFlags = 0; p->iWeight = 25;
     return 1;
 }
-BOOL CSword::Deploy(void)          { return DefaultDeploy("sword", "", 0, ""); }
+BOOL CSword::Deploy(void)          { return DefaultDeploy("sword"); }
 void CSword::Holster(int skiplocal) { CMelee::Holster(0); }

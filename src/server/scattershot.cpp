@@ -47,7 +47,7 @@ int CScatterShot::GetItemInfo(ItemInfo *p)
 BOOL CScatterShot::Deploy(void)
 {
     m_iShots = 0;                                       // [OK] +0xe4
-    return DefaultDeploy("scattershot", "", 0, "");     // [?] so o 1o argumento aparece
+    return DefaultDeploy("scattershot");     // [OK] overload de 1 arg (0x138b10)
 }
 
 void CScatterShot::Holster(int skiplocal)

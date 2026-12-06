@@ -33,7 +33,7 @@ int CFingerLaser::GetItemInfo(ItemInfo *p)
     p->iFlags = 0; p->iWeight = 15;
     return 1;
 }
-BOOL CFingerLaser::Deploy(void) { return DefaultDeploy("fingerlaser", "", 0, ""); }
+BOOL CFingerLaser::Deploy(void) { return DefaultDeploy("fingerlaser"); }
 void CFingerLaser::EmitShootSound(void)
 {
     EMIT_SOUND_DYN(ENT(m_pPlayer->pev), CHAN_WEAPON, "weapons/fingerlaser.wav", 1.0, 0.8, 0, 100);

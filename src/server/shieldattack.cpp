@@ -46,7 +46,7 @@ int CShieldAttack::GetItemInfo(ItemInfo *p)
 
 BOOL CShieldAttack::Deploy(void)
 {
-    return DefaultDeploy("shieldattack", "", 0, "");   // [OK] strings conferidas (funcstrings): só "shieldattack"
+    return DefaultDeploy("shieldattack");   // [OK] strings conferidas (funcstrings): só "shieldattack"
 }
 
 void CShieldAttack::RemoveShield(void)

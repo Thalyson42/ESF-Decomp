@@ -20,7 +20,7 @@ void CChargedAttack::ShootAttack(void)        {}
 BOOL CChargedAttack::Deploy(void)
 {
     InitChargeSprite();                                     // [OK] +0x168
-    return DefaultDeploy(m_szWeaponName, "", 0, "");        // [?] so o 1o argumento aparece no decompilado
+    return DefaultDeploy(m_szWeaponName);        // [OK] overload de 1 arg (0x138b10)
 }
 
 void CChargedAttack::Holster(int skiplocal)

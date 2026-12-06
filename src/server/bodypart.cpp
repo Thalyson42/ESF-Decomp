@@ -44,7 +44,7 @@ int CBodyPart::GetItemInfo(ItemInfo *p)
 
 BOOL CBodyPart::Deploy(void)
 {
-    return DefaultDeploy("bodypart", "", 0, "");                 // [?] so o 1o argumento aparece
+    return DefaultDeploy("bodypart");                 // [OK] overload de 1 arg (0x138b10)
 }
 
 // custa 2 de vida (dano proprio 0x800000), arremessa a parte do corpo para frente e espera 3 s

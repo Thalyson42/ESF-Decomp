@@ -36,7 +36,7 @@ int CSolarFlare::GetItemInfo(ItemInfo *p)
 BOOL CSolarFlare::Deploy(void)
 {
     m_fUsed = 0;
-    return DefaultDeploy("solarflare", "", 0, "");
+    return DefaultDeploy("solarflare");
 }
 void CSolarFlare::EmitShootSound(void)
 {

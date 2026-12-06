@@ -34,7 +34,7 @@ int CKiBlast::GetItemInfo(ItemInfo *p)
     p->iFlags = 0; p->iWeight = 25;
     return 1;
 }
-BOOL CKiBlast::Deploy(void) { return DefaultDeploy("kiblast", "", 0, ""); }
+BOOL CKiBlast::Deploy(void) { return DefaultDeploy("kiblast"); }
 void CKiBlast::Holster(int skiplocal)
 {
     m_pPlayer->StopAniTrigger(5);
