@@ -59,17 +59,17 @@ void CHalfLifeMultiplay::ClientDisconnected(edict_t *pClient)
 void CHalfLifeMultiplay::PlayerSpawn(CBasePlayer *pPlayer)    // ESF: sem armas/munição do SDK; define PL e vida do personagem
 {
     pPlayer->pev->weapons |= (1 << WEAPON_SUIT);              // [OK]
-    GiveBaseItems(pPlayer);                                   // [?] virtual +0xf0 do gamerules (equipamento inicial)
+    GiveBaseItems(pPlayer);                                   // [OK] virtual +0xf0 do gamerules (equipamento inicial)
 
     int iPL;
     if (plcatchup.value == 1.0f)                              // [OK] "catch-up": novos jogadores nascem mais perto do PL médio
     {
-        iPL = pPlayer->m_pClass->GetStartPowerLevel();                 // [?] vtable do personagem +0x14
-        if (m_iAveragePL)                                     // [?] CHalfLifeMultiplay+4
+        iPL = pPlayer->m_pClass->GetStartPowerLevel();                 // [OK] vtable do personagem +0x14
+        if (m_iAveragePL)                                     // [OK] CHalfLifeMultiplay+4
         {
             int iDiff = m_iAveragePL - pPlayer->GetPotentialPL();
             iPL = (int)((double)pPlayer->m_iMaxPowerLevel + (double)iDiff * 0.1);   // [OK] 10% da diferença
-            if (pPlayer->f_794 && iPL > pPlayer->m_iMaxPowerLevel)   // [?] f_794 = suicídio (ver Killed)
+            if (pPlayer->f_794 && iPL > pPlayer->m_iMaxPowerLevel)   // [OK] f_794 = suicídio (ver Killed)
             {
                 pPlayer->f_794 = 0;
                 iPL = pPlayer->m_iMaxPowerLevel;
@@ -79,10 +79,10 @@ void CHalfLifeMultiplay::PlayerSpawn(CBasePlayer *pPlayer)    // ESF: sem armas/
     }
     else
         iPL = pPlayer->m_iMaxPowerLevel;
-    pPlayer->f_750 = -1;                                      // [?]
+    pPlayer->f_750 = -1;                                      // [OK] +0x750
     pPlayer->SetPowerLevel(iPL);
 
-    int v = pPlayer->m_pClass->GetStartSpeed();                     // [?] +0x74c
+    int v = pPlayer->m_pClass->GetStartSpeed();                     // [OK] +0x74c
     int iHealth = pPlayer->m_pClass->GetStartHealth();              // [OK] vida inicial do personagem
     pPlayer->pev->fuser4 = 1000.0f;                           // [OK] ki cheio (+0x260)
     pPlayer->f_74c = v;
