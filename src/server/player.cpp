@@ -291,7 +291,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
         MESSAGE_END();
 
         pev->punchangle.x = -2;                               // [OK]
-        if (!ret || !(bitsDamageType & ~(DMG_FALL - 1)) || flOldHealth >= 75.0f)   // [OK] 75 e 50 conferidos
+        if (!ret || !(bitsDamageType & DMG_TIMEBASED) || flOldHealth >= 75.0f)   // [OK] máscara 0xffffc000 (era ~(DMG_FALL-1), errado); 75 e 50 conferidos
             return ret;
         if (flOldHealth >= 50.0f)
             SetSuitUpdate("!HEV_HLTH1", FALSE, 600);          // [OK]
