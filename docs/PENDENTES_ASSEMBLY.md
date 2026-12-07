@@ -84,3 +84,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] CShootLaser1Task::ManageEnemies: args de UTIL_IsValidPlayer (pushw) e RANDOM_FLOAT(+0x30,+0x34) conferidos.
 - [CORRIGIDO] candy.cpp: a vítima/Buu usava flags |= 16 (FL_FLY?) mas o asm mexe no byte +0x1a5 bit 0x10 = FL_FROZEN (0x1000): WaitToBecomeCandy, ReleaseCandy, BecomeCandy. BecomeCandy: +0x118 |= 0x80 conferido.
 - [OK] CCandyAttack::PrimaryAttack: constantes (500, 6, 0.5/0.25, 0x100000) e estados 3/4/5 conferidos; GetGunPosition vtable +0x1e0.
+- [OK] SetAnimation(6) do arremesso de feijão (CSensuBean::SecondaryAttack 0x117af3).

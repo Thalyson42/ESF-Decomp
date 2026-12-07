@@ -199,7 +199,7 @@ void CSensuBean::SecondaryAttack(void)
         return;
     UTIL_MakeVectors(m_pPlayer->pev->v_angle);
     Vector vecVel = gpGlobals->v_forward * 500;
-    m_pPlayer->SetAnimation((PLAYER_ANIM)6);                     // [?] valor 6 do SetAnimation (ver asm de SecondaryAttack)
+    m_pPlayer->SetAnimation((PLAYER_ANIM)6);                     // [OK] push 6 (asm 0x117af3, CSensuBean::SecondaryAttack)
     Vector vecGun = m_pPlayer->GetGunPosition();                 // [OK] vtable +0x1e0
     CBean::ThrowBean(m_pPlayer->pev, vecGun, vecVel);
     m_pPlayer->m_iSensuBeans--;
