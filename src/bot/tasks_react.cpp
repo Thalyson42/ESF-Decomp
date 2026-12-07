@@ -102,14 +102,14 @@ void CShootLaser1Task::ManageEnemies(void)
     BOT_ENEMY(m_pBot) = pNew;
     if (!BOT_ENEMY(m_pBot))
     {
-        if (!UTIL_IsValidPlayer((CBaseEntity *)pOld, 0, 1))   // [?] assinatura (ptr, bool, bool) = (pOld, false, true)
+        if (!UTIL_IsValidPlayer((CBaseEntity *)pOld, 0, 1))   // [OK] pushw 1,0 => (pOld, false, true) (asm 0x18614d)
             return;
         BOT_ENEMY_DELAY(m_pBot) = RANDOM_FLOAT(BOT_SKILL(m_pBot)[12], BOT_SKILL(m_pBot)[13]) + gpGlobals->time;   // [OK] +0x30/+0x34
     }
     else if (BOT_ENEMY(m_pBot) != pOld)
     {
         // [OK] trocou de inimigo: tira uma marca do inimigo antigo (byte +0x1a5 do entvars, bit 0x10 = bit 12 de flags em +0x1a4)
-        if (UTIL_IsValidPlayer((CBaseEntity *)pOld, 0, 0))    // [?] (pOld, false, false)
+        if (UTIL_IsValidPlayer((CBaseEntity *)pOld, 0, 0))    // [OK] pushw 0,0 => (pOld, false, false)
             *((byte *)pOld->pev + 0x1a5) &= 0xef;
     }
 }
