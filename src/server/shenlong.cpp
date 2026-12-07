@@ -110,7 +110,7 @@ void CShenlong::WishGrantThink(void)
     else
     {
         m_iAlpha -= 60;
-        if (m_iAlpha < 0)                                // [?] comparacao vem de uma instrucao _ccall (limite -60?)
+        if (m_iAlpha < 0)                                // [OK] add -60; jns (asm 0x118177): reseta quando o resultado fica < 0
         {
             m_iAlpha = 0;
             m_iPulses--;
