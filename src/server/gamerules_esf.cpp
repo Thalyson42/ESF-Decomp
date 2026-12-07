@@ -318,7 +318,7 @@ void CHalfLifeTeamplay::Think(void)
         if (UTIL_IsValidPlayer(plr, 1, 0))
         {
             BOOL fake = FALSE;
-            if (!ESF_ENT_RAW_INT(plr, 0))                         // [?] vfunc +0xa4 do pev (decomp ambíguo); aqui só FL_FAKECLIENT
+            if (!plr->IsNetClient())                                // [OK] vfunc +0xa4 (asm 0x127c07), depois flags & FL_FAKECLIENT
                 fake = (plr->pev->flags & FL_FAKECLIENT) != 0;
             if (!fake && plr->pev->team == 2)
                 ((void (*)(CGameRules *, CBaseEntity *, const char *))(*(void ***)this)[0x114 / 4])(this, plr, "Good");   // [?] slot 0x114 = ChangePlayerTeam?
@@ -409,7 +409,7 @@ BOOL CHalfLifeTeamplay::ClientCommand(CBasePlayer *pPlayer, const char *pcmd)
     JoinTeamFn JoinTeam = (JoinTeamFn)(*(void ***)this)[0x114 / 4];
 
     BOOL bBot = FALSE;                                        // bot: usa o time salvo em +0x1060
-    if (!ESF_PL_INT(pPlayer, 0) /* [?] vfunc +0xa4 */)
+    if (!pPlayer->IsNetClient())                              // [OK] vfunc +0xa4
         bBot = (pPlayer->pev->flags & FL_FAKECLIENT) != 0;
     int team;
     if (bBot)
