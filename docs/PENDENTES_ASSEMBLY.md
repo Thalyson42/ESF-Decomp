@@ -86,3 +86,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] CCandyAttack::PrimaryAttack: constantes (500, 6, 0.5/0.25, 0x100000) e estados 3/4/5 conferidos; GetGunPosition vtable +0x1e0.
 - [OK] SetAnimation(6) do arremesso de feijão (CSensuBean::SecondaryAttack 0x117af3).
 - [OK] CShenlong::WishGrantThink: pulso de alpha (±60, 255, <0 reseta, +0.2 s) conferido.
+- [OK] Varredura de movetype (pev+0x108): todos os stores imediatos do asm (2,3,4,5,12,13,14,15; 11 só em StartSwoop) têm correspondente no fonte; Explode/BlockStruggleThink/StopBlock usam 14/WALK conforme m_fFlying.

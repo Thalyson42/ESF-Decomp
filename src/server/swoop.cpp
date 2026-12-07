@@ -188,7 +188,7 @@ void CSwoop::StartSwoop(int iDir)              // 0x1240b0 [OK] (asm conferido)
     m_flStartTime = gpGlobals->time;
     PLI(0x37c) = 1;
     PEV_F(0x11c) = 1e-7f;                             // pev->gravity ~ 0
-    PEV_I(0x108) = 11;                                // pev->movetype = MOVETYPE_FLY
+    PEV_I(0x108) = 11;                                // [OK] pev->movetype = 11 (modo de voo do ESF, asm 0x12413a)
     ((CPlayerMelee *)((char *)m_pPlayer + 0x380))->RemoveAllAnims();   // m_Melee
     PEV_F(0x288) = (float)iDir;
     PEV_F(0x28c) = m_flSpeed;                         // maxspeed
