@@ -199,7 +199,7 @@ void CSensuBean::SecondaryAttack(void)
         return;
     UTIL_MakeVectors(m_pPlayer->pev->v_angle);
     Vector vecVel = gpGlobals->v_forward * 500;
-    m_pPlayer->SetAnimation((PLAYER_ANIM)6);                     // [?] animacao ESF de arremesso
+    m_pPlayer->SetAnimation((PLAYER_ANIM)6);                     // [?] valor 6 do SetAnimation (ver asm de SecondaryAttack)
     Vector vecGun = m_pPlayer->GetGunPosition();                 // [OK] vtable +0x1e0
     CBean::ThrowBean(m_pPlayer->pev, vecGun, vecVel);
     m_pPlayer->m_iSensuBeans--;
@@ -324,7 +324,7 @@ void CCandyAttack::PrimaryAttack(void)
     if (pTarget && pTarget->IsPlayer() && ((CBasePlayer *)pTarget)->f_3e4)
     {
         int s = ((CBasePlayer *)pTarget)->f_3e4;
-        flMult = (s == 3 || s == 4 || s == 5) ? 0.5f : 0.25f;    // [?] estados de defesa/struggle
+        flMult = (s == 3 || s == 4 || s == 5) ? 0.5f : 0.25f;    // [OK] estados 3/4/5 -> 0.5, outros -> 0.25 (asm 0x9ac5a)
     }
     if (pTarget)
         pTarget->TakeDamage(m_pPlayer->pev, m_pPlayer->pev, GetPowerRatio() * 6.0 * flMult, 0x100000);   // [OK] vtable[11]
@@ -411,7 +411,7 @@ void CBasePlayer::ReleaseCandy(void)
 // this = vitima transformada em doce por pBuu: "cookie", "chocolate" ou "donut"
 int CBasePlayer::BecomeCandy(const char *szName, CBaseEntity *pBuu)
 {
-    Vector vecPos = GetGunPosition();                            // [?] vtable +0x1e0 (posicao onde o doce aparece)
+    Vector vecPos = GetGunPosition();                            // [OK] vtable +0x1e0 (asm 0xf03ca) (posicao onde o doce aparece)
     if (!strcmp(szName, "cookie"))
         CCookie::CreateCookie(vecPos, pev);
     else if (!strcmp(szName, "chocolate"))
