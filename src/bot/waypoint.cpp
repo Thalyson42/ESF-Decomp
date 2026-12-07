@@ -696,8 +696,8 @@ void WaypointPrintInfo(edict_t *pEntity)      // [OK] descreve o waypoint mais p
 }
 
 // ---- Matrizes de rota ----
-extern BOOL IsValidFile(const char *szPath);                 // [?] funcao livre (existe/legivel)
-extern BOOL FileIsOlder(const char *szFirst, const char *szSecond);   // [?] TRUE se szFirst e mais antigo que szSecond
+extern BOOL IsValidFile(const char *szPath);                 // [OK] 0x16d130: fopen(,"r") + fclose
+extern BOOL FileIsOlder(const char *szFirst, const char *szSecond);   // [OK] 0x16d180: sempre TRUE (stub no binário)
 
 void WaypointRouteInit(void)                  // [OK] carrega ou calcula (Floyd) as matrizes por time; cache em <mapa>.ESF_wp1..4
 {
