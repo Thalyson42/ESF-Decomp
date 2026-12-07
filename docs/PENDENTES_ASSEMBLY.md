@@ -78,3 +78,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] InitHUD: FIND_ENTITY_BY_STRING("classname","fog") é chamado antes do MESSAGE_BEGIN(gmsgFog) (antes estava depois).
 - [OK] CHalfLifeMultiplay::Think: ramo de intermissão (mp_chattime 1/120, +0x48/+0x4c, 120.0) e constantes 60/120 conferidos.
 - [CORRIGIDO] CHalfLifeTeamplay::Think / ClientCommand: teste de bot usava leitura crua de int em +0 (o vptr); o asm chama a vfunc +0xa4 (IsNetClient). Think do Teamplay conferido (0.75, 60, +0x90 maxClients, team==2, 'Good').
+- [CORRIGIDO] ScoreInfo (Multiplay::InitHUD loop, Teamplay::ChangePlayerTeam): 4º short é pev->playerclass (+0x20c), não pev->team (+0x1ac). ChangePlayerTeam do Teamplay conferido.

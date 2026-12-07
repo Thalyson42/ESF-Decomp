@@ -148,7 +148,7 @@ void CHalfLifeMultiplay::InitHUD(CBasePlayer *pl)
             WRITE_SHORT((int)plr->pev->frags);
             WRITE_SHORT(plr->m_iDeaths);
             WRITE_SHORT(plr->f_738);                          // [?] +0x738 (kills/"streak")
-            WRITE_SHORT(plr->pev->team);                      // [?] +0x20c
+            WRITE_SHORT(plr->pev->playerclass);                // [OK] pev+0x20c (asm 0xdc56c)
             WRITE_SHORT(GetTeamIndex(plr->m_szTeamName) + 1);
         MESSAGE_END();
         MESSAGE_BEGIN(MSG_ONE, gmsgPowerLevel, NULL, pl->edict());   // [OK] ESF: PL de cada jogador
@@ -337,7 +337,7 @@ void CHalfLifeTeamplay::ChangePlayerTeam(CBasePlayer *pPlayer, const char *pTeam
     int clientIndex = pPlayer->entindex();
     if (bKill)
     {
-        ESF_GR_INT(0x58) = 1;                                 // [?] flag "morte por troca de time" lida em PlayerKilled
+        ESF_GR_INT(0x58) = 1;                                 // [OK] asm 0x1283b7
         pPlayer->TakeDamage(VARS(INDEXENT(0)), VARS(INDEXENT(0)), 900, bGib ? DMG_ALWAYSGIB : DMG_NEVERGIB);   // 0x2000/0x1000
         ESF_GR_INT(0x58) = 0;
         ESF_GR_INT(0x5c) = 0;
@@ -355,7 +355,7 @@ void CHalfLifeTeamplay::ChangePlayerTeam(CBasePlayer *pPlayer, const char *pTeam
         WRITE_SHORT((int)pPlayer->pev->frags);
         WRITE_SHORT(ESF_PL_INT(pPlayer, 0x984));              // deaths
         WRITE_SHORT(ESF_PL_INT(pPlayer, 0x738));
-        WRITE_SHORT(pPlayer->pev->team);
+        WRITE_SHORT(pPlayer->pev->playerclass);                 // [OK] pev+0x20c (asm 0x12858e), NAO pev->team (+0x1ac)
         WRITE_SHORT(g_pGameRules->GetTeamIndex(pPlayer->m_szTeamName) + 1);
     MESSAGE_END();
 }

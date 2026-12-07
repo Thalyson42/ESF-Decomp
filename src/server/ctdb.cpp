@@ -152,7 +152,7 @@ void CHalfLifeCaptureTheDragonBalls::FinishWish(CBasePlayer *pPlayer, int iPoint
         WRITE_SHORT((int)pPlayer->pev->frags);
         WRITE_SHORT(PF(pPlayer, int, 0x984));
         WRITE_SHORT(PF(pPlayer, int, 0x738));
-        WRITE_SHORT(PF(pPlayer->pev, int, 0x20c));        // [OK] mortes
+        WRITE_SHORT(PF(pPlayer->pev, int, 0x20c));        // [OK] pev->playerclass (+0x20c; as mortes são o 2º short, +0x984)
         WRITE_SHORT(GetTeamIndex(pPlayer->m_szTeamName) + 1);
     MESSAGE_END();
     GR_F(this, CShenlong *, CTDB_SHENLONG)->GrantWish();
