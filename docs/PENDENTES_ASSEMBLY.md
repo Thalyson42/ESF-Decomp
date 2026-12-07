@@ -82,3 +82,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] CHalfLifeTeamplay::InitHUD e ClientCommand (jointeam) conferidos: switch 1=Good, 2=Evil, 5=WeakestTeam, limite 10 s (+0x79c, double 10.0), bot usa short +0x1060. Pendente: nome do método na vtable +0x114 (3 args).
 - [OK] IsValidFile (fopen "r") e FileIsOlder (sempre TRUE) conferidos com o asm.
 - [OK] CShootLaser1Task::ManageEnemies: args de UTIL_IsValidPlayer (pushw) e RANDOM_FLOAT(+0x30,+0x34) conferidos.
+- [CORRIGIDO] candy.cpp: a vítima/Buu usava flags |= 16 (FL_FLY?) mas o asm mexe no byte +0x1a5 bit 0x10 = FL_FROZEN (0x1000): WaitToBecomeCandy, ReleaseCandy, BecomeCandy. BecomeCandy: +0x118 |= 0x80 conferido.

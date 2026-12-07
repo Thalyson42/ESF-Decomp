@@ -381,7 +381,7 @@ void CBasePlayer::WaitToBecomeCandy(CBasePlayer *pBuu)
         MESSAGE_END();
         pBuu->m_pCandyTarget = this;
         pBuu->m_flCandyTime = gpGlobals->time;
-        pev->flags |= 16;                                        // [?] +0x1a5 |= 16 (preso/congelado)
+        pev->flags |= FL_FROZEN;                                  // [OK] byte +0x1a5 |= 0x10 = flags |= 0x1000 (asm 0xf02da)
         m_fWaitingCandy = 1;
     }
 }
@@ -404,7 +404,7 @@ int CBasePlayer::MakeCandy(const char *szName)
 
 void CBasePlayer::ReleaseCandy(void)
 {
-    pev->flags &= ~16;                                           // [OK]
+    pev->flags &= ~FL_FROZEN;                                       // [OK] byte +0x1a5 &= 0xef (asm 0xf0308)
     m_fWaitingCandy = 0;
 }
 
@@ -423,7 +423,7 @@ int CBasePlayer::BecomeCandy(const char *szName, CBaseEntity *pBuu)
     EMIT_SOUND_DYN(ENT(pev), CHAN_WEAPON, "weapons/candypop.wav", 1.0, 0.8, 0, 100);
     pev->effects |= EF_NODRAW;                                   // [OK] +0x118 |= 128
     TakeDamage(pBuu->pev, pBuu->pev, 900.0f, 0x1000);            // [OK] vtable[11]: mata a vitima
-    pev->flags &= ~16;
+    pev->flags &= ~FL_FROZEN;   // [OK] asm 0xf04d5
     m_fWaitingCandy = 0;
     return 1;
 }
