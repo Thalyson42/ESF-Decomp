@@ -76,3 +76,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] CBasePlayer::Killed: constantes 10/300/-40/255/0.1 e classe 14 conferidas; PostThink: 350/2000/0.8/64/0.2.
 - [OK] CHalfLifeMultiplay::PlayerSpawn conferido (fluxo, 0.1, slots +0xc/+0x10/+0x14 do personagem, f_750=-1).
 - [CORRIGIDO] InitHUD: FIND_ENTITY_BY_STRING("classname","fog") é chamado antes do MESSAGE_BEGIN(gmsgFog) (antes estava depois).
+- [OK] CHalfLifeMultiplay::Think: ramo de intermissão (mp_chattime 1/120, +0x48/+0x4c, 120.0) e constantes 60/120 conferidos.
