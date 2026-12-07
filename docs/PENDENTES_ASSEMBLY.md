@@ -79,3 +79,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] CHalfLifeMultiplay::Think: ramo de intermissão (mp_chattime 1/120, +0x48/+0x4c, 120.0) e constantes 60/120 conferidos.
 - [CORRIGIDO] CHalfLifeTeamplay::Think / ClientCommand: teste de bot usava leitura crua de int em +0 (o vptr); o asm chama a vfunc +0xa4 (IsNetClient). Think do Teamplay conferido (0.75, 60, +0x90 maxClients, team==2, 'Good').
 - [CORRIGIDO] ScoreInfo (Multiplay::InitHUD loop, Teamplay::ChangePlayerTeam): 4º short é pev->playerclass (+0x20c), não pev->team (+0x1ac). ChangePlayerTeam do Teamplay conferido.
+- [OK] CHalfLifeTeamplay::InitHUD e ClientCommand (jointeam) conferidos: switch 1=Good, 2=Evil, 5=WeakestTeam, limite 10 s (+0x79c, double 10.0), bot usa short +0x1060. Pendente: nome do método na vtable +0x114 (3 args).

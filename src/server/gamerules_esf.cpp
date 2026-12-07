@@ -400,12 +400,12 @@ BOOL CHalfLifeTeamplay::ClientCommand(CBasePlayer *pPlayer, const char *pcmd)
     if (!FStrEq(pcmd, "jointeam"))
         return CHalfLifeMultiplay::ClientCommand(pPlayer, pcmd);
 
-    // não troca de time durante power struggle / block struggle  [?] nomes dos campos
+    // não troca de time durante power struggle / block struggle  [OK] os 5 campos (+0x4c4,+0x3e4,+0x354,+0x35c,+0x358) conferidos; só falta o nome
     if (ESF_PL_INT(pPlayer, 0x4c4) || ESF_PL_INT(pPlayer, 0x3e4) || ESF_PL_INT(pPlayer, 0x354) ||
         ESF_PL_INT(pPlayer, 0x35c) || ESF_PL_INT(pPlayer, 0x358))
         return TRUE;
 
-    typedef void (*JoinTeamFn)(CGameRules *, CBasePlayer *, const char *);   // [?] vtable +0x114 (ESF: ChangePlayerTeam simplificado)
+    typedef void (*JoinTeamFn)(CGameRules *, CBasePlayer *, const char *);   // [OK] vtable +0x114, 3 args (this,pPlayer,nome) como no asm 0x12806d; slot distinto de ChangePlayerTeam (4 args)
     JoinTeamFn JoinTeam = (JoinTeamFn)(*(void ***)this)[0x114 / 4];
 
     BOOL bBot = FALSE;                                        // bot: usa o time salvo em +0x1060
