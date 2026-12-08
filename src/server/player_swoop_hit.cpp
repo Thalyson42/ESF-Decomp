@@ -22,7 +22,7 @@ void CBasePlayer::Swoop(void)
     if (!m_pActiveItem) return;
     if ((unsigned)(m_pActiveItem->m_iId - 1) > 1) return;        // só armas de id 1 e 2 (as de melee)
 
-    const BOOL bVariantA = m_Melee.f_080 != 0;                   // [?] +0x400
+    const BOOL bVariantA = m_Melee.f_080 != 0;                   // [OK] +0x400 (asm 0xf71fe: !=0 -> variante A)
     CBasePlayer *pEnemy = m_Melee.GetEnemyPrepunch(NULL);
     if (!pEnemy) return;
     if (!CanMelee(pEnemy)) return;

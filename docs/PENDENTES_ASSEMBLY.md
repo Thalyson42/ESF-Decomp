@@ -93,3 +93,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] PredictBlockRatio: overload por chamador conferido (Retaliate usa exe; CheckStruggleArrows usa move,move).
 - [CORRIGIDO] CheckStruggleArrows: empate esgotado chama StopMelee() (= StopMelee(1)), não StopMelee(0). Overloads/args de StopMelee conferidos em todos os chamadores.
 - [OK] CBasePlayer::Swoop (player_swoop_hit.cpp): ramos de choque (struggle 9 / knock 12 / Blowback), caminho normal (SetMode 1, vecDir em +0x490, UseKi 35, Powerhit) conferidos com o asm. tools/callargs.py lista os push imediatos por chamada.
+- [OK] CBasePlayer::Swoop variantes A (+0x400!=0) e B conferidas linha a linha: clash A = (tempo>min && !fim) / B = (tempo>min || fim); 'inimigo chega primeiro' A (&&) / B (||); A vai direto a BlowbackStruggle; ordem attack2/UseKi/0x380 em A e B; ramo B com 0x490/SetMode(1).
