@@ -83,7 +83,7 @@ void CBasePlayer::Swoop(void)
         if (iType == 5) return;
         if (!(pev->button & SWOOP_ATTACK2) && pEnemy->pev->movetype != 15) {   // sem attack2: começa um melee normal
             m_Melee.InitMelee(pEnemy);
-            *(Vector *)((char *)this + 0x490) = vecDir;           // [?] direção do ataque (+0x490)
+            *(Vector *)((char *)this + 0x490) = vecDir;           // [OK] asm 0xf7704: guarda vecDir em +0x490..0x498
             m_Melee.SetMode(MELEE_PREPUNCH_ATTACK);
             return;
         }

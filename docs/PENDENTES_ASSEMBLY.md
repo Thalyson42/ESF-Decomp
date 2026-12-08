@@ -92,3 +92,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] MeleeText: todos os 26 call-sites do asm conferidos (HandlePrepunch corrigido; Swoop 15/16, EmitDamage 10/11/4, EmitComboDamage 3, SetupCombo 2, Struggle 12-16, Knock 17 batem).
 - [OK] PredictBlockRatio: overload por chamador conferido (Retaliate usa exe; CheckStruggleArrows usa move,move).
 - [CORRIGIDO] CheckStruggleArrows: empate esgotado chama StopMelee() (= StopMelee(1)), não StopMelee(0). Overloads/args de StopMelee conferidos em todos os chamadores.
+- [OK] CBasePlayer::Swoop (player_swoop_hit.cpp): ramos de choque (struggle 9 / knock 12 / Blowback), caminho normal (SetMode 1, vecDir em +0x490, UseKi 35, Powerhit) conferidos com o asm. tools/callargs.py lista os push imediatos por chamada.
