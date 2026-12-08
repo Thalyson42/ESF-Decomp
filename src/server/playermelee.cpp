@@ -1126,7 +1126,7 @@ void CPlayerMelee::HandlePrepunchAttack(void)
 
 void CPlayerMelee::StartPrePunchAttack(void)                  // this = melee do atacante (SetMode(1))
 {
-    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 9);   // [?] argumentos extras
+    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 9);   // [OK] push 9 (asm StartPrePunchAttack): (atacante, defensor, 9)
     m_pDefenderMelee->SetAtkBehindAndBlocking();
     AddAnimation(true, gpGlobals->time, 1, "ref_autopunch");                                   // [OK] anim do atacante
     const char *szDef = m_pDefenderMelee->f_0d8 ? "ref_autopunch_hit_back"
@@ -1273,7 +1273,7 @@ void CPlayerMelee::StartChargedAttack(void)
 {
     if (!f_0f4)
     {
-        UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [?]
+        UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [OK] push 0xb (asm StartChargedAttack)
         Vector vecBack(-m_vecDir[0], -m_vecDir[1], -m_vecDir[2]);
         Vector vecAng = UTIL_VecToAngles(vecBack);
         UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);   // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
@@ -2104,7 +2104,7 @@ void CPlayerMelee::RetryStruggleAttack(void)                  // rodada extra de
 
 void CPlayerMelee::StartBurstStruggleAttack(void)             // struggle "burst" (o atacante prende o defensor por trás)
 {
-    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 9);   // [?] argumentos
+    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 9);   // [OK] push 9 (asm StartBurstStruggleAttack)
     AddAnimation(true, gpGlobals->time, 1, "struggle_attack");                  // [OK]
     m_pDefenderMelee->AddAnimation(true, gpGlobals->time, 1, "struggle_defend");
     UTIL_MakeVectors(m_pAttacker->pev->v_angle);
@@ -2136,7 +2136,7 @@ void CPlayerMelee::WinStruggle(void)                          // o vencedor ganh
     SetMode(MELEE_EXE_ATTACK);                                // [OK] 7
     UTIL_Model_RemoveAll(ENTINDEX(ENT(m_pAttacker->pev)));
     UTIL_Model_RemoveAll(ENTINDEX(ENT(m_pDefender->pev)));
-    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [?]
+    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [OK] push 0xb (asm WinStruggle)
     Vector vecDir(m_vecDir[0], m_vecDir[1], m_vecDir[2]);
     Vector vecAng = UTIL_VecToAngles(f_140 ? vecDir : -vecDir);                 // [OK]
     UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng); // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
@@ -2164,7 +2164,7 @@ void CPlayerMelee::StartKnockPreStruggle(void)
     m_pAttacker->TakeDamage(m_pDefender->pev, m_pDefender->pev, (float)iDmg, 0);   // [?] tipo de dano
     if (!m_pAttacker->IsAlive()) return;                                        // [OK] vtable +0x8c
 
-    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [?]
+    UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [OK] push 0xb (asm StartKnockPreStruggle)
     m_pDefenderMelee->AddAnimation(true, gpGlobals->time, 1, "blow_kick_front");   // [OK] o oponente chuta...
     AddAnimation(true, gpGlobals->time, 1, "hit_blow_back");                       // ...e este é jogado para trás
     f_0a8 = gpGlobals->time + 0.75f;                                               // [OK] fim do knock
