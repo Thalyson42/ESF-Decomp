@@ -1394,7 +1394,7 @@ void CPlayerMelee::HandleGrabAttack(void)
         m_flGrabLastTick = gpGlobals->time;
         if (!m_fGrabFull)
         {
-            float flCostMult = m_pAttacker->m_pClass->GetKiEfficiency();       // [?] vtable da classe +0x40
+            float flCostMult = m_pAttacker->m_pClass->GetKiEfficiency();       // [OK] vtable da classe +0x40 (asm 0x10a708)
             int iKi = (int)((1.0f / flCostMult) * dt * (bWeak ? 150.0f : 100.0f));   // [OK] custo de ki por segundo
             if (!m_pAttacker->UseKi(iKi))
                 iFail = 1;
