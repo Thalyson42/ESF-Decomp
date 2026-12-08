@@ -1065,7 +1065,7 @@ void CPlayerMelee::HandlePrepunchAttack(void)
     {
         m_flLastPunch = gpGlobals->time;
         m_iPunchCount++;
-        MeleeText(m_iPunchCount, m_iPunchCount == 1 ? 0 : 1);        // [?] argumentos da HUD
+        if (m_iPunchCount == 1) MeleeText(0, 1); else MeleeText(1, m_iPunchCount);   // [OK] asm 0x1091f6: ==1 -> (0,1); senão (1,contador)
         int iKi;
         if ((float)m_iPunchCount < melee_prepunch_maxstun->value)
         {
@@ -1766,7 +1766,7 @@ void CPlayerMelee::MakeCreater(void)
     if (tr.flFraction == 1.0f) return;
     CBaseEntity *pHit = CBaseEntity::Instance(tr.pHit);
     if (!pHit || pHit->pev->solid != SOLID_BSP) return;       // [OK] só em parede/chão do mapa
-    UTIL_DecalTrace(&tr, 36);                                 // [OK] decal 36 (cratera) [?] índice
+    UTIL_DecalTrace(&tr, 36);                                 // [OK] decal 36 (push 0x24, asm 0x101820)
 }
 
 // ======================================================================

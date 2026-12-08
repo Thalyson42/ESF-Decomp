@@ -88,3 +88,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] CShenlong::WishGrantThink: pulso de alpha (±60, 255, <0 reseta, +0.2 s) conferido.
 - [OK] Varredura de movetype (pev+0x108): todos os stores imediatos do asm (2,3,4,5,12,13,14,15; 11 só em StartSwoop) têm correspondente no fonte; Explode/BlockStruggleThink/StopBlock usam 14/WALK conforme m_fFlying.
 - [OK] UTIL_Model_Connect (5 chamadores em CPlayerMelee): tipos 9/11/9/11/11 e ordem (atacante,defensor) conferidos.
+- [CORRIGIDO] HandlePrepunchAttack: MeleeText(iText,iArg) = (0,1) no 1º soco e (1,contador) nos seguintes (antes: (contador, 0/1) invertido). MakeCreater decal 36 conferido.
