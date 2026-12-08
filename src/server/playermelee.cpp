@@ -1299,7 +1299,7 @@ void CPlayerMelee::StartChargedAttackRetaliate(void)          // defensor revida
     DelAllDirectionsAttacker();
     SetDefender(m_pAttackerOther);                              // [OK]
     float flStun = GetStunTime();
-    float flRatio = PredictBlockRatio(m_pDefenderMelee->m_pExeHead, m_pDefenderMoves, flStun);   // [?] sobrecarga (exe, move, float)
+    float flRatio = PredictBlockRatio(m_pDefenderMelee->m_pExeHead, m_pDefenderMoves, flStun);   // [OK] overload (exe, move, float) (asm StartChargedAttackRetaliate)
     m_pDefenderMelee->SetActiveStunTime(flRatio);
     SetActiveStunTime(0);
     MeleeHudDisable();
@@ -2051,7 +2051,7 @@ int CPlayerMelee::ManageStruggleArrows(void)
 
 int CPlayerMelee::CheckStruggleArrows(void)                   // compara quanto cada um acertou das setas
 {
-    float f1 = PredictBlockRatio(m_pAttackerMoves, m_pDefenderMoves, 1.0f);              // [?] sobrecarga/argumentos extras
+    float f1 = PredictBlockRatio(m_pAttackerMoves, m_pDefenderMoves, 1.0f);              // [OK] overload (move, move, float) (asm CheckStruggleArrows)
     float f2 = PredictBlockRatio(m_pDefenderMelee->m_pAttackerMoves, m_pDefenderMelee->m_pDefenderMoves, 1.0f);
     if (f1 == f2)                                             // empate
     {
