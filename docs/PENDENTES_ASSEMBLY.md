@@ -91,3 +91,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] HandlePrepunchAttack: MeleeText(iText,iArg) = (0,1) no 1º soco e (1,contador) nos seguintes (antes: (contador, 0/1) invertido). MakeCreater decal 36 conferido.
 - [OK] MeleeText: todos os 26 call-sites do asm conferidos (HandlePrepunch corrigido; Swoop 15/16, EmitDamage 10/11/4, EmitComboDamage 3, SetupCombo 2, Struggle 12-16, Knock 17 batem).
 - [OK] PredictBlockRatio: overload por chamador conferido (Retaliate usa exe; CheckStruggleArrows usa move,move).
+- [CORRIGIDO] CheckStruggleArrows: empate esgotado chama StopMelee() (= StopMelee(1)), não StopMelee(0). Overloads/args de StopMelee conferidos em todos os chamadores.

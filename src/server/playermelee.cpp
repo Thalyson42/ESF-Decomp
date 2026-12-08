@@ -2068,7 +2068,7 @@ int CPlayerMelee::CheckStruggleArrows(void)                   // compara quanto 
             EMIT_SOUND_DYN(GetSoundEdict(), CHAN_BODY, "weapons/meleestruggletie.wav", 1.0, 0.8, 0, 100);
             return 0;
         }
-        StopMelee(0);                                         // [?] argumento
+        StopMelee();                                          // [OK] overload sem argumento (asm 0x10b48e) = StopMelee(1)
         return 0;
     }
     if (f1 > f2)                                              // [OK] 0x10b511: fucomp igual; fcomp f2 vs f1, ah==1 -> f2 < f1
