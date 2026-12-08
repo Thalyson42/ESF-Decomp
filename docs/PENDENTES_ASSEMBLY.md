@@ -96,3 +96,6 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] CBasePlayer::Swoop variantes A (+0x400!=0) e B conferidas linha a linha: clash A = (tempo>min && !fim) / B = (tempo>min || fim); 'inimigo chega primeiro' A (&&) / B (||); A vai direto a BlowbackStruggle; ordem attack2/UseKi/0x380 em A e B; ramo B com 0x490/SetMode(1).
 - [OK] UseKi: todas as 47 chamadas com imediato conferidas (asm vs fonte): custos idênticos (15/50/150/200/20/35/16/2/1/5/100/60/150/75/8/40/110/3/5...).
 - [OK] SetAnimation: valores por arma (5=mão A, 6=mão B, 10 strangle, 9 swat, jump 2/3) conferidos entre asm e fonte (CKiBlast/Renzoku/KameTorpedo/FingerLaser/Dragonball/SpiritBomb etc.).
+- [OK] EMIT_SOUND_DYN: contagens e pitch imediato por (classe,método) conferidos onde há fonte direto; os demais usam EmitClassSound/inlines.
+- [OK] StopAniTrigger: 9 chamadas (ChargedAttack Holster/PrimaryAttack, FriezaDisc, KiBlast/ScatterShot Holster) conferidas.
+- [OK] DrawChargeBar: 16 chamadas conferidas; SpiritBomb Primary = 100*c/90 (=c*10/9), Secondary = 100*c/45 (=c*20/9) pelo magic number 0xb60b60b7.
