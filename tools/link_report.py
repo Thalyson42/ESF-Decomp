@@ -98,6 +98,6 @@ with open(out, 'w') as f:
     for k, s in sorted(missing.items()):
         f.write(f'- {k} {s}\n')
     f.write('\n## Definidos por nos mas sem correspondente por nome no original\n\n')
-    for k in extra[:400]:
+    for k in extra:
         f.write(f'- {k}\n')
 print(f'objs={len(objs)} dup={len(dups)} indef={len(und_proj)} orig={len(orig)} ausentes={len(missing)} extras={len(extra)}')

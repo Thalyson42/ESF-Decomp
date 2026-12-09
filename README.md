@@ -31,9 +31,9 @@ O ESF usa um SDK mais antigo (2.0) que o de referência, então código idêntic
 Ki em `pev->fuser4`; times Good(2)/Evil(1); dano com flag `0x4000000` não empurra; sangramento só por CRUSH/SLASH/BLAST/MORTAR; sem lanterna; sem mensagens Damage/Geiger/Train/Battery/Ammo; stepsize 8; voo = movetype 11 (`BOUNCEMISSILE` renumerado para 16).
 
 ### Próximos passos
-1. Terminar a verificação do assembly (itens abertos em `docs/PENDENTES_ASSEMBLY.md` e `docs/VERIFICAR.md`).
-2. Testar carregar o `.so` num servidor e comparar as listas de funções "ausentes" (718) e "extras" (505) em relação ao original; resolver compatibilidade com glibc antiga (`__isoc23_*`).
-3. `client.dll` e `esf_bot.dll`.
+
+O [plano de retomada](docs/ROADMAP.md) reúne o estado da compilação, a verificação
+de dependências do ELF e as pendências de revisão e teste em servidor.
 
 ## Estrutura
 - `original/` – binários do mod usados na recuperação

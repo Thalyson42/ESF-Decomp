@@ -47,9 +47,10 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [ ] Constantes/comparações x87 de CBasePlayer; demais funções de CPlayerMelee (decompilado errou sentido de comparações com frequência).
 - [ ] Varredura float vs int nas classes do SDK; salvar o script em tools/.
 - [ ] Funções "SDK idênticas" podem ter acréscimos do SDK 2.3 ausentes no original (ESF usa SDK 2.0) — como LinearMoveDone.
-- [ ] Build completa não rodada desde 1/12; .so não testado em servidor; bytes diferem (GCC 2.95 x g++ moderno).
-- [ ] Compatibilidade glibc: __isoc23_* exigem glibc >= 2.38.
-- [ ] Listas "ausentes" (718) e "extras" (505) do compare.
+- [x] Compilação mais recente registrada em 08/12 no commit e04570e (146 objetos, zero erros).
+- [ ] Atualizar o relatório de ligação para a revisão atual e confirmar carregamento e execução do .so no ambiente-alvo.
+- [ ] Compatibilidade glibc. O relatório histórico mostra __isoc23_* nos objetos. Falta comparar os requisitos do ELF atual, via tools/elf_requirements.py, com o ambiente-alvo.
+- [ ] Rever as listas históricas de 718 nomes ausentes e 505 extras. O relatório antigo só lista 400 extras. tools/link_report.py agora lista todos.
 - [x] proximos-passos.md do Project atualizado (2/12).
 - [ ] CPlayerMelee::EmitDamage: só conferido até o cálculo de dano e condições de saída (fim: direção do arremesso/StartToss não conferido).
 - [x] 2/12: constantes (tools/constseq.py <símbolo>) conferidas em PushAwayOtherPlayers, MakeCreater, StopMelee, HandlePrepunchDefend, HandleGrabAttack/Defend (0.333333 é double no binário), LandRecoverDash, HandleWallStick, HandleRoll, EmitComboDamage: todas presentes no código. Sentido das comparações dessas funções NÃO conferido uma a uma (só GrabAttack/Defend).
@@ -118,4 +119,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] intsweep: ShootScatterBeam/ShootScatterSplit conferem (ordem e imediatos). tools/asmops.sh criado.
 - [CORRIGIDO] CShieldAtk::ShootShield gravava pev->fuser2 (+0x258); asm 0x1188f3 grava +0x144 = scale. CShield::CreateShield confere.
 - [CORRIGIDO] SetupVisibility testava pev->iuser1; asm a1d0b usa +0x248 = iuser2. Demais usos de iuser1/iuser2 (espectador, ClientCommand, gamerules, updateclient) conferem com o asm.
-- [CORRIGIDO] CBasePlayer::PreThink (regen de ki parado) testava f_364; asm f925f usa +0x360 (f_360, declarado em esf_extras.h). StartAscend testava f_34c; asm f1072 usa +0x350. tools/fieldsweep.py lista campos f_XXX do fonte ausentes no asm da funcao (ruidoso em funcoes de 1 linha).
+- [CORRIGIDO] CBasePlayer::PreThink (regen de ki parado) testava f_364; asm f925f usa +0x360 (f_360, declarado em esf_extras.h). StartAscend testava f_34c; asm f1072 usa +0x350. tools/fieldsweep.py lista campos f_XXX do fonte ausentes no asm da funcao. A correção posterior no branch de trabalho cobre funções de uma linha.

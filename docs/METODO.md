@@ -47,3 +47,16 @@ passe `--asm ARQUIVO`.
 O relatório lista campos `f_XXX` que não aparecem entre os operandos
 da função correspondente. Métodos com símbolos sobrecarregados são sinalizados
 e ignorados. Confirme cada divergência antes de alterar o código.
+
+## Requisitos de bibliotecas em ELF
+
+Execute com Python 3 e `GNU readelf`. A leitura estática apresenta as bibliotecas
+diretas (`DT_NEEDED`) e as versões de símbolos requeridas por fornecedor.
+
+    python3 tools/elf_requirements.py caminho/para/arquivo.so
+    python3 tools/elf_requirements.py caminho/para/arquivo.so --max-glibc 2.37
+
+Com `--max-glibc`, a saída é 1 se um requisito numérico do tipo `GLIBC_` superar o
+limite informado. A inspeção cobre os requisitos declarados no arquivo. A
+resolução de dependências transitivas e o carregamento são verificações do
+ambiente-alvo.
