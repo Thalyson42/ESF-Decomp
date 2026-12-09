@@ -103,3 +103,5 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] intsweep: CBigBangAttack::ShootBigBang (movetype 5, +0x2d0=6, clamp 9999, MSG_ALL=2) confere com ShootBallAttack em bigbang.cpp.
 - [OK] intsweep: CAura::Create (renderfx 19, rendermode 2, movetype 12, +0x2a8, +0x508 swoop, canal 3) confere com aura.cpp.
 - [CORRIGIDO] CFinalFlash::InitChargeSprite faltava rendermode=5 e renderfx=19 no sprite; EnableChargeSprite faltava renderfx=19 no jogador (asm bd5c0/bd760).
+- [OK] intsweep: CGallitGun/CGenericBeam/CDeathBall::InitChargeSprite conferem com asm.
+- [OK] intsweep: CKamehameha/CMasenko/CMouthblast::InitChargeSprite conferem (body 1/f_1f8, scale 0.1, framerate 10).
