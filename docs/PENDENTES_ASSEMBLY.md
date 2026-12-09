@@ -101,3 +101,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] DrawChargeBar: 16 chamadas conferidas; SpiritBomb Primary = 100*c/90 (=c*10/9), Secondary = 100*c/45 (=c*20/9) pelo magic number 0xb60b60b7.
 - Ferramenta tools/intsweep.py (triagem de imediatos inteiros do asm ausentes no fonte, por função): muito ruído (offsets de byte, flags); usar com filtro por classe (ex.: python3 tools/intsweep.py CAura).
 - [OK] intsweep: CBigBangAttack::ShootBigBang (movetype 5, +0x2d0=6, clamp 9999, MSG_ALL=2) confere com ShootBallAttack em bigbang.cpp.
+- [OK] intsweep: CAura::Create (renderfx 19, rendermode 2, movetype 12, +0x2a8, +0x508 swoop, canal 3) confere com aura.cpp.
