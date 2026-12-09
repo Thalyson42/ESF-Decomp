@@ -67,8 +67,10 @@ void CFinalFlash::InitChargeSprite(void)
     m_pChargeSprite = s;
     if (m_pPlayer->pev->pContainingEntity)
         s->SetAttachment(m_pPlayer->pev->pContainingEntity, 1);
-    m_pChargeSprite->pev->rendercolor = Vector(255, 255, 255);   // [OK] sem rendermode/body/movetype
+    m_pChargeSprite->pev->rendermode  = 5;                       // [CORRIGIDO] asm +0x148 = 5 (kRenderTransAdd)
+    m_pChargeSprite->pev->rendercolor = Vector(255, 255, 255);   // [OK]
     m_pChargeSprite->pev->renderamt   = 254;
+    m_pChargeSprite->pev->renderfx    = 19;                      // [CORRIGIDO] asm +0x15c = 0x13
     m_pChargeSprite->pev->scale       = 0.01f;
     m_pChargeSprite->pev->framerate   = 10.0f;
     m_pChargeSprite->TurnOff();
@@ -84,6 +86,7 @@ void CFinalFlash::EnableChargeSprite(void)
     if (!m_pPlayer->m_fPoweredUp)   // [OK] player+0x324
     {
         m_pPlayer->pev->renderamt   = 25.0f;                   // [OK]
+        m_pPlayer->pev->renderfx    = 19;                      // [CORRIGIDO] asm +0x15c = 0x13
         m_pPlayer->pev->rendercolor = Vector(255, 255, 0);     // [OK]
     }
     m_pChargeSprite->TurnOn();

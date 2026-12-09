@@ -102,3 +102,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - Ferramenta tools/intsweep.py (triagem de imediatos inteiros do asm ausentes no fonte, por função): muito ruído (offsets de byte, flags); usar com filtro por classe (ex.: python3 tools/intsweep.py CAura).
 - [OK] intsweep: CBigBangAttack::ShootBigBang (movetype 5, +0x2d0=6, clamp 9999, MSG_ALL=2) confere com ShootBallAttack em bigbang.cpp.
 - [OK] intsweep: CAura::Create (renderfx 19, rendermode 2, movetype 12, +0x2a8, +0x508 swoop, canal 3) confere com aura.cpp.
+- [CORRIGIDO] CFinalFlash::InitChargeSprite faltava rendermode=5 e renderfx=19 no sprite; EnableChargeSprite faltava renderfx=19 no jogador (asm bd5c0/bd760).
