@@ -36,3 +36,14 @@ As tabelas `TYPEDESCRIPTION` (macro `DEFINE_FIELD`) ficam no .so como `_<len>Cla
 Cada entrada (16 bytes: tipo, ponteiro p/ nome, offset, tamanho) dá **nome, tipo e offset exatos** de um campo salvo.
 Saída em `symbols/save_fields.txt|json` (53 classes, 299 campos) e usada por `recover_classes.py` nos headers.
 Só cobre campos salvos; o resto continua `f_XXX`. Os offsets de herança (ex.: m_pPlayer=+0x80) são absolutos.
+
+## Triagem de offsets de membros
+
+Execute `python3 tools/fieldsweep.py` com os caminhos dos fontes. A ferramenta usa
+`objdump` para ler o binário de referência. Para usar outro binário, passe
+`--binary CAMINHO`. Para ler a saída de `objdump -d -M intel` já salva,
+passe `--asm ARQUIVO`.
+
+O relatório lista campos `f_XXX` que não aparecem entre os operandos
+da função correspondente. Métodos com símbolos sobrecarregados são sinalizados
+e ignorados. Confirme cada divergência antes de alterar o código.
