@@ -111,3 +111,5 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CLookAroundTask: +0x48 e short (inc WORD) e +0x4c float; fonte usava int (asm 184016/1842a2). CKameTorpTask +0x2c/+0x1c int confere.
 - [OK] tools/taskwidth.py: larguras TASKF(tipo,off) de todas as funcoes de task do bot conferem com o asm (so CLookAroundTask divergia, corrigido).
 - [OK] intsweep: CKiAttack::ShootKiAttack confere (movetype 5, solid 1, 9999, 8.0/25.0/0.25, tipo 2, 70); owner movido p/ depois dos angles (asm cbe47).
+- [OK] intsweep: CMagicAttack::Spawn, CPlayerBag (Spawn/Touch/CreateBag) conferem com asm.
+- [OK] intsweep: CKiAttack::DrawExplosionFX (offsets 0x4c4, 0x590/0x594, 0x6a4) confere.

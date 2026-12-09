@@ -115,12 +115,12 @@ void CKiAttack::DrawExplosionFX(int iRadius, Vector vecPos)
     CBaseEntity *pEnt = NULL;
     while ((pEnt = UTIL_FindEntityInSphere(pEnt, vecPos, (float)iRadius)) != NULL)   // [OK]
     {
-        if (pEnt->IsPlayer() && ((int *)pEnt)[0x4c4 / 4])             // [?] +0x4c4: jogador protegido/imune
+        if (pEnt->IsPlayer() && ((int *)pEnt)[0x4c4 / 4])             // [OK] asm cb88c: +0x4c4 apos IsPlayer
             return;
     }
     // memoria das duas ultimas explosoes do dono: com duas a menos de 150 uma da outra e 1s de intervalo, cria uma "blob"
     CBaseEntity *pOwner = CBaseEntity::Instance(pev->owner);          // [OK]
-    float *f = (float *)pOwner;                                        // [?] campos do jogador: [356],[357] = tempos; [425..427] e [428..430] = posicoes
+    float *f = (float *)pOwner;                                        // [OK] 0x590/0x594/0x6a4 no asm; campos do jogador: [356],[357] = tempos; [425..427] e [428..430] = posicoes
     if (f[356] == -1.0f)
     {
         f[356] = gpGlobals->time;
