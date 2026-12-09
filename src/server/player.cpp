@@ -386,7 +386,7 @@ void CBasePlayer::PreThink()
 
         if (!m_fFlying && !m_fPoweredUp)                      // regeneração parado
         {
-            if (!f_330 && !f_364 && !f_4c4)
+            if (!f_330 && !f_360 && !f_4c4)
             {
                 if (pev->fuser4 < 1000.0f)                    // [OK] +3.5 por tick, máx. 1000
                 {

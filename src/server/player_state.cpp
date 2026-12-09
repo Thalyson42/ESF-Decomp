@@ -217,7 +217,7 @@ void CBasePlayer::StartAscend(void)
     if (f_364 || f_334 || f_330 || m_fPoweredUp || m_fBlocking || f_340 || f_770 || f_37c || f_478 || f_6bc) return;
     if (!IsAlive()) return;
     if (f_33c && !f_354) return;
-    if (f_34c) return;
+    if (f_350) return;
     if (pev->fuser4 < 100.0f) return;                              // [OK] custo de ki
 
     float flCur = (float)m_pClass->GetTransFormPowerLevel();       // PL mínimo para começar

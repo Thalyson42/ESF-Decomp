@@ -118,3 +118,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] intsweep: ShootScatterBeam/ShootScatterSplit conferem (ordem e imediatos). tools/asmops.sh criado.
 - [CORRIGIDO] CShieldAtk::ShootShield gravava pev->fuser2 (+0x258); asm 0x1188f3 grava +0x144 = scale. CShield::CreateShield confere.
 - [CORRIGIDO] SetupVisibility testava pev->iuser1; asm a1d0b usa +0x248 = iuser2. Demais usos de iuser1/iuser2 (espectador, ClientCommand, gamerules, updateclient) conferem com o asm.
+- [CORRIGIDO] CBasePlayer::PreThink (regen de ki parado) testava f_364; asm f925f usa +0x360 (f_360, declarado em esf_extras.h). StartAscend testava f_34c; asm f1072 usa +0x350. tools/fieldsweep.py lista campos f_XXX do fonte ausentes no asm da funcao (ruidoso em funcoes de 1 linha).
