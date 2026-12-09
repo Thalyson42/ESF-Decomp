@@ -106,3 +106,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] intsweep: CGallitGun/CGenericBeam/CDeathBall::InitChargeSprite conferem com asm.
 - [OK] intsweep: CKamehameha/CMasenko/CMouthblast::InitChargeSprite conferem (body 1/f_1f8, scale 0.1, framerate 10).
 - [CORRIGIDO] CKameTorpedoAttack::DropTorpedo: origem = origem + v_forward*raio (havia '*0'); owner setado antes do classname (asm c9cd3/c9c56).
+- [OK] intsweep: CKameTorpedoAttack::ChaseThink (0.6/0.4, team/teamplay, sem break) confere com asm.

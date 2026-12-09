@@ -216,10 +216,10 @@ void CKameTorpedoAttack::ChaseThink(void)
                 continue;
             if (pPlayer->pev == pevOwner)
                 continue;
-            if (pPlayer->pev->team == pevOwner->team && g_pGameRules->IsTeamplay())   // [?] mesmo time: ignora
+            if (pPlayer->pev->team == pevOwner->team && g_pGameRules->IsTeamplay())   // [OK] asm ca3d4: team igual e IsTeamplay -> ignora
                 continue;
             if (FInViewCone(pPlayer))                                  // [OK] vtable +0x118
-                Target() = pPlayer;                                    // [?] sem break no decompilado: vale o ultimo
+                Target() = pPlayer;                                    // [OK] asm ca420: sem break, vale o ultimo
         }
     }
     else if (FInViewCone(Target()))
