@@ -41,6 +41,7 @@ CKiAttack *CKiAttack::ShootKiAttack(entvars_t *pevShooter, Vector vecOrigin, Vec
     p->pev->velocity = vecVelocity;                                    // [OK]
     p->m_flSpeed = vecVelocity.Length();                               // [OK] +0x2a8
     p->pev->angles = UTIL_VecToAngles(vecVelocity);
+    p->pev->owner = ENT(pevShooter);                                   // [OK] +0x198 (asm cbe47, depois dos angles)
     p->pev->classname = MAKE_STRING("kiblast");                        // [OK] string em 0x5a1008
     p->m_fVaporized = 0;                                               // [OK] +0x2c4
     p->m_fRemoveOnVaporize = 1;                                        // [OK] +0x2c8
@@ -58,7 +59,6 @@ CKiAttack *CKiAttack::ShootKiAttack(entvars_t *pevShooter, Vector vecOrigin, Vec
     MESSAGE_END();
     p->SetThink(&CMagicAttack::NormalThink);                           // [OK]
     p->pev->nextthink = gpGlobals->time;                               // [OK] +0x104
-    p->pev->owner = ENT(pevShooter);                                   // [?] nao visivel
     return p;
 }
 
