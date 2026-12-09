@@ -105,3 +105,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CFinalFlash::InitChargeSprite faltava rendermode=5 e renderfx=19 no sprite; EnableChargeSprite faltava renderfx=19 no jogador (asm bd5c0/bd760).
 - [OK] intsweep: CGallitGun/CGenericBeam/CDeathBall::InitChargeSprite conferem com asm.
 - [OK] intsweep: CKamehameha/CMasenko/CMouthblast::InitChargeSprite conferem (body 1/f_1f8, scale 0.1, framerate 10).
+- [CORRIGIDO] CKameTorpedoAttack::DropTorpedo: origem = origem + v_forward*raio (havia '*0'); owner setado antes do classname (asm c9cd3/c9c56).

@@ -158,11 +158,12 @@ CKameTorpedoAttack *CKameTorpedoAttack::DropTorpedo(entvars_t *pevOwner, Vector 
     p->pev->velocity = Vector(0, 0, 0);
     p->m_flSpeed = 1000.0f;                                            // [OK] +0x2a8 (padding_64[580] = 0x2a8)
     p->pev->angles = UTIL_VecToAngles(Vector(0, 0, 1));                // [OK] aponta para cima
+    p->pev->owner = ENT(pevOwner);                                     // [OK] +0x198 (asm c9c56, antes do raio)
     p->pev->classname = MAKE_STRING("Kame Torpedo");                   // [OK] string em 0x59f5c6
     float flRadius = flScale * 64.0 * 0.25;                            // [OK]
     UTIL_SetSize(p->pev, Vector(-flRadius, -flRadius, -flRadius), Vector(flRadius, flRadius, flRadius));
     UTIL_MakeVectors(pevOwner->angles);
-    vecOrigin = vecOrigin + gpGlobals->v_forward * flRadius * 0;       // [?] deslocamento do decompilado nao totalmente reconstruido
+    vecOrigin = vecOrigin + gpGlobals->v_forward * flRadius;           // [CORRIGIDO] asm c9cd3: v_forward(+0x28) * raio, sem o '* 0'
     UTIL_SetOrigin(p->pev, vecOrigin);
     MESSAGE_BEGIN(MSG_ALL, gmsgFlare);                                 // [OK] tipo 2
         WRITE_LONG(ENTINDEX(ENT(p->pev)));
@@ -175,7 +176,6 @@ CKameTorpedoAttack *CKameTorpedoAttack::DropTorpedo(entvars_t *pevOwner, Vector 
         WRITE_COORD(vecOrigin.y);
         WRITE_COORD(vecOrigin.z);
     MESSAGE_END();
-    p->pev->owner = ENT(pevOwner);                                     // [?] nao visivel
     p->SetThink(&CMagicAttack::NormalThink);                           // [OK]
     return p;
 }
