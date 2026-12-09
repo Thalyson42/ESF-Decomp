@@ -40,7 +40,7 @@ TASK_CTOR(CControlFriezaDiscTask)
     TASKF(float, 0x24) = RANDOM_FLOAT(10.0f, 22.0f);
 }
 TASK_CTOR(CControlBeamTask)     { TASKF(float, 0x18) = m_flDelay + 10.0f; TASKF(char, 0x1c) = 0; }
-TASK_CTOR(CLookAroundTask)      { TASKF(short, 0x48) = 0; TASKF(int, 0x4c) = 0; }            // [OK] objeto de 0x50 bytes
+TASK_CTOR(CLookAroundTask)      { TASKF(short, 0x48) = 0; TASKF(float, 0x4c) = 0; }            // [OK] objeto de 0x50 bytes
 TASK_CTOR(CBeamJumpTask)
 {
     TASKF(float, 0x18) = RANDOM_FLOAT(2.2f, 3.2f) + m_flDelay;
