@@ -115,3 +115,5 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] intsweep: CKiAttack::DrawExplosionFX (offsets 0x4c4, 0x590/0x594, 0x6a4) confere.
 - [OK] intsweep: InitChargeSprite de PowerBeam/SpecialBeamCannon/SpiritBomb conferem.
 - [CORRIGIDO] CSpiritBombAttack::CreateSpiritBomb faltava pev->dmg=0 (asm 1207c2). owner reposicionado conforme asm em CreateSpiritBomb/ShootSpiritBomb/CRock::CreateRock/ShootScatterShotAttack (antes marcado [?] nao visivel).
+- [OK] intsweep: ShootScatterBeam/ShootScatterSplit conferem (ordem e imediatos). tools/asmops.sh criado.
+- [CORRIGIDO] CShieldAtk::ShootShield gravava pev->fuser2 (+0x258); asm 0x1188f3 grava +0x144 = scale. CShield::CreateShield confere.

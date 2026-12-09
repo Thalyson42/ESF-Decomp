@@ -169,7 +169,7 @@ CShieldAtk *CShieldAtk::ShootShield(entvars_t *pevShooter, Vector vecOrigin, Vec
     p->pev->angles = UTIL_VecToAngles(vecVelocity);
     p->pev->owner = ENT(pevShooter);                   // [OK] +0x198
     p->pev->classname = MAKE_STRING("shieldattack");  // [OK] asm 0x1188e3: string em 0x1a7f16
-    p->pev->fuser2 = 1.0;                              // [OK] asm 0x1188f3: pev+0x144 = 1.0
+    p->pev->scale = 1.0;                               // [CORRIGIDO] asm 0x1188f3: pev+0x144 = scale (era fuser2 = 0x258)
     p->pev->origin = vecOrigin + vecVelocity.Normalize() * 16.0;   // [OK]
     UTIL_SetOrigin(p->pev, p->pev->origin);
     UTIL_SetSize(p->pev, Vector(-16, -16, -16), Vector(16, 16, 16));   // [OK] asm 0x1189d8-0x1189f9: mins -16 (neg 0x10), maxs 16
