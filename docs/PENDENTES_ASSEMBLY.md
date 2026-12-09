@@ -109,3 +109,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] intsweep: CKameTorpedoAttack::ChaseThink (0.6/0.4, team/teamplay, sem break) confere com asm.
 - [CORRIGIDO] CKameTorpTask::ReactOnDanger: +0x38 e short (mov WORD no asm 1793ea/179407), nao int.
 - [CORRIGIDO] CLookAroundTask: +0x48 e short (inc WORD) e +0x4c float; fonte usava int (asm 184016/1842a2). CKameTorpTask +0x2c/+0x1c int confere.
+- [OK] tools/taskwidth.py: larguras TASKF(tipo,off) de todas as funcoes de task do bot conferem com o asm (so CLookAroundTask divergia, corrigido).
