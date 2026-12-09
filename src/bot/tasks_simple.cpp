@@ -624,7 +624,7 @@ BOOL CKameTorpTask::ReactOnDanger(danger_info_s *pDanger)
     if ((unsigned short)(d - 100) <= 59)
         m_pEdict->v.button |= 0x800;                 // [OK]
     else if (d <= 59)
-        TASKF(int, 0x38) = 3;                        // [OK] perigo baixo: ate 3 torpedos
+        TASKF(short, 0x38) = 3;                        // [OK] perigo baixo: ate 3 torpedos
     else
     {
         if (d > 99)
@@ -632,7 +632,7 @@ BOOL CKameTorpTask::ReactOnDanger(danger_info_s *pDanger)
             m_pEdict->v.button |= 0x800;
             return TRUE;
         }
-        TASKF(int, 0x38) = 1;
+        TASKF(short, 0x38) = 1;
     }
     return FALSE;
 }
