@@ -353,7 +353,7 @@ int CreateBaseline(int player, int eindex, struct entity_state_s *baseline, stru
 }
 
 // ---- SetupVisibility ----
-// Como o SDK, mas: (1) se o jogador esta em modo observador (pev->iuser1 != 0) e tem alvo (EHANDLE em CBasePlayer+0x788),
+// Como o SDK, mas: (1) se o jogador esta em modo observador (pev->iuser2 != 0) e tem alvo (EHANDLE em CBasePlayer+0x788),
 // a visao passa a ser a do alvo; (2) nao ha ajuste de agachamento; (3) clientes FL_PROXY (HLTV) ficam sem PVS/PAS.
 void SetupVisibility(edict_t *pViewEntity, edict_t *pClient, unsigned char **pvs, unsigned char **pas)
 {
@@ -364,7 +364,7 @@ void SetupVisibility(edict_t *pViewEntity, edict_t *pClient, unsigned char **pvs
     edict_t *pClientEdict = pClient ? pClient : INDEXENT(0);
     CBaseEntity *pPlayer = pClientEdict ? (CBaseEntity *)pClientEdict->pvPrivateData : NULL;
 
-    if (pPlayer->pev->iuser1)                              // [?] campo de observador (entvars+0x248)
+    if (pPlayer->pev->iuser2)                              // [CORRIGIDO] asm a1d0b: cmp [pev+0x248] = iuser2 (indice do alvo), nao iuser1
     {
         EHANDLE *phTarget = (EHANDLE *)((char *)pPlayer + 0x788);   // [?] nome do campo (m_hObserverTarget)
         if (*phTarget)
