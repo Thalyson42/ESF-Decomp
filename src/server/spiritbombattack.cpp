@@ -26,9 +26,10 @@ CSpiritBombAttack *CSpiritBombAttack::CreateSpiritBomb(entvars_t *pevShooter, Ve
     p->m_iExplosionType = 6;                                         // [OK] +0x2d4
     UTIL_SetOrigin(p->pev, vecOrigin);
     p->pev->velocity = Vector(0, 0, 0);                              // [OK]
+    p->pev->owner = ENT(pevShooter);                                 // [OK] +0x198 (asm 120794, antes do classname)
     p->pev->classname = MAKE_STRING("Spirit Bomb");                  // [OK] string em 0x5a9051
     p->pev->scale = 0.01f;                                           // [OK] +0x144
-    p->pev->owner = ENT(pevShooter);                                 // [?] nao visivel no decompilado (a0 e usado so como 'owner')
+    p->pev->dmg = 0;                                                 // [CORRIGIDO] asm 1207c2: +0x1e0 = 0
     p->SetTouch(NULL);                                               // [OK] +0x14/+0x18 zerados
     p->SetThink(&CMagicAttack::NormalThink);                         // [OK]
     return p;
@@ -72,6 +73,7 @@ CSpiritBombAttack *CSpiritBombAttack::ShootSpiritBomb(entvars_t *pevShooter, Vec
     p->pev->velocity = vecVelocity;                                  // [OK]
     p->m_flSpeed = vecVelocity.Length();
     p->pev->angles = UTIL_VecToAngles(vecVelocity);
+    p->pev->owner = ENT(pevShooter);                                 // [OK] +0x198 (asm 12097b, depois dos angles)
     p->pev->classname = MAKE_STRING("Spirit Bomb");                  // [OK]
     p->pev->scale = flScale;                                         // [OK] +0x144
     float flSize = (float)(256.0 * flScale * 0.5);                   // [OK]
@@ -79,7 +81,6 @@ CSpiritBombAttack *CSpiritBombAttack::ShootSpiritBomb(entvars_t *pevShooter, Vec
     UTIL_SetSize(p->pev, Vector(-flSize, -flSize, -flSize), Vector(flSize, flSize, flSize));
     if (iDamage > 9999) iDamage = 9999;
     p->pev->dmg = (float)iDamage;                                    // [OK]
-    p->pev->owner = ENT(pevShooter);                                 // [?]
     p->SetTouch(&CExplodingAttack::ExplodeTouch);
     p->SetThink(&CMagicAttack::NormalThink);
     return p;

@@ -113,3 +113,5 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] intsweep: CKiAttack::ShootKiAttack confere (movetype 5, solid 1, 9999, 8.0/25.0/0.25, tipo 2, 70); owner movido p/ depois dos angles (asm cbe47).
 - [OK] intsweep: CMagicAttack::Spawn, CPlayerBag (Spawn/Touch/CreateBag) conferem com asm.
 - [OK] intsweep: CKiAttack::DrawExplosionFX (offsets 0x4c4, 0x590/0x594, 0x6a4) confere.
+- [OK] intsweep: InitChargeSprite de PowerBeam/SpecialBeamCannon/SpiritBomb conferem.
+- [CORRIGIDO] CSpiritBombAttack::CreateSpiritBomb faltava pev->dmg=0 (asm 1207c2). owner reposicionado conforme asm em CreateSpiritBomb/ShootSpiritBomb/CRock::CreateRock/ShootScatterShotAttack (antes marcado [?] nao visivel).

@@ -164,6 +164,7 @@ CRock *CRock::CreateRock(Vector vecPos, entvars_t *pevOwner, float flScale, floa
     p->pev->scale = 0.5f;                                              // [OK] +0x144
     p->pev->body = RANDOM_LONG(0, 6);                                  // [OK] +0x114: um dos 7 modelos de pedra
     p->pev->classname = MAKE_STRING("rock");                           // [OK] string em 0x5a1349
+    p->pev->owner = ENT(pevOwner);                                     // [OK] +0x198 (asm 1295f3, logo apos o classname)
     p->pev->dmg = 5.0f;                                                // [OK] +0x1e0
     p->m_iRadiusMult = 80;                                             // [OK] +0x2d0
     float flPhase = (float)(3.141592653589793 * flScale + 3.141592653589793 * flScale);   // [OK] 2*pi*escala: fase de cada pedra
@@ -176,7 +177,6 @@ CRock *CRock::CreateRock(Vector vecPos, entvars_t *pevOwner, float flScale, floa
     *(float *)((char *)p + 0x2e0) = gpGlobals->time;                   // [OK] +0x2e0 instante de criacao
     p->SetTouch(NULL);
     p->SetThink(&CRock::RotateThink);                                  // [OK]
-    p->pev->owner = ENT(pevOwner);                                     // [?] nao visivel (RotateThink le pev->owner)
     return p;
 }
 

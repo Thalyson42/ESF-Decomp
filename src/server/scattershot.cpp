@@ -157,6 +157,7 @@ CScatterShotAttack *CScatterShotAttack::ShootScatterShotAttack(entvars_t *pevSho
     p->pev->velocity = vecVelocity;                                    // [OK]
     p->m_flSpeed = vecVelocity.Length();                               // [OK] +0x2a8
     p->pev->angles = UTIL_VecToAngles(vecVelocity);
+    p->pev->owner = ENT(pevShooter);                                   // [OK] +0x198 (asm 110f0e, depois dos angles)
     p->pev->classname = MAKE_STRING("scattershot");                    // [OK] string em 0x5a2cc9
     MESSAGE_BEGIN(MSG_ALL, gmsgFlare);                                 // [OK] tipo 2
         WRITE_LONG(ENTINDEX(ENT(p->pev)));
@@ -173,7 +174,6 @@ CScatterShotAttack *CScatterShotAttack::ShootScatterShotAttack(entvars_t *pevSho
     p->SetThink(&CMagicAttack::NormalThink);                           // [OK]
     p->m_fContracting = 0;                                             // [OK] +0x314
     p->m_fRemoveOnVaporize = 0;                                        // [OK] +0x2c8
-    p->pev->owner = ENT(pevShooter);                                   // [?] nao visivel
     return p;
 }
 
