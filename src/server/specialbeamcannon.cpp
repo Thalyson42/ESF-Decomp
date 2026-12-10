@@ -40,6 +40,7 @@ void CSpecialBeamCannon::Precache(void)
 
 int CSpecialBeamCannon::GetItemInfo(ItemInfo *p)
 {
+    p->pszName   = STRING(pev->classname);    // [CORRIGIDO] asm 11fba3: pev->classname + pStringBase -> ItemInfo+0x18
     p->pszAmmo1  = "ki";
     p->iMaxAmmo1 = -1;
     p->pszAmmo2  = NULL;

@@ -19,7 +19,7 @@ for f in files:
         end=txt.find('\n}\n',m.end()); body=txt[m.end():end]
         # remove comentarios
         body=re.sub(r'//.*','',body)
-        use=set(int(x,16) for x in re.findall(r'\bf_([0-9a-f]{3})\b',body))
+        use=set(int(x,16) for x in re.findall(r'\bf_([0-9a-f]{2,3})\b',body))
         if not use: continue
         s=find(cls,meth)
         if not s: continue

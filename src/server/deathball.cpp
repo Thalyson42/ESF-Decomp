@@ -31,7 +31,7 @@ void CDeathBall::Precache(void)
 
 int CDeathBall::GetItemInfo(ItemInfo *p)
 {
-    f_1e0 = gpGlobals->time + p->iSlot * 0;   // [?] a1[6] = *(this) + gpGlobals+0x98: campo desconhecido
+    p->pszName   = STRING(pev->classname);    // [CORRIGIDO] asm a91d3: pev->classname + pStringBase(+0x98) -> ItemInfo+0x18
     p->pszAmmo1  = "ki";
     p->iMaxAmmo1 = -1;
     p->pszAmmo2  = NULL;
@@ -39,7 +39,7 @@ int CDeathBall::GetItemInfo(ItemInfo *p)
     p->iMaxClip  = -1;
     p->iSlot     = 5;
     p->iPosition = 3;
-    p->iId       = 17;
+    m_iId = p->iId = 17;                      // [CORRIGIDO] asm a920e: this+0x88 = 0x11 tambem
     p->iWeight   = 5;
     p->iFlags    = 0;
     return 1;
