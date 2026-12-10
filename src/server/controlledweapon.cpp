@@ -237,7 +237,7 @@ void CControlledBeam::StartBeamJump(void)
     m_pPlayer->pev->velocity = dir * m_pPlayer->GetMaxSpeed();           // [OK] pev+648? ver nota
     m_fBeamJumpFlying = 1;
     Vector ang = UTIL_VecToAngles(-d);                          // [OK] olha na direção contrária
-    UTIL_Model_FixAngles(ENTINDEX(m_pPlayer->edict()));
+    UTIL_Model_FixAngles(ENTINDEX(m_pPlayer->edict()), ang);   // [CORRIGIDO] asm a7926: overload (int, Vector) com os angulos
 }
 
 void CControlledBeam::UpdateBeamJumpStatus(void)

@@ -540,7 +540,7 @@ plrmelee_anim_s *CPlayerMelee::AddAnimationAFix(Vector vecDir, bool bFlag, float
     {
         p->m_fModelAnim = 1;
         Vector vecAngles = UTIL_VecToAngles(vecDir);
-        UTIL_Model_FixAngles(ENTINDEX(ENT(m_pAttacker->pev)), vecAngles);   // [?] argumentos extras perdidos no decompilado
+        UTIL_Model_FixAngles(ENTINDEX(ENT(m_pAttacker->pev)), vecAngles);   // [OK] asm: overload (int, Vector)
     }
     return p;
 }
