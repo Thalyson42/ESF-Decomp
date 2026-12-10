@@ -1228,7 +1228,7 @@ void CBot::BotCombatMovement(void)
 
     float flBest = 0;
     int iBestI = 0, iBestJ = 0;
-    BOOL bCanPitch = !BOTF(this, int, 0x320);                                 // [?]
+    BOOL bCanPitch = !BOTF(this, int, 0x334);                                 // [CORRIGIDO] asm 171153: cmp [esi+0x334],0 / sete (era 0x320)
     if (flNext < gpGlobals->time)
     {
         BOOL bClose = RANDOM_FLOAT(1300.0f, 1600.0f) > flDist;                // [OK] asm 0x1711a4: fcomp + sete (sorteio > distancia)
