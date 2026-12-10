@@ -1902,7 +1902,7 @@ int CPlayerMelee::InflictWallhitDmg(int bHalf)                // dano da batida:
     CBasePlayer *p = m_pAttacker;
     float flDmg = (float)(int)((m_flTossSpeed / 1000.0f + 1.0f) * 7.0f);   // [OK]
     if (bHalf) flDmg *= 0.5f;
-    p->TakeDamage(m_pThrower->pev, m_pThrower->pev, flDmg, 0);             // [?] tipo de dano perdido no decompilado
+    p->TakeDamage(m_pThrower->pev, m_pThrower->pev, flDmg, 0x400000);   // [CORRIGIDO] asm 102941: push 0x400000
     return p->IsAlive() ? 1 : 0;
 }
 
@@ -2161,7 +2161,7 @@ void CPlayerMelee::StartKnockPreStruggle(void)
 {
     EmitShockwave();
     int iDmg = (int)(GetPowerRatio(m_pAttacker) * 7.0f);                       // [OK]
-    m_pAttacker->TakeDamage(m_pDefender->pev, m_pDefender->pev, (float)iDmg, 0);   // [?] tipo de dano
+    m_pAttacker->TakeDamage(m_pDefender->pev, m_pDefender->pev, (float)iDmg, 0x400000);   // [CORRIGIDO] asm 10b8b3: push 0x400000
     if (!m_pAttacker->IsAlive()) return;                                        // [OK] vtable +0x8c
 
     UTIL_Model_Connect(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)), 11);   // [OK] push 0xb (asm StartKnockPreStruggle)
@@ -2238,7 +2238,7 @@ int CPlayerMelee::Powerhit(int bAnim, CBasePlayer *pVictim, Vector vecDir, int i
 
     float flDmg = (float)(int)(GetPowerRatio(pVictim) * flDmgMult);
     if (iType != 4) flDmg = (float)((double)(int)(GetPowerRatio(pVictim) * flDmgMult) * 1.4);   // [OK] tipo 4 não ganha o bônus de 40%
-    pVictim->TakeDamage(m_pAttacker->pev, m_pAttacker->pev, flDmg, 0);                         // [?] tipo de dano
+    pVictim->TakeDamage(m_pAttacker->pev, m_pAttacker->pev, flDmg, 0x400000);              // [CORRIGIDO] asm 10c39c/10c3ea: push 0x400000
     EmitShockwave();
     if (bAnim)
         SetPowerhitAnim(vecDir, iType);
