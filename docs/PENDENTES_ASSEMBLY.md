@@ -122,3 +122,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CDeathBall::GetItemInfo (faltava pszName e m_iId=17; havia linha f_1e0 espuria) e CSpecialBeamCannon::GetItemInfo (faltava pszName). tools/iteminfo.py compara ItemInfo de todas as armas: demais conferem.
 - [CORRIGIDO] CControlledBeam::StartBeamJump chamava UTIL_Model_FixAngles(int) sem angulos; asm a7926 usa overload (int, Vector) com ang. Overloads de UTIL_Model_FixAngles/MeleeStruggle/Anglefix/Grab conferidos em todos os chamadores.
 - [CORRIGIDO] CPlayerMelee: TakeDamage com bitsDamageType 0x400000 (asm push 0x400000) em Powerhit, InflictWallhitDmg e StartKnockPreStruggle; fonte passava 0.
+- [CORRIGIDO] CPlayerMelee::EmitExplosionRocks: MESSAGE_BEGIN(MSG_PVS, SVC_TEMPENTITY, NULL, NULL) (asm 10bf6e push 0,0), fonte passava vecPos.

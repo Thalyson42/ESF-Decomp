@@ -1884,7 +1884,7 @@ void CPlayerMelee::HandleWallStick(void)
 // ======================================================================
 void CPlayerMelee::EmitExplosionRocks(Vector vecPos, Vector vecVel, float flSize, int iRandom, int iCount)
 {
-    MESSAGE_BEGIN(MSG_PVS, SVC_TEMPENTITY, vecPos);           // [?] origem do PVS (o decompilado perde o ponteiro)
+    MESSAGE_BEGIN(MSG_PVS, SVC_TEMPENTITY, (const float *)NULL, (edict_t *)NULL);       // [CORRIGIDO] asm 10bf6e: push 0,0 (origem e edict NULL)
         WRITE_BYTE(TE_BREAKMODEL);                            // [OK] 108
         WRITE_COORD(vecPos.x); WRITE_COORD(vecPos.y); WRITE_COORD(vecPos.z);
         WRITE_COORD(flSize);  WRITE_COORD(flSize);  WRITE_COORD(flSize);
