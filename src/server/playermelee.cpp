@@ -1557,8 +1557,9 @@ void CPlayerMelee::StartToss(CBasePlayer *pThrower, int iType, Vector vecDir, fl
 
     if (m_fTossing)
     {
+        int iChain = f_000;                                   // [CORRIGIDO] asm 1012f8: guarda f_000 antes de StopThrow e restaura +1
         StopThrow(1);
-        f_000 = f_000 + 1;                                    // [?] contador de arremessos encadeados
+        f_000 = iChain + 1;                                   // [OK] contador de arremessos encadeados
     }
     else
         f_000 = 1;
@@ -1573,10 +1574,10 @@ void CPlayerMelee::StartToss(CBasePlayer *pThrower, int iType, Vector vecDir, fl
     if (m_pAttacker)
     {
         CBasePlayerItem *pItem = m_pAttacker->m_pActiveItem;
-        if (pItem && pItem->vf_158())                         // [?] vtable +0x158: provavelmente "CanHolster"
+        if (pItem && pItem->vf_158())                         // [OK] asm 1013e4: vtable +0x158
         {
-            pItem->vf_104(0);                                 // [?] vtable +0x104
-            pItem->vf_fc();                                   // [?] vtable +0xfc: provavelmente Holster
+            pItem->vf_104(0);                                 // [OK] asm 1013fc: vtable +0x104
+            pItem->vf_fc();                                   // [OK] asm 10140b: vtable +0xfc
         }
     }
 
@@ -1585,7 +1586,7 @@ void CPlayerMelee::StartToss(CBasePlayer *pThrower, int iType, Vector vecDir, fl
     m_fTossing = 1;
     m_iThrowState = THROW_TOSS;
     m_vecTossAux[0] = m_vecTossAux[1] = m_vecTossAux[2] = 0;
-    m_flGrabLastTick = gpGlobals->time;                       // [?] +0xb0
+    m_flGrabLastTick = gpGlobals->time;                       // [OK] asm 10145b: +0xb0
     m_flTossStartSpeed = flSpeed;
     m_flTossSpeed = flSpeed;
     m_flTossMinSpeed = flMin;
@@ -1860,7 +1861,7 @@ void CPlayerMelee::HandleWallStick(void)
     {
         Vector vecNormal(m_vecWallNormal[0], m_vecWallNormal[1], m_vecWallNormal[2]);
         StopThrow();
-        UTIL_MakeVectors(vecNormal);                                                       // [?] o original passa a normal como "ângulos"
+        UTIL_MakeVectors(vecNormal);                                                       // [OK] asm 102bc6: o original passa a normal como "ângulos"
         Vector vecDir = vecNormal * 0.65f + gpGlobals->v_up * 0.35f;                       // [OK] impulso para fora e para cima
         m_pAttacker->pev->velocity = vecDir * 1200.0f;                                     // [OK]
         SetAnimPriority(ANIM_LOW, AddAnimationAFix(vecNormal, false, gpGlobals->time, "wall_recover"));   // [OK] prioridade 3
