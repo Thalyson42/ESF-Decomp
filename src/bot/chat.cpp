@@ -552,7 +552,7 @@ char *CChatClass::FillInNames(CBot *pBot, const char *szIn, char *szOut, char *s
                 CBaseEntity *pPl = UTIL_PlayerByIndex(i);
                 if ((CBaseEntity *)pPl == (CBaseEntity *)pBot)
                     continue;
-                if (!BOTF(pBot, int, 0xa20))
+                if (!BOTF(pBot, char, 0xa20))
                 {
                     if (!UTIL_IsValidPlayer(pPl, 0, 0))
                         continue;

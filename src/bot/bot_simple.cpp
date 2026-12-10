@@ -1616,7 +1616,7 @@ void CBot::MakePlayerList(void)
     int iMe = g_engfuncs.pfnIndexOfEdict(pev->pContainingEntity);
     for (int i = 0; i <= 31; i++)
         BOTF(this, CBasePlayer *, 0xa24 + i * 4) = NULL;
-    BOTF(this, int, 0xaac) = 0;
+    BOTF(this, char, 0xaac) = 0;
     unsigned int uMyBit = 1u << ((iMe - 1) & 31);
 
     for (int i = 1; i <= gpGlobals->maxClients; i++)
@@ -1629,8 +1629,8 @@ void CBot::MakePlayerList(void)
         {
             if (uBit & uReach)
             {
-                BOTF(this, CBasePlayer *, 0xa24 + BOTF(this, int, 0xaac) * 4) = pPl;
-                BOTF(this, int, 0xaac)++;
+                BOTF(this, CBasePlayer *, 0xa24 + BOTF(this, char, 0xaac) * 4) = pPl;
+                BOTF(this, char, 0xaac)++;
             }
             continue;
         }
@@ -1645,8 +1645,8 @@ void CBot::MakePlayerList(void)
         uChecked |= uBit;
         if (CanReachPoint(pPl->pev->origin))                                  // [?] vtable +0xe4
         {
-            BOTF(this, CBasePlayer *, 0xa24 + BOTF(this, int, 0xaac) * 4) = pPl;
-            BOTF(this, int, 0xaac)++;
+            BOTF(this, CBasePlayer *, 0xa24 + BOTF(this, char, 0xaac) * 4) = pPl;
+            BOTF(this, char, 0xaac)++;
             uReach |= uBit;
             if (bBotLike)
                 BOTF(pPl, unsigned int, 0xaa4) |= uMyBit;
@@ -1707,10 +1707,10 @@ void CBot::CreateInit(short sTeam, short sClass, short sLevel, short sPersonalit
 {
     *((unsigned char *)pev + 0x1a5) |= 32;                                    // [OK] marca como bot (usado por IsNetClient/bot-like)
     BOTF(this, float, 0x9f8) = gpGlobals->time;
-    BOTF(this, int, 0x9e8) = 1;
+    BOTF(this, char, 0x9e8) = 1;
     BOTF(this, float, 0x9e4) = gpGlobals->time + 0.15f;                       // [OK]
     BOTF(this, int, 0x9ec) = g_teamplay ? 1 : 2;                              // [OK] estagio de entrada
-    BOTF(this, int, 0x9e0) = 0;
+    BOTF(this, char, 0x9e0) = 0;
     BOTF(this, int, 0xb70) = 0;
     BOTF(this, int, 0xd50) = 0;
     BOTF(this, char *, 0xa00) = (char *)g_pBotManager + 3884 + 0x44 * sLevel;  // [OK] tabela de habilidade
@@ -1734,7 +1734,7 @@ void CBot::CreateInit(short sTeam, short sClass, short sLevel, short sPersonalit
         sSBot = RANDOM_LONG(1, 3);
     BOTF(this, short, 0xba4) = sSBot;
     BOTF(this, char *, 0xba8) = (char *)g_pBotManager + 4292 + 16 * sSBot;      // [?] o original testa uma funcao (14,14,...) antes
-    BOTF(this, int, 0xa08) = 0;
+    BOTF(this, char, 0xa08) = 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -2104,7 +2104,7 @@ void CBot::LetBotPickAClass(void)
         else
             std::cout << "Error: Bot " << STRING(pev->netname) << " couldn't pick a class!\n";   // [OK]
     }
-    BOTF(this, int, 0x9e8) = 0;
+    BOTF(this, char, 0x9e8) = 0;
     if (RANDOM_LONG(1, 100) > 50)
         return;
     ChatClass.LetBotSayAWelcomeSentence(this);
@@ -2205,7 +2205,7 @@ short CBot::GetBestEscapeSwoopDir(bool bBack)
 
     if (!BOTF(this, char, 0xa20))
         MakePlayerList();
-    for (int i = 0; i < BOTF(this, int, 0xaac); i++)
+    for (int i = 0; i < BOTF(this, char, 0xaac); i++)
     {
         CBasePlayer *pPl = BOTF(this, CBasePlayer *, 0xa24 + i * 4);
         int iDir = UTIL_EntDir(this, pPl->pev->origin);
@@ -2517,7 +2517,7 @@ void CBot::SenseSurroundingPlayers(danger_info_s &Danger)
     int iBest = 0;                                                            // short v7
     if (!BOTF(this, char, 0xa20))
         MakePlayerList();
-    int nPlayers = BOTF(this, int, 0xaac);
+    int nPlayers = BOTF(this, char, 0xaac);
     if (!nPlayers)
         return;
 
@@ -2670,7 +2670,7 @@ void CBot::BotSense(void)
     else
         bAll = true;
     BOTF(this, int, 0xa1c) = 0;
-    BOTF(this, int, 0xa18) = 0;
+    BOTF(this, short, 0xa18) = 0;
     if (!iChecks && !bAll)
         return;
 
@@ -2708,7 +2708,7 @@ void CBot::BotSense(void)
     BOOL bReact = FALSE;
     if (pD)
     {
-        BOTF(this, int, 0xa18) = pD->m_iDanger;
+        BOTF(this, short, 0xa18) = pD->m_iDanger;
         bReact = pTask ? pTask->ReactOnDanger(pD) : TRUE;                     // vtable slot 9
     }
     if (!bReact)

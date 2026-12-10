@@ -125,3 +125,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CPlayerMelee::EmitExplosionRocks: MESSAGE_BEGIN(MSG_PVS, SVC_TEMPENTITY, NULL, NULL) (asm 10bf6e push 0,0), fonte passava vecPos.
 - [CORRIGIDO] CPlayerMelee::StartToss: contador f_000 usa o valor ANTES de StopThrow(1) (asm 1012f8 guarda em esi). Vtable +0x158/+0x104/+0xfc, +0xb0 e resto de StartToss conferidos.
 - [OK] CPlayerMelee::StopThrow(int) e StartLay conferidos linha a linha com o asm (102f60 / 1027c0).
+- [CORRIGIDO] Larguras de campos do CBot: +0xa18 short (era int/float em BotSense/GetSwoopLifeTime), +0xaac/+0x9e8/+0x9e0/+0xa08/+0xa20/+0x9fc char (BYTE no asm; fonte lia/gravava int em varios pontos), +0xaf8 short em CNormalJumpTask. tools/taskwidth.py agora checa BOTF e offsets ausentes.

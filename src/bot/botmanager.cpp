@@ -959,7 +959,7 @@ void CBotManager::BotFillThink(void)
 static void KickBotPlayer(CBasePlayer *p)
 {
     char szCmd[64];
-    *(int *)((char *)p + 0xa08) = 1;                                          // [OK] CBot: sendo expulso
+    *((char *)p + 0xa08) = 1;                                          // [OK] CBot: sendo expulso
     sprintf(szCmd, "kick \"%s\"\n", STRING(p->pev->netname));                 // netname = pev+0x1d0 + gpGlobals->pStringBase
     g_engfuncs.pfnServerCommand(szCmd);
 }
@@ -1357,7 +1357,7 @@ void CBotManager::DisconnectPlayer(edict_t *pEdict)
             CVAR_SET_FLOAT("mp_plcatchup", f_028);
     }
 
-    if (!*(int *)((char *)pBot + 0xa08))                                      // nao foi expulso -> guardar para restaurar
+    if (!*((char *)pBot + 0xa08))                                      // nao foi expulso -> guardar para restaurar
     {
         void *pPers = *(void **)((char *)pBot + 0xa04);
         short sPersIdx = -1;

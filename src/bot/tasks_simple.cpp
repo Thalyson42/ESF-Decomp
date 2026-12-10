@@ -212,7 +212,7 @@ void CNormalJumpTask::TaskThink(void)
             return;
         }
     }
-    m_pBot->SetMoveDir(BOTF(m_pBot, char, 0xaf8));                     // [OK]
+    m_pBot->SetMoveDir(BOTF(m_pBot, short, 0xaf8));                     // [OK]
     if (TASKF(float, 0x1c) >= gpGlobals->time)
         return;
     TASKF(float, 0x1c) = gpGlobals->time + RANDOM_FLOAT(0.25, 0.4);    // [OK]
@@ -1069,9 +1069,9 @@ void CChargeAttackTask::TaskThink(void)
 
 BOOL CAbsorbHealthTask::ShootAbsorbHealthBeams(void)
 {
-    if (!BOTF(m_pBot, int, 0xa20))
+    if (!BOTF(m_pBot, char, 0xa20))
         m_pBot->MakePlayerList();                                  // [OK]
-    int iCount = BOTF(m_pBot, int, 0xaac);                         // [OK] numero de jogadores na lista
+    int iCount = BOTF(m_pBot, char, 0xaac);                         // [OK] numero de jogadores na lista
     if (!iCount)
         return FALSE;
     BOOL fShot = FALSE;
@@ -1241,7 +1241,7 @@ void CFinishMeleeTask::CheckPlayerToThrowAt(void)
     float flBest = 9999.0f;
     if (!BOTF(m_pBot, char, 0xa20))
         m_pBot->MakePlayerList();
-    int iCount = BOTF(m_pBot, int, 0xaac);
+    int iCount = BOTF(m_pBot, char, 0xaac);
     for (int i = 0; i < iCount; i++)
     {
         CBasePlayer *pPlayer = BOTF(m_pBot, CBasePlayer *, 0xa24 + i * 4);
@@ -2156,7 +2156,7 @@ void CDrainEntsTask::TaskThink(void)
 
 float CSwoopTask::GetSwoopLifeTime(void)
 {
-    float flDist = BOTF(m_pBot, float, 0xa18) * 10.0f;
+    float flDist = (float)BOTF(m_pBot, short, 0xa18) * 10.0f;
     if (flDist > 1500.0f)
         flDist = 1500.0f;
     Vector vecStart = m_pEdict->v.origin;
@@ -2183,7 +2183,7 @@ void CSwoopTask::CheckSecondaryFire(void)
     if (CVAR_GET_FLOAT("mp_simplemelee") != 1.0)
     {
         unsigned short usChance = *(unsigned short *)(SW_SKILL2(m_pBot) + 0x16);   // [?] chance do tiro secundario
-        if (m_pEnemy->pev->health < 5.0f && BOTF(m_pBot, int, 0x9fc) <= 2)
+        if (m_pEnemy->pev->health < 5.0f && BOTF(m_pBot, char, 0x9fc) <= 2)
             usChance = (unsigned short)(int)(usChance * 1.5);
         if ((int)m_pEdict->v.fuser4 <= 299)
             usChance = (unsigned short)(int)(usChance * 1.2f);
@@ -2206,7 +2206,7 @@ void CSwoopTask::SelectSwoopType(void)
         return;
     float flDist = (m_pEnemy->pev->origin - m_pBot->pev->origin).Length();
     BOTF(m_pBot, int, 0xbe4) = 0;
-    if (RANDOM_LONG(1, 100) > 70 || BOTF(m_pBot, int, 0x9fc) || flDist <= 800.0f)
+    if (RANDOM_LONG(1, 100) > 70 || BOTF(m_pBot, char, 0x9fc) || flDist <= 800.0f)
         return;
     if (RANDOM_LONG(0, 1))
     {
