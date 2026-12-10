@@ -1282,7 +1282,7 @@ void CPlayerMelee::StartChargedAttack(void)
     {
         DelAllDirections();
         m_pDefenderMelee->DelAllDirections();
-        SendPredictVars(m_pDefenderMelee->GetStunTime());       // [?]
+        SendPredictVars(m_pDefenderMelee->GetStunTime());       // [OK] asm 109b7e
     }
     CPlayerMelee *d = m_pDefenderMelee;
     if (!d->m_fStunActive)
@@ -2224,7 +2224,7 @@ void CPlayerMelee::EmitShockwave(void)
         WRITE_BYTE(1);                                        // tipo de efeito: onda de choque
         WRITE_BYTE(ENTINDEX(ENT(m_pAttacker->pev)));
     MESSAGE_END();
-    EmitClientSound(GetSoundEdict(), 1, 1);                   // [?] argumentos
+    EmitClientSound(GetSoundEdict(), 1, 1);                   // [OK] asm 10bf29: push 1, push 1
 }
 
 // (bAnim, vítima, direção, tipo, multiplicador de dano, velocidade, piso, desaceleração, duração) -> 1 se o oponente bloqueou
