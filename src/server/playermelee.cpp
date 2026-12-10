@@ -1114,7 +1114,7 @@ void CPlayerMelee::HandlePrepunchAttack(void)
         if (m_pDefenderMelee->f_0d0)                                  // defensor forte: lança pedras da explosão
         {
             UTIL_MakeVectors(-Vector(m_vecDir[0], m_vecDir[1], m_vecDir[2]));
-            float side = ((m_iPunchCount / 2) * 2 == m_iPunchCount) ? 1.0f : -1.0f;   // [?] alterna o lado a cada soco
+            float side = ((m_iPunchCount / 2) * 2 == m_iPunchCount) ? 1.0f : -1.0f;   // [OK] asm 109575/109630: par -> +v_right*2.5, impar -> -v_right*2.5
             Vector vecPos = m_pDefender->pev->origin + gpGlobals->v_right * 2.5f * side;
             Vector vecVel = -Vector(m_vecDir[0], m_vecDir[1], m_vecDir[2]) * 75.0f;
             m_pDefenderMelee->EmitExplosionRocks(vecPos, vecVel, 5.0f, 10, 6);   // [OK] 5.0, 10, 6
