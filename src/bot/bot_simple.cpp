@@ -167,7 +167,9 @@ void CBot::Touch(CBaseEntity *pOther)
 void CBot::AddShootDelay(void)
 {
     float *pSkill = BOTF(this, float *, 0xa00);
-    BOTF(this, float, 0xb74) = gpGlobals->time + RANDOM_FLOAT(pSkill[0x28 / 4], pSkill[0x2c / 4]);   // [?] destino do resultado (o decompilador perdeu)
+    // [CORRIGIDO] asm 1537be: o original chama RandomFloat e DESCARTA o resultado (fstp st(0), nenhuma gravacao em +0xb74;
+    // so Spawn zera +0xb74). O retorno do binario e [[this+0xa04]+0x34], valor sem uso (funcao sem return no original).
+    (void)RANDOM_FLOAT(pSkill[0x28 / 4], pSkill[0x2c / 4]);
 }
 
 void CBot::SetSwoopButton(void)
