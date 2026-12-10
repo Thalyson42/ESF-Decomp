@@ -1702,7 +1702,7 @@ void CPlayerMelee::StopThrow(int bQuiet)
         m_pAttacker->m_Swoop.AddAllToNullKeyset();                         // [OK] CSwoop em +0x504
         m_pAttacker->m_Swoop.ResetAllDT();
     }
-    if (f_03c && !bQuiet)                                                  // [?] f_03c: o arremessado ainda tem dono do dano
+    if (f_03c && !bQuiet)                                                  // [OK] asm 102fff: +0x3c e !bQuiet
     {
         f_10c = 1;
         m_pIgnoreDamageFrom = m_pThrower;                                  // [OK] +0x120 := +0x68
@@ -1720,7 +1720,7 @@ void CPlayerMelee::StopThrow(int bQuiet)
     m_flTossStartSpeed = 0; m_flTossSpeed = 0; m_flTossMinSpeed = 0; m_flTossDecel = 0; m_flTossEndTime = 0;
     m_flWallStickStart = 0;
     f_000 = 0;
-    f_024 = gpGlobals->time;                                               // +0x24 [?] hora do fim
+    f_024 = gpGlobals->time;                                               // [OK] asm 1030b4: +0x24 = time
     m_vecWallNormal[0] = m_vecWallNormal[1] = m_vecWallNormal[2] = 0;
     m_pAttacker->m_flSpeedMult = 1.0f;                                     // [OK] devolve a velocidade
     m_pAttacker->pev->friction = 1.0f;
@@ -1742,7 +1742,7 @@ void CPlayerMelee::StartLay(void)                             // caiu e parou: f
     m_flLayTime = gpGlobals->time;                            // [OK] HandleLay usa +1,25 s
     m_iThrowState = THROW_LAY;
     Vector vecAng(0, m_pAttacker->pev->angles.y, m_pAttacker->pev->angles.z);   // [OK] zera o pitch
-    UTIL_Model_FixAngles(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);             // [?]
+    UTIL_Model_FixAngles(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);             // [OK] asm 1028b7
 }
 
 void CPlayerMelee::CheckCreater(void)                         // faz a cratera uma vez por contato com o chão

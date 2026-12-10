@@ -124,3 +124,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CPlayerMelee: TakeDamage com bitsDamageType 0x400000 (asm push 0x400000) em Powerhit, InflictWallhitDmg e StartKnockPreStruggle; fonte passava 0.
 - [CORRIGIDO] CPlayerMelee::EmitExplosionRocks: MESSAGE_BEGIN(MSG_PVS, SVC_TEMPENTITY, NULL, NULL) (asm 10bf6e push 0,0), fonte passava vecPos.
 - [CORRIGIDO] CPlayerMelee::StartToss: contador f_000 usa o valor ANTES de StopThrow(1) (asm 1012f8 guarda em esi). Vtable +0x158/+0x104/+0xfc, +0xb0 e resto de StartToss conferidos.
+- [OK] CPlayerMelee::StopThrow(int) e StartLay conferidos linha a linha com o asm (102f60 / 1027c0).
