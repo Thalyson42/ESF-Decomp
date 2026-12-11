@@ -1037,7 +1037,7 @@ void CPlayerMelee::HandlePrepunchAttack(void)
 {
     entvars_t *pevAtk = m_pAttacker->pev;
     Vector vecDrift;
-    if (!m_pDefenderMelee->f_0d0)                             // [?] defensor "forte" não é arrastado
+    if (!m_pDefenderMelee->f_0d0)                             // [OK] asm 10905e: cmp [m_pDefenderMelee+0xd0]; deriva=m_vecDir(+0x110)*driftspeed; defensor "forte" não é arrastado
         vecDrift = Vector(m_vecDir[0], m_vecDir[1], m_vecDir[2]) * melee_prepunch_driftspeed->value;
     else
         vecDrift = Vector(0, 0, 0);
@@ -2172,7 +2172,7 @@ void CPlayerMelee::StartKnockPreStruggle(void)
     UTIL_MakeVectors(m_pAttacker->pev->v_angle);
     m_vecDir[0] = gpGlobals->v_forward.x; m_vecDir[1] = gpGlobals->v_forward.y; m_vecDir[2] = gpGlobals->v_forward.z;
     for (int i = 0; i < 3; i++) m_pDefenderMelee->m_vecDir[i] = m_vecDir[i];
-    f_100 = 1;                                                                     // [?] struggle em andamento
+    f_100 = 1;                                                                     // [OK] asm 10ba53: mov [esi+0x100],1
     Vector vecBack(-m_vecDir[0], -m_vecDir[1], -m_vecDir[2]);
     Vector vecPos = m_pDefender->pev->origin + vecBack * 9.0f;                     // [OK] 9 u atrás do oponente
     UTIL_SetOrigin(m_pAttacker->pev, vecPos);
@@ -2205,7 +2205,7 @@ void CPlayerMelee::BlowbackStruggle(Vector vecDir, float flA, float flB, CBasePl
         pLoser = m_pAttacker;
         vecDir = -vecDir;
     }
-    if (f_080)                                                // [?] blowback forte
+    if (f_080)                                                // [OK] asm 10bd3c: cmp [this+0x80],0
     {
         pWinner->m_Melee.Powerhit(0, pLoser, vecDir, 4, 7.7f, 1400.0f, 800.0f, 450.0f, 1.5f);   // [OK]
         return;
