@@ -1919,7 +1919,7 @@ void CPlayerMelee::StartLandRecover(void)                     // pousou amortece
     m_vecTossAux[0] = 0;                                      // [OK] guarda os ângulos do jogador com pitch zerado
     m_vecTossAux[1] = m_pAttacker->pev->angles.y;
     m_vecTossAux[2] = m_pAttacker->pev->angles.z;
-    UTIL_Model_FixAngles(ENTINDEX(ENT(m_pAttacker->pev)), Vector(m_vecTossAux[0], m_vecTossAux[1], m_vecTossAux[2]));   // [?]
+    UTIL_Model_FixAngles(ENTINDEX(ENT(m_pAttacker->pev)), Vector(m_vecTossAux[0], m_vecTossAux[1], m_vecTossAux[2]));   // [OK] asm 102314..10234c
 }
 
 void CPlayerMelee::LandRecoverDash(void)                      // o jogador escolhe a direção do dash de saída com os botões
@@ -2714,8 +2714,8 @@ int CPlayerMelee::NewExeMovePost()
     AddAnimationExe(gpGlobals->time, m_pExeCur->m_szName);
     if (m_pExeCur->m_iStrength == 2)                          // golpe forte: borrão de movimento
     {
-        int seq = m_pAttacker->LookupSequence(m_pExeCur->m_szName);   // [?]
-        UTIL_Model_MotionBlur(ENTINDEX(ENT(m_pAttacker->pev)), seq);   // [?] args
+        int seq = m_pAttacker->LookupSequence(m_pExeCur->m_szName);   // [OK]
+        UTIL_Model_MotionBlur(ENTINDEX(ENT(m_pAttacker->pev)), seq);   // [OK] asm 1054b1..1054e9: (ENTINDEX atacante, seq)
     }
     return 0;
 }

@@ -132,3 +132,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CPlayerMelee::SimpleSwitch(pOther,stun,mode): ramo 'pOther e atacante' chama SimpleSwitch(this,...) com this duas vezes (asm 1035b4 push esi/push esi), nao pOther->SimpleSwitch(this). Bug original preservado. InitMelee e ManageMelee conferem.
 - [CORRIGIDO] CPlayerMelee::Powerhit(3 args): chama a sobrecarga de 8 args (sem bAnim) com dano 10.5 se vitima+0x3a8 senao 7.0 (antes: bAnim=0, dano 0).
 - [CORRIGIDO] StartGrabbedAttack: UTIL_Model_Grab(defensor, atacante) (ordem estava invertida). StartStruggleAttack MeleeStruggle(atacante, defensor) confere.
+- [OK] playermelee: NewExeMovePost MotionBlur(ent, seq) e StartLandRecover FixAngles conferem.
