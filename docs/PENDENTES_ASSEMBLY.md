@@ -140,3 +140,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] playermelee: HandlePrepunchAttack +0xd0 do defensor; StartKnockPreStruggle f_100=1; BlowbackStruggle f_080.
 - [OK] playermelee: Powerhit +0x88/+0xa0 (arma); StopMelee f_140 papeis.
 - [OK] playermelee: callback de skill vtable+8 em StopMelee; InitMelee slots do item (+0x12c, +0x158, +0x104, +0xfc). Obs: slots em syntax_check.sh sao so placeholders.
+- [OK] playermelee: EmitDamage SpawnBodySlices(pev,false); Block DirectionsToFlags; CanUseTrunksSword (HasSword +0x4c, GetStartHealth +0x10, limiar 0.2).
