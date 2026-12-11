@@ -2691,16 +2691,15 @@ int CPlayerMelee::CopyMoveToExe()       // converte a lista de golpes digitados 
     melee_move_s *it = (melee_move_s *)GetCurrentDirection();
     if (!it) { StopMelee(); return 0; }
     while (it->m_pNext) it = it->m_pNext;                     // vai ao primeiro (lista ligada para trás)
-    int iCount = 0;
     for (; it; it = it->m_pPrev)
     {
         if (IsDirectionless(it->m_iDirection)) continue;
-        iCount++;                                             // [OK] a0[47]
+        f_0bc++;                                              // [CORRIGIDO] asm 1044f0: contador é o membro +0xbc, não um local
         char szAnim[0x20];
         GetAnimForMove(it, szAnim);
         MELEE_STRENGTH s = (MELEE_STRENGTH)GetMeleeStrength(it);
         float flDelay = GetDamageDelay(it);
-        AddExeMove(CreateExeMove(it->m_iDirection, it->f_14, flDelay, it->f_18, (MELEE_COMBO_STATUS)iCount, s, szAnim));   // [?] ordem dos args
+        AddExeMove(CreateExeMove(it->m_iDirection, it->f_14, flDelay, it->f_18, (MELEE_COMBO_STATUS)f_0bc, s, szAnim));   // [OK] asm 104514..104546
     }
     return 0;
 }

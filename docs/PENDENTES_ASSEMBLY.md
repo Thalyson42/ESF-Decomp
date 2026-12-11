@@ -134,3 +134,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] StartGrabbedAttack: UTIL_Model_Grab(defensor, atacante) (ordem estava invertida). StartStruggleAttack MeleeStruggle(atacante, defensor) confere.
 - [OK] playermelee: NewExeMovePost MotionBlur(ent, seq) e StartLandRecover FixAngles conferem.
 - [OK] playermelee: SetupCombo CreateExeMove args conferem.
+- [CORRIGIDO] CopyMoveToExe: contador de golpes e o membro f_0bc (+0xbc), incrementado a cada golpe e passado como status ao CreateExeMove (antes: variavel local, f_0bc ficava 0).
