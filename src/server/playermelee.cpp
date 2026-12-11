@@ -2148,7 +2148,7 @@ void CPlayerMelee::WinStruggle(void)                          // o vencedor ganh
     int iFlags = RANDOM_LONG(0, 1) ? 0x880 : 0x801;           // [OK] golpe final: chute ou soco, sorteado
     char szAnim[64];
     GetAnimForMove(iFlags, 2, szAnim);                        // [OK] força 2 = forte
-    melee_execution_s *q = AddExeMove(CreateExeMove(iFlags, 0, 0.35f, 1, (MELEE_COMBO_STATUS)0, MELEE_STRONG, szAnim));
+    melee_execution_s *q = AddExeMove(CreateExeMove(iFlags, 0, 0.35f, 1, (MELEE_COMBO_STATUS)0, MELEE_STRONG, szAnim));   // [OK] asm 10b785..10b7a5
     q->f_54 = 2;
     q->f_48 = 0;
     m_pExeCur = m_pExeHead;
