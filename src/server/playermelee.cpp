@@ -2408,7 +2408,7 @@ void CPlayerMelee::StopMelee(int bToss)
         pO->f_140 = 0;
     }
     if (!m_pDefender->IsAlive())
-        (*(void (**)(CPlayerMelee *))((char *)*(void ***)pO->m_pSkill + 8))(pO);     // [?] callback do skill (vtable +8): defensor morreu
+        (*(void (**)(CPlayerMelee *))((char *)*(void ***)pO->m_pSkill + 8))(pO);     // [OK] asm 107e52..107e62: [m_pDefenderMelee+0x180] vtable +8
     pO->SetAttackerOther(NULL);
     pO->SetDefender(NULL);
     SetAttackerOther(NULL);
@@ -2528,10 +2528,10 @@ int CPlayerMelee::InitMelee(CBasePlayer *pDefenderPlr)   // this = atacante; pDe
 
         if (m_pDefender->f_968)                           // item ativo do defensor (vtable)
         {
-            CBaseEntity *pItem = ((CBaseEntity*)m_pDefender->f_968)->vfunc_12c();   // [?] slot 0x12c
+            CBaseEntity *pItem = ((CBaseEntity*)m_pDefender->f_968)->vfunc_12c();   // [OK] asm 1071cb: vtable +0x12c
             if (pItem)
             {
-                if (pItem->vfunc_item_28())               // [?] "está em uso"
+                if (pItem->vfunc_item_28())               // [OK] asm 1071e7: vtable +0x158 ("está em uso"); +0x104(0) e +0xfc em seguida
                 {
                     pItem->vfunc_104(0);
                     pItem->vfunc_fc();
