@@ -2421,7 +2421,7 @@ void CPlayerMelee::StopMelee(int bToss)
 void CPlayerMelee::ManageMelee(void)                          // chamado a cada frame pelo PreThink do jogador
 {
     ManageInvulnerability();
-    if (m_fIsAttacker && (!m_pDefender->IsAlive() || m_pDefender->pev->takedamage == 0))   // [?] pev+0x16c
+    if (m_fIsAttacker && (!m_pDefender->IsAlive() || m_pDefender->pev->takedamage == 0))   // [OK] asm ffb93..ffbd6: +0x138, IsAlive, pev+0x16c == 0
     {
         if (!m_Mode || !m_fIsAttacker) return;
         StopMelee(0);                                         // [OK] o defensor morreu ou ficou invulnerável
@@ -2499,7 +2499,7 @@ void CPlayerMelee::SimpleSwitch(CPlayerMelee *pOther, float flStun, ADV_MELEE_ST
         pOther->f_0f4 = 0;
     }
     else if (pOther->m_fIsAttacker)
-        pOther->SimpleSwitch(this, flStun, iMode);            // [?] o decompilado chama (this, this); aqui o par é invertido
+        SimpleSwitch(this, flStun, iMode);                    // [CORRIGIDO] asm 1035b4: push esi; push esi -> (this, this) (bug do original: nao faz nada)
 }
 
 // ---------------------------------------------------------------------------
@@ -2518,7 +2518,7 @@ int CPlayerMelee::InitMelee(CBasePlayer *pDefenderPlr)   // this = atacante; pDe
     if (!f_0f4)                                           // [OK] sem troca (SimpleSwitch): cancela tudo que o jogador faz
     {
         if (m_pAttacker->m_fFlying)   m_pAttacker->StopFly();
-        if (m_pAttacker->m_fPoweredUp) m_pAttacker->StopTurbo();   // [?] nome do campo +0x324
+        if (m_pAttacker->m_fPoweredUp) m_pAttacker->StopTurbo();   // [OK] asm 107107: cmp [+0x324] -> StopTurbo
         if (m_pDefender->f_330)       m_pDefender->StopPowerUp();
         if (m_pDefender->m_fFlying)   m_pDefender->StopFly();
         if (m_pDefender->m_fPoweredUp) m_pDefender->StopTurbo();
