@@ -3016,8 +3016,10 @@ int CPlayerMelee::ContinueBlockStun(int &iAmt, MELEE_STRENGTH cur, MELEE_STRENGT
         if (cur == 2) { if (iAmt == GetBlockStunAmt(MELEE_STRONG)) { iAmt = 0; return 1; } }
         else if (cur != 1) return 1;
         break;
+    case 2: break;
+    default: return 1;                                        // [OK] asm 104e62: eax=1, sem zerar iAmt
     }
-    iAmt = 0;                                                 // [?] cauda comum
+    iAmt = 0;                                                 // [OK] asm 104e66: cauda comum
     return 0;
 }
 
@@ -3032,12 +3034,12 @@ int CPlayerMelee::EmitExeSound(edict_t *pent)
     melee_execution_s *e = m_pExeCur;
     if (e->f_54 == 1 && !e->f_3c)                             // golpe bloqueado
     {
-        PLAYBACK_EVENT_FULL(FEV_GLOBAL, pent, m_usMeleeSounds, 0, g_vecZero, g_vecZero, 0, 0, 0, 0, 1, 0);   // [?] bparams
+        PLAYBACK_EVENT_FULL(FEV_GLOBAL, pent, m_usMeleeSounds, 0, g_vecZero, g_vecZero, 0, 0, 0, 0, 1, 0);   // [OK] asm 104933: push 0, push 1 (bparam1=1)
         return 0;
     }
     if (e->f_54 != 2 && !e->f_3c) return 0;
     if (m_pAttacker->m_pClass->HasSword() && e->f_44)         // combo da espada
-        PLAYBACK_EVENT_FULL(FEV_GLOBAL, pent, m_usMeleeSounds, 0, g_vecZero, g_vecZero, 0, 0, 0, 0, 0, 1);  // [?]
+        PLAYBACK_EVENT_FULL(FEV_GLOBAL, pent, m_usMeleeSounds, 0, g_vecZero, g_vecZero, 0, 0, 0, 0, 0, 1);  // [OK] asm 104987: bparam2=1
     else
         PLAYBACK_EVENT_FULL(FEV_GLOBAL, pent, m_usMeleeSounds, 0, g_vecZero, g_vecZero, 0, 0, e->f_20, e->m_iStrength, 0, 0);   // [OK] tipo+força
     return 0;
