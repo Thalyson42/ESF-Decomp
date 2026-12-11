@@ -136,3 +136,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] playermelee: SetupCombo CreateExeMove args conferem.
 - [CORRIGIDO] CopyMoveToExe: contador de golpes e o membro f_0bc (+0xbc), incrementado a cada golpe e passado como status ao CreateExeMove (antes: variavel local, f_0bc ficava 0).
 - [OK] playermelee: WinStruggle CreateExeMove confere.
+- [OK] playermelee: CheckStunTime +0x13c; GetMeleeStrength(float)/CanLetGo usam vtable +0xc de m_pSkill (+0x180), tabela [1],[2].

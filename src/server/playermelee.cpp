@@ -116,7 +116,7 @@ int CPlayerMelee::MeleeHudSwitchAtk(melee_move_s *pMove) { return MeleeHudFlags(
 // ---------------- força / tempo do golpe ----------------
 int CPlayerMelee::GetMeleeStrength(float flTime)              // [OK] tabela de tempos vem de m_pSkill
 {
-    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [?] vfunc +0xc
+    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [OK] asm 104757..104794: [this+0x180] vtable +0xc
     return flTime < pTbl[1] ? MELEE_WEAK : (flTime < pTbl[2] ? MELEE_MEDIUM : MELEE_STRONG);
 }
 
@@ -128,7 +128,7 @@ int CPlayerMelee::GetMeleeStrength(melee_move_s *pMove)
 
 int CPlayerMelee::CanLetGo(melee_move_s *pMove)
 {
-    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [?]
+    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [OK] mesma vfunc +0xc (m_pSkill)
     return GetCmbTime(pMove) >= pTbl[0];                      // [OK]
 }
 
@@ -194,7 +194,7 @@ void CPlayerMelee::CheckStunTime(void)
     if (m_fStunned && m_flStunEnd < gpGlobals->time)          // [OK]
     {
         m_fStunned = 0; m_flStunEnd = 0; m_fStunActive = 0;
-        if (m_fIsDefender)                                    // [?] +0x13c
+        if (m_fIsDefender)                                    // [OK] asm 1083b8: cmp [+0x13c]
             AddAnimation(true, gpGlobals->time, 1, "ref_stance");   // [OK]
     }
 }
