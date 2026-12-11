@@ -2234,7 +2234,7 @@ int CPlayerMelee::Powerhit(int bAnim, CBasePlayer *pVictim, Vector vecDir, int i
     if (!m_pAttacker) return 0;
     int bBlocked = 0;
     CBasePlayerItem *pItem = m_pAttacker->m_pActiveItem;      // [OK] +0x3c8
-    if (pItem && pItem->m_iId == 1 && ((CBasePlayerWeapon *)pItem)->m_flNextSecondaryAttack > gpGlobals->time)   // [?] +0x88 e +0xa0: arma ainda em recarga
+    if (pItem && pItem->m_iId == 1 && ((CBasePlayerWeapon *)pItem)->m_flNextSecondaryAttack > gpGlobals->time)   // [OK] asm 10c366..10c387: +0x88==1 e +0xa0 > time
         return 0;
 
     float flDmg = (float)(int)(GetPowerRatio(pVictim) * flDmgMult);
@@ -2359,7 +2359,7 @@ void CPlayerMelee::StopMelee(int bToss)
             // separa os dois jogadores a 68 u um do outro, ao longo do eixo da luta
             Vector vecBack(-m_vecDir[0], -m_vecDir[1], -m_vecDir[2]);
             CBasePlayer *pMoved, *pRef;
-            if (f_140) { pMoved = m_pDefender; pRef = m_pAttacker; }       // [?] papéis de cada ponta
+            if (f_140) { pMoved = m_pDefender; pRef = m_pAttacker; }       // [OK] asm 1076cd..1078d0: f_140 -> move o defensor, ignora o atacante
             else       { pMoved = m_pAttacker; pRef = m_pDefender; }
             Vector vecStart = (f_140 ? m_pDefender : m_pAttacker)->pev->origin;
             Vector vecEnd = vecStart + vecBack * 68.0f;
