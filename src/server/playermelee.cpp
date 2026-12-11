@@ -2643,7 +2643,7 @@ melee_execution_s *CPlayerMelee::SetupCombo(int iId)
 {
     char szAnim[0x20];
     GetAnimForCombo(iId, szAnim);
-    melee_execution_s *p = CreateExeMove(1, iId, 0, 0, (MELEE_COMBO_STATUS)0, (MELEE_STRENGTH)2, szAnim);   // [?] ordem dos args
+    melee_execution_s *p = CreateExeMove(1, iId, 0, 0, (MELEE_COMBO_STATUS)0, (MELEE_STRENGTH)2, szAnim);   // [OK] asm 104fff..10500f: (1, iId, 0.0f, 0, 0, 2, nome)
     p->f_44 = 1;
     p->f_54 = 2;
     if (p->m_iId == 1)                                        // combo 1: 6 golpes + final

@@ -133,3 +133,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CPlayerMelee::Powerhit(3 args): chama a sobrecarga de 8 args (sem bAnim) com dano 10.5 se vitima+0x3a8 senao 7.0 (antes: bAnim=0, dano 0).
 - [CORRIGIDO] StartGrabbedAttack: UTIL_Model_Grab(defensor, atacante) (ordem estava invertida). StartStruggleAttack MeleeStruggle(atacante, defensor) confere.
 - [OK] playermelee: NewExeMovePost MotionBlur(ent, seq) e StartLandRecover FixAngles conferem.
+- [OK] playermelee: SetupCombo CreateExeMove args conferem.
