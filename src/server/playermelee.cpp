@@ -1338,7 +1338,7 @@ void CPlayerMelee::SetGrabbedOrigin(void)                     // o defensor fica
 void CPlayerMelee::StartGrabbedAttack(void)
 {
     UTIL_Model_RemoveAll(ENTINDEX(ENT(m_pAttacker->pev)));
-    UTIL_Model_Grab(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)));   // [?] 2º argumento
+    UTIL_Model_Grab(ENTINDEX(ENT(m_pDefender->pev)), ENTINDEX(ENT(m_pAttacker->pev)));   // [CORRIGIDO] asm 109fde..10a002: 1º arg = defensor (+0x128), 2º = atacante (+0x124)
     m_pDefenderMelee->RemoveAllAnims();
     RemoveAllAnims();
     m_pAttacker->pev->origin = m_pDefender->pev->origin;      // [OK]
@@ -1992,7 +1992,7 @@ void CPlayerMelee::RemoveStruggleBar(void)
 
 void CPlayerMelee::StartStruggleAttack(void)
 {
-    UTIL_Model_MeleeStruggle(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)));   // [?] 2º argumento
+    UTIL_Model_MeleeStruggle(ENTINDEX(ENT(m_pAttacker->pev)), ENTINDEX(ENT(m_pDefender->pev)));   // [OK] asm 10abbb..10ac19: atacante, defensor
     AddAnimation(true, gpGlobals->time, 1, "ref_grapple");
     m_pDefenderMelee->AddAnimation(true, gpGlobals->time, 1, "ref_grapple");
     UTIL_MakeVectors(m_pAttacker->pev->v_angle);
