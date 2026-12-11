@@ -130,3 +130,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] CBot::BotCombatMovement: bCanPitch usava +0x320, asm 171153 usa +0x334 (sete). CheckForHuntEnemy (+0x320, +0xd46, +0x1058) confere.
 - [OK] CPlayerMelee::HandlePrepunchAttack: lado alternado das pedras (par +2.5 / impar -2.5 em v_right), vel -dir*75, args 5.0/10/6 conferem.
 - [CORRIGIDO] CPlayerMelee::SimpleSwitch(pOther,stun,mode): ramo 'pOther e atacante' chama SimpleSwitch(this,...) com this duas vezes (asm 1035b4 push esi/push esi), nao pOther->SimpleSwitch(this). Bug original preservado. InitMelee e ManageMelee conferem.
+- [CORRIGIDO] CPlayerMelee::Powerhit(3 args): chama a sobrecarga de 8 args (sem bAnim) com dano 10.5 se vitima+0x3a8 senao 7.0 (antes: bAnim=0, dano 0).

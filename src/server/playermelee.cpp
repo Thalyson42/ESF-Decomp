@@ -2282,12 +2282,12 @@ int CPlayerMelee::Powerhit(CBasePlayer *pVictim, Vector vecDir, int iType)      
         {
             CBaseEntity *pHit = CBaseEntity::Instance(tr.pHit);
             if (pHit && pHit->IsPlayer())                     // [OK] há um jogador debaixo: arremessa mais forte
-                return Powerhit(0, pVictim, vecDir, iType, 0.0f, 2000.0f, 650.0f, 500.0f, 1.2f);   // [?] o 5º float (dano) é 0
+                return Powerhit(pVictim, vecDir, iType, pVictim->f_3a8 ? 10.5f : 7.0f, 2000.0f, 650.0f, 500.0f, 1.2f);   // [OK] asm 10c6ec..10c7ca: chama a sobrecarga de 8 args (sem bAnim); dano 10.5 se vítima +0x3a8 senão 7.0
         }
         vecDir = Vector(0, 0, 1);                             // [OK] senão: para cima
         iType = 0;
     }
-    return Powerhit(0, pVictim, vecDir, iType, 0.0f, 800.0f, 400.0f, 250.0f, 1.2f);
+    return Powerhit(pVictim, vecDir, iType, pVictim->f_3a8 ? 10.5f : 7.0f, 800.0f, 400.0f, 250.0f, 1.2f);   // [OK] idem, asm 10c76a..10c7ca
 }
 
 // ======================================================================
