@@ -2008,7 +2008,7 @@ void CBot::ChargeMeleeCombo(void)
             else
             {
                 float flStun = 0.0f;
-                CBasePlayer *pEnemy = BOTF(this, CBasePlayer *, 0x4a8);       // [?] alvo cujo atordoamento importa
+                CBasePlayer *pEnemy = BOTF(this, CBasePlayer *, 0x4a8);       // [OK] asm 1561c1..1561d4: [this+0x4a8]+0x380 -> GetStunTime
                 if (pEnemy)
                     flStun = ((CPlayerMelee *)((char *)pEnemy + 0x380))->GetStunTime();
                 if (flStun > 0.0f)
@@ -2042,7 +2042,7 @@ void CBot::ChargeMeleeCombo(void)
             int iDir = RANDOM_LONG(0, 2);
             if (iDir == 0)      iButtons |= 8;
             else if (iDir == 1) iButtons |= 16;
-            int iSide = RANDOM_LONG(0, 1);                                    // [?] argumentos do RandomLong(0,1)
+            int iSide = RANDOM_LONG(0, (iDir == 2) ? 1 : 2);                  // [CORRIGIDO] asm 156861..156887: iDir==2 -> (0,1), senao (0,2)
             if (iSide == 0)      iButtons |= 0x200;
             else if (iSide == 1) iButtons |= 0x400;
             SetComboChargeButton(iStrength, iButtons);
