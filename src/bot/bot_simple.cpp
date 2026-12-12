@@ -220,7 +220,7 @@ void CBot::BotThink(void)
             else if (BOTF(this, int, 0x9ec) == 2) LetBotPickAClass();
             BOTF(this, float, 0x9e4) = gpGlobals->time + 0.15f;
         }
-        g_engfuncs.pfnRunPlayerMove(pEdict, pev->v_angle, (float)GetMaxSpeed(), 0, 0, (unsigned short)pev->button, 0, BM_MSEC());   // [?] args do ramo
+        g_engfuncs.pfnRunPlayerMove(pEdict, pev->v_angle, (float)GetMaxSpeed(), 0, 0, (unsigned short)pev->button, 0, BM_MSEC());   // [OK] asm 13ce55..13ce96: (edict, &v_angle, GetMaxSpeed, 0, 0, button&0xffff, 0, msec)
         return;
     }
 
@@ -570,7 +570,7 @@ void CBot::BotAim(void)
     else
     {
         float *pSkill = BOTF(this, float *, 0xa00);
-        float flPitchSpeed = RANDOM_FLOAT(pSkill[2], pSkill[3]);     // [?] ordem das 4 sorteadas
+        float flPitchSpeed = RANDOM_FLOAT(pSkill[2], pSkill[3]);     // [OK] asm 16ff4f..16ffdc: RandomFloat(tbl[2],tbl[3]),(4,5),(6,7),(8,9) nesta ordem
         float flYawSpeed   = RANDOM_FLOAT(pSkill[4], pSkill[5]);
         float flPitchErr   = RANDOM_FLOAT(pSkill[6], pSkill[7]);
         float flYawErr     = RANDOM_FLOAT(pSkill[8], pSkill[9]);
@@ -622,8 +622,10 @@ BOOL CBot::IsValidEnemy(CBasePlayer *pPlayer)
     if (g_teamplay && pev->team == pPlayer->pev->team)                        // [OK] +0x1ac
         return FALSE;
 
-    float dx = pPlayer->pev->origin.x - pev->origin.x;                        // [?] vfuncs +0xd0/+0x1e0 retornam posicao
-    float dy = pPlayer->pev->origin.y - pev->origin.y;
+    Vector vecTheirEye = pPlayer->EyePosition();                              // [CORRIGIDO] asm 153842..153860: [vptr+0xd0] = EyePosition do alvo,
+    Vector vecMyGun = GetGunPosition();                                       //   [vptr+0x1e0] = CBasePlayer::GetGunPosition de this (slots via relocacao)
+    float dx = vecTheirEye.x - vecMyGun.x;
+    float dy = vecTheirEye.y - vecMyGun.y;
     float flDist = sqrt(dx * dx + dy * dy);                                   // [OK] distancia 2D
     BOOL bNear = (flDist <= 2300.0f || BOT_FASTMODE(this) > 0);               // [OK]
 
@@ -734,7 +736,7 @@ CBasePlayer *CBot::BotFindEnemy(void)
     if (BOT_ENEMY_DELAY(this) <= gpGlobals->time)
     {
         float *pSkill = BOT_SKILL(this);
-        BOT_ENEMY_DELAY(this) = RANDOM_FLOAT(pSkill[0x30 / 4], pSkill[0x34 / 4]) + gpGlobals->time;   // [?] resultado do RandomFloat perdido pelo decompilador
+        BOT_ENEMY_DELAY(this) = RANDOM_FLOAT(pSkill[0x30 / 4], pSkill[0x34 / 4]) + gpGlobals->time;   // [OK] asm 153a09..153a33: RandomFloat(+0x30,+0x34) + time -> +0xb3c
         if (!BOTF(this, char, 0xa20))
             MakePlayerList();
 
@@ -750,8 +752,10 @@ CBasePlayer *CBot::BotFindEnemy(void)
                 if (g_teamplay && pev->team == pPl->pev->team)
                     continue;
 
-                float dx = pPl->pev->origin.x - pev->origin.x;                // [?] vfuncs +0xd0/+0x1e0
-                float dy = pPl->pev->origin.y - pev->origin.y;
+                Vector vecTheirEye = pPl->EyePosition();                      // [CORRIGIDO] asm 153aec..153b25: EyePosition do alvo ([vptr+0xd0]) e GetGunPosition de this ([vptr+0x1e0])
+                Vector vecMyGun = GetGunPosition();
+                float dx = vecTheirEye.x - vecMyGun.x;
+                float dy = vecTheirEye.y - vecMyGun.y;
                 BOOL bNear = (sqrt(dx * dx + dy * dy) <= 2300.0f || BOT_FASTMODE(this) > 0);   // [OK]
                 BOOL bSeen = EntIsInFieldOfView(this, pPl);
                 BOOL bSeesMe = EntIsInFieldOfView(pPl, this);
@@ -947,7 +951,7 @@ void CBot::CheckStrafe(void)
     if (bA && !bB)
     {
         iStrafe = 1;
-        flNext = gpGlobals->time + RANDOM_FLOAT(0.3f, 0.7f);                  // [?] 0.3..0.7 ("333?" = 0.7f)
+        flNext = gpGlobals->time + RANDOM_FLOAT(0.3f, 0.7f);                  // [OK] asm 1705a4..1705c2: RandomFloat(0.3f, 0.7f)
         return;
     }
     if (!bA && bB)
@@ -980,7 +984,7 @@ void CBot::CheckStrafe(void)
         else
             iStrafe = 1;
     }
-    flNext = gpGlobals->time + RANDOM_FLOAT(0.3f, 0.7f);                      // [?]
+    flNext = gpGlobals->time + RANDOM_FLOAT(0.3f, 0.7f);                      // [OK] asm 1705a4..1705c2 (cauda comum)
 }
 
 BOOL CBot::BotCanPowerUp(void)
@@ -1033,7 +1037,7 @@ BOOL CBot::BotCanBeamJump(short bBeam)
         if (!pAttack)
             return FALSE;
     }
-    Vector vecHit = GetNearestCollision(pAttack ? pAttack : (CBaseEntity *)this, 200.0f);   // [?] 200.0f constante lida da GOT
+    Vector vecHit = GetNearestCollision(pAttack ? pAttack : (CBaseEntity *)this, 200.0f);   // [OK] asm 174d4a: 200.0f; alvo = pAttack ou this
     if (vecHit == g_vecZero)
         return FALSE;
     BOTF(this, Vector, 0xb24) = vecHit;                                       // [OK]
@@ -1232,7 +1236,7 @@ void CBot::BotCombatMovement(void)
     if (flNext < gpGlobals->time)
     {
         BOOL bClose = RANDOM_FLOAT(1300.0f, 1600.0f) > flDist;                // [OK] asm 0x1711a4: fcomp + sete (sorteio > distancia)
-        Vector vecOrigin = pev->origin;                                       // [?] vfunc +0xd0
+        Vector vecOrigin = EyePosition();                                     // [CORRIGIDO] asm 1711a4..1711e4: chamada virtual [vptr+0xd0] = EyePosition (vtable de CBaseEntity, slot confirmado por relocacao); copia unica antes dos lacos
 
         static const float s_flYaw[5] = { -90.0f, -45.0f, 0.0f, 45.0f, 90.0f };   // [OK] tabela de salto
         for (int i = 0; i <= 2; i++)
@@ -1248,11 +1252,12 @@ void CBot::BotCombatMovement(void)
                 vecAng.y = UTIL_WrapAngle(s_flYaw[j] + vecAng.y);             // [OK]
                 vecAng.x = UTIL_WrapAngle(flPitch);
                 UTIL_MakeVectors(vecAng);
-                Vector vecEnd = bClose ? vecOrigin - gpGlobals->v_forward * 10000.0f
-                                       : vecOrigin + gpGlobals->v_forward * 10000.0f;   // [?] o decompilado acumula no mesmo temporario
+                vecOrigin = bClose ? vecOrigin - gpGlobals->v_forward * 10000.0f
+                                   : vecOrigin + gpGlobals->v_forward * 10000.0f;   // [CORRIGIDO] asm 171358..171417: acumula em vecOrigin ([ebp-0x4c]) a cada iteracao (bug do original)
+                const Vector &vecEnd = vecOrigin;
                 TraceResult tr;
                 UTIL_TraceHull(pev->origin + pev->view_ofs, vecEnd, dont_ignore_monsters, human_hull, pev->pContainingEntity, &tr);   // [OK]
-                float flFree = (tr.vecEndPos - vecOrigin).Length();                 // [OK] asm 0x1714f8: usa o vetor salvo (vfunc +0xd0)
+                float flFree = (pev->origin - tr.vecEndPos).Length();                // [CORRIGIDO] asm 17147b..1714c0: pev->origin - tr.vecEndPos ([ebp-0x90])
                 if (flFree > flBest)
                 {
                     flBest = flFree;
@@ -1322,7 +1327,7 @@ int CBot::SetComboChargeButton(MELEE_STRENGTH iStrength, int iButtons)
 {
     CPlayerMelee *pMelee = (CPlayerMelee *)((char *)this + 0x380);            // [OK] a3 + 896
     float *pVals = (float *)pMelee->GetSkillValues();
-    float r0 = RANDOM_FLOAT(pVals[0], pVals[1]);                              // [?] ordem dos argumentos do RandomFloat
+    float r0 = RANDOM_FLOAT(pVals[0], pVals[1]);                              // [OK] asm 155e8a..155f0b: (v[0],v[1]), (v[1],v[2]), (v[2],v[3])
     float r1 = RANDOM_FLOAT(pVals[1], pVals[2]);
     float r2 = RANDOM_FLOAT(pVals[2], pVals[3]);
     float flCharge = 0;
@@ -1905,7 +1910,7 @@ void CBot::ShootHealthBeam(CBasePlayer *pTarget)
     }
     if (BOTF(this, float, 0xbb4) > gpGlobals->time)                           // [OK] ainda em recarga: sem feixe
         return;
-    UTIL_DrawBeamToAll(pev->origin, pTarget->pev->origin, 40, 20, 125, 255, 255, 250, 0);   // [OK] [?] significado dos argumentos
+    UTIL_DrawBeamToAll(pev->origin, pTarget->pev->origin, 40, 20, 125, 255, 255, 250, 0);   // [OK] asm 154a07..154a23: (40,20,125,255,255,250,0)
 }
 
 void CBot::BotPreThink(void)
