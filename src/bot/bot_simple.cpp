@@ -1742,7 +1742,8 @@ void CBot::CreateInit(short sTeam, short sClass, short sLevel, short sPersonalit
     if (sSBot > 3)
         sSBot = RANDOM_LONG(1, 3);
     BOTF(this, short, 0xba4) = sSBot;
-    BOTF(this, char *, 0xba8) = (char *)g_pBotManager + 4292 + 16 * sSBot;      // [?] o original testa uma funcao (14,14,...) antes
+    if (sSBot > 0)                                                            // [CORRIGIDO] asm 13b17f: test di,di; jle
+        BOTF(this, char *, 0xba8) = (char *)g_pBotManager + 4292 + 16 * sSBot;
     BOTF(this, char, 0xa08) = 0;
 }
 
