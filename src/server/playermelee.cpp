@@ -248,11 +248,11 @@ struct melee_execution_s {                       // [OK] combo "exe" (0x360 byte
     int   m_iNumHits;                            // +0x28 até 32 [OK] AddExeCombo
     int   f_2c;
     int   f_30;                                  // +0x30
-    float f_34;                                  // +0x34 [?]
+    float f_34;                                  // +0x34 [OK] AddAnimationExe (fstp [exe+0x34])
     float f_38;                                  // +0x38
-    int   f_3c, f_40, f_44;                      // +0x44 [?] "pular" em CanEXECombo
+    int   f_3c, f_40, f_44;                      // +0x44 [OK] "pular" em CanEXECombo (asm 1052ba)
     int   f_48;                                  // +0x48 = 1 na criação
-    int   m_iStatus;                             // +0x4c MELEE_COMBO_STATUS (1 = início de combo, 3 = pronto) [?]
+    int   m_iStatus;                             // +0x4c MELEE_COMBO_STATUS (1 = início de combo, 3 = pronto) [OK] CanEXECombo cmp [+0x4c],1
     int   m_iStrength;                           // +0x50 MELEE_STRENGTH
     int   f_54;                                  // +0x54 1 = golpe bloqueado
     melee_exe_hit_s m_Hit[32];                   // +0x58
@@ -947,7 +947,7 @@ void CPlayerMelee::GetThrowAnimDirection(int iUnused, int iDir, char *szOut)   /
     case 3: strcpy(szOut, "right"); break;
     case 4:
         if ((m_iThrowState == THROW_ROLL && (m_pAttacker->pev->flags & FL_ONGROUND)) ||
-            (m_iThrowState == THROW_RECOVER && m_fAirRecover == 0))      // [OK] +0x64 e +0x34 [?]
+            (m_iThrowState == THROW_RECOVER && m_fAirRecover == 0))      // [OK] asm 100c50..100c6d: +0x64==2 && FL_ONGROUND; +0x64==6 && +0x34==0
             strcpy(szOut, "forward");
         else
             strcpy(szOut, "front");
@@ -980,7 +980,7 @@ void CPlayerMelee::ManageToss(void)
 // ======================================================================
 float CPlayerMelee::GetStunPerPunch(void)
 {
-    float *pSkill = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [?] tabela de skill; +0x10 = stun por soco
+    float *pSkill = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [OK] asm 108f31..108f36: vtable +0xc de m_pSkill; [tbl+0x10] = stun por soco
     if (m_pDefenderMelee->f_0d8) return pSkill[4] * 1.2;     // [OK]
     if (m_pDefenderMelee->f_0d4) return pSkill[4] * 0.65;    // [OK]
     return pSkill[4];
@@ -1153,7 +1153,7 @@ void CPlayerMelee::StartPrePunchAttack(void)                  // this = melee do
     Vector vecDir(m_vecDir[0], m_vecDir[1], m_vecDir[2]);
     Vector vecPos = m_pDefender->pev->origin - vecDir * 11.0f;              // [OK] atacante nasce 11 u atrás do defensor
     UTIL_SetOrigin(m_pAttacker->pev, vecPos);
-    Vector vecAng = UTIL_VecToAngles(vecDir);                               // [?]
+    Vector vecAng = UTIL_VecToAngles(vecDir);                               // [OK] asm 108b86..108b88: arg=&vecDir (edi), retorno oculto em esi
     UTIL_Model_MeleeStruggle_Anglefix(ENTINDEX(ENT(m_pAttacker->pev)), vecAng);   // [OK] arg = VecToAngles(vetor) conferido nas call-sites do asm
     EMIT_SOUND_DYN(GetSoundEdict(), CHAN_BODY, "weapons/prepunch1.wav", 1.0, 0.8, 0, 100);   // [OK]
 }
@@ -1470,7 +1470,7 @@ int CPlayerMelee::GetThrowDirection(int bAllowVertical)       // [OK] escolhe a 
         -gpGlobals->v_forward                                 // 5 trás
     };
     float flBest = 0;
-    int iBest = 0;                                            // [?] o original devolve lixo se nenhuma passar de 0
+    int iBest = 0;                                            // [OK] asm 100b9b: edi nunca inicializado (original devolve lixo); aqui fixo em 0 de propósito
     for (int i = bAllowVertical ? 0 : 2; i <= 5; i++)         // sem vertical: só os 4 horizontais
     {
         float d = DotProduct(vecTbl[i], m_pAttacker->pev->velocity);
@@ -2836,7 +2836,7 @@ int CPlayerMelee::GetMoveStrength(melee_move_s *pMove)    // força por tempo de
 {
     if (!pMove) return 0;
     float t = GetCmbTime(pMove);
-    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [?] vfunc +0xc
+    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [OK] asm 106216..10625f: vtable +0xc de m_pSkill; tabela [1],[2]
     if (t < pTbl[1]) return 0;
     pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);
     return t >= pTbl[2] ? 2 : 1;                          // [OK]
@@ -3208,7 +3208,7 @@ int CPlayerMelee::SendBlockFlash(CBasePlayer *pBlocker, melee_move_s *pMove)
     if (!pBlocker->IsNetClient() && (pBlocker->pev->flags & FL_FAKECLIENT))   // [OK] só bots guardam o evento
     {
         struct node_s { int value; node_s *next; node_s *prev; };             // lista de 12 bytes em player+0xb84
-        node_s **ppList = (node_s **)&pBlocker->f_b84;                        // [?] ppList[0]=cabeça, ppList[1]=cauda
+        node_s **ppList = (node_s **)&pBlocker->f_b84;                        // [OK] asm 106460..106541: head=+0xb84, tail=+0xb88; nó 12 B (valor,next,prev)
         node_s *n = new node_s; n->value = iValue; n->next = NULL; n->prev = NULL;
         if (!ppList[0]) { ppList[0] = n; ppList[1] = n; }
         else { ppList[1]->next = n; n->prev = ppList[1]; ppList[1] = n; }
@@ -3313,7 +3313,7 @@ int CPlayerMelee::PredictBlockRatio(melee_execution_s *pExe, melee_move_s *pDef,
 
 int CPlayerMelee::SendPredictVars(float flRatio)
 {
-    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [?] vfunc +0xc (tempos de força)
+    float *pTbl = (float *)((void *(*)(void *))(*(void ***)m_pSkill)[3])(this);   // [OK] asm 106db5..106e3e: vtable +0xc de m_pSkill, tabela [1],[2],[3]
     MESSAGE_BEGIN(MSG_ONE, gmsgMeleeAtkHud, NULL, ENT(m_pAttacker->pev));
         WRITE_BYTE(4);
         WRITE_SHORT((int)(100.0f * pTbl[1]));
@@ -3384,7 +3384,7 @@ int CPlayerMelee::SetThrowAnim(char *szAnim, Activity &act)   // nome da sequên
         else                                                  // levantando
         {
             if (m_pAttacker->f_174 == GetThrowActivity() && m_pAttacker->f_78)
-                bStop = 1;                                    // [?] animação já terminou
+                bStop = 1;                                    // [OK] asm 10105b..101072: f_174 == GetThrowActivity && player+0x78
             if (m_pAttacker->LookupSequence("lay_ground") == m_pAttacker->pev->sequence ||
                 m_pAttacker->LookupSequence("lay_ground_recover") == m_pAttacker->pev->sequence)
                 strcpy(szAnim, "lay_ground_recover");
