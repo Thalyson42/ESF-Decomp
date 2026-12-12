@@ -604,14 +604,14 @@ BOOL CBot::CanAttackPlayer(CBasePlayer *pPlayer)
     char *pSkill = BOTF(this, char *, 0xa04);                                 // [OK]
     if (!(pSkill[0x38] || !BOTF(pPlayer, int, 0x770)))                        // [OK]
         return FALSE;
-    if (BOTF(pPlayer, int, 0x354) || BOTF(pPlayer, int, 0x358) ||             // [?] flags de estado do alvo
+    if (BOTF(pPlayer, int, 0x354) || BOTF(pPlayer, int, 0x358) ||             // [OK] asm 153440..15345b
         BOTF(pPlayer, int, 0x35c) || BOTF(pPlayer, int, 0x350))
         return FALSE;
     if (!pPlayer->IsAlive())                                                  // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
-    if (BOTF(pPlayer, int, 0x4c4))                                            // [?]
+    if (BOTF(pPlayer, int, 0x4c4))                                            // [OK] asm 15347a
         return FALSE;
-    // g_pGameRules->vtbl+0x44 (slot ~16): CanHavePlayerItem-like "FPlayerCanTakeDamage" [?]
+    // g_pGameRules->vtbl+0x44 (slot ~16): CanHavePlayerItem-like "FPlayerCanTakeDamage" [OK] asm 153486..153499: vptr+0x44, slot 0x40, args (rules, bot, alvo)
     return g_pGameRules->FPlayerCanTakeDamage(this, pPlayer) ? TRUE : FALSE;
 }
 
@@ -664,7 +664,7 @@ void CBot::ManageEnemyList(void)
             else if (!bValid)
             {
                 if (UTIL_IsValidPlayer(ENT(n), 0, 1))
-                    BOTF(this, CBasePlayer *, 0xb70) = ENT(n);                // [?] ultimo inimigo conhecido
+                    BOTF(this, CBasePlayer *, 0xb70) = ENT(n);                // [OK] asm 153fc0..153fdf
                 ENT(n) = NULL;
             }
         }
@@ -684,14 +684,14 @@ void CBot::ManageEnemyList(void)
 
         BOOL bBotLike = FALSE;
         if (!pEnt->IsNetClient())                                             // [OK] vtable +0xa4 = IsNetClient (relocacao)
-            bBotLike = (*((unsigned char *)pEnt->pev + 0x1a5) & 32) != 0;     // [?]
+            bBotLike = (*((unsigned char *)pEnt->pev + 0x1a5) & 32) != 0;     // [OK] asm 154059: test [pev+0x1a5],0x20
         if (bBotLike)
         {
             CBasePlayer *pTarget = BOTF(pEnt, CBasePlayer *, 0xb6c);          // inimigo do alvo
             if (pTarget != (CBasePlayer *)this && UTIL_IsValidPlayer(pTarget, 1, 1))
                 iPri -= 2;
         }
-        if (*(int *)((char *)pEnt->pev + 0x108) == 11)                        // [?]
+        if (*(int *)((char *)pEnt->pev + 0x108) == 11)                        // [OK] asm 1540a6: cmp [pev+0x108],0xb
             iPri += 2;
         if (BOTF(pEnt, int, 0x334) || BOTF(pEnt, int, 0x338))
             iPri += 2;
@@ -1117,7 +1117,7 @@ void CBot::AimAtEnemy(CBasePlayer *pEnemy)
 
 BOOL CBot::CheckForHuntEnemy(void)
 {
-    if (!BOTF(this, int, 0x320) || !*((char *)g_pBotManager + 0xd46) || BOTF(this, float, 0x1058) > gpGlobals->time)   // [?] 0x320 = vivo/ativo
+    if (!BOTF(this, int, 0x320) || !*((char *)g_pBotManager + 0xd46) || BOTF(this, float, 0x1058) > gpGlobals->time)   // [OK] asm 1542ab..1542e3
         return FALSE;
     BOTF(this, float, 0x1058) = gpGlobals->time + 1.25f;                      // [OK]
 
