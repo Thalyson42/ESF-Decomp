@@ -258,7 +258,7 @@ void CBotManager::MapFree(void)
         if (!UTIL_IsValidPlayer(pPl, 0, 0))
             continue;
         BOOL bBot = FALSE;
-        if (!pPl->IsNetClient())                                              // [?] vtable +0xa4
+        if (!pPl->IsNetClient())                                              // [OK] vtable +0xa4 = IsNetClient (relocacao)
             bBot = (*((unsigned char *)pPl->pev + 0x1a5) & 32) != 0;
         if (bBot && pPl)
         {
@@ -343,7 +343,7 @@ short CBotManager::GetNearestDBSpotIndex(CBasePlayer *pPlayer, float flMaxDist)
         if (pSpots[i].bDeleted)
             continue;
         float flD = (pSpots[i].vecPos - vecPos).Length();
-        if (flD < flBest && flD <= flMaxDist && HostCanReach(pHost, pSpots[i].vecPos))   // [?] vtable +0xe4
+        if (flD < flBest && flD <= flMaxDist && HostCanReach(pHost, pSpots[i].vecPos))   // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
         {
             flBest = flD;
             sBest = i;
@@ -871,7 +871,7 @@ void CBotManager::BotBalanceTeamsThink(void)
             if (IsBotPlayer(pPl) && pPl->pev->team == 1)
             {
                 *(short *)((char *)pPl + 0x1060) = 2;
-                g_pGameRules->ClientCommand(pPl, "jointeam");                 // [?] vfunc do gamerules
+                g_pGameRules->ClientCommand(pPl, "jointeam");                 // [OK] gamerules slot +0x60 = ClientCommand (relocacao)
                 nTeam1--;
                 if (nTeam1 <= nTeam2)
                     return;

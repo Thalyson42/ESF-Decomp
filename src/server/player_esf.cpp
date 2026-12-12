@@ -44,7 +44,7 @@ void CBasePlayer::SetMaxPowerLevel(int iPL)
         ALERT(at_console, "negative MaxPowerLevel\n");
         m_iMaxPowerLevel = 0;
     }
-    g_pGameRules->UpdatePowerLevels();      // [?] virtual do gamerules (+0xf0 da vtable) -- nome não confirmado
+    g_pGameRules->UpdatePlayerStats();      // [CORRIGIDO] asm f2bf8..f2c02: [gamerules vptr +0xf0] = UpdatePlayerStats(), sem argumentos
 }
 
 int CBasePlayer::GetPowerLevel(void)
@@ -79,7 +79,7 @@ void CBasePlayer::IncreaseStrength(CBasePlayer *pOther, int iFactor)
 // ---- Ki e velocidade ----
 BOOL CBasePlayer::UseKi(int iCost)
 {
-    float mult = m_pClass->GetKiEfficiency();          // [?] virtual da classe (+0x40 na vtable) devolve double
+    float mult = m_pClass->GetKiEfficiency();          // [OK] CBaseClass slot 0x40 = GetKiEfficiency (relocacao)
     float cost = (float)(int)(mult * (float)iCost);
     if (cost > pev->fuser4) return FALSE;             // [OK] ki = pev->fuser4
     pev->fuser4 -= cost;
@@ -124,7 +124,7 @@ void CBasePlayer::StartFly(void)
 {
     if (pev->flags & 0x400) return;                    // [?] bit do flags (0x400)
     if (m_fFlying) return;
-    if (!IsAlive()) return;                             // virtual +0x8c*... [?] slot 33 (+0x8c)
+    if (!IsAlive()) return;                             // virtual +0x8c = IsAlive [OK] (relocacao)
     if (f_328 || (f_37c && !f_478) || f_33c || f_358 /* ... */) return;
     // condições do decompilado (campos ainda sem nome): +0x328, +0x37c, +0x33c, +0x35c
     if (m_fBlocking) StopBlock();                      // [OK]

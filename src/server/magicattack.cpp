@@ -151,7 +151,7 @@ void CMagicAttack::SwatAway(CBasePlayer *pPlayer, int iDir)
     }
     pPlayer->SetAnimation(iAnim);                             // [OK]
 
-    Vector vecGun = pPlayer->GetGunPosition();                // [?] vtable slot 120 (0x1e0), retorno por ponteiro
+    Vector vecGun = pPlayer->GetGunPosition();                // [OK] vtable 0x1e0 = CBasePlayer::GetGunPosition (relocacao)
     vecGun = vecGun + gpGlobals->v_forward * (pev->fuser1 + 10.0f);   // [?] pev+0xe8: raio do ataque
     UTIL_SetOrigin(pev, vecGun);                              // [OK]
 

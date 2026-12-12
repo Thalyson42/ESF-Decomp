@@ -358,7 +358,7 @@ void CBasePlayer::PreThink()
             ESF_PEV_RAW_INT(pev, 0x15c) = 0;                  // [?]
             if (!m_fPoweredUp && !m_fTurbo)
                 ESF_PEV_RAW_INT(pev, 0x148) = 0;              // [?]
-            m_pClass->AddAllAttacks();                             // [?] callback do personagem (vtable +4, slot 0x30)
+            m_pClass->AddAllAttacks();                             // [OK] CBaseClass slot 0x30 = AddAllAttacks (relocacao)
         }
         f_34c = 0;
     }
@@ -468,7 +468,7 @@ void CBasePlayer::PreThink()
         while ((pEnt = UTIL_FindEntityInSphere(pEnt, pev->origin, 30.0f)) != NULL)
         {
             if (pEnt->Classify() == 1 && pEnt->pev->solid)
-                pEnt->TouchedByPlayer(this);                  // [?] virtual +0xb4 (slot 43)
+                pEnt->Touch(this);                           // [CORRIGIDO] asm f979f..f97ad: [vptr+0xb4] = CBaseEntity::Touch(CBaseEntity*) (nao ha TouchedByPlayer)
         }
     }
 

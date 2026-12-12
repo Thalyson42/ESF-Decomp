@@ -48,7 +48,7 @@ BOOL CBot::BotCanAscend(void)
         || BOTF(this, int, 0x32c) || BOTF(this, int, 0x340) || BOTF(this, int, 0x770) || BOTF(this, int, 0x37c)
         || BOTF(this, int, 0x478) || BOTF(this, int, 0x6bc))
         return FALSE;
-    if (!IsAlive())                                                           // [?] vtable +0x8c
+    if (!IsAlive())                                                           // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
     if (BOTF(this, int, 0x33c) && !BOTF(this, int, 0x354))
         return FALSE;
@@ -607,7 +607,7 @@ BOOL CBot::CanAttackPlayer(CBasePlayer *pPlayer)
     if (BOTF(pPlayer, int, 0x354) || BOTF(pPlayer, int, 0x358) ||             // [?] flags de estado do alvo
         BOTF(pPlayer, int, 0x35c) || BOTF(pPlayer, int, 0x350))
         return FALSE;
-    if (!pPlayer->IsAlive())                                                  // [?] vtable +0x8c
+    if (!pPlayer->IsAlive())                                                  // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
     if (BOTF(pPlayer, int, 0x4c4))                                            // [?]
         return FALSE;
@@ -633,7 +633,7 @@ BOOL CBot::IsValidEnemy(CBasePlayer *pPlayer)
         return FALSE;
 
     if (!BOTF(this, char, 0xa20))                                             // [OK]
-        return CanReachPoint(pPlayer->pev->origin) == 1;                      // [?] vtable +0xe4
+        return CanReachPoint(pPlayer->pev->origin) == 1;                      // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
     int idx = ENTINDEX(pPlayer->pev->pContainingEntity) - 1;                  // [OK]
     return ((1 << (idx & 31)) & BOTF(this, unsigned int, 0xaa4)) != 0;        // [OK]
 }
@@ -683,7 +683,7 @@ void CBot::ManageEnemyList(void)
             iPri = 0;
 
         BOOL bBotLike = FALSE;
-        if (!pEnt->IsNetClient())                                             // [?] vtable +0xa4
+        if (!pEnt->IsNetClient())                                             // [OK] vtable +0xa4 = IsNetClient (relocacao)
             bBotLike = (*((unsigned char *)pEnt->pev + 0x1a5) & 32) != 0;     // [?]
         if (bBotLike)
         {
@@ -786,7 +786,7 @@ CBasePlayer *CBot::BotFindEnemy(void)
                     if (!UTIL_IsValidPlayer(pOther, 1, 1))
                         continue;
                     BOOL bBotLike = FALSE;
-                    if (!pOther->IsNetClient())                               // [?] vtable +0xa4
+                    if (!pOther->IsNetClient())                               // [OK] vtable +0xa4 = IsNetClient (relocacao)
                         bBotLike = (*((unsigned char *)pOther->pev + 0x1a5) & 32) != 0;
                     if (!bBotLike || !pOther)
                         continue;
@@ -995,7 +995,7 @@ BOOL CBot::BotCanPowerUp(void)
     for (int i = 0; i < 4; i++)
         if (BOTF(this, int, s_off[i]))
             return FALSE;
-    if (!IsAlive())                                                           // [?] vtable +0x8c
+    if (!IsAlive())                                                           // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
     static const int s_off2[] = { 0x328, 0x340, 0x770, 0x37c, 0x478, 0x6bc };
     for (int i = 0; i < 6; i++)
@@ -1080,7 +1080,7 @@ BOOL CBot::BotShouldMakeKameTorps(void)
         {
             CBasePlayer *pMate = BOTF(this, CBasePlayer *, 0xa24 + i * 4);
             BOOL bBotLike = FALSE;
-            if (!pMate->IsNetClient())                                        // [?] vtable +0xa4
+            if (!pMate->IsNetClient())                                        // [OK] vtable +0xa4 = IsNetClient (relocacao)
                 bBotLike = (*((unsigned char *)pMate->pev + 0x1a5) & 32) != 0;
             if (bBotLike && pev->team == pMate->pev->team && pMate &&
                 UTIL_IsValidPlayer(BOTF(pMate, CBasePlayer *, 0xb6c), 1, 1))  // aliado com inimigo valido
@@ -1171,7 +1171,7 @@ BOOL CBot::CheckForHuntEnemy(void)
             if (flD < flBest)      { flBest = flD; sScore = 2; }
             if (flD < flBestTrail) { flBestTrail = flD; sScore += 1; }
             BOOL bSame = (pPos[0] == BOTF(this, float, 0x1048) && pPos[1] == BOTF(this, float, 0x104c) && pPos[2] == BOTF(this, float, 0x1050));
-            if (!bSame && sScore >= sBestScore && CanReachPoint(vecTrail))    // [?] vtable +0xe4
+            if (!bSame && sScore >= sBestScore && CanReachPoint(vecTrail))    // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
             {
                 sBestScore = sScore;
                 sBestIdx = k;
@@ -1370,7 +1370,7 @@ CBaseEntity *CBot::GetNearestHostileAttack(float flMinDist, float flMaxDist)
             continue;
         if (flDist > flBest || (short)UTIL_GetHeadingPercentage(this, pEnt) <= 64 ||
             (BOTF(this, char, 0x9fc) && !EntIsInFieldOfView(this, pEnt)) ||
-            !CanReachPoint(pEnt->pev->origin))                                // [?] vtable +0xe4
+            !CanReachPoint(pEnt->pev->origin))                                // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
             continue;
         pBest = pEnt;
         flBest = flDist;
@@ -1445,7 +1445,7 @@ void CBot::CheckSBotStuff(void)
     if (pev->team != 2)                                                       // [OK] SBots ficam no time 2 (Good)
     {
         BOTF(this, short, 0x1060) = 2;
-        g_pGameRules->ClientCommand(this, "jointeam");                        // [?] vfunc do gamerules (+0x60 do objeto em +0x44)
+        g_pGameRules->ClientCommand(this, "jointeam");                        // [OK] gamerules vptr(+0x44) slot +0x60 = ClientCommand (relocacao)
     }
 
     char szTag[32];
@@ -1506,7 +1506,7 @@ BOOL CBot::SearchDBGatherSpot(void)
         return FALSE;
     if (GatherDBPosForTeamEvil == g_vecZero || !BOTF(this, int, 0x760))
         return FALSE;
-    if (CanReachPoint(*GatherPosForTeam(this)))                               // [?] vtable +0xe4
+    if (CanReachPoint(*GatherPosForTeam(this)))                               // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
         return TRUE;
     short iWP = -1;
     if (num_waypoints)
@@ -1589,7 +1589,7 @@ BOOL CBot::SearchDragonBall(void)
             continue;
         if ((pEnt->pev->origin - vecGather).Length() < 1000.0f)               // [OK] esfera ja esta no ponto de reuniao
             continue;
-        if (!CanReachPoint(pEnt->pev->origin))                                // [?] vtable +0xe4
+        if (!CanReachPoint(pEnt->pev->origin))                                // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
         {
             if (iMyWP == -1)
                 continue;
@@ -1645,12 +1645,12 @@ void CBot::MakePlayerList(void)
             continue;
 
         BOOL bBotLike = FALSE;
-        if (!pPl->IsNetClient())                                              // [?] vtable +0xa4
+        if (!pPl->IsNetClient())                                              // [OK] vtable +0xa4 = IsNetClient (relocacao)
             bBotLike = (*((unsigned char *)pPl->pev + 0x1a5) & 32) != 0;
         if (bBotLike && pPl)
             BOTF(pPl, unsigned int, 0xaa8) |= uMyBit;                         // espelha: o outro bot tambem ja checou este par
         uChecked |= uBit;
-        if (CanReachPoint(pPl->pev->origin))                                  // [?] vtable +0xe4
+        if (CanReachPoint(pPl->pev->origin))                                  // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
         {
             BOTF(this, CBasePlayer *, 0xa24 + BOTF(this, char, 0xaac) * 4) = pPl;
             BOTF(this, char, 0xaac)++;
@@ -1702,7 +1702,7 @@ void CBot::LetBotJoinTeam(void)
         else if (iTeam1 < iTeam2) sTeam = 1;
         else                      sTeam = RANDOM_LONG(1, 2);                  // [OK]
     }
-    g_pGameRules->ClientCommand(this, "jointeam");                            // [?] vfunc +0x60 do objeto em +0x44 do gamerules
+    g_pGameRules->ClientCommand(this, "jointeam");                            // [OK] gamerules vptr(+0x44) slot +0x60 = ClientCommand (relocacao)
     BOTF(this, int, 0x9ec) = 2;
 }
 
@@ -1852,7 +1852,7 @@ BOOL CBot::CurrentWPIsValid(void)
     if (iWP != -1 && BOTF(this, float, 0x1004) + 5.0 >= gpGlobals->time)      // [OK] wp atual escolhido ha menos de 5s
     {
         Vector vecWP(waypoints[iWP].x, waypoints[iWP].y, waypoints[iWP].z);
-        return CanReachPoint(vecWP) == 1;                                     // [?] vtable +0xe4
+        return CanReachPoint(vecWP) == 1;                                     // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
     }
     return FALSE;
 }

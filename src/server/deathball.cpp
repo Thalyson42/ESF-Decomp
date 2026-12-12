@@ -73,7 +73,7 @@ void CDeathBall::GrowChargeSprite(void)
 
 void CDeathBall::EnableChargeSprite(void)
 {
-    GrowChargeSprite();   // [OK] +0x174         // [?] slot 0x174 desconhecido
+    GrowChargeSprite();   // [OK] +0x174         // [OK] slot 0x174 = CDeathBall::GrowChargeSprite (relocacao)
     ((CSprite *)f_1d4)->TurnOn();
 }
 

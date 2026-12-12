@@ -28,7 +28,7 @@ void ClientDisconnect(edict_t *pEntity)
     CBasePlayer *pPlayer = (CBasePlayer *)GET_PRIVATE(pEntity ? pEntity : INDEXENT(0));
     pPlayer->SetPowerLevel(0);                             // [OK]
     pPlayer->SetMaxPowerLevel(0);                          // [OK]
-    pPlayer->UpdateClientData();                           // [?] vtable +0x204 (SDK: slot UpdateClientData)
+    pPlayer->UpdateClientData();                           // [OK] vtable +0x204 = CBasePlayer::UpdateClientData (relocacao)
     pPlayer->RemoveSpecialModes();                         // [OK]
 
     char text[256];
@@ -210,7 +210,7 @@ void Host_Say(edict_t *pEntity, int teamonly)
             continue;
         if (g_VoiceGameMgr.PlayerHasBlockedPlayer((CBasePlayer *)pReceiver, client))
             continue;
-        if (teamonly && g_pGameRules->PlayerRelationship(pReceiver, CBaseEntity::Instance(pEntity)) != GR_TEAMMATE)   // [?] vtable +0xc8
+        if (teamonly && g_pGameRules->PlayerRelationship(pReceiver, CBaseEntity::Instance(pEntity)) != GR_TEAMMATE)   // [OK] vtable +0xc8 = CHalfLifeMultiplay::PlayerRelationship (relocacao)
             continue;
 
         MESSAGE_BEGIN(MSG_ONE, gmsgSayText, NULL, pReceiver->pev);

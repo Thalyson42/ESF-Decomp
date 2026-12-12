@@ -40,8 +40,7 @@ PY
   python3 - "$B/dlls/cbase.h" <<'PY'
 import sys
 p=sys.argv[1]; t=open(p).read()
-k=t.index('virtual void Touch(')
-t=t[:k]+'virtual void TouchedByPlayer(class CBasePlayer *) {}   // [?] ESF vtable +0xb4\n\t'+t[k:]
+# [CORRIGIDO] nao existe TouchedByPlayer: o slot +0xb4 do original e CBaseEntity::Touch (relocacao de __vt_11CBaseEntity)
 open(p,'w').write(t)
 PY
   python3 - "$B/dlls" <<'PY'
@@ -94,10 +93,10 @@ import sys
 g=sys.argv[1]; t=open(g).read()
 k=t.index('class CGameRules')
 k=t.index('public:',k)+7
-t=t[:k]+'\n\tvirtual void UpdatePowerLevels(void) {}   // [?] ESF\n\tvirtual void DragonBallPickUp(int, int) {}   // [OK] +0xf4\n\tvirtual void DragonBallDrop(int, class CDragonBall *) {}   // [OK] +0xf8\n\tint m_iHighestPL;   // [?]\n'+t[k:]
+t=t[:k]+'\n\tvirtual void UpdatePlayerStats(void) {}   // [OK] +0xf0 (UpdatePlayerStats__10CGameRules)\n\tvirtual void DragonBallPickUp(int, int) {}   // [OK] +0xf4\n\tvirtual void DragonBallDrop(int, class CDragonBall *) {}   // [OK] +0xf8\n\tint m_iHighestPL;   // [?]\n'+t[k:]
 k=t.index('class CHalfLifeMultiplay')
 k=t.index('public:',k)+7
-t=t[:k]+'\n\tint m_iAveragePL;                                   // [?] ESF\n\tvirtual void GiveBaseItems(CBasePlayer *pPlayer) {}  // [?] vtable +0xf0\n'+t[k:]
+t=t[:k]+'\n\tint m_iAveragePL;                                   // [?] ESF\n'+t[k:]
 open(g,'w').write(t)
 PY
   python3 - "$B/dlls/teamplay_gamerules.h" <<'PY'

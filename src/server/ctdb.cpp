@@ -181,7 +181,7 @@ BOOL CHalfLifeCaptureTheDragonBalls::ClientCommand(CBasePlayer *pPlayer, const c
         if (fCan)
         {
             pPlayer->IncreasePL(1000000);                 // [OK]
-            GiveBaseItems(pPlayer);                       // [?] vtable +0xf0 (argumento nao aparece no decompilado)
+            UpdatePlayerStats();                          // [CORRIGIDO] asm 9b446..9b450: [this+0x44 vptr +0xf0] = UpdatePlayerStats(), sem argumentos
             FinishWish(pPlayer, 1);
         }
     }

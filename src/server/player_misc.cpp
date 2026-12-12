@@ -73,7 +73,7 @@ void CBasePlayer::RemoveSpecialModes(void)
 void CBasePlayer::RemoveAllWeapons(int iFlag)
 {
     if (m_pActiveItem) {
-        m_pActiveItem->Holster(0);                                // [?] vfunc +0x104
+        m_pActiveItem->Holster(0);                                // [OK] vfunc +0x104 = CBasePlayerItem::Holster(int) (relocacao)
         m_pActiveItem = NULL;
     }
     m_pLastItem = NULL;                                           // +0x970
@@ -85,7 +85,7 @@ void CBasePlayer::RemoveAllWeapons(int iFlag)
             MESSAGE_END();
             CBasePlayerItem *pItem = m_pActiveItem;
             CBasePlayerItem *pNext = pItem->m_pNext;              // +0x84
-            pItem->Drop();                                        // [?] vfunc +0x114 (Kill/Drop)
+            pItem->Drop();                                        // [OK] vfunc +0x114 = CBasePlayerItem::Drop (relocacao)
             m_pActiveItem = pNext;
         }
         m_rgpPlayerItems[i] = NULL;
@@ -94,7 +94,7 @@ void CBasePlayer::RemoveAllWeapons(int iFlag)
     pev->viewmodel = 0;
     pev->weaponmodel = 0;
     if (iFlag) pev->weapons = 0;
-    UpdateClientData();                                      // [?] vtable +0x204
+    UpdateClientData();                                      // [OK] vtable +0x204 = UpdateClientData (relocacao)
     MESSAGE_BEGIN(MSG_ONE, gmsgCurWeapon, NULL, pev);
         WRITE_BYTE(0); WRITE_BYTE(0); WRITE_BYTE(0);
     MESSAGE_END();
@@ -107,7 +107,7 @@ BOOL CBasePlayer::CanMelee(CBasePlayer *pOther)
     if (st == 4 || st == 6 || st == 3 || st == 5) return FALSE;
     if (PEI(pOther, 0x354) || PEI(pOther, 0x358) || PEI(pOther, 0x35c) || PEI(pOther, 0x364) ||
         PEI(pOther, 0x770) || PEI(pOther, 0x6bc) || PEI(pOther, 0x350)) return FALSE;
-    if (!pOther->IsAlive()) return FALSE;                          // [?] vfunc +0x8c
+    if (!pOther->IsAlive()) return FALSE;                          // [OK] vfunc +0x8c = IsAlive (relocacao)
     if (PEI(pOther, 0x4c4)) return FALSE;
     if (gpGlobals->time - nomeleehittime->value < *(float *)((char *)pOther + 0x3a4)) return FALSE;   // tempo mínimo entre hits
     return GameRules_FPlayerCanTakeDamage(g_pGameRules, this, pOther) ? TRUE : FALSE;

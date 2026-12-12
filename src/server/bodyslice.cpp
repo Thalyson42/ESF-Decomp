@@ -77,6 +77,6 @@ void CBodySlice::SpawnBodySlices(entvars_t *pevVictim, bool bFlyOff)
         {
             pSlice->FlyOffThink();
         }
-        pSlice->m_bloodColor = CBaseEntity::Instance(pevVictim->pContainingEntity)->BloodColor();   // vfunc +0x40 [?]
+        pSlice->m_bloodColor = CBaseEntity::Instance(pevVictim->pContainingEntity)->BloodColor();   // vfunc +0x40 = CBaseEntity::BloodColor [OK] (relocacao)
     }
 }

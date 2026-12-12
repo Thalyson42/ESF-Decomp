@@ -59,7 +59,7 @@ void CHalfLifeMultiplay::ClientDisconnected(edict_t *pClient)
 void CHalfLifeMultiplay::PlayerSpawn(CBasePlayer *pPlayer)    // ESF: sem armas/munição do SDK; define PL e vida do personagem
 {
     pPlayer->pev->weapons |= (1 << WEAPON_SUIT);              // [OK]
-    GiveBaseItems(pPlayer);                                   // [OK] virtual +0xf0 do gamerules (equipamento inicial)
+    UpdatePlayerStats();                                      // [CORRIGIDO] asm dca51..dca61: virtual +0xf0 = UpdatePlayerStats(), sem argumentos
 
     int iPL;
     if (plcatchup.value == 1.0f)                              // [OK] "catch-up": novos jogadores nascem mais perto do PL médio
@@ -191,7 +191,7 @@ void CHalfLifeMultiplay::Think(void)
     }
     if (ESF_GR_F(0x54) != characterlimit.value)               // [OK] ESF: slot 0x38/4-2 = 12 da vtable
     {
-        ((void (*)(CGameRules *, int))(*(void ***)this)[(0x38 / 4)])(this, 0);   // [?] assinatura/slot a conferir
+        ((void (*)(CGameRules *, int))(*(void ***)this)[(0x38 / 4)])(this, 0);   // [OK] slot 0x38 = UpdateGameMode(CBasePlayer*) (relocacao)
         ESF_GR_F(0x54) = characterlimit.value;
     }
 
@@ -321,7 +321,7 @@ void CHalfLifeTeamplay::Think(void)
             if (!plr->IsNetClient())                                // [OK] vfunc +0xa4 (asm 0x127c07), depois flags & FL_FAKECLIENT
                 fake = (plr->pev->flags & FL_FAKECLIENT) != 0;
             if (!fake && plr->pev->team == 2)
-                ((void (*)(CGameRules *, CBaseEntity *, const char *))(*(void ***)this)[0x114 / 4])(this, plr, "Good");   // [?] slot 0x114 = ChangePlayerTeam?
+                ((void (*)(CGameRules *, CBaseEntity *, const char *))(*(void ***)this)[0x114 / 4])(this, plr, "Good");   // [OK] slot 0x114 = CHalfLifeTeamplay::JoinTeam(CBasePlayer*, const char*) (relocacao)?
         }
     }
 }

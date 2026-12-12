@@ -1160,7 +1160,7 @@ void CHuntEnemyTask::TaskThink(void)
                             continue;                           // [OK] longe demais / perto demais
                         if (vecTrail == Vector(BOTF(m_pBot, float, 0x1048), BOTF(m_pBot, float, 0x104c), BOTF(m_pBot, float, 0x1050)))
                             continue;                           // [OK] ja foi ate la
-                        if (!m_pBot->CanReachPoint(vecTrail))   // [?] vtable +0xe4 do bot
+                        if (!m_pBot->CanReachPoint(vecTrail))   // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
                             continue;
                         int iScore = 1;                         // [OK] asm tem 2 acumuladores (ebp-0x7c/-0x80) iniciados e atualizados iguais: score 1 ou 3
                         if (flTrailDist < flNearest) { flNearest = flTrailDist; iScore = 3; }

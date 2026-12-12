@@ -277,7 +277,7 @@ void CCariedDragonBall::PrimaryAttack(void)
     Vector vecSrc = m_pPlayer->GetGunPosition();
     CDragonBall::ThrowDragonBall(m_pPlayer->pev, vecSrc, vecVel, PF(m_pPlayer, int, 0x760));
     PF(m_pPlayer, int, 0x760) = 0;
-    RetireWeapon();                                     // [?] vtable +0x14c
+    RetireWeapon();                                     // [OK] vtable +0x14c = CBasePlayerWeapon::RetireWeapon (relocacao)
 }
 
 void CCariedDragonBall::SecondaryAttack(void)

@@ -103,7 +103,7 @@ void CSpiritBomb::Holster(int skiplocal)
             MESSAGE_BEGIN(MSG_ALL, gmsgRemoveEffect);             // [OK] tipo 2 = MSG_ALL
             WRITE_SHORT(ENTINDEX(m_pBomb->edict()));
             MESSAGE_END();
-            m_pBomb->vfunc_1fc();                                 // [?] +0x1fc (remove/kill da bola)
+            m_pBomb->Remove();                                   // [OK] vtable +0x1fc = CBeamAttack::Remove (relocacao de __vt_.. via tools/vslot.py)
             m_pBomb = NULL;
         }
         else if (m_fShoot2)
