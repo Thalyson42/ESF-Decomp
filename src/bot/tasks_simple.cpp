@@ -585,7 +585,7 @@ short CKameTorpTask::CountTorps(void)
     CBaseEntity *pTorp = NULL;
     while ((pTorp = UTIL_FindEntityByClassname(pTorp, "Kame Torpedo")) != NULL)   // [OK]
     {
-        if (!IsNull(pTorp->edict()) && pTorp->pev->owner == m_pEdict && pTorp->pev->velocity.Length() <= 0.0f)   // [OK] parados
+        if (!IsNull(pTorp) && pTorp->pev->owner == m_pEdict && pTorp->pev->velocity.Length() <= 0.0f)   // [OK] parados
             n++;
     }
     return n;
@@ -807,7 +807,7 @@ void CShootCandyTask::TaskThink(void)
     CBaseEntity *pCandy = NULL;
     while ((pCandy = UTIL_FindEntityByClassname(pCandy, "candy")) != NULL)   // [OK]
     {
-        if (IsNull(pCandy->edict()))
+        if (IsNull(pCandy))
             continue;
         if ((pCandy->pev->origin - m_pBot->pev->origin).Length() <= 750.0)   // [OK]
         {

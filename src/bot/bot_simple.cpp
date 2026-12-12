@@ -1362,7 +1362,7 @@ CBaseEntity *CBot::GetNearestHostileAttack(float flMinDist, float flMaxDist)
         pEnt = UTIL_FindEntityByString(pEnt, "globalname", "magic_attack");   // [OK]
         if (!pEnt)
             break;
-        if (IsNull(pEnt->edict()))
+        if (IsNull(pEnt))
             continue;
         if (g_teamplay && pEnt->pev->owner && !IsNull(pEnt->pev->owner) &&
             pEnt->pev->owner->v.team == pev->team)                            // [OK] ataque do proprio time
@@ -1430,14 +1430,14 @@ void CBot::CheckSBotStuff(void)
             pev->fuser4 = (float)iKi;
         }
         int iHealth = (int)pev->health;
-        int iMax = BOTF(this, int, 0x24c);                                    // [?] vida maxima
+        int iMax = BOTF(this, int, 0x24c);                                    // [OK] asm 13ca1b: [this+0x24c]
         if (iHealth < iMax)
         {
             if (*(unsigned short *)(pEntry + 2) == 0xffff)
                 pev->health = (float)iMax;
             else
             {
-                iHealth = (int)((double)*(short *)(pEntry + 2) + pev->health);
+                iHealth = (short)(int)((double)*(short *)(pEntry + 2) + pev->health);   // [CORRIGIDO] asm 13ca96: movsx dx (trunca p/ short antes de comparar)
                 if (iHealth > iMax) iHealth = (short)iMax;
                 pev->health = (float)iHealth;
             }
@@ -1528,10 +1528,10 @@ BOOL CBot::SearchDBGatherSpot(void)
 
 BOOL CBot::SearchGatheredSpot(void)
 {
-    if (BOTF(this, char, 0xb39))                                              // [?]
+    if (BOTF(this, char, 0xb39))                                              // [OK] asm 169f88
         return FALSE;
     CBaseEntity *pBall = UTIL_FindEntityByClassname(NULL, "dragonball");
-    if (IsNull(pBall->edict()))
+    if (IsNull(pBall))
         return FALSE;
     Vector vecBall = pBall->pev->origin;
     if (CanReachPoint(vecBall))
@@ -1584,7 +1584,7 @@ BOOL CBot::SearchDragonBall(void)
         pEnt = UTIL_FindEntityByClassname(pEnt, "dragonball");
         if (!pEnt)
             break;
-        if (IsNull(pEnt->edict()))
+        if (IsNull(pEnt))
             continue;
         float flDist = (pEnt->pev->origin - pev->origin).Length();
         if (flDist >= flBest)

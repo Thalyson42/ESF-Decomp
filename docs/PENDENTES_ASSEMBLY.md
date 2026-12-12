@@ -153,3 +153,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [PENDENTE] placeholders vfunc_12c/vfunc_item_28/vf_158/vf_104/vf_fc em syntax_check.sh devem virar GetWeaponPtr/HolsterWhenMeleed/Holster/Deploy reais (nomes confirmados acima).
 - [CORRIGIDO] GetBestEscapeSwoopDir: removido UTIL_MakeVectors(v_angle) inicial (asm usa gpGlobals ja calculados); movetype==11 [OK]; AvoidAttacksWhileSwoop/FindWaypoint/ReachedGoalWP [OK]; CheckForHuntEnemy devolve FALSE com indices 0xffff.
 - [CORRIGIDO] ChargeMeleeCombo: 2o RandomLong e (0,1) se iDir==2, senao (0,2). [OK] GetStunTime alvo +0x4a8+0x380.
+- [CORRIGIDO] IsNull: asm usa overload CBaseEntity* (nao edict) em SearchGatheredSpot, SearchDragonBall, GetNearestHostileAttack, CountTorps, CShootCandyTask::TaskThink. CheckSBotStuff: soma de vida truncada p/ short antes de comparar.
