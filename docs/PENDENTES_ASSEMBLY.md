@@ -143,3 +143,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [OK] playermelee: EmitDamage SpawnBodySlices(pev,false); Block DirectionsToFlags; CanUseTrunksSword (HasSword +0x4c, GetStartHealth +0x10, limiar 0.2).
 - [CORRIGIDO] ContinueBlockStun: next fora de 0..2 retorna 1 sem zerar iAmt (asm 104e62); case 2 retorna 0. EmitExeSound bparams conferem.
 - [CORRIGIDO] GetEnemyPrepunch: direcao frontal vem de CSwoop::GetCurrentDirection(player+0x504), nao de v_forward. [OK] SetComboMoves Classify (+0x34), Switch (GetStunTime*GetBlockRatio), MeleeFrameAdvance +0x5a0.
+- [OK] playermelee: EmitDamage dano (GetDamage*GetPowerRatio, min 1); SetAtkBehindAndBlocking v_angle +0x74 e limiar -1.0; marcas SpawnBodySlices/Block/CanUseTrunksSword reaplicadas (sed anterior errou a linha).

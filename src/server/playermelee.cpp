@@ -2907,7 +2907,7 @@ int CPlayerMelee::EmitDamage()
         {
             if (m_pExeCur->f_54 == 2 || m_pExeCur->f_3c)  // acertou (não bloqueado)
             {
-                float dmg = GetDamage() * GetPowerRatio(m_pDefender);   // [?]
+                float dmg = GetDamage() * GetPowerRatio(m_pDefender);   // [OK] asm 103c91..103ca9, min 1.0
                 if (dmg < 1.0f) dmg = 1.0f;
                 m_pDefender->TakeDamage(m_pAttacker->pev, m_pAttacker->pev, dmg, 0x2000000);
                 if (m_pExeCur->f_3c && m_pExeCur->f_54 == 1)
@@ -2959,7 +2959,7 @@ int CPlayerMelee::EmitDamage()
             EMIT_SOUND_DYN(ENT(pVictim->pev), CHAN_WEAPON, "weapons/swordkill.wav", 1.0, 0.8, 0, 100);
             MeleeText(4, 0);
             pVictim->pev->solid = SOLID_NOT;
-            CBodySlice::SpawnBodySlices(pVictim->pev, 0);          // [?] 2º arg
+            CBodySlice::SpawnBodySlices(pVictim->pev, 0);          // [OK] asm 1040cd: pushw 0 (bool false)
             pVictim->pev->effects |= EF_NODRAW;
             pVictim->pev->velocity = Vector(0, 0, 0);
             pVictim->pev->movetype = 5;
@@ -2987,7 +2987,7 @@ int CPlayerMelee::Block(int iAttackDir, int iDefendDir)   // 1 = a defesa cobre 
     int a = iAttackDir;
     if (a & 1)     a &= ~1;                                   // tira "ataque"
     if (a & 0x800) a &= ~0x800;                               // tira "alt"
-    for (int i = 2; i <= 5; i++)                              // [?] o decompilado usa CSwoop::DirectionsToFlags (código idêntico)
+    for (int i = 2; i <= 5; i++)                              // [OK] asm 104ac9: CSwoop::DirectionsToFlags(i), i=2..5
     {
         if (!(DirectionsToFlags(i) & a) && (DirectionsToFlags(i) & iDefendDir))
             return 0;                                         // defesa em direção que o golpe não tem
@@ -2997,13 +2997,13 @@ int CPlayerMelee::Block(int iAttackDir, int iDefendDir)   // 1 = a defesa cobre 
 
 int CPlayerMelee::CanUseTrunksSword(CBasePlayer *pVictim)
 {
-    if (!m_pAttacker->m_pClass->HasSword()) return 0;        // [?] "personagem tem espada" (vtable do CBaseClass +0x4c)
+    if (!m_pAttacker->m_pClass->HasSword()) return 0;        // [OK] asm 103b95: vtable +0x4c (HasSword) de m_pClass (+0x764)
     melee_execution_s *e = m_pExeCur;
     if (e->m_pNext) return 0;                                 // só no último golpe
     if (e->f_54 != 2 && !e->f_3c) return 0;
     if (e->m_iStrength != 2) return 0;
     if (!(e->f_20 & 1)) return 0;                             // só soco forte
-    float flMax = (float)pVictim->m_pClass->GetStartHealth();       // [?] vida máxima
+    float flMax = (float)pVictim->m_pClass->GetStartHealth();       // [OK] asm 103bdb: vtable +0x10 (GetStartHealth); health/max < 0.2 (double)
     return (pVictim->pev->health / flMax < 0.2) ? 1 : 0;     // [OK] vítima abaixo de 20%
 }
 
@@ -3166,10 +3166,10 @@ int CPlayerMelee::SetAtkBehindAndBlocking()
     f_0d4 = 0;
     f_0d8 = 0;
     Vector vecOther, vecMine;
-    g_engfuncs.pfnAngleVectors(m_pAttackerOther->pev->v_angle, vecOther, NULL, NULL);   // [?] +0x74
+    g_engfuncs.pfnAngleVectors(m_pAttackerOther->pev->v_angle, vecOther, NULL, NULL);   // [OK] asm 108776: pev+0x74 (v_angle), pfnAngleVectors
     g_engfuncs.pfnAngleVectors(m_pAttacker->pev->v_angle, vecMine, NULL, NULL);
     Vector vecNeg = -vecMine;
-    if (DotProduct(vecNeg, vecOther) < -1.0f)                 // [?] limiar literal do binário (-1.0)
+    if (DotProduct(vecNeg, vecOther) < -1.0f)                 // [OK] asm 1087de: constante -1.0f (float)
         f_0d8 = 1;                                            // atacante pelas costas
     else
     {
