@@ -3051,7 +3051,7 @@ int CPlayerMelee::SetComboMoves()                             // marca nos golpe
     if (!pFirst) return 0;
     while (pFirst->m_pNext) pFirst = pFirst->m_pNext;         // o mais antigo
     struct melee_move_node { int m_iCount; int m_iType; struct { int flags; int value; } e[8]; melee_move_node *next; melee_move_node *prev; };   // [OK] ver AddMove
-    int iList = m_pAttacker->m_pClass->Classify();            // [?] índice da lista de combos do personagem
+    int iList = m_pAttacker->m_pClass->Classify();            // [OK] asm 1042f6: vtable +0x34 (Classify) de m_pClass; lista em this+0x150
     for (melee_move_node *pNode = (melee_move_node *)m_pMoveList[iList]; pNode; pNode = pNode->next)
     {
         for (melee_move_s *m = pFirst; m; m = m->m_pPrev)
@@ -3087,7 +3087,7 @@ int CPlayerMelee::Switch()                                    // fim dos golpes 
     int bFlag = pD->f_0f0;
     if (!pD->f_0f0 && !pD->f_0ec) return (StopMelee(), 0);         // [OK]
     if (pD->f_0f0 && !pD->f_0ec)
-        flStun = pD->GetStunTime() * GetBlockRatio(f_0c0, f_0bc);   // [?] o decompilado perde o produto
+        flStun = pD->GetStunTime() * GetBlockRatio(f_0c0, f_0bc);   // [OK] asm 1034a8..1034ca: GetStunTime * GetBlockRatio(+0xc0, +0xbc)
     SimpleSwitch(pD, flStun, (ADV_MELEE_STATUS)3);
     f_0ec = 0;
     pD->f_0ec = 0;
@@ -3107,8 +3107,8 @@ CBasePlayer *CPlayerMelee::GetEnemyPrepunch(CBasePlayer *pPrefer)   // melhor al
         if (flDist < flBest && pEnt != (CBaseEntity *)m_pAttacker && pEnt->IsPlayer() && pEnt->IsAlive() && !((CBasePlayer *)pEnt)->f_4c4)
         {
             Vector vecDir = (pEnt->pev->origin - m_pAttacker->pev->origin).Normalize();
-            UTIL_MakeVectors(m_pAttacker->pev->v_angle);      // [?] o decompilado chama CSwoop::GetCurrentDirection(&v, player+0x6bc)
-            if (DotProduct(vecDir, gpGlobals->v_forward) > 0.7f)    // [OK] 0x3f333333
+            Vector vecFwd = m_pAttacker->m_Swoop.GetCurrentDirection();   // [CORRIGIDO] asm 1086ac: CSwoop::GetCurrentDirection(&v, player+0x504); antes UTIL_MakeVectors/v_forward
+            if (DotProduct(vecDir, vecFwd) > 0.7f)            // [OK] 0x3f333333
             {
                 pBest = pEnt;
                 flBest = flDist;
@@ -3123,7 +3123,7 @@ int CPlayerMelee::MeleeFrameAdvance()                         // avança a anima
 {
     int iOldSeq = m_pAttacker->pev->sequence;
     char szModel[64];
-    strcpy(szModel, m_pAttacker->f_5a0);                      // [?] nome do modelo (+0x5a0)
+    strcpy(szModel, m_pAttacker->f_5a0);                      // [OK] asm 1006d2: strcpy(szModel, player+0x5a0)
     UTIL_SetPlayerModel(m_pAttacker, "player");
     plrmelee_anim_s *pAnim = (plrmelee_anim_s *)GetCurrentAnim();
     if (pAnim)
