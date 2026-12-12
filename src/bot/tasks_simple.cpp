@@ -2109,7 +2109,7 @@ void CDrainEntsTask::TaskThink(void)
             continue;
         fAny = TRUE;
         if (fBeam)
-            UTIL_DrawBeamToAll(m_pBot->GetGunPosition(), pEnt->pev->origin, 20, 8, 125, 255, 255, 250, 5);   // [?] argumentos
+            UTIL_DrawBeamToAll(m_pBot->EyePosition(), pEnt->pev->origin, 20, 8, 125, 255, 255, 250, 5);   // [CORRIGIDO] asm 152a85..152ad1: inicio = EyePosition (vtable +0xd0), nao GetGunPosition; args (20,8,125,255,255,250,5) [OK]
         if (pPlayer)
             DrainPlayer(pPlayer);
         else

@@ -1910,7 +1910,7 @@ void CBot::ShootHealthBeam(CBasePlayer *pTarget)
     }
     if (BOTF(this, float, 0xbb4) > gpGlobals->time)                           // [OK] ainda em recarga: sem feixe
         return;
-    UTIL_DrawBeamToAll(pev->origin, pTarget->pev->origin, 40, 20, 125, 255, 255, 250, 0);   // [OK] asm 154a07..154a23: (40,20,125,255,255,250,0)
+    UTIL_DrawBeamToAll(EyePosition(), pTarget->pev->origin, 40, 20, 125, 255, 255, 250, 0);   // [CORRIGIDO] asm 1549d7..1549df: inicio = EyePosition() virtual (+0xd0) de this; [OK] asm 154a07..154a23: (40,20,125,255,255,250,0)
 }
 
 void CBot::BotPreThink(void)
