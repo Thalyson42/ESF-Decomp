@@ -860,7 +860,7 @@ BOOL CBot::FindWaypoint(void)
     BOTF(this, float, 0xffc) = waypoints[iPick].y;
     BOTF(this, float, 0x1000) = waypoints[iPick].z;
     BOTF(this, float, 0x1004) = gpGlobals->time;
-    return TRUE;                                                              // [?] valor de retorno em al nao decompilado com precisao
+    return TRUE;                                                              // [OK] asm 170b8c: mov al,1
 }
 
 BOOL CBot::HeadToWaypoint(void)
@@ -1201,7 +1201,9 @@ BOOL CBot::CheckForHuntEnemy(void)
         BOTF(this, Vector, 0xc10) = GetAimAngles(vecLast);                    // [OK]
         ToggleTurbo(1);
     }
-    return TRUE;                                                              // [?] valor de retorno nao decompilado com precisao
+    else
+        return FALSE;                                                         // [CORRIGIDO] asm 1547f7..1548f2: nenhum indice valido -> al = 0
+    return TRUE;                                                              // [OK] asm 1547e9/1548ee: al = 1
 }
 
 // ---------------------------------------------------------------------------
@@ -1866,7 +1868,7 @@ BOOL CBot::ReachedGoalWP(void)
     Vector vecWP(waypoints[iCur].x, waypoints[iCur].y, waypoints[iCur].z);
     if ((vecWP - pev->origin).Length() < 50.0f && CanReachPoint(vecWP))       // [OK]
         bReached = TRUE;
-    return bReached;                                                          // [?] o decompilado devolve 0, mas o valor local e claramente o resultado
+    return bReached;                                                          // [OK] asm 170f76: mov al,[ebp-0x61]
 }
 
 // cosseno entre a direcao frontal do bot (angles) e a direcao 2D ate o inimigo
@@ -2154,7 +2156,7 @@ EComboType CBot::AvoidAttacksWhileSwoop(void)
     {
         EComboType iTask = MakeAttackAvoidChainSwoop();
         if (iTask != 38)
-            return iTask;                                                     // [?] corpo do if perdido; devolve a nova tarefa
+            return iTask;                                                     // [OK] asm 154ca1..154ca4: eax != 0x26 -> retorna eax
     }
     float &flPitch = BOTF(this, float, 0xc10);
     float &flYaw = BOTF(this, float, 0xc14);
@@ -2185,7 +2187,7 @@ short CBot::GetBestEscapeSwoopDir(bool bBack)
 {
     Vector vecMe = pev->origin;
     TraceResult tr;
-    UTIL_MakeVectors(pev->v_angle);                                           // [?] o original usa os vetores globais ja calculados
+    // [CORRIGIDO] asm 173c22..173c97: sem UTIL_MakeVectors aqui; usa gpGlobals->v_up/v_right/v_forward ja calculados
     Vector vUp = gpGlobals->v_up, vRight = gpGlobals->v_right, vFwd = gpGlobals->v_forward;
 
     int iUp, iDown, iRight, iLeft, iBackScore = 0;
@@ -2200,7 +2202,7 @@ short CBot::GetBestEscapeSwoopDir(bool bBack)
     }
 
     CBasePlayer *pEnemy = BOT_ENEMY(this);
-    if (UTIL_IsValidPlayer(pEnemy, 1, 1) && pEnemy->pev->movetype == 11)      // [?] movetype 11 (campo raw 0x108)
+    if (UTIL_IsValidPlayer(pEnemy, 1, 1) && pEnemy->pev->movetype == 11)      // [OK] asm 1740bf: cmp [eax+0x108],0xb
     {
         Vector vecPred = PredictEntityPos(pEnemy, 1.0f, 1);
         float flNow = (vecPred - vecMe).Length();
