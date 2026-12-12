@@ -31,7 +31,7 @@ struct melee_move_s {                           // nó de direção/golpe (0x24 
     int   m_fReleased;                          // +0x10   LetGoDirection
     int   f_14, f_18;
     melee_move_s *m_pNext;                      // +0x1c
-    melee_move_s *m_pPrev;                      // +0x20 [?] (AddDirection grava +0x18, RemoveDir +0x20)
+    melee_move_s *m_pPrev;                      // +0x20 [OK] AddDirection: antigo->+0x20 = novo; novo->+0x1c = antigo
 };
 
 struct plrmelee_anim_s {                        // animação enfileirada (0x2a8 bytes), lista ligada em CPlayerMelee+0x84

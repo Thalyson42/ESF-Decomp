@@ -53,7 +53,8 @@ edict_t *CPlayerMelee::GetSoundEdict(void)
 
 int CPlayerMelee::GetSkillValues(void)
 {
-    return ((int (*)(void *))(*(void ***)(*(void **)((char *)g_pGameRules + 0x44)))[0x108 / 4])(*(void **)((char *)g_pGameRules + 0x44));          // [?] objeto em gamerules+0x44, vfunc +0x108
+    void **vt = *(void ***)((char *)g_pGameRules + 0x44);     // [CORRIGIDO] asm ffa46..ffa58: vptr em gamerules+0x44; this = g_pGameRules (antes: desreferenciava duas vezes)
+    return ((int (*)(void *))vt[0x108 / 4])(g_pGameRules);       // [OK] vtable +0x108
 }
 
 // ---------------- listas de golpes ----------------
@@ -154,7 +155,7 @@ float CPlayerMelee::GetPowerRatio(CBasePlayer *pOther)
 
 int CPlayerMelee::CanInflictDamage(CBasePlayer *pPlayer, int bitsDamage)
 {
-    if ((f_03c || f_10c) && pPlayer != m_pIgnoreDamageFrom && (bitsDamage & DMG_MORTAR))   // [OK] campos +0x3c, +0x10c, +0x120 (nomes [?])
+    if ((f_03c || f_10c) && pPlayer != m_pIgnoreDamageFrom && (bitsDamage & DMG_MORTAR))   // [OK] campos +0x3c, +0x10c, +0x120 (asm 1033a8: +0x120; DMG_MORTAR=0x800000)
         return 0;
     return 1;
 }
@@ -515,7 +516,7 @@ plrmelee_anim_s *CPlayerMelee::AddAnimation(bool bFlag, float flEndTime, int iNa
             p->m_iSeqType[i] = iToggle ? 108 : 109;             // [OK] alterna
             iToggle ^= 1;
         }
-        else if (*(int *)((char *)m_pAttacker + 0x178) == 107)   // [?] campo do jogador +0x178
+        else if (*(int *)((char *)m_pAttacker + 0x178) == 107)   // [OK] asm 1002ec: cmp [player+0x178],0x6b
             p->m_iSeqType[0] = 109;
         else
             p->m_iSeqType[0] = 107;
@@ -552,7 +553,7 @@ plrmelee_anim_s *CPlayerMelee::AddAnimationExe(float flEnd, char *szName)
     plrmelee_anim_s *p = AddAnimation(false, flEnd, 1, szName);
     p->m_fExeAnim = 1;
     if (!m_pExeCur) return NULL;
-    m_pExeCur->f_34 = flEnd;                                           // [?] exe+0x34
+    m_pExeCur->f_34 = flEnd;                                           // [OK] asm 10008c: fstp [exe+0x34]
     if (!m_pDefenderMelee) return p;
     char sz[32];
     strcpy(sz, szName);
@@ -634,7 +635,7 @@ int CPlayerMelee::CanEXECombo(melee_execution_s *p)           // percorre o hist
     int iTotal = 0, iBlocked = 0;
     for (; p; p = p->m_pPrev)
     {
-        if (p->f_44) p = p->m_pPrev;                          // [?] ignora o golpe marcado
+        if (p->f_44) p = p->m_pPrev;                          // [OK] asm 1052ba..1052c0: se +0x44, p = p->prev (+0x35c) sem checar NULL
         iTotal++;
         if (p->f_54 == 1) iBlocked++;
         if (p->m_iStatus == 1) break;                         // [OK] chegou no início do combo
@@ -738,13 +739,13 @@ void CPlayerMelee::AddDirection(int iFlags)
     if (UseAttackerMoves())
     {
         p->m_iIndex = m_iAttackerMoveCount++;
-        if (m_pAttackerMoves) { m_pAttackerMoves->m_pNext = p; p->m_pPrev = m_pAttackerMoves; }   // [?] ver nota do header
+        if (m_pAttackerMoves) { m_pAttackerMoves->m_pPrev = p; p->m_pNext = m_pAttackerMoves; }   // [CORRIGIDO] asm 105990/105999: antigo+0x20=novo, novo+0x1c=antigo (m_pNext aponta para o mais antigo)
         m_pAttackerMoves = p;
     }
     else
     {
         p->m_iIndex = m_iDefenderMoveCount++;
-        if (m_pDefenderMoves) { m_pDefenderMoves->m_pNext = p; p->m_pPrev = m_pDefenderMoves; }
+        if (m_pDefenderMoves) { m_pDefenderMoves->m_pPrev = p; p->m_pNext = m_pDefenderMoves; }   // [CORRIGIDO] asm 1059c1/1059ca
         m_pDefenderMoves = p;
     }
     if (f_078) return;
