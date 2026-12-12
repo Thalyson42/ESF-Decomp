@@ -839,7 +839,7 @@ void CBotManager::CreateSkillData(void)
 // ---------------------------------------------------------------------------
 static bool IsBotPlayer(CBasePlayer *p)
 {
-    return !p->IsNetClient() && (*((unsigned char *)p->pev + 0x1a5) & 32) != 0;    // [?] vtable +0xa4 e flag de bot
+    return !p->IsNetClient() && (*((unsigned char *)p->pev + 0x1a5) & 32) != 0;    // [OK] asm 13ff97..13ffa8: vtable +0xa4 (IsNetClient), test [pev+0x1a5],0x20
 }
 
 void CBotManager::BotBalanceTeamsThink(void)

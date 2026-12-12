@@ -2064,8 +2064,13 @@ void CBot::ChargeMeleeCombo(void)
 }
 
 #include <iostream>
-// ligacao direta aos simbolos originais (nao ha declaracao nos headers do SDK)  [?] IsValidClass e virtual no original (vtable +0x100)
-extern BOOL GameRules_IsValidClass(void *pRules, const char *szClass, CBasePlayer *pPlayer) asm("IsValidClass__10CGameRulesPCcP11CBasePlayer");
+// [CORRIGIDO] asm 13b3c8..13b3d8 (LetBotPickAClass): IsValidClass e chamada VIRTUAL (vptr em gamerules+0x44, slot +0x100),
+// nao a implementacao base de CGameRules (CHalfLifeMultiplay/CHalfLifeTeamplay sobrescrevem).
+static BOOL GameRules_IsValidClass(void *pRules, const char *szClass, CBasePlayer *pPlayer)
+{
+    void **vt = *(void ***)((char *)pRules + 0x44);
+    return ((BOOL (*)(void *, const char *, CBasePlayer *))vt[0x100 / 4])(pRules, szClass, pPlayer);
+}
 
 
 // LetBotPickAClass: usa a classe preferida (+0x9f0, 1..9) se valida; senao sorteia entre as classes permitidas (peso 50 cada)

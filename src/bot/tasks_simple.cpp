@@ -1586,7 +1586,7 @@ void CNormalMovementTask::BotTurnAtWall(Vector *pvecWallNormal)
 static BOOL NormalMoveCanJump(CNormalMovementTask *pTask, edict_t *pEdict, float flAhead)
 {
     char *pv = (char *)&pEdict->v;
-    if (!(0.1 < *(float *)(pv + 0x11c) && *(int *)(pv + 0x1c0) != 3 && !(*(unsigned char *)(pv + 0x1a5) & 2)))   // [?] campos do entvars ESF (edict+0x19c/+0x240/+0x225)
+    if (!(0.1 < *(float *)(pv + 0x11c) && *(int *)(pv + 0x1c0) != 3 && !(*(unsigned char *)(pv + 0x1a5) & 2)))   // [OK] asm CheckFOV 171f1b..171f2f: edict+0x19c, +0x240, +0x225
         return FALSE;
     UTIL_MakeVectors(pEdict->v.v_angle);
     Vector vecStart = pEdict->v.origin + Vector(0, 0, 200);       // [OK] traca 200 un. acima: o obstaculo e baixo?
@@ -2026,7 +2026,7 @@ void CDrainEntsTask::DrainAttack(CBaseEntity *pAttack)
     }
     if (pAttack->pev->velocity.Length() > 0.0f)
         pAttack->pev->velocity = pEntry->vecVel / 100.0f;      // [OK] quase para o ataque
-    pAttack->pev->health -= m_pBot->m_iPowerLevel / 1000000.0 * 0.375;   // [?] +0x1e0 e health? sim: entvars+0x160
+    pAttack->pev->health -= m_pBot->m_iPowerLevel / 1000000.0 * 0.375;   // [OK] asm 1530a5..1530c2: edict+0x1e0 (= pev+0x160 health) -= PL/1e6*0.375
     m_pBot->UseKi(5);
     m_pBot->IncreasePL(500);
     if (pAttack->pev->health <= 2.0f)
