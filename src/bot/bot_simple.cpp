@@ -2340,7 +2340,7 @@ BOOL CBot::MakeTeleMelee(CBasePlayer *pEnemy)
         if (iPick >= iLo && iPick < iLo + aOpt[i].iWeight)
         {
             BOTF(this, CBasePlayer *, 0xb6c) = pEnemy;                        // inimigo atual
-            MakeCombo((EComboType)aOpt[i].iType);                             // [?] valores 11..19 = combos de teletransporte
+            MakeCombo((EComboType)aOpt[i].iType);                             // [OK] asm 15ab5c..15be49: tipos 14,15,13,16,17,11,12,18,19; pesos 40/75/45
             return TRUE;
         }
         iLo += aOpt[i].iWeight;
