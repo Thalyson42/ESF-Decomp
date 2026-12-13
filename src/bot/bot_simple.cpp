@@ -9,7 +9,7 @@
 #include "bot.h"
 #include "esf_util.h"
 
-extern int  UTIL_EntDir(CBaseEntity *pEnt, Vector vecPos);                     // [?] direcao (codigo de SetMoveDir) para um ponto
+extern int  UTIL_EntDir(CBaseEntity *pEnt, Vector vecPos);                     // [OK] 0x17c4c0 UTIL_EntDir__FP11CBaseEntityG6Vector
 extern void StartTurboFor(CBasePlayer *p);
 
 int CBot::GetHealth(void) { return (int)pev->health; }                        // [OK]
@@ -928,7 +928,7 @@ BOOL CBot::HeadToWaypoint(void)
 // ---------------------------------------------------------------------------
 // CheckStrafe: bot+0xd60 proximo instante, +0xd64 direcao (0 = esquerda, 1 = direita, 2 = nenhuma), +0xd68 movimento lateral
 // ---------------------------------------------------------------------------
-extern BOOL CheckForCollide(edict_t *pEdict, int iDir, float flDist);        // [?] funcao livre do ESF
+extern BOOL CheckForCollide(edict_t *pEdict, int iDir, float flDist);        // [OK] 0x17d330 CheckForCollide__FP7edict_sif
 
 void CBot::CheckStrafe(void)
 {
@@ -991,7 +991,7 @@ BOOL CBot::BotCanPowerUp(void)
 {
     if (*((unsigned char *)pev + 0x1a7) & 4)                                  // [OK]
         return FALSE;
-    static const int s_off[] = { 0x364, 0x330, 0x334, 0x33c };                // [?] flags de estado, todas devem ser 0
+    static const int s_off[] = { 0x364, 0x330, 0x334, 0x33c };                // [OK] asm 13dc12..13dc2d
     for (int i = 0; i < 4; i++)
         if (BOTF(this, int, s_off[i]))
             return FALSE;
@@ -1009,7 +1009,7 @@ BOOL CBot::BotShouldFallDown(void)
     if ((unsigned short)(BOTF(this, unsigned short, 0xa18) - 60) > 98)        // [OK] estado fora de 60..158
         return FALSE;
     RANDOM_LONG(1, 100);                                                      // [OK] resultado descartado (chamada original mantida)
-    if (RANDOM_LONG(1, 100) > BOTF(BOTF(this, char *, 0xa04), short, 0x2e))   // [?] tipo/offset de +0x2e
+    if (RANDOM_LONG(1, 100) > BOTF(BOTF(this, char *, 0xa04), short, 0x2e))   // [OK] asm 174aac: movsx WORD [skill+0x2e]
         return FALSE;
     CBasePlayer *pEnemy = BOT_ENEMY(this);
     int iMode = BOTF(this, int, 0xa1c);
@@ -1023,7 +1023,7 @@ BOOL CBot::BotShouldFallDown(void)
 }
 
 extern CBaseEntity *UTIL_GetLastAttackFromPlayer(CBasePlayer *pPlayer);       // [OK] retorno tem pev em +0
-extern Vector GetNearestCollision(CBaseEntity *pEnt, float flRange);          // [?] retorno por valor (Vector zero = nada)
+extern Vector GetNearestCollision(CBaseEntity *pEnt, float flRange);          // [OK] 0x17f610; retorno por ponteiro oculto ([ebp+8]), ent [ebp+0xc], float [ebp+0x10]
 
 // bBeam: TRUE = usar o ultimo ataque lancado contra o bot; FALSE = o proprio bot. [OK] retorna TRUE se achou colisao
 BOOL CBot::BotCanBeamJump(short bBeam)
@@ -1098,7 +1098,7 @@ void CBot::AimAtEnemy(CBasePlayer *pEnemy)
     float flLead = 0.0f;
     if (flSpeed + 35.0f < flDist)                                             // [OK]
     {
-        BOOL bIs11 = (*(int *)((char *)pev + 0x108) == 11);                   // [?] campo raw
+        BOOL bIs11 = (*(int *)((char *)pev + 0x108) == 11);                   // [OK] asm 153640: cmp [pev+0x108],0xb
         char cSkill = BOTF(this, char, 0x9fc);
         if (cSkill == 0)      flLead = bIs11 ? RANDOM_FLOAT(0.6f, 1.1f) : RANDOM_FLOAT(0.2f, 0.4f);   // [OK] constantes lidas da GOT
         else if (cSkill == 1) flLead = bIs11 ? RANDOM_FLOAT(0.4f, 0.8f) : RANDOM_FLOAT(0.1f, 0.2f);
@@ -1470,8 +1470,8 @@ void CBot::CheckSBotStuff(void)
 // Dragon Balls. Bot: +0xb30 esfera alvo, +0xb34 proxima checagem, +0x760 (carregando esfera), +0x1024 wp destino
 // ---------------------------------------------------------------------------
 extern Vector GatherDBPosForTeamGood, GatherDBPosForTeamEvil;                 // [OK] pontos de reuniao das esferas por time
-extern BOOL UTIL_DBsAreGathered(void);                                        // [?]
-extern BOOL UTIL_DBsAreActive(void);                                          // [?]
+extern BOOL UTIL_DBsAreGathered(void);                                        // [OK] 0x17f120
+extern BOOL UTIL_DBsAreActive(void);                                          // [OK] 0x17f170
 
 static Vector *GatherPosForTeam(CBot *pBot)
 {
@@ -2211,7 +2211,7 @@ short CBot::GetBestEscapeSwoopDir(bool bBack)
         vFwd = gpGlobals->v_forward;
         vUp = gpGlobals->v_up;
         vRight = gpGlobals->v_right;
-        if ((vecPred - (vecMe - vFwd * 100.0f)).Length() - 200.0 < flNow) iBackScore--;   // [?] distancia candidato->previsto
+        if ((vecPred - (vecMe - vFwd * 100.0f)).Length() - 200.0 < flNow) iBackScore--;   // [OK] asm 1741c0..1742fc: dist(previsto, me - fwd*100) - 200.0 < flNow
         if ((vecPred - (vecMe + vUp * 100.0f)).Length() - 200.0 < flNow)  iUp--;
         if ((vecPred - (vecMe - vUp * 100.0f)).Length() - 200.0 < flNow)  iDown--;
         if ((vecPred - (vecMe + vRight * 100.0f)).Length() - 200.0 < flNow) iRight--;

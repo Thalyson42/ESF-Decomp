@@ -155,3 +155,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] ChargeMeleeCombo: 2o RandomLong e (0,1) se iDir==2, senao (0,2). [OK] GetStunTime alvo +0x4a8+0x380.
 - [CORRIGIDO] IsNull: asm usa overload CBaseEntity* (nao edict) em SearchGatheredSpot, SearchDragonBall, GetNearestHostileAttack, CountTorps, CShootCandyTask::TaskThink. CheckSBotStuff: soma de vida truncada p/ short antes de comparar.
 - [CORRIGIDO] CBot::CreateInit: +0xba8 so e gravado se sSBot > 0.
+- [OK] bot_simple.cpp: todos os [?] fechados (restou so um comentario de mascara de direcao em BotCombatMovement, bits 0x20/0x40).
