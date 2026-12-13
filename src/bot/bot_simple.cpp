@@ -161,7 +161,7 @@ int CBot::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, float flDa
 void CBot::Touch(CBaseEntity *pOther)
 {
     BOTF(this, CBaseEntity *, 0xac0) = pOther;                                // [OK] ultimo tocado
-    CBaseEntity::Touch(pOther);                                               // [?] chama m_pfnTouch se setado
+    CBaseEntity::Touch(pOther);                                               // [OK] asm 13d340..13d36b: CBaseEntity::Touch inline (m_pfnTouch)
 }
 
 void CBot::AddShootDelay(void)
@@ -174,7 +174,7 @@ void CBot::AddShootDelay(void)
 
 void CBot::SetSwoopButton(void)
 {
-    if (*(int *)((char *)pev + 0x108) != 11)                                  // [?] estado do jogador
+    if (*(int *)((char *)pev + 0x108) != 11)                                  // [OK] asm 171708: cmp [pev+0x108],0xb
         return;
     int iDir;
     switch (m_Swoop.m_iType)                                                  // [OK] tabela de saltos lida do binario
@@ -197,7 +197,7 @@ void CBot::GoToAnPreviousLocation(void)
         char *pEntry = (char *)this + 0x6d4 + i * 16;
         if (gpGlobals->time - 15.0f < *(float *)(pEntry + 12) && CanReachPoint(*(Vector *)pEntry))
         {
-            int iDir = UTIL_EntDir(this, *(Vector *)pEntry);                  // [?]
+            int iDir = UTIL_EntDir(this, *(Vector *)pEntry);                  // [OK] asm 171817 (Vector por valor)
             ResetMoveSpeed();
             SetMoveDir(iDir);
         }
@@ -449,7 +449,7 @@ void CBot::CheckBotInternalStatus(void)
     // 16: recuperar vida
     if (!((iMask & 16) || fAll))
         return;
-    if (*(int *)((char *)pev + 0x20c) != 1)                          // [?] campo do pev
+    if (*(int *)((char *)pev + 0x20c) != 1)                          // [OK] asm 182010: cmp [pev+0x20c],1
         return;
     if ((int)pev->health > 75)
         return;
@@ -767,7 +767,7 @@ CBasePlayer *CBot::BotFindEnemy(void)
                 if (flDist < flNearest) { flNearest = flDist; sScore += 2; }
                 if (bSeen)   sScore += 2;
                 if (bSeesMe) sScore += 2;
-                CBasePlayer *pLast = BOTF(this, CBasePlayer *, 0xb70);        // [?] ultimo inimigo
+                CBasePlayer *pLast = BOTF(this, CBasePlayer *, 0xb70);        // [OK] asm 153ccb..153cf7
                 if (pLast && pPl == pLast)
                     sScore += (short)RANDOM_LONG(1, 4);
                 if (!CanAttackPlayer(pPl))
@@ -807,8 +807,8 @@ CBasePlayer *CBot::BotFindEnemy(void)
     }
     if (!pBest)
         return NULL;
-    BOTF(this, int, 0x1034) = 0;                                              // [?]
-    BOTF(this, int, 0x1058) = 0;                                              // [?]
+    BOTF(this, int, 0x1034) = 0;                                              // [OK] asm 153ea3
+    BOTF(this, int, 0x1058) = 0;                                              // [OK] asm 153ead
     return pBest;
 }
 
