@@ -32,14 +32,14 @@ public:
 // ---------------------------------------------------------------------------
 void CBasePlayer::Jump()
 {
-    if (f_364) return;                                        // [?] +0x364
+    if (f_364) return;                                        // [OK] asm f8a6a +0x364
     if (m_fFlying) return;                                    // [OK] voando não pula
-    if (f_33c) return;                                        // [?] +0x33c
+    if (f_33c) return;                                        // [OK] asm f8a84 +0x33c
     if (m_fBlocking) return;                                  // [OK] defendendo
     if (f_330) return;                                        // [OK] +0x330 (powerup/carregando)
-    if (f_770) return;                                        // [?] +0x770
+    if (f_770) return;                                        // [OK] asm f8aab +0x770
 
-    if (pev->iuser4) return;                                  // [?] +0x250
+    if (pev->iuser4) return;                                  // [OK] asm f8aba: [pev+0x250] +0x250
     if (f_37c) return;                                        // [OK] em melee
     if (pev->flags & FL_WATERJUMP) return;                    // [OK] como no SDK
     if (pev->waterlevel >= 2) return;                         // [OK]
@@ -55,7 +55,7 @@ void CBasePlayer::Jump()
         SetAnimation(PLAYER_JUMP);
         pev->fuser4 -= 50.0f;                                 // [OK] ki = fuser4 (+0x260)
     }
-    else                                                      // [?] animação 3 se segurando para trás, senão 1
+    else                                                      // [OK] asm f8b58..f8b98: duck -> anim 2; IN_BACK(0x10) -> 3, senao 1 animação 3 se segurando para trás, senão 1
     {
         SetAnimation((pev->button & IN_BACK) ? PLAYER_SUPERJUMP : PLAYER_WALK);
         pev->fuser4 -= 20.0f;                                 // [OK] custo 20
@@ -177,7 +177,7 @@ void CBasePlayer::PostThink()
         if (IsAlive())
             PlayAnimation();                                  // [OK]
 
-        if (m_fTurbo)                                         // [?] +0x508 (campo do Swoop ativo)
+        if (m_fTurbo)                                         // [OK] asm fa41b: [this+0x508] +0x508 (campo do Swoop ativo)
             Swoop();
 
         if (m_Melee.m_fInAdvMelee && (m_Melee.m_Mode == 7 || m_Melee.m_Mode == 8))   // [OK] em combo exe
@@ -191,7 +191,7 @@ void CBasePlayer::PostThink()
     }
 
     if (pev->fixangle)                                        // [OK] salva/restaura pev->angles
-        pev->angles = m_vecSavedAngles;                       // [?] +0x7a0
+        pev->angles = m_vecSavedAngles;                       // [OK] asm fa498/fa4b4: +0x7a0 +0x7a0
     else
         m_vecSavedAngles = pev->angles;
 }
@@ -209,7 +209,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
 
     if (!g_pGameRules->FPlayerCanTakeDamage(this, pAttacker)) return 0;   // [OK] slot 0x40
     if (f_34c) return 0;                                      // [OK] +0x34c: invulnerável
-    if (f_4c4)                                                // [?] +0x4c4: em melee avançado
+    if (f_4c4)                                                // [OK] asm f30d8 +0x4c4: em melee avançado
     {
         if (!(bitsDamageType & 0x2400000)) return 0;          // só dano de melee/powerhit passa
         if (m_Melee.m_fIsAttacker && pevAttacker != m_Melee.m_pDefender->pev) return 0;
@@ -217,14 +217,14 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
     }
     if (!m_Melee.CanInflictDamage((CBasePlayer *)pInflictor, bitsDamageType)) return 0;   // [OK]
 
-    int bInflictorIs14 = pInflictor->Classify() == 14;        // [?] classe 14 (ataque de ki especial)
-    if (m_fInBlockStruggle) return 0;                         // [?] +0x35c
+    int bInflictorIs14 = pInflictor->Classify() == 14;        // [OK] asm f3154..f315c: vtable+0x28 Classify; cmp 0xe classe 14 (ataque de ki especial)
+    if (m_fInBlockStruggle) return 0;                         // [OK] asm f3169 +0x35c
     if (m_fBlockStruggling && m_pBlockAttack != pInflictor) return 0;   // +0x358/+0x780 [OK] ExplodeTouch
     if (m_fInPowerStruggle && m_pPowerStruggle && !m_pPowerStruggle->InStruggle(pevInflictor)) return 0;   // [OK] +0x354/+0x36c
 
-    f_8d4 = (int)flDamage;                                    // [?] último dano sofrido
+    f_8d4 = (int)flDamage;                                    // [OK] asm f31da: [this+0x8d4] = (int)flDamage último dano sofrido
     if (m_fPoweredUp) flDamage *= 0.75f;                      // [OK] +0x324
-    if (f_770)        flDamage *= 0.5f;                       // [?] +0x770
+    if (f_770)        flDamage *= 0.5f;                       // [OK] asm f31f5 +0x770
 
     int iYaw = ((int)pev->v_angle.y + 360) % 360;
     int iFromYaw = ((int)pevInflictor->angles.y + 540) % 360; // [OK] direção de onde veio o golpe
@@ -330,7 +330,7 @@ void CBasePlayer::PreThink()
     }
 
     // melee avançado ligado/desligado pelo cvar simplemelee
-    if ((simplemelee.value == 1.0f && !m_Melee.f_080) || (simplemelee.value == 0.0f && m_Melee.f_080))   // [?] +0x400 = flag "melee ativo"
+    if ((simplemelee.value == 1.0f && !m_Melee.f_080) || (simplemelee.value == 0.0f && m_Melee.f_080))   // [OK] asm f8fe3..f902e: [this+0x400] (=m_Melee+0x80) +0x400 = flag "melee ativo"
     {
         if (!f_37c)
         {
@@ -355,9 +355,9 @@ void CBasePlayer::PreThink()
         if (f_350)
         {
             f_350 = 0;
-            ESF_PEV_RAW_INT(pev, 0x15c) = 0;                  // [?]
+            ESF_PEV_RAW_INT(pev, 0x15c) = 0;                  // [OK] asm f90de
             if (!m_fPoweredUp && !m_fTurbo)
-                ESF_PEV_RAW_INT(pev, 0x148) = 0;              // [?]
+                ESF_PEV_RAW_INT(pev, 0x148) = 0;              // [OK] asm f90fc
             m_pClass->AddAllAttacks();                             // [OK] CBaseClass slot 0x30 = AddAllAttacks (relocacao)
         }
         f_34c = 0;
@@ -369,7 +369,7 @@ void CBasePlayer::PreThink()
         f_728 = 0;
     }
 
-    if (f_378 && !f_33c)                                      // [?]
+    if (f_378 && !f_33c)                                      // [OK] asm f9167..f9177: [0x378]!=0 && [0x33c]==0
     {
         RemoveAllWeapons(0);
         m_pClass->AddAllAttacks();
@@ -378,7 +378,7 @@ void CBasePlayer::PreThink()
 
     if (gpGlobals->time - f_318 > 0.2)                       // [OK] tick de ki a cada 0.2 s
     {
-        float flDrain = m_pClass->KiCost();                 // [?] custo base por tick do personagem
+        float flDrain = m_pClass->KiCost();                 // [OK] asm f91d3: m_pClass(+0x764) vtable+0x18 KiCost custo base por tick do personagem
         if (flDrain < pev->fuser4)
             pev->fuser4 -= m_pClass->KiCost();
         else if (!f_33c)
@@ -412,7 +412,7 @@ void CBasePlayer::PreThink()
     if (f_724 < gpGlobals->time) UpdateOldPositions();        // [OK] histórico de posições
 
     if (pev->fuser4 <= 20.0f)                                 // ki acabando
-        pev->iuser4 = 1;                                      // [?] +0x250: "sem ki"
+        pev->iuser4 = 1;                                      // [OK] asm f93d7/f93e5: iuser4 0/1 +0x250: "sem ki"
     else if (m_flSpeedMult != 0.0f)
         pev->iuser4 = 0;
 
@@ -430,7 +430,7 @@ void CBasePlayer::PreThink()
     if (f_770 && gpGlobals->time - f_774 > 0.0f)              // [OK]
         Ascend();
 
-    if (f_358 && m_pBlockAttack)                              // [?] segurando um ataque de block
+    if (f_358 && m_pBlockAttack)                              // [OK] asm f950b..f9518: [this+0x358] e [this+0x780] segurando um ataque de block
     {
         entvars_t *pevAtk = m_pBlockAttack->pev;
         UTIL_MakeVectors(pevAtk->angles);
@@ -447,7 +447,7 @@ void CBasePlayer::PreThink()
         {
             pevAtk->velocity = Vector(0, 0, 0);
             pev->vuser4 = Vector(0, 0, 0);
-            m_pBlockAttack->f_2b4 = 1;                   // [?] +0x2b4
+            m_pBlockAttack->f_2b4 = 1;                   // [OK] asm f96a9 +0x2b4
         }
         if (gpGlobals->time > f_734)                          // [OK] custo do block: 5 de ki a cada 0.2 s
         {
@@ -462,7 +462,7 @@ void CBasePlayer::PreThink()
         }
     }
 
-    if (!f_6bc)                                               // [?] ativa objetos próximos (Classify 1)
+    if (!f_6bc)                                               // [OK] asm f975b..f97d4: loop FindEntityInSphere(30), Classify==1, solid, Touch ativa objetos próximos (Classify 1)
     {
         CBaseEntity *pEnt = NULL;
         while ((pEnt = UTIL_FindEntityInSphere(pEnt, pev->origin, 30.0f)) != NULL)
@@ -488,7 +488,7 @@ void CBasePlayer::PreThink()
     if (!(pev->flags & FL_ONGROUND))
         m_flFallVelocity = -pev->velocity.z;                  // [OK]
 
-    m_hTrain = NULL;                                          // [?] EHANDLE +0x108
+    m_hTrain = NULL;                                          // [OK] asm f9855..f985c: EHANDLE::operator=(+0x108, NULL) EHANDLE +0x108
 
     if (m_afPhysicsFlags & PFLAG_ONBARNACLE)                  // [OK]
         pev->velocity = g_vecZero;
@@ -501,9 +501,9 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
 {
     f_34c = 0;
     f_350 = 0;
-    f_930 = 9;                                                // [?] +0x930
+    f_930 = 9;                                                // [OK] asm f3e6f +0x930
     if (pevAttacker == VARS(INDEXENT(0)) || pevAttacker == pev)
-        f_794 = 1;                                            // [?] suicídio / mundo
+        f_794 = 1;                                            // [OK] asm f3e9a..f3ea2 suicídio / mundo
 
     g_pGameRules->PlayerKilled(this, pevAttacker, g_pevLastInflictor);   // [OK] slot 0x6c
 
@@ -524,7 +524,7 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
     const char *pszAnim = (DotProduct(gpGlobals->v_forward, vecVel) > 0.0f) ? "die_fall_down" : "die_fall_up";   // [OK]
     m_Melee.AddAnimation(true, gpGlobals->time, 1, pszAnim);
 
-    f_988 = 0;                                                // [?]
+    f_988 = 0;                                                // [OK] asm f4061
     pev->deadflag = DEAD_DYING;                               // [OK] +0x170
     pev->movetype = MOVETYPE_TOSS;                            // [OK] 6
     pev->gravity = 1.0f;                                      // [OK] +0x11c
@@ -553,7 +553,7 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
     if (g_pevLastInflictor)
     {
         CBaseEntity *pInflictor = CBaseEntity::Instance(g_pevLastInflictor);
-        if (pInflictor->Classify() == 14)                     // [?] morto por ataque que corta (Destructo Disc)
+        if (pInflictor->Classify() == 14)                     // [OK] asm f4249: cmp eax,0xe morto por ataque que corta (Destructo Disc)
         {
             pev->solid = SOLID_NOT;
             CBodySlice::SpawnBodySlices(pev, 0);
@@ -573,11 +573,11 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
         {
             if (!pKiller->IsNetClient() && (pKiller->pev->flags & FL_FAKECLIENT))     // [OK] bot matou
             {
-                if (RANDOM_LONG(1, 100) <= ((CBasePlayer *)pKiller)->m_pBotInfo->m_iTauntChance)   // [?] +0xa04->+0x1a
+                if (RANDOM_LONG(1, 100) <= ((CBasePlayer *)pKiller)->m_pBotInfo->m_iTauntChance)   // [OK] asm f4349..f434f +0xa04->+0x1a
                     ChatClass.LetBotTaunt((CBot *)pKiller, this);              // [OK] (bot que matou, vitima)
             }
             if (!IsNetClient() && (pev->flags & FL_FAKECLIENT))
-                m_pLastKiller = (CBasePlayer *)pKiller;       // [?] +0xd50: bot lembra quem o matou
+                m_pLastKiller = (CBasePlayer *)pKiller;       // [OK] asm f439e +0xd50: bot lembra quem o matou
         }
     }
 
@@ -587,7 +587,7 @@ void CBasePlayer::Killed(entvars_t *pevAttacker, int iGib)
         pev->angles.x = 0;
         pev->angles.z = 0;
         ESF_PEV_RAW_INT(pev, 0x14c) = 0x437f0000;             // [OK] 255.0f (renderamt) conferido
-        ESF_PEV_RAW_INT(pev, 0x148) = 2;                      // [?]
+        ESF_PEV_RAW_INT(pev, 0x148) = 2;                      // [OK] asm f4421
         ESF_PEV_RAW_INT(pev, 0x15c) = 0;
         SetThink(&CBasePlayer::PlayerDeathThink);
         pev->nextthink = gpGlobals->time + 0.1;
@@ -615,7 +615,7 @@ void CBasePlayer::PlayerDeathThink()
             pev->velocity = flForward * pev->velocity.Normalize();
     }
 
-    if (HasWeapons() || m_iSensuBeans > 0)                // [?] +0x75c: também larga item se tiver PL/drop pendente
+    if (HasWeapons() || m_iSensuBeans > 0)                // [OK] asm f7ace..f7ae4: HasWeapons || [0x75c] > 0 +0x75c: também larga item se tiver PL/drop pendente
         PackDeadPlayerItems();
 
     if (m_flSpeedMult != 0.0f)                                // [OK] ESF: zera efeitos do estado anterior
@@ -629,7 +629,7 @@ void CBasePlayer::PlayerDeathThink()
     {
         if (m_Melee.CanPlayAnimation())
         {
-            if ((pev->flags & FL_ONGROUND) && (int)pev->effects >= 0)    // [?]
+            if ((pev->flags & FL_ONGROUND) && !(pev->effects & EF_NODRAW))    // [CORRIGIDO] asm f7b70: cmp BYTE [pev+0x118],0; jl (bit 7 = EF_NODRAW; antes testava o sinal do int)
             {
                 plrmelee_anim_s *pAnim = (plrmelee_anim_s *)m_Melee.GetCurrentAnim();
                 if (pAnim)
@@ -686,7 +686,7 @@ void CBasePlayer::PlayerDeathThink()
 
     pev->button = 0;
     m_iRespawnFrames = 0;
-    ESF_PEV_RAW_INT(pev, 0x148) = 0;                          // [?]
+    ESF_PEV_RAW_INT(pev, 0x148) = 0;                          // [OK] asm f7e2a
     respawn(pev, FALSE);                                      // [OK] ESF: sempre FALSE (SDK: !PFLAG_OBSERVER)
     pev->nextthink = -1;
 }
@@ -701,7 +701,7 @@ void CBasePlayer::DeathSound()
 
 void CBasePlayer::Pain()
 {
-    if (f_4c4) return;                                        // [?] +0x4c4 (em melee avançado: sem som)
+    if (f_4c4) return;                                        // [OK] asm efb7b +0x4c4 (em melee avançado: sem som)
     char szSound[32];
     sprintf(szSound, "pain%d.wav", RANDOM_LONG(1, 4));        // [OK] pain1..pain4.wav
     EmitClassSound(szSound);
