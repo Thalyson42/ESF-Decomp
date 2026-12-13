@@ -2242,7 +2242,7 @@ void CSwoopTask::TaskThink(void)
     m_pBot->ResetMoveSpeed();
     BOOL fKeep = FALSE;                                              // TRUE = tarefa continua (senao encerra)
     BOOL fFinish = FALSE;                                            // vai para o bloco final (botao, secundario, esquiva)
-    if (BOTF(m_pBot, float, 0xbfc) != 0.0f && *(int *)((char *)m_pEdict + 0x188) == 11 && m_pEnemy)   // [?] 0x188 = estado do jogador
+    if (BOTF(m_pBot, float, 0xbfc) != 0.0f && *(int *)((char *)m_pEdict + 0x188) == 11 && m_pEnemy)   // [OK] asm 14d825: cmp [edict+0x188],0xb (movetype)
     {
         m_pBot->m_Swoop.GetSwoopTime();
         if (BOTF(m_pBot, float, 0xbfc) > 2.25f && SW_SKILL(m_pBot)[0x40] && (int)m_pEdict->v.fuser4 > 250 && m_pEnemy)
@@ -2257,7 +2257,7 @@ void CSwoopTask::TaskThink(void)
                 if (RANDOM_LONG(1, 100) <= sChance && EntIsInFieldOfView(m_pBot, m_pEnemy)
                     && (m_pEnemy->pev->origin - m_pBot->pev->origin).Length() < 1500.0f)
                 {
-                    MakeCombo((EComboType)2);                        // [?] tipo 2
+                    MakeCombo((EComboType)2);                        // [OK] asm 14de30: push 2
                     TASKF(char, 0x30) = 1;
                     return;
                 }
@@ -2400,7 +2400,7 @@ void CSwoopTask::TaskThink(void)
                 if (fFall)
                 {
                     Vector vecDir = m_pBot->m_Swoop.GetCurrentDirection();
-                    Vector vecEnd = m_pEdict->v.origin + vecDir * 50.0f;   // [?] o decompilador perdeu a soma com a origem
+                    Vector vecEnd = vecDir * 50.0f;   // [CORRIGIDO] asm 14de69..14de8b: SEM somar a origem (bug do original: tracejo ate um ponto proximo da origem do mundo)
                     TraceResult tr;
                     UTIL_TraceHull(m_pEdict->v.origin, vecEnd, ignore_monsters, human_hull, m_pEdict, &tr);
                     if (tr.flFraction >= 1.0f)
