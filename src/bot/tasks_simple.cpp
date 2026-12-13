@@ -475,7 +475,7 @@ void CLookAroundTask::TaskThink(void)
         }
         float flYaw = BOTF(m_pBot, float, 0xc14) + RANDOM_LONG(80, 100);   // [OK] gira ~90 graus
         BOTF(m_pBot, float, 0xc14) = UTIL_WrapAngle(flYaw);
-        UTIL_MakeVectors(m_pEdict->v.v_angle);                         // [?] angulos usados no decompilado ilegiveis
+        UTIL_MakeVectors(m_pEdict->v.v_angle);                         // [OK] asm 1841be..1841c4: MakeVectors(edict+0xf4) angulos usados no decompilado ilegiveis
         TraceResult tr;
         Vector vecEnd = m_pEdict->v.origin + gpGlobals->v_forward * 10000.0;
         UTIL_TraceHull(m_pEdict->v.origin, vecEnd, ignore_monsters, human_hull, m_pEdict, &tr);   // [OK] hull 1
@@ -1929,7 +1929,7 @@ void CControlBeamTask::TaskThink(void)
     // yaw: 2 = esquerda, 4 = direita
     if (RANDOM_LONG(0, 1) == 0)
     {
-        if (!CheckForCollide(pe, 2, 800.0f))      { yaw = UTIL_WrapAngle(yaw + RANDOM_FLOAT(40, 50)); return; }   // [?] sinais
+        if (!CheckForCollide(pe, 2, 800.0f))      { yaw = UTIL_WrapAngle(yaw + RANDOM_FLOAT(40, 50)); return; }   // [OK] asm 1514df..15163b: sinais conferidos (40,50) sinais
         if (!CheckForCollide(pe, 4, 800.0f))      { yaw = UTIL_WrapAngle(yaw - RANDOM_FLOAT(40, 50)); return; }
     }
     else
@@ -2162,7 +2162,7 @@ float CSwoopTask::GetSwoopLifeTime(void)
         flDist = 1500.0f;
     Vector vecStart = m_pEdict->v.origin;
     UTIL_MakeVectors(m_pEdict->v.v_angle);
-    Vector vecEnd = vecStart;                                        // [?] tipo 4 / invalido: sem deslocamento
+    Vector vecEnd = vecStart;                                        // [OK] asm 14f35a: tipo 4/>5 pula atribuicao; no original vecEnd fica nao inicializado (lixo da pilha); mantido = vecStart tipo 4 / invalido: sem deslocamento
     switch (m_pBot->m_Swoop.m_iType)
     {
     case 0: vecEnd = vecStart + gpGlobals->v_right   * flDist; break;   // [OK] tabela de saltos lida do binario
@@ -2183,7 +2183,7 @@ void CSwoopTask::CheckSecondaryFire(void)
     TASKF(char, 0x18) = 1;
     if (CVAR_GET_FLOAT("mp_simplemelee") != 1.0)
     {
-        unsigned short usChance = *(unsigned short *)(SW_SKILL2(m_pBot) + 0x16);   // [?] chance do tiro secundario
+        unsigned short usChance = *(unsigned short *)(SW_SKILL2(m_pBot) + 0x16);   // [OK] asm 14e4ac..14e4b2: movzx WORD [skill+0x16] chance do tiro secundario
         if (m_pEnemy->pev->health < 5.0f && BOTF(m_pBot, char, 0x9fc) <= 2)
             usChance = (unsigned short)(int)(usChance * 1.5);
         if ((int)m_pEdict->v.fuser4 <= 299)
@@ -2229,7 +2229,7 @@ void CSwoopTask::SelectSwoopType(void)
         if (!CheckForCollide(m_pEdict, aOpt[i].iDir, 200.0f))
             aFree[nFree++] = aOpt[i].vec;
     int iPick = RANDOM_LONG(0, nFree * 50);
-    int iIdx = iPick / 50;                                           // [?] faixas [i*50, i*50+50)
+    int iIdx = iPick / 50;                                           // [OK] asm 14f051..14f0d7: lista de faixas de 50 + FindSelection(lo<=x<hi) faixas [i*50, i*50+50)
     if (iIdx < nFree)
     {
         BOTF(m_pBot, Vector, 0xbe8) = aFree[iIdx];
@@ -2519,7 +2519,7 @@ int CCombatTask::GetAttackPercent(CBasePlayer *pEnemy, int iAttack)
     {
         fS2 *= 1.75; fSC *= 1.75;                                   // [OK] inimigo preso/defendendo
     }
-    else if (pEnemy->pev->fuser1 == 0.0f)                           // [?] pev+0x210 (campo exato a confirmar)
+    else if (pEnemy->pev->maxspeed == 0.0f)                         // [CORRIGIDO] asm 14d395: [pev+0x210] = maxspeed (nao fuser1)
     {
         fS2 *= 1.25f; fSC *= 1.25f;
     }
@@ -2580,7 +2580,7 @@ void CCombatTask::PrepareAttack(int iAttack, EComboUse eUse)
                 else if (flDist < 1750.0f)  flChance *= 0.85f;
                 else                        flChance = 0;
             }
-            if (RANDOM_FLOAT(1.0f, 100.0f) <= flChance)                           // [?] o decompilador perdeu o resultado
+            if (RANDOM_FLOAT(1.0f, 100.0f) <= flChance)                           // [OK] asm 14bc10..14bc39: RandomFloat(1,100) <= flChance (dec ah; cmp 0x40; jae) o decompilador perdeu o resultado
                 fCombo = TRUE;
         }
         break;
@@ -2606,7 +2606,7 @@ void CCombatTask::PrepareAttack(int iAttack, EComboUse eUse)
     case 21:  BOTF(m_pBot, int, 0x1068) = 25; TASK_DONE(); return;
     }
 
-    RANDOM_LONG(1, 100);                                                          // [?] resultado descartado
+    RANDOM_LONG(1, 100);                                                          // [OK] asm 14bd39: RandomLong(1,100) descartado resultado descartado
     EComboType eCombo;
     if (pInfo->fCombo)
     {
@@ -2627,7 +2627,7 @@ void CCombatTask::PrepareAttack(int iAttack, EComboUse eUse)
         else
         {
             MakeCombo((EComboType)6);
-            BOTF(m_pBot, float, 0xab0) = gpGlobals->time + RANDOM_FLOAT(10.0f, 20.0f);   // [?]
+            BOTF(m_pBot, float, 0xab0) = gpGlobals->time + RANDOM_FLOAT(10.0f, 20.0f);   // [OK] asm 14be13..14bf01 (cauda comum com 2642)
             return;
         }
     }
@@ -2639,7 +2639,7 @@ void CCombatTask::PrepareAttack(int iAttack, EComboUse eUse)
         if (fCombo)
         {
             MakeCombo((EComboType)7);
-            BOTF(m_pBot, float, 0xab0) = gpGlobals->time + RANDOM_FLOAT(10.0f, 20.0f);   // [?]
+            BOTF(m_pBot, float, 0xab0) = gpGlobals->time + RANDOM_FLOAT(10.0f, 20.0f);   // [OK] asm 14bec3..14bf01
             return;
         }
         if ((int)m_pEdict->v.fuser4 > 449)
@@ -2701,7 +2701,7 @@ void CCombatTask::AttackWithMelee(BOOL fCombo)
         iW20 = 0;
     else if ((short)UTIL_GetHeadingPercentage(m_pBot, pEnemy) > 64)
         iW20 = (int)(iW20 * 0.25);
-    if (*(int *)((char *)pEnemy->pev + 0x108) == 11)                          // [?] estado do inimigo
+    if (*(int *)((char *)pEnemy->pev + 0x108) == 11)                          // [OK] asm 14c1ec: cmp [pev+0x108],0xb estado do inimigo
     {
         iW23 = 0;
         iW20 = 0;
@@ -2729,13 +2729,13 @@ void CCombatTask::AttackWithMelee(BOOL fCombo)
     int iPick = RANDOM_LONG(0, iTotal);
     int iChosen = 2;                                                         // [OK] padrao
     for (int i = 0; i < nSel; i++)
-        if (iPick >= aSel[i].iLo && iPick < aSel[i].iHi)                     // [?] limites do FindSelection
+        if (iPick >= aSel[i].iLo && iPick < aSel[i].iHi)                     // [OK] asm 0x15a9f0 FindSelection: pick>=lo && pick<hi limites do FindSelection
         {
             iChosen = aSel[i].iCombo;
             break;
         }
     MakeCombo((EComboType)iChosen);
-    BOTF(m_pBot, float, 0xab0) = gpGlobals->time + RANDOM_FLOAT(10.0f, 20.0f);   // [?]
+    BOTF(m_pBot, float, 0xab0) = gpGlobals->time + RANDOM_FLOAT(10.0f, 20.0f);   // [OK] asm 14cdda
 }
 
 // ---- CCombatTask::TaskThink ----
@@ -2815,7 +2815,7 @@ void CCombatTask::TaskThink(void)
     float flChance = *(short *)pSkill;
     if (*(int *)((char *)pEnemy->pev + 0x108) == 11 && flDist < 2500.0f)
         flChance *= 1.5;
-    if (*(int *)(pSkill + 0x34) == 2 && 20.0f > m_pEdict->v.health)    // [?] +0x1e0
+    if (*(int *)(pSkill + 0x34) == 2 && 20.0f > m_pEdict->v.health)    // [OK] asm 14afdf..14afee: [skill+0x34]==2, 20.0 > [edict+0x1e0] (health) +0x1e0
         flChance *= 0.75;
     if (!fCanMelee)
         flChance = 0;
@@ -2870,10 +2870,17 @@ void CCombatTask::TaskThink(void)
         }
     if (fNoneInRange)
     {
-        m_pBot->ToggleTurbo(1);                                        // [?] nada ao alcance: aproxima com turbo
+        m_pBot->ToggleTurbo(1);                                        // [OK] asm 14b591: pushw 1
         return;
     }
     if (!iChosen)
         return;
-    PrepareAttack(iChosen, (GetMinDistForAttackById(iChosen) > flDist) ? COMBO_USE_ALWAYS : COMBO_USE_RANDOM);   // [?] valor do primeiro caso
+    // [CORRIGIDO] asm 14b711..14b760: min > dist -> so ataca se fBold (setle em 14b0d6), com eUse=0; senao eUse=2
+    if (GetMinDistForAttackById(iChosen) > flDist)
+    {
+        if (fBold)
+            PrepareAttack(iChosen, COMBO_USE_ALWAYS);
+    }
+    else
+        PrepareAttack(iChosen, COMBO_USE_RANDOM);
 }
