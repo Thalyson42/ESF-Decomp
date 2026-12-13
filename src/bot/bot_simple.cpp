@@ -372,7 +372,7 @@ void CBot::CheckBotInternalStatus(void)
     CBaseTask *pTask = BOTF(this, CBaseTask *, 0x1064);
     int iMask = pTask ? pTask->GetBotStatusChecks() : 0;
     BOOL fAll = !pTask;
-    short sAggr = BOTF(this, short, 0xa18);                          // [?] agressividade/estado de vida do bot
+    short sAggr = BOTF(this, short, 0xa18);                          // [OK] asm 181d45: cmp WORD [this+0xa18] (lido varias vezes; sem escrita entre eles)
 
     // 4: carregar poder (PowerUp)
     if (((iMask & 4) || fAll) && BotCanPowerUp())
@@ -418,7 +418,7 @@ void CBot::CheckBotInternalStatus(void)
         if (BOTF(this, float, 0xa14) < gpGlobals->time)
         {
             BOTF(this, char, 0xa10) = (RANDOM_LONG(1, 100) <= SKILL_S(this, 0x2c)) ? 1 : 0;
-            BOTF(this, float, 0xa14) = RANDOM_FLOAT(15.0f, 30.0f) + gpGlobals->time;   // [?] RandomFloat perdido no decompilado
+            BOTF(this, float, 0xa14) = RANDOM_FLOAT(15.0f, 30.0f) + gpGlobals->time;   // [OK] asm 181ea0..181eca: RandomFloat(15,30)+time
         }
         if (BOTF(this, int, 0x320))
         {
@@ -506,7 +506,7 @@ void CBot::CheckBotMiscThings(void)
             iNew = 19;
         else
         {
-            BOTF(this, float, 0xaec) = RANDOM_FLOAT(22.0f, 40.0f) + gpGlobals->time;  // [?]
+            BOTF(this, float, 0xaec) = RANDOM_FLOAT(22.0f, 40.0f) + gpGlobals->time;  // [OK] asm 182331..18235b: RandomFloat(22,40)+time
             return;
         }
     }
