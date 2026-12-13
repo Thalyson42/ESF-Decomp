@@ -1516,11 +1516,12 @@ void CNormalMovementTask::BotLook(void)
     {
         Vector vecAng = m_pEdict->v.v_angle;
         vecAng = WrapAngles(vecAng);
-        vecAng.y = UTIL_WrapAngle(vecAng.y + flOffset);            // [?] o assembly embrulha (angulo + offset)
+        vecAng.y = UTIL_WrapAngle(vecAng.y + flOffset);            // [OK] asm 171bc0..171bfb
         UTIL_MakeVectors(vecAng);
-        Vector vecEnd = m_pEdict->v.origin + gpGlobals->v_forward * 10000.0;
+        Vector vecStart = m_pEdict->v.origin + m_pEdict->v.view_ofs;   // [CORRIGIDO] asm 171c18..171ceb: origem do olho (origin + view_ofs, edict+0x88/+0x1f4)
+        Vector vecEnd = vecStart + gpGlobals->v_forward * 10000.0f;
         TraceResult tr;
-        UTIL_TraceHull(m_pEdict->v.origin, vecEnd, ignore_monsters, human_hull, m_pEdict, &tr);
+        UTIL_TraceHull(vecStart, vecEnd, ignore_monsters, human_hull, m_pEdict, &tr);
         pTable[i].m_flDist = 10000.0f * tr.flFraction;             // [OK]
         pTable[i].m_iContents = UTIL_PointContents(tr.vecEndPos);  // [OK]
         pTable[i].m_vecEnd = tr.vecEndPos;
