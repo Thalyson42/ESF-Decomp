@@ -11,6 +11,8 @@
 #include "weapons.h"
 #include "esf_classes.h"
 #include "explodingattack.h"
+#include "blob.h"
+#include "shieldattack.h"
 #include "powerstruggle.h"
 #include "esf_util.h"
 
@@ -848,7 +850,7 @@ void CBasePlayer::UpdateClientData(void)
                     WRITE_BYTE(0);
                     WRITE_COORD(pEnt->pev->origin.x); WRITE_COORD(pEnt->pev->origin.y); WRITE_COORD(pEnt->pev->origin.z);
                     WRITE_SHORT(ENTINDEX(pEnt->edict()));
-                    WRITE_SHORT(pEnt->pev->skin);                  // [?] +0x64 do pev: nome (skin?) a conferir
+                    WRITE_SHORT(((CShield *)pEnt)->m_iSize);   // [CORRIGIDO] asm fd5a2: [pEnt+0x64] = CShield::m_iSize (membro do objeto, nao pev->skin)
                 MESSAGE_END();
             }
             pEnt = NULL;
@@ -858,14 +860,14 @@ void CBasePlayer::UpdateClientData(void)
                     WRITE_BYTE(1);
                     WRITE_COORD(pEnt->pev->origin.x); WRITE_COORD(pEnt->pev->origin.y); WRITE_COORD(pEnt->pev->origin.z);
                     WRITE_SHORT(ENTINDEX(pEnt->edict()));
-                    WRITE_SHORT(pEnt->pev->skin);                  // [?]
+                    WRITE_SHORT(((CBlob *)pEnt)->m_iSize);   // [CORRIGIDO] asm fd692: [pEnt+0x64] = CBlob::m_iSize
                 MESSAGE_END();
             }
         }
         FireTargets("game_playerspawn", this, this, USE_TOGGLE, 0);
     }
 
-    if (ESF_PL_I(0x374))                                      // [?] m_fInitHUDMap (ESF)
+    if (ESF_PL_I(0x374))                                      // [OK] asm fd6e4/fd6ed: m_fInitHUDMap (+0x374)
     {
         ESF_PL_I(0x374) = 0;
         MESSAGE_BEGIN(MSG_ONE, gmsgInitHUDMap, NULL, pev->pContainingEntity);
@@ -895,13 +897,13 @@ void CBasePlayer::UpdateClientData(void)
     }
 
     // [OK] ESF: velocidade máxima (GetMaxSpeed) sincronizada com o cliente
-    float spd = GetMaxSpeed();
-    if (spd != ESF_PL_F(0x740))
+    int spd = GetMaxSpeed();                                  // [CORRIGIDO] asm fd8d2..fd8d7: GetMaxSpeed devolve int (edi), comparado como int com [this+0x740]
+    if (spd != ESF_PL_I(0x740))
     {
-        ESF_PEV_RAW_INT(pev, 0x250) = (spd != 0) ? 0 : 1;     // [?] pev+0x250: flag "parado" (1 quando maxspeed 0)
-        g_engfuncs.pfnSetClientMaxspeed(pev->pContainingEntity, GetMaxSpeed());
-        pev->maxspeed = spd;
-        ESF_PL_F(0x740) = spd;
+        pev->iuser4 = (spd != 0) ? 0 : 1;                     // [OK] asm fd8e7..fd905: pev+0x250 (0 se spd != 0, senao 1)
+        g_engfuncs.pfnSetClientMaxspeed(pev->pContainingEntity, (float)GetMaxSpeed());   // [OK] asm fd91f..fd942: chama GetMaxSpeed de novo
+        pev->fuser1 = (float)spd;                             // [CORRIGIDO] asm fd94f: [pev+0x254] = fuser1 (nao pev->maxspeed 0x210)
+        ESF_PL_I(0x740) = spd;                                // [OK] asm fd955: mov [this+0x740],edi
     }
     // [OK] ESF: Power Level mudou -> avisa todos
     int pl = GetPowerLevel();
@@ -923,7 +925,7 @@ void CBasePlayer::UpdateClientData(void)
         m_bitsDamageType &= DMG_TIMEBASED;                    // 0xffffc000 -> DMG_TIMEBASED
     }
 
-    if (!m_fWeapon)                                           // [?] +0x308: WeaponList já enviada (m_fWeapon do SDK)
+    if (!m_fWeapon)                                           // [OK] asm fdab0/fdabd: [this+0x308] +0x308: WeaponList já enviada (m_fWeapon do SDK)
     {
         m_fWeapon = TRUE;
         for (int i = 0; i < MAX_WEAPONS; i++)
