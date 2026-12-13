@@ -110,7 +110,7 @@ void CIdleTask::TaskThink(void)
 
 void CRecoverHPTask::TaskThink(void)
 {
-    if ((int)m_pBot->pev->fuser4 > 199 || (int)*(float *)((char *)m_pBot->pev + 0x160) <= 20)   // [OK] +0x260 ki; [?] +0x160
+    if ((int)m_pBot->pev->fuser4 > 199 || (int)*(float *)((char *)m_pBot->pev + 0x160) <= 20)   // [OK] +0x260 ki; [OK] asm 1843d7: [pev+0x160] cmp 0x14 +0x160
     {
         if ((int)m_pBot->pev->fuser4 > 24)
         {
@@ -143,13 +143,13 @@ void CBlindedTask::TaskThink(void)
         return;
     if (BOTF(m_pBot, char, 0x9fc) <= 2)
     {
-        if (RANDOM_LONG(1, 100) < *(short *)((char *)BOTF(m_pBot, void *, 0xa04) + 0x26))   // [?] chance de teleporte da habilidade
+        if (RANDOM_LONG(1, 100) < *(short *)((char *)BOTF(m_pBot, void *, 0xa04) + 0x26))   // [OK] asm 183fb1..183fbe: [skill+0x26] chance de teleporte da habilidade
             m_pBot->Teleport();
     }
 }
 
 // ---- CShootLaser1Task / CPowerStruggleTask / CNormalJumpTask ----
-#define PEV_BYTE1A5(p) (*((unsigned char *)(p) + 0x1a5))   // [?] byte de flags do entvars do alvo (bit 0x10 = marcado)
+#define PEV_BYTE1A5(p) (*((unsigned char *)(p) + 0x1a5))   // [OK] asm 186084/1860a5: and 0xef / or 0x10 byte de flags do entvars do alvo (bit 0x10 = marcado)
 
 void CShootLaser1Task::TaskThink(void)
 {
@@ -202,7 +202,7 @@ void CNormalJumpTask::TaskThink(void)
         TASK_DONE();
         return;
     }
-    if (0.1 > *(float *)((char *)&m_pEdict->v + 0x11c))                      // [?]
+    if (0.1 > *(float *)((char *)&m_pEdict->v + 0x11c))                      // [OK] asm 185876: [pev+0x11c] (edict+0x19c)
     {
         if (*((unsigned char *)&m_pEdict->v + 0x1a5) & 2)
             m_pBot->StopFly();
@@ -299,7 +299,7 @@ void CKickEnemyTask::TaskThink(void)
     CBasePlayerItem *pItem = BOTF(m_pBot, CBasePlayerItem *, 0x968);
     if (pItem && pItem->m_iId != 1 && pItem->m_iId != 2)               // [OK] nao esta com arma corpo a corpo
     {
-        if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)                     // [?] classe 7 usa espada
+        if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)                     // [OK] asm 183d31: cmp [edict+0x28c],7 classe 7 usa espada
             m_pBot->SelectItem("weapon_sword");
         else
             m_pBot->SelectItem("weapon_melee");
@@ -399,11 +399,11 @@ void CShootScatterShotsTask::TaskThink(void)
 }
 
 // ---- CControlFriezaDiscTask ----
-extern CBaseEntity *UTIL_GetAttackFromPlayerByName(CBasePlayer *pPlayer, const char *szName);   // [?] funcao livre
+extern CBaseEntity *UTIL_GetAttackFromPlayerByName(CBasePlayer *pPlayer, const char *szName);   // [OK] 0x17f5a0 UTIL_GetAttackFromPlayerByName__FP11CBasePlayerPCc funcao livre
 
 BOOL CControlFriezaDiscTask::ReactOnDanger(danger_info_s *pDanger)
 {
-    return pDanger->m_iDanger > 59;                                // [?] o decompilado usa um _ccall de comparacao com 59
+    return pDanger->m_iDanger > 59;                                // [OK] asm 15a066: cmp WORD [info+0x18],0x3b; setg o decompilado usa um _ccall de comparacao com 59
 }
 
 void CControlFriezaDiscTask::TaskThink(void)
@@ -439,7 +439,7 @@ void CControlFriezaDiscTask::TaskThink(void)
     BOOL fFire = TRUE;
     if (gpGlobals->time - 0.5 < TASKF(float, 0x18))
         if (gpGlobals->time - 4.0 < TASKF(float, 0x1c))
-            fFire = UTIL_GetHeadingPercentage(m_pBot, pEnemy) > 74;   // [?] _ccall compara com 74
+            fFire = UTIL_GetHeadingPercentage(m_pBot, pEnemy) > 74;   // [OK] asm 151b26: cmp ax,0x4a; setg _ccall compara com 74
     if (!fFire || !m_pBot->CanAttackPlayer(pEnemy))
         return;
     m_pEdict->v.button |= IN_ATTACK;                               // [OK]
@@ -554,7 +554,7 @@ void CBlockTask::TaskThink(void)
 // ---- CKameTorpTask ----
 // task+0x18 fim do desvio, +0x1c direcao (bits de SetMoveDir), +0x20/+0x24 proximos instantes de desvio, +0x28 mirou,
 // +0x2c estado (0 carrega, 1 power up, 2 atira, 3 desvia, 4 foge), +0x30 prazo, +0x34 fim, +0x38 maximo de torpedos
-extern BOOL CheckForCollide(edict_t *pEdict, int iDir, float flDist);        // [?] funcao livre do ESF
+extern BOOL CheckForCollide(edict_t *pEdict, int iDir, float flDist);        // [OK] 0x17d330 funcao livre do ESF
 
 static BOOL KameTryAxis(CKameTorpTask *pTask, edict_t *pEdict, int r, int bitFirst, int bitSecond)
 {
@@ -593,7 +593,7 @@ short CKameTorpTask::CountTorps(void)
 
 void CKameTorpTask::ChargeKameTorps(void)
 {
-    if (BOTF(m_pBot, int, 0x6d0) > 99 || !BOTF(m_pBot, char, 0xaf0))   // [?] +0x6d0 carga do ataque, +0xaf0 flag "carregando"
+    if (BOTF(m_pBot, int, 0x6d0) > 99 || !BOTF(m_pBot, char, 0xaf0))   // [OK] asm 15225a..152263 +0x6d0 carga do ataque, +0xaf0 flag "carregando"
     {
         if (BOTF(m_pBot, int, 0x6d0) == 100)
         {
@@ -737,7 +737,7 @@ void CKameTorpTask::TaskThink(void)
 // task+0x1c proximo teleporte, +0x20 recuar ate, +0x24 proxima busca de doce, +0x28 prazo da busca, +0x2c ultimo instante perto
 BOOL CShootCandyTask::ReactOnDanger(danger_info_s *pDanger)
 {
-    return pDanger->m_iDanger > 59;                  // [?] _ccall comparando com 59
+    return pDanger->m_iDanger > 59;                  // [OK] asm 15a346: cmp WORD [info+0x18],0x3b; setg _ccall comparando com 59
 }
 
 void CShootCandyTask::TaskThink(void)
@@ -823,7 +823,7 @@ void CShootCandyTask::TaskThink(void)
 }
 
 // ---- CBeamJumpTask ----
-extern entvars_t *UTIL_GetLastAttackFromPlayer(CBasePlayer *pPlayer);   // [?] funcao livre: ultimo ataque lancado pelo jogador
+extern entvars_t *UTIL_GetLastAttackFromPlayer(CBasePlayer *pPlayer);   // [OK] 0x17f520 funcao livre: ultimo ataque lancado pelo jogador
 
 #define BEAMJUMP_ACTIVE(task) (BOTF((task)->m_pBot, int, 0x33c) && *(int *)((char *)&(task)->m_pEdict->v + 0x108) == 15)   // [OK] edict+0x188
 
@@ -840,7 +840,7 @@ BOOL CBeamJumpTask::ReactOnDanger(danger_info_s *pDanger)
     {
         if (BOTF(m_pBot, int, 0x6d0) <= 0)
             m_pEdict->v.button |= 0x800;
-        else if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)    // [?] classe 7 = espada
+        else if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)    // [OK] asm 179468: cmp [edict+0x28c],7 classe 7 = espada
             m_pBot->SelectItem("weapon_sword");
         else
             m_pBot->SelectItem("weapon_melee");
@@ -924,7 +924,7 @@ aim:
 // ---- CChargeAttackTask ----
 // task+0x18 ultimo instante com inimigo rapido (>550), +0x1c ultimo instante com inimigo lento
 #define BOT_ATTACK(b) BOTF(b, bot_attack_s *, 0xb80)                      // [OK] ataque escolhido
-#define BOT_CHARGE(b) BOTF(b, int, 0x6d0)                                 // [?] carga do ataque (100 = cheio)
+#define BOT_CHARGE(b) BOTF(b, int, 0x6d0)                                 // [OK] asm 185cd8: [bot+0x6d0] carga do ataque (100 = cheio)
 
 BOOL CChargeAttackTask::ReactOnDanger(danger_info_s *pDanger)
 {
@@ -977,7 +977,7 @@ BOOL CChargeAttackTask::ReactOnDanger(danger_info_s *pDanger)
             return TRUE;
         if (pBot->AttackIsBeam((bot_weapon_info_s *)BOT_ATTACK(pBot)))
         {
-            if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)    // [?] classe 7 = espada
+            if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)    // [OK] asm 178f98: cmp [edict+0x28c],7 classe 7 = espada
             {
                 pBot->SelectItem("weapon_sword");
                 return TRUE;
@@ -1045,7 +1045,7 @@ void CChargeAttackTask::TaskThink(void)
     }
     // soltou o ataque: termina a tarefa e escolhe o proximo modo
     pBot->AddShootDelay();
-    if (pEnemy && BOTF(pEnemy, int, 0x770) && !*((char *)BOTF(pBot, void *, 0xa04) + 0x38))   // [?] campos do inimigo/habilidade
+    if (pEnemy && BOTF(pEnemy, int, 0x770) && !*((char *)BOTF(pBot, void *, 0xa04) + 0x38))   // [OK] asm 150c6e..150c7d campos do inimigo/habilidade
     {
         if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)
             pBot->SelectItem("weapon_sword");
@@ -1083,7 +1083,7 @@ BOOL CAbsorbHealthTask::ShootAbsorbHealthBeams(void)
         if (!m_pBot->CanAttackPlayer(pTarget))
             continue;
         float flFrac = 0.95f;                                      // [OK] "33s?" = 0x3f733333
-        int iDiff = BOTF(m_pBot, int, 0x744) - *(int *)((char *)pTarget + 0x744);   // [?] contador do jogador (+0x744)
+        int iDiff = BOTF(m_pBot, int, 0x744) - *(int *)((char *)pTarget + 0x744);   // [OK] asm 14fe17..14fe23: bot[0x744] - alvo[0x744] contador do jogador (+0x744)
         if (iDiff > 0)
             flFrac = (float)iDiff / 10000000.0f;                      // asm 0x14fe31: fdiv com constante float
         if (flFrac < 0.05) flFrac = 0.05f;                          // [OK] limita entre 5% e 95%
@@ -1108,7 +1108,7 @@ void CAbsorbHealthTask::TaskThink(void)
         (int)m_pEdict->v.fuser4 >= 100 && !BOTF(m_pBot, int, 0x37c))
     {
         m_pBot->ToggleTurbo(0);
-        char *pv = (char *)&m_pEdict->v;                           // [?] campos do entvars ESF configurando os raios
+        char *pv = (char *)&m_pEdict->v;                           // [OK] asm 1862db..18630a: edict+0x1c8..0x1dc (= v+0x148..0x15c), 25/125/255/255, 19 campos do entvars ESF configurando os raios
         *(int *)(pv + 0x148) = 0;
         *(int *)(pv + 0x15c) = 19;
         *(float *)(pv + 0x14c) = 25.0f;
@@ -1125,7 +1125,7 @@ void CAbsorbHealthTask::TaskThink(void)
 // ---- CHuntEnemyTask ----
 // task+0x18 proxima reavaliacao. Bot: +0x1034 jogador cacado, +0x1024 waypoint destino (-1 = nenhum), +0x1008 waypoint atual,
 // +0xff8 posicao do waypoint atual, +0x1004 instante, +0x1038 ultima posicao conhecida (x,y,z,tempo), +0x1048 anterior, +0x105c ultima distancia
-extern short WaypointFindReachable(edict_t *pEdict, float flRange, int iTeam);                      // [?] funcoes livres de waypoint
+extern short WaypointFindReachable(edict_t *pEdict, float flRange, int iTeam);                      // [OK] 0x18a4b0 WaypointFindReachable__FP7edict_sfi funcoes livres de waypoint
 
 void CHuntEnemyTask::TaskThink(void)
 {
@@ -1247,7 +1247,7 @@ void CFinishMeleeTask::CheckPlayerToThrowAt(void)
         CBasePlayer *pPlayer = BOTF(m_pBot, CBasePlayer *, 0xa24 + i * 4);
         float flDist = (pPlayer->pev->origin - m_pBot->pev->origin).Length();
         if (flDist <= 1500.0f && flDist < flBest &&
-            (!g_teamplay || *(int *)((char *)m_pBot->pev + 0x1ac) != *(int *)((char *)pPlayer->pev + 0x1ac)))   // [?] campo de time do pev
+            (!g_teamplay || *(int *)((char *)m_pBot->pev + 0x1ac) != *(int *)((char *)pPlayer->pev + 0x1ac)))   // [OK] asm 14a3f4..14a3fa: [pev+0x1ac] x2 campo de time do pev
         {
             BOOL fNear = flDist <= 2300.0f || BOTF(m_pBot, short, 0xba4) > 0;   // [OK]
             if ((EntIsInFieldOfView(m_pBot, pPlayer) || fNear) && IsValidThrowVictim(pPlayer))
@@ -1273,7 +1273,7 @@ void CFinishMeleeTask::CheckObstacleToThrowAt(void)
     {
         for (int j = 0; j < 5; j++)
         {
-            Vector vecAng = m_pEdict->v.v_angle;                   // [?] edict+0xf4: angulos de visao
+            Vector vecAng = m_pEdict->v.v_angle;                   // [OK] asm 14a612: edict+0xf4 = v_angle edict+0xf4: angulos de visao
             vecAng = WrapAngles(vecAng);
             vecAng.x = s_flPitch[i];
             vecAng.y = UTIL_WrapAngle(s_flYaw[j] + vecAng.y);
@@ -1489,13 +1489,13 @@ void CNormalMovementTask::BotCheckUpDown(void)
     if (fUp && fDown)
         flPitch = 0;
     else if (fUp)
-        flPitch = RANDOM_FLOAT(-35.0, -25.0);                       // [?] o decompilado perdeu o retorno do RandomFloat
+        flPitch = RANDOM_FLOAT(-25.0, -35.0);                       // [CORRIGIDO] asm 172455..17246c: 1o push=-35 (arg2), 2o=-25 (arg1)
     else if (fDown)
         flPitch = RANDOM_FLOAT(25.0, 35.0);
     else
         switch (RANDOM_LONG(1, 3))
         {
-        case 1: flPitch = RANDOM_FLOAT(-35.0, -25.0); break;
+        case 1: flPitch = RANDOM_FLOAT(-25.0, -35.0); break;   // [CORRIGIDO] asm 1724a8..1724c0
         case 2: flPitch = RANDOM_FLOAT(25.0, 35.0); break;
         default: flPitch = 0; break;
         }
@@ -1547,7 +1547,7 @@ void CNormalMovementTask::CheckSkyBox(void)
     Vector vecAng = m_pEdict->v.v_angle;
     vecAng = WrapAngles(vecAng);
     UTIL_MakeVectors(vecAng);
-    Vector vecEye = m_pEdict->v.origin + *(Vector *)((char *)m_pEdict + 0x1f4);   // [?] edict[125..127] = deslocamento do olho (view_ofs)
+    Vector vecEye = m_pEdict->v.origin + *(Vector *)((char *)m_pEdict + 0x1f4);   // [OK] asm 1722f5: edict+0x1f4 = view_ofs edict[125..127] = deslocamento do olho (view_ofs)
     Vector vecEnd = vecEye + gpGlobals->v_forward * 400.0;
     if (UTIL_PointContents(vecEnd) != CONTENTS_SKY)                // [OK] -6
         return;
@@ -1632,7 +1632,7 @@ void CNormalMovementTask::CheckFOV(void)
 // ---- CDBTask (Dragon Balls) ----
 // task+0x18: instante em que vai pular para largar a esfera no ponto de reuniao. Bot: +0xb30 esfera alvo, +0xb39 flag, +0x760 (1888) "tem esfera"
 extern Vector GatherDBPosForTeamGood, GatherDBPosForTeamEvil;   // [OK] pontos de reuniao das esferas por time
-extern BOOL UTIL_DBsAreGathered(void);                          // [?] funcoes livres
+extern BOOL UTIL_DBsAreGathered(void);                          // [OK] 0x17f120 funcoes livres
 extern BOOL UTIL_DBsAreActive(void);
 
 BOOL CDBTask::HeadToNextDBWP(void)
@@ -1680,7 +1680,7 @@ BOOL CDBTask::CheckThrowToDBSpot(void)
     float flDist = (vecSpot - m_pEdict->v.origin).Length();
     if (flDist >= 150.0f)
         return FALSE;
-    if (0.1 < *(float *)((char *)&m_pEdict->v + 0x11c) && (*(unsigned char *)((char *)&m_pEdict->v + 0x1a5) & 2))   // [?] voando
+    if (0.1 < *(float *)((char *)&m_pEdict->v + 0x11c) && (*(unsigned char *)((char *)&m_pEdict->v + 0x1a5) & 2))   // [OK] asm 16c8e6/16c8f6: edict+0x19c, byte edict+0x225 & 2 voando
     {
         m_pEdict->v.button |= 0x800;                              // [OK] solta a esfera
         return TRUE;
@@ -1798,8 +1798,8 @@ void CDBTask::TaskThink(void)
 
 // ---- CControlBeamTask ----
 // task+0x18: instante limite do raio; +0x1c: flag "reagiu ao ataque inimigo". Bot: +0x33c carregando, +0xab4 atraso, +0xb14 flag, +0xa1c
-extern BOOL IsBeamAttack(edict_t *pEnt);                              // [?]
-extern BOOL IsNonBeamAttack(edict_t *pEnt);                           // [?]
+extern BOOL IsBeamAttack(edict_t *pEnt);                              // [OK] 0x17cc60
+extern BOOL IsNonBeamAttack(edict_t *pEnt);                           // [OK] 0x17ce90
 
 #define CB_RELEASE() (m_pEdict->v.button |= 0x800)                    // [OK] solta o botao do raio (button+1 |= 8); ReactOnDanger so faz isso (asm 0x1793a5)
 #define CB_RELEASE_DONE() do { CB_RELEASE(); TASK_DONE(); } while (0)   // [OK] TaskThink: asm 0x1517d3 = or [..+0x201],8 + m_iState = 2
@@ -1956,9 +1956,9 @@ void CControlBeamTask::TaskThink(void)
 struct drain_entry_s { CBaseEntity *pEnt; Vector vecVel; int fTouched; };
 struct drain_node_s  { drain_entry_s *pData; drain_node_s *pNext; drain_node_s *pPrev; };
 struct drain_list_s  { drain_node_s *pHead; drain_node_s *pTail; };
-extern BOOL IsOtherAttack(edict_t *pEnt);                      // [?]
-extern void UTIL_DamagePlayer(CBasePlayer *pAttacker, CBasePlayer *pVictim, const char *szWeapon, float flDamage);   // [?]
-extern void UTIL_DrawBeamToAll(Vector vecStart, Vector vecEnd, int a, int b, int c, int r, int g, int bl, int d);   // [?] largura, brilho...
+extern BOOL IsOtherAttack(edict_t *pEnt);                      // [OK] 0x17d1d0
+extern void UTIL_DamagePlayer(CBasePlayer *pAttacker, CBasePlayer *pVictim, const char *szWeapon, float flDamage);   // [OK] 0x17f1e0 UTIL_DamagePlayer__FP11CBasePlayerT0PCcf
+extern void UTIL_DrawBeamToAll(Vector vecStart, Vector vecEnd, int a, int b, int c, int r, int g, int bl, int d);   // [OK] 0x179670 (Vector,Vector,7 ints) largura, brilho...
 
 CDrainEntsTask::CDrainEntsTask(CBot *pBot) : CBaseTask(pBot)
 {
