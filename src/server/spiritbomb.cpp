@@ -94,8 +94,8 @@ void CSpiritBomb::Holster(int skiplocal)
     {
         m_pPlayer->m_flSpeedMult = 1.0f;                          // [OK] +0x754
         m_pPlayer->f_334 = 0;
-        m_pPlayer->f_338 = 0;                                     // [?] +0x338
-        m_pPlayer->f_368 = 0;                                     // [?] +0x368
+        m_pPlayer->f_338 = 0;                                     // [OK] asm 120d7b: [player+0x338]=0 +0x338
+        m_pPlayer->f_368 = 0;                                     // [OK] asm 120d8b: [player+0x368]=0 +0x368
         m_pPlayer->DrawChargeBar(0);
         EMIT_SOUND_DYN(ENT(m_pPlayer->pev), CHAN_VOICE, "common/null.wav", 1.0, 0.8, 0, 100);   // canal 2
         if (m_fShoot1)
@@ -129,7 +129,7 @@ void CSpiritBomb::PrimaryAttack(void)
             return;                                               // [OK] teto bloqueando
         m_pPlayer->EmitClassSound("spiritbomb_charge.wav");
         m_pPlayer->f_334 = 1;
-        m_pPlayer->f_368 = 1;                                     // [?] +0x368
+        m_pPlayer->f_368 = 1;                                     // [OK] asm 1217bf: [player+0x368]=1 +0x368
         m_fShoot1 = 1;
         m_pPlayer->m_flSpeedMult = 0;                             // [OK] +0x754
         m_iCharge = 0;
@@ -165,7 +165,7 @@ void CSpiritBomb::SecondaryAttack(void)
     if (!m_pPlayer->f_334)
     {
         m_pPlayer->f_334 = 1;
-        m_pPlayer->f_338 = 1;                                     // [?] +0x338
+        m_pPlayer->f_338 = 1;                                     // [OK] asm 121a08: [player+0x338]=1 +0x338
         m_fShoot2 = 1;
         m_pPlayer->m_flSpeedMult = 0;
         m_iCharge = 0;
@@ -226,7 +226,7 @@ void CSpiritBomb::Shoot1(void)
     Vector end = gun + gpGlobals->v_forward * 8192;               // [OK] 8192
     TraceResult tr;
     UTIL_TraceLine(gun, end, dont_ignore_monsters, ENT(m_pPlayer->pev), &tr);
-    Vector dir = tr.vecEndPos - m_pBomb->pev->origin;             // [?] ponto de origem da subtracao
+    Vector dir = tr.vecEndPos - m_pBomb->pev->origin;             // [OK] asm 1210e5..1210fc: tr.vecEndPos - m_pBomb->pev->origin (pev+8) ponto de origem da subtracao
     m_pPlayer->SetAnimation((PLAYER_ANIM)5);
     Vector vel = dir.Normalize() * 1000;                          // [OK] 1000
     m_pBomb->ShootSpiritBomb(vel, m_iCharge * 3);

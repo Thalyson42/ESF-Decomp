@@ -40,7 +40,7 @@ CBurningBeam *CBurningBeam::ShootBurningBeam(entvars_t *pevShooter, Vector vecOr
     p->SetThink(&CGuidedAttack::FollowThink);         // [OK]
     p->pev->nextthink = gpGlobals->time;
     EMIT_SOUND_DYN(ENT(p->pev), CHAN_WEAPON, "weapons/beamhead.wav", 1.0, 0.8, 0, 100);
-    p->AddEntEntTrail(ENTINDEX(ENT(pevShooter)), (int)(50.0f * flScale), s1, s5, s4, s3, s2, iTrail1, 2, vecOrigin);   // [OK] (ordem como em ShootGuidedMagic)
+    p->AddEntEntTrail(ENTINDEX(ENT(pevShooter)), iTrail1, s2, s3, s4, s5, s1, (int)(50.0f * flScale), 2, vecOrigin);   // [OK] asm 94b1d..94bd4: a9=2, a8=(int)(50*flScale), a7=s1, a6..a3=s5..s2, a2=iTrail1
     return p;
 }
 

@@ -87,7 +87,7 @@ void CBeamAttack::Remove(void)
 
 void CBeamAttack::AddEntEntTrail(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, Vector vecOffset)
 {
-    // [OK] envia ao cliente um "rastro entre entidades" (nomes dos parâmetros sem confirmação [?])
+    // [OK] envia ao cliente um "rastro entre entidades" (nomes dos parâmetros sem confirmação)
     MESSAGE_BEGIN(MSG_ALL, gmsgEntEntTrail);
         WRITE_LONG(a1);
         WRITE_LONG(ENTINDEX(edict()));
@@ -109,7 +109,7 @@ void CGuidedAttack::Release(void)
 {
     CExplodingAttack::Release();                              // [OK]
     m_fReleased = 1;                                          // [OK] +0x2dc
-    f_2c8 = 1;                                                // +0x2c8 [?]
+    f_2c8 = 1;                                                // +0x2c8 [OK] asm c781a: [this+0x2c8]=1
 }
 
 // Quando o feixe guiado bate em algo que não é o dono: explode em jogadores/máquinas, senão "gruda"
@@ -152,13 +152,13 @@ void CMagicAttack::SwatAway(CBasePlayer *pPlayer, int iDir)
     pPlayer->SetAnimation(iAnim);                             // [OK]
 
     Vector vecGun = pPlayer->GetGunPosition();                // [OK] vtable 0x1e0 = CBasePlayer::GetGunPosition (relocacao)
-    vecGun = vecGun + gpGlobals->v_forward * (pev->fuser1 + 10.0f);   // [?] pev+0xe8: raio do ataque
+    vecGun = vecGun + gpGlobals->v_forward * (pev->maxs.x + 10.0f);   // [OK] asm ce9fb: fld [pev+0xe8] = maxs.x; + 10.0
     UTIL_SetOrigin(pev, vecGun);                              // [OK]
 
     pev->owner = pPlayer->pev->pContainingEntity;             // [OK] agora o dono é quem rebateu
     SetThink(&CMagicAttack::NormalThink);                     // [OK]
     pev->nextthink = gpGlobals->time + 0.5f;                  // [OK]
-    pPlayer->f_784 = 1;                         // [?] player+0x784 := 1
+    pPlayer->f_784 = 1;                         // [OK] asm ceab8: [player+0x784]=1 player+0x784 := 1
     pev->velocity = vecDir * m_flSpeed;                       // [OK] m_flSpeed = float em +0x2a8
     pev->angles = UTIL_VecToAngles(pev->velocity);            // [OK]
 }
@@ -199,8 +199,8 @@ CGuidedAttack *CGuidedAttack::ShootGuidedMagic(entvars_t *pevShooter, Vector vec
     pAttack->m_fStuck = 0;                                    // [OK] +0x2cc
     pAttack->SetTouch(&CExplodingAttack::ExplodeTouch);       // [OK]
 
-    // trilha entre o atirador e o ataque. Ordem dos argumentos reconstruída da pilha [?]
-    pAttack->AddEntEntTrail(ENTINDEX(ENT(pevShooter)), (int)(50.0f * flScale), s1, s5, s4, s3, s2, iTrail1, iTrail2, vecOrigin);
+    // trilha entre o atirador e o ataque. [OK] ordem das pushes asm c7c8f..c7d46: a9=iTrail2, a8=(int)(50*flScale), a7=s1, a6=s5, a5=s4, a4=s3, a3=s2, a2=iTrail1
+    pAttack->AddEntEntTrail(ENTINDEX(ENT(pevShooter)), iTrail1, s2, s3, s4, s5, s1, (int)(50.0f * flScale), iTrail2, vecOrigin);
     pAttack->SetThink(&CGuidedAttack::FollowThink);           // [OK]
     pAttack->m_iRadiusMult = iRadiusMult;                     // [OK] +0x2d0
     pAttack->m_iExplosionType = iExplosionType;               // [OK] +0x2d4
