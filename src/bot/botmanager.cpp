@@ -60,7 +60,7 @@ void CBotManager::GameInit(void)
     CreateBotPersonalities();
     CreateSuperbotSettings();
     CreateSkillData();
-    g_engfuncs.pfnAddServerCommand("esf_bot", HandleNormalBotCommands);       // [?] o decompilado mostra Voice_GetClientListening (simbolo trocado)
+    g_engfuncs.pfnAddServerCommand("esf_bot", HandleNormalBotCommands);       // [OK] asm 1432f5: call [engfuncs+0x230] = pfnAddServerCommand (idx 140) o decompilado mostra Voice_GetClientListening (simbolo trocado)
     g_engfuncs.pfnAddServerCommand("bot_help", ShowInGameBotHelpWindow);
 }
 
@@ -163,7 +163,7 @@ void CBotManager::ChangeAggressionLevel(int iLevel)
     std::cout << "The personality setting aggression level is now for each personality " << szName << "\n";
 }
 
-extern void BuildBotFileName(char *szOut, const char *szDir, const char *szFile);      // [?] funcao livre __FPcPCci (nome real: BuildBotFileName__FPcN20)
+extern void BuildBotFileName(char *szOut, const char *szDir, const char *szFile);      // [OK] asm 16d090: BuildBotFileName__FPcN20 (3 char*) funcao livre __FPcPCci (nome real: BuildBotFileName__FPcN20)
 
 // Nomes de bots: ate 100 entradas de 33 bytes a partir de +0x40; contagem em +0x3e (short)
 void CBotManager::LoadBotNames(void)
@@ -230,14 +230,14 @@ void CBotManager::PickBotName(char *szName)
         if (iTries == f_03e)
             bUsed = FALSE;                                                    // todos usados: aceita este
     } while (bUsed);
-    strcpy(szName, (char *)this + 0x40 + iPick * 33);                         // [?] o decompilado corta aqui; destino = argumento
+    strcpy(szName, (char *)this + 0x40 + iPick * 33);                         // [OK] asm 13e4b5..13e4b9: strcpy(szName, this+0x40+idx*33) o decompilado corta aqui; destino = argumento
 }
 
 // Conexao de um jogador: conta (+0xd44) e, se nao for local (127.0.0.1), agenda checagem e remove bot excedente
 void CBotManager::PlayerConnect(const char *szAddress)
 {
     f_d44++;
-    if (strncmp(szAddress, "127.0.0.1", 10) != 0)                             // [?] comparacao de 10 bytes, resultado em flag
+    if (strncmp(szAddress, "127.0.0.1", 10) != 0)                             // [OK] asm 13f9f7: ecx=10 inline compare de 10 bytes comparacao de 10 bytes, resultado em flag
     {
         f_010 = gpGlobals->time + 30.0f;                                      // [OK]
         if (f_d44 > f_01a && f_01a != -1)
@@ -291,7 +291,7 @@ BOOL CBotManager::HandleBotCommands(edict_t *pEntity)
 {
     if (g_engfuncs.pfnIsDedicatedServer())
         return FALSE;
-    edict_t *pHost = f_00c ? (edict_t *)f_00c : g_engfuncs.pfnPEntityOfEntOffset(0);   // [?]
+    edict_t *pHost = f_00c ? (edict_t *)f_00c : g_engfuncs.pfnPEntityOfEntOffset(0);   // [OK] asm 1665fb..166613: f_00c ? : PEntityOfEntOffset(0); IsDedicated duas vezes equivale a uma
     CBaseEntity *pHostEnt = pHost ? (CBaseEntity *)pHost->pvPrivateData : NULL;
     if (!pHostEnt || pHostEnt->pev->pContainingEntity == pEntity)             // so o host pode usar
     {
@@ -318,20 +318,20 @@ static int HostCanReach(CBasePlayer *p, const Vector &v)
 {
     typedef int (*pfn_t)(void *, const Vector *);
     void **vt = *(void ***)p;
-    return ((pfn_t)vt[0xe4 / 4])(p, &v);                                      // [?]
+    return ((pfn_t)vt[0xe4 / 4])(p, &v);                                      // [OK] asm 16c0f1: call [vptr+0xe4]
 }
 
 static CBasePlayer *GetHostPlayer(CBotManager *pMgr)
 {
     if (g_engfuncs.pfnIsDedicatedServer())
         return NULL;
-    edict_t *pHost = pMgr->f_00c ? (edict_t *)pMgr->f_00c : g_engfuncs.pfnPEntityOfEntOffset(0);   // [?]
+    edict_t *pHost = pMgr->f_00c ? (edict_t *)pMgr->f_00c : g_engfuncs.pfnPEntityOfEntOffset(0);   // [OK] asm 1665fb: idem
     return pHost ? (CBasePlayer *)pHost->pvPrivateData : NULL;                // [OK] edict+0x7c
 }
 
 short CBotManager::GetNearestDBSpotIndex(CBasePlayer *pPlayer, float flMaxDist)
 {
-    CBasePlayer *pHost = GetHostPlayer(this);                                 // [?] o argumento pPlayer e ignorado no original
+    CBasePlayer *pHost = GetHostPlayer(this);                                 // [OK] asm 16bf8a: usa this+0xc; pPlayer ignorado o argumento pPlayer e ignorado no original
     if (!UTIL_IsValidPlayer(pHost, 0, 0))
         return -1;
     Vector vecPos = pHost->pev->origin;
@@ -367,7 +367,7 @@ short CBotManager::GetRandomDBSpotIndex(short sTeam)
     for (int k = 0; k < n; k++)
         if (iPick >= k * 50 && iPick < (k + 1) * 50)                          // FindSelection: faixa [lo, lo+50)
             return aIdx[k];
-    return -1;                                                                // [?] valor de retorno final nao visivel no decompilado
+    return -1;                                                                // [OK] asm 16b4d2: mov eax,-1 valor de retorno final nao visivel no decompilado
 }
 
 // Marca como apagado o ponto de reuniao mais proximo (75 unidades) do host; so no modo mp_gamemode == 2
@@ -481,7 +481,7 @@ void CBotManager::CreateBot(short sTeam, short sClass, const char *szName, short
     if (!pBot)
         return;
     pBot->CreateInit(sTeam, sClass, sSkill, sPersonality, -1);
-    f_004++;                                                                  // [?] contador (campo +4)
+    f_004++;                                                                  // [OK] asm 13ee7d: inc BYTE [this+4] (char) e +0x10 = time+5.0 contador (campo +4)
     f_010 = gpGlobals->time + 5.0f;
 }
 
@@ -1277,7 +1277,7 @@ void CBotManager::BotCFGFileThink(void)
 // MapInit / DisconnectPlayer
 // ---------------------------------------------------------------------------
 extern void WaypointInit(void);
-extern int  WaypointLoad(edict_t *pEntity);                                   // [?] MapInit passa NULL (0)
+extern int  WaypointLoad(edict_t *pEntity);                                   // [OK] asm 143092: push 0 MapInit passa NULL (0)
 extern int m_iSpriteTexture;
 
 // Inicio de mapa: zera o estado, abre o bot.cfg (o caminho "esf\maps\<mapa>_bot.cfg\" do original nunca abre no Linux;
@@ -1401,10 +1401,12 @@ void CBotManager::DisconnectPlayer(edict_t *pEdict)
     pBot->KillCurrentTask();
     struct sllnode_s { void *pData; sllnode_s *pNext; sllnode_s *pPrev; };
     struct sll_s { sllnode_s *pHead; sllnode_s *pTail; };
-    sll_s *pTaskList = (sll_s *)((char *)pBot + 0xb84);                       // [?] lista de 0xb84
+    sll_s *pTaskList = (sll_s *)((char *)pBot + 0xb84);                       // [OK] asm 13fdb1..13fde3: lista em this+0xb84 {head,tail} lista de 0xb84
     for (sllnode_s *p = pTaskList->pHead; p; )
     {
         sllnode_s *pNext = p->pNext;
+        p->pNext = NULL;                                                       // [OK] asm 13fdc5: zera next/prev antes do delete
+        p->pPrev = NULL;
         delete p;
         p = pNext;
     }
