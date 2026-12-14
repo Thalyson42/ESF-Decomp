@@ -29,7 +29,7 @@ void CBasePlayer::StartBlock(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;                       // [OK]
     if (m_fBlocking || f_334 || f_33c || f_328) return;           // [OK] +0x32c,+0x334,+0x33c,+0x328
-    if (!IsAlive()) return;                                        // [?] vfunc +0x8c (mesma condição de StartFly)
+    if (!IsAlive()) return;                                        // [OK] asm f2799..f27aa: vtable +0x8c vfunc +0x8c (mesma condição de StartFly)
     if (f_340 || f_770 || f_37c || f_478 || f_6bc) return;        // [OK]
     if (f_330) StopPowerUp();                                     // [OK] +0x330 = powerup ligado
     m_flSpeedMult = 0;                                            // [OK] +0x754
@@ -59,7 +59,7 @@ void CBasePlayer::StartPowerUp(void)
     if (!IsAlive()) return;
     if (f_328 || f_340 || f_770 || f_37c || f_478 || f_6bc) return;
     if (m_fBlocking) StopBlock();
-    if (m_fPoweredUp) StopTurbo();                                // [OK] +0x324 é ligado por StartTurbo (nome do campo em player_esf.h é [?])
+    if (m_fPoweredUp) StopTurbo();                                // [OK] +0x324 é ligado por StartTurbo (nome do campo em player_esf.h ainda nao confirmado)
     if (!(pev->flags & FL_ONGROUND) && !m_fFlying) StartFly();        // [OK] pev+0x1a5 & 2 = 0x200 = FL_ONGROUND
     m_flSpeedMult = 0;
     f_330 = 1;
@@ -133,11 +133,11 @@ void CBasePlayer::Ascend(void)
     m_pClass = (CBaseClass *)(size_t)f_768;           // [OK] +0x768 = forma ascendida (escolhida em StartAscend)
     pev->fuser4 -= 100.0f;                            // [OK] custo de ki
     if (pev->fuser4 < 0) pev->fuser4 = 0;
-    if (f_33c) f_378 = 1;                             // [?] pede para refazer os ataques depois
+    if (f_33c) f_378 = 1;                             // [OK] asm f14ce..f14d7: cmp [+0x33c]; mov [+0x378],1 pede para refazer os ataques depois
     else { RemoveAllWeapons(0); m_pClass->AddAllAttacks(); }
 
     float mult = m_pClass->GetTransFromPLMultiplier();
-    f_370 *= mult;                                    // [?] +0x370 (float)
+    f_370 *= mult;                                    // [OK] asm f1515: fmul [+0x370] +0x370 (float)
     int iMax = (int)(mult * m_iMaxPowerLevel);
     SetMaxPowerLevel(iMax);
     SetPowerLevel(iMax);
@@ -155,7 +155,7 @@ void CBasePlayer::Ascend(void)
     MESSAGE_END();
     m_pClass->SetModel();
     if (f_76c) ((CAura *)(size_t)f_76c)->SetColor();
-    if (f_6cc == 1) f_6cc = 2;                        // [?]
+    if (f_6cc == 1) f_6cc = 2;                        // [OK] asm f1696: cmp [+0x6cc],1 -> 2
     f_3a4 = gpGlobals->time;                          // [OK] 0xf16b3: fld/fstp float em +0x3a4
 }
 
@@ -179,7 +179,7 @@ void CBasePlayer::Descend(int iFlag)
     float mult = pOld->GetTransFromPLMultiplier();
     int iMax = (int)((float)m_iMaxPowerLevel / mult);
     SetMaxPowerLevel(iMax);
-    if (pev->health > 5.0f || m_iPowerLevel > iMax)           // [?] condição como no decompilado
+    if (pev->health > 5.0f || m_iPowerLevel > iMax)           // [OK] asm f180a..f1820: health>5.0 || m_iPowerLevel>iMax condição como no decompilado
         SetPowerLevel(iMax);
     f_370 /= pOld->GetTransFromPLMultiplier();
 
