@@ -64,7 +64,7 @@ TASK_CTOR(CHuntEnemyTask)       { TASKF(float, 0x18) = gpGlobals->time + 1.5f; T
 TASK_CTOR(CShootLaser1Task)     { TASKF(float, 0x18) = RANDOM_FLOAT(3.0f, 6.0f) + m_flDelay; }
 TASK_CTOR(CAbsorbHealthTask)    { TASKF(float, 0x18) = RANDOM_FLOAT(3.0f, 7.0f) + m_flDelay; }
 
-extern BOOL CheckForCollide(edict_t *pEdict, int iDir, float flDist);      // [?]
+extern BOOL CheckForCollide(edict_t *pEdict, int iDir, float flDist);      // [OK] asm 17d330: CheckForCollide__FP7edict_sif
 int CTeleportTask::GetRandomTeleDir(void)
 {
     // direcoes livres, com peso [OK]: (dir, distancia, peso, id retornado)
@@ -80,17 +80,17 @@ int CTeleportTask::GetRandomTeleDir(void)
     int iPick = RANDOM_LONG(0, iTotal), iAcc = 0;
     for (int i = 0; i < n; i++)
     {
-        if (iPick >= iAcc && iPick < iAcc + aW[i])                     // [?] limites do FindSelection
+        if (iPick >= iAcc && iPick < iAcc + aW[i])                     // [OK] asm 143ce9..143cf0: pick>=lo && pick<hi (FindSelection) limites do FindSelection
             return aId[i];
         iAcc += aW[i];
     }
-    return 0;                                                          // [?] padrao
+    return 0;                                                          // [OK] asm: lista vazia/nao achou -> 0 (idem GetRandomTeleDir) padrao
 }
 
 TASK_CTOR(CTeleportTask)
 {
     if (!BOTF(pBot, int, 0xb0c))
-        BOTF(pBot, int, 0xb0c) = GetRandomTeleDir();                // [?] helper da tarefa
+        BOTF(pBot, int, 0xb0c) = GetRandomTeleDir();                // [OK] asm 182680..18268a: [bot+0xb0c]=GetRandomTeleDir() helper da tarefa
     if (BOTF(pBot, float, 0xb08) < gpGlobals->time)
         BOTF(pBot, float, 0xb08) = 0.2f + m_flDelay;
     if (!pBot->BotShouldFallDown())
@@ -98,7 +98,7 @@ TASK_CTOR(CTeleportTask)
     if (BOTF(pBot, int, 0x320))
         pBot->StopFly();
     BOTF(pBot, char, 0xa10) = 0;
-    BOTF(pBot, float, 0xa14) = RANDOM_FLOAT(0.8f, 1.2f) + gpGlobals->time;   // [?] resultado de RandomFloat
+    BOTF(pBot, float, 0xa14) = RANDOM_FLOAT(0.8f, 1.2f) + gpGlobals->time;   // [OK] asm 1826fc..182729: RandomFloat(0.8,1.2) + time -> [bot+0xa14] resultado de RandomFloat
 }
 
 TASK_CTOR(CSwoopTask)
@@ -123,14 +123,14 @@ TASK_CTOR(CWallJumpTask)
 
 TASK_CTOR(CKameTorpTask)
 {
-    float flTime = RANDOM_FLOAT(35.0f, 43.0f);                      // [?] o decompilador mostra 35 como base
+    float flTime = RANDOM_FLOAT(35.0f, 43.0f);                      // [OK] asm 151ba9..151bc9: first pushed=arg2: RandomFloat(35,43); x1.2 se nivel 2, x0.8 se 0 o decompilador mostra 35 como base
     int iLevel = *(int *)(SW_SKILL2(pBot) + 0x34);
     if (iLevel == 2)      flTime *= 1.2f;
     else if (iLevel == 0) flTime *= 0.8f;
     TASKF(float, 0x30) = flTime + m_flDelay;
     TASKF(int, 0x34) = 0;
     TASKF(short, 0x38) = 6;
-    TASKF(short, 0x3a) = 0;
+    TASKF(char, 0x3a) = 0;                                    // asm 151c07: mov BYTE [esi+0x3a],0
     TASKF(int, 0x2c) = 0;
     memset((char *)this + 0x18, 0, 0x11);
 }
@@ -145,7 +145,7 @@ TASK_CTOR(CShootScatterShotsTask)
         TASKF(char, 0x20) = 0;
 }
 
-extern int UTIL_EntDir(CBaseEntity *pEnt, Vector vecPos);          // [?]
+extern int UTIL_EntDir(CBaseEntity *pEnt, Vector vecPos);          // [OK] asm 17c4c0: UTIL_EntDir__FP11CBaseEntityG6Vector
 TASK_CTOR(CJumpOffGroundTask)
 {
     int iW16 = 50, iW8 = 50, iW2 = 50, iW4 = 50;
@@ -168,7 +168,7 @@ TASK_CTOR(CJumpOffGroundTask)
     for (int i = 0; i < 8; i++)
     {
         if (!aOpt[i].iW) continue;
-        if (iPick >= iAcc && iPick < iAcc + aOpt[i].iW) { TASKF(int, 0x18) = aOpt[i].iId; break; }   // [?] limites do FindSelection
+        if (iPick >= iAcc && iPick < iAcc + aOpt[i].iW) { TASKF(int, 0x18) = aOpt[i].iId; break; }   // [OK] FindSelection idem limites do FindSelection
         iAcc += aOpt[i].iW;
     }
 }
