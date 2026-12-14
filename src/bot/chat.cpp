@@ -400,7 +400,7 @@ int CChatClass::CutTags(const char *szIn, char *szOut)
                 while (*src)
                     *dst++ = *src++;
                 *dst = *src;
-                q[-(int)strlen(g_szTag2[i])] = 0;           // [?] indice relativo ao ponteiro antigo (como no binario)
+                q[-(int)strlen(g_szTag2[i])] = 0;           // [OK] asm 14885c..14885e: q-(len+1)+1 == q[-len] indice relativo ao ponteiro antigo (como no binario)
             }
         }
     }
@@ -648,7 +648,7 @@ void CChatClass::StoreChatMsg(edict_t *pEdict, const char *szText)
 {
     if (!szText || !*szText)
         return;
-    if (m_PrevMsg[0].szText[0] && !strcmp(szText, m_PrevMsg[0].szText))   // [?] o decompilado perdeu o return deste teste (mensagem repetida)
+    if (m_PrevMsg[0].szText[0] && !strcmp(szText, m_PrevMsg[0].szText))   // [OK] asm 148d85..148dbe: dup -> pula para o fim (return) o decompilado perdeu o return deste teste (mensagem repetida)
         return;
     for (int i = 4; i > 0; i--)
         m_PrevMsg[i] = m_PrevMsg[i - 1];
@@ -697,7 +697,7 @@ void CChatClass::MakeSentenceChoiceList2(CChatSentence *pS, TMultiChoice<CChatSe
         if (pS == ppRecent[i] && RANDOM_LONG(1, 100) <= 80)
             return;
     pS->szName[0] = 0;
-    strcpy(pS->szName, szName);                                   // [?] guarda o nome do alvo no proprio elemento
+    strcpy(pS->szName, szName);                                   // [OK] asm 1491b4..1491bf: [pS]=0; strcpy(pS, szName) guarda o nome do alvo no proprio elemento
     if (!pS->ucPercent)
         return;
     AddChoice(pM, pS, pS->ucPercent);
@@ -1002,11 +1002,11 @@ void CChatClass::LetBotCheckForReply(CBot *pBot)
 // ---------------------------------------------------------------- arquivo de frases (esf_bot_chat.txt)
 // Formato: secoes [bot_welcome] [bot_chat] [bot_taunt] [bot_whine]; dentro de cada uma, linhas "keyword a b c...",
 // "keyword2 ...", "keytoken x y ..." definem as chaves e as linhas entre { } sao as frases (ate 6 chaves por linha).
-extern void BuildBotFileName(char *szOut, const char *szDir, const char *szFile);   // [?] assinatura (funcao livre)
+extern void BuildBotFileName(char *szOut, const char *szDir, const char *szFile);   // [OK] asm 16d090: BuildBotFileName__FPcN20 assinatura (funcao livre)
 
 void CChatClass::ReadChatFile(void)
 {
-    static char server_cmd[256];                 // [?] buffer estatico do binario (server_cmd.2781), so e preenchido
+    static char server_cmd[256];                 // [OK] asm 144c64: lea [ebx+0x11ca4] = 0x225780 = server_cmd.2781 buffer estatico do binario (server_cmd.2781), so e preenchido
     char szFile[256];
     char szSentence[80];
     char szLine[84];
@@ -1069,7 +1069,7 @@ void CChatClass::ReadChatFile(void)
                         c = fgetc(f);
                     while (szLine[n] == 32 && c == 32);
                 }
-                if (n < 78)                       // [?] o binario nao limita o tamanho da linha
+                if (n < 78)                       // [OK] asm 144c03: original faz inc sem limite (overflow possivel); aqui limitado a 78 de proposito (desvio documentado) o binario nao limita o tamanho da linha
                     n++;
                 if (c == EOF)
                     break;
