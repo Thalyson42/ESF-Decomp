@@ -58,7 +58,7 @@ void CExplodingAttack::SwatAway(CBasePlayer *pPlayer, int iDir)
 // Regras de colisão. Ordem das verificações = ordem do decompilado.
 void CExplodingAttack::ExplodeTouch(CBaseEntity *pOther)
 {
-    if (pOther->Classify() == 16) return;                     // [OK] classe 16 é ignorada [?] qual
+    if (pOther->Classify() == 16) return;                     // [OK] classe 16 é ignorada; asm bb7e7: cmp eax,0x10 (vtable +0x28 Classify) qual
 
     // em disputa, qualquer coisa que não seja ataque "magic_attack"/classe 15 detona o feixe
     if (m_fInStruggle && strcmp(STRING(pev->classname), "magic_attack") && pOther->Classify() != 15)
@@ -108,7 +108,7 @@ void CExplodingAttack::ExplodeTouch(CBaseEntity *pOther)
     if (pOther->IsPlayer() && !m_fInStruggle)                 // [OK] slot 38
     {
         CBasePlayer *pPlayer = (CBasePlayer *)pOther;
-        if (pPlayer->f_4c4)                                   // player+0x4c4 [?] (ver StopBeamJump)
+        if (pPlayer->f_4c4)                                   // player+0x4c4 [OK] asm bbb2a: cmp [this+0x4c4] (ver StopBeamJump)
             Vaporize();
         CBaseEntity *pOwner = pev->owner ? CBaseEntity::Instance(pev->owner) : CBaseEntity::Instance(INDEXENT(0));
         if (BlocksAttack(pPlayer) && !pPlayer->m_fBlockStruggling && pOwner && pOwner->pev->movetype != 15)
@@ -183,11 +183,11 @@ void CExplodingAttack::Explode(void)
         CBaseEntity *pAttacker = CBaseEntity::Instance(pevAttacker ? pevAttacker->pContainingEntity : INDEXENT(0));
         if (g_pGameRules->FPlayerCanTakeDamage(p, pAttacker) &&     // [OK] gamerules slot 14 (o decompilado passa só 1 arg visível)
             !p->f_4c4 && p->IsAlive() &&                          // [OK] slot 33 = IsAlive
-            p->f_3e4 != 4 && p->f_3e4 != 5 &&                     // player+0x3e4 [?] (estados 4/5 ficam imunes)
+            p->f_3e4 != 4 && p->f_3e4 != 5 &&                     // player+0x3e4 [OK] asm bb333/bb340: [+0x3e4] 4/5 (estados 4/5 ficam imunes)
             !p->m_fInPowerStruggle && !p->m_fBlockStruggling && !p->m_fInBlockStruggle && !p->f_368)
         {
             float dist = (p->pev->origin - vecCenter).Length();
-            int saved = p->f_33c; p->f_33c = 0;               // +0x33c [?]
+            int saved = p->f_33c; p->f_33c = 0;               // +0x33c [OK] asm bb3e2..bb463: salva/zera/restaura [+0x33c]
             if (p->f_6c8) p->RemoveWallJump();                // [OK]
             if (flRadius * 0.5f > dist && p->m_fTurbo) p->StopSwoop();     // perto: para o swoop
             if (flRadius * 0.25f > dist && p->m_fFlying) p->StopFly();     // muito perto: derruba do voo
@@ -269,7 +269,7 @@ void CExplodingAttack::BlockStruggleThink(void)
         return;
     }
 
-    float flBlock = (float)(int)p->f_730;                     // [OK] força de bloqueio (+0x730) [?] nome
+    float flBlock = (float)(int)p->f_730;                     // [OK] força de bloqueio (+0x730) [OK] asm bbe2c: fild [+0x730] nome
     if (flBlock > pev->dmg)                                   // [OK] o jogador é mais forte: rebate o ataque
     {
         m_fInBlockStruggle = 0;
@@ -310,9 +310,9 @@ void CExplodingAttack::BlockStruggleThink(void)
     MESSAGE_BEGIN(MSG_ONE, gmsgPowerStruggle, NULL, p->pev->pContainingEntity);
         WRITE_CHAR((int)(-m_flStruggleRatio * 100.0f));       // [OK] sinal invertido: visão do jogador
     MESSAGE_END();
-    p->pev->velocity = pev->velocity;                         // [?] o jogador é empurrado junto (campo exato do pev não confirmado)
+    p->pev->vuser4 = pev->velocity;                           // [OK] asm bc1f0..bc205: [pev_jogador+0x288..0x290] = [pev+0x20..0x28] (vuser4 = velocidade do ataque)
 
-    if (f_2b4 && m_flStruggleRatio > 0)                       // [?] f_2b4: o ataque está "machucando" o jogador
+    if (f_2b4 && m_flStruggleRatio > 0)                       // [OK] asm bc20e: cmp [this+0x2b4] f_2b4: o ataque está "machucando" o jogador
     {
         f_2d8 += m_flStruggleRatio * pev->dmg * 0.1;         // [OK] dano acumulado
         int iDmg = (int)f_2d8;
