@@ -33,7 +33,7 @@ void UTIL_SetPlayerModel(CBasePlayer *pPlayer, const char *pszModel)
 
     pPlayer->pev->modelindex = MODEL_INDEX(szPath);
     pPlayer->pev->model = MAKE_STRING(szPath);             // [OK] (ptr - gpGlobals->pStringBase)
-    strcpy((char *)pPlayer + 0x168, pszModel);             // [?] nome do campo
+    strcpy((char *)pPlayer + 0x5a0, pszModel);             // [CORRIGIDO] asm 134866..134872: this+0x5a0 (era 0x168)
 }
 
 // true se a entidade for um tiro de ki "pequeno" (kiblast / scattershot / renzoku).
@@ -76,7 +76,7 @@ void UTIL_PlayerJoinTeam(CBasePlayer *pPlayer, int iTeam)
     if (UE_FLOAT(pPlayer, 0x79c) + 10.0 >= gpGlobals->time && pPlayer->pev->team)
         return;
 
-    typedef void (*JoinTeamFn)(CGameRules *, CBasePlayer *, const char *);   // [?] vtable +0x114 (como em gamerules_esf.cpp)
+    typedef void (*JoinTeamFn)(CGameRules *, CBasePlayer *, const char *);   // [OK] asm 18009f: [rules vptr]+0x114 vtable +0x114 (como em gamerules_esf.cpp)
     JoinTeamFn JoinTeam = (JoinTeamFn)(*(void ***)g_pGameRules)[0x114 / 4];
 
     if (iTeam == 1)
@@ -84,7 +84,7 @@ void UTIL_PlayerJoinTeam(CBasePlayer *pPlayer, int iTeam)
     else if (iTeam == 2)
         JoinTeam(g_pGameRules, pPlayer, "Evil");
 
-    UE_FLOAT(pPlayer, 0x79c) = gpGlobals->time;            // [?] nome do campo: hora da ultima troca de time
+    UE_FLOAT(pPlayer, 0x79c) = gpGlobals->time;            // [OK] asm 18005a/..: [this+0x79c] float nome do campo: hora da ultima troca de time
 }
 
 // Teleporta pB para 100 unidades a frente de pA (olhando no v_angle de pA), se o caminho estiver livre.
@@ -218,24 +218,24 @@ Vector WrapAngles(Vector vecAngles)
 // pPlayer valido e humano/bot conectado. bAlive: exige vfunc +0x8c (IsAlive?) e campo +0x328 zerado. bBotOnly: com o BotManager ativo
 // (byte +0xd4a), so aceita jogadores que sejam bots (FL_FAKECLIENT).
 extern class CBotManager BotManager;
-#define PL_VCALL(p, off) ((int (*)(void *))(*(void ***)((char *)(p) + 0x60))[(off) / 4])((void *)(p))   // [?] vtable do jogador em +0x60 (GCC 2.95)
+#define PL_VCALL(p, off) ((int (*)(void *))(*(void ***)((char *)(p) + 0x60))[(off) / 4])((void *)(p))   // [OK] asm 179be8: vptr em +0x60 vtable do jogador em +0x60 (GCC 2.95)
 
 bool UTIL_IsValidPlayer(CBasePlayer *pPlayer, bool bAlive, bool bBotOnly)
 {
     if (pPlayer && pPlayer->pev && !IsNull((CBaseEntity *)pPlayer))
     {
         bool bContinue = true;
-        if (bBotOnly && *((char *)&BotManager + 0xd4a))    // [?] nome do campo do BotManager
+        if (bBotOnly && *((char *)&BotManager + 0xd4a))    // [OK] asm 179bd8: [BotManager+0xd4a] nome do campo do BotManager
         {
             bool bIsBot = false;
-            if (!PL_VCALL(pPlayer, 0xa4))                  // [?] vfunc +0xa4 (IsNetClient?)
+            if (!PL_VCALL(pPlayer, 0xa4))                  // [OK] asm 179bec: vtable+0xa4 vfunc +0xa4 (IsNetClient?)
                 bIsBot = (pPlayer->pev->flags & FL_FAKECLIENT) != 0;
             bContinue = bIsBot;
         }
         if (bContinue)
         {
             if (strcmp(STRING(pPlayer->pev->netname), "") &&
-                (!bAlive || (PL_VCALL(pPlayer, 0x8c) && !UE_INT(pPlayer, 0x328))) &&   // [?] vfunc +0x8c (IsAlive?)
+                (!bAlive || (PL_VCALL(pPlayer, 0x8c) && !UE_INT(pPlayer, 0x328))) &&   // [OK] asm 179c48..179c54: vtable+0x8c e [+0x328] vfunc +0x8c (IsAlive?)
                 (pPlayer->pev->flags & FL_CLIENT))
                 return true;
         }

@@ -2,6 +2,7 @@
 # uso: tools/qfunc.sh <arquivo> <linha> [grep-regex]  -- mostra funcao do fonte e asm filtrado
 f=$1; n=$2; re=${3:-.}
 sig=$(awk -v n=$n 'NR<=n && /^[A-Za-z].*::.*\(/{l=$0} END{print l}' $f)
+fsig=$(awk -v n=$n 'NR<=n && /^[A-Za-z_][A-Za-z0-9_ \*&:<>]*[ \*&][A-Za-z_0-9]+\(.*\)[ ]*$/ && !/;/{l=NR":"$0} END{print l}' $f)
 echo "FUNC: $sig"
 cls=$(echo "$sig" | sed -E 's/.*[ \*&]([A-Za-z0-9_]+)::([A-Za-z0-9_~]+)\(.*/\1 \2/')
 c=${cls% *}; m=${cls#* }
