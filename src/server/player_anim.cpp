@@ -16,9 +16,9 @@
 #define PFF(off) (*(float *)((char *)this + (off)))
 #define P_ACTIVITY      PFI(0x174)      // [OK] atividade atual
 #define P_IDEAL         PFI(0x178)      // [OK] atividade desejada
-#define P_ANIMTRIGGER   PFI(0x778)      // [?] nome
-#define P_FULLBODYTYPE  PFI(0x77c)      // [?] nome
-#define P_IDLETIME      PFF(0x58c)      // [?] instante em que ficou parado (deep_idle após 5 s)
+#define P_ANIMTRIGGER   PFI(0x778)      // [OK] asm f4610/f4631: [this+0x778] nome
+#define P_FULLBODYTYPE  PFI(0x77c)      // [OK] asm f4baa..f4c32: [this+0x77c] nome
+#define P_IDLETIME      PFF(0x58c)      // [OK] asm f531d/f5336: store/compare [this+0x58c] instante em que ficou parado (deep_idle após 5 s)
 
 #define IN_RIGHTMOVE (IN_RIGHT | IN_MOVERIGHT)
 
@@ -35,10 +35,10 @@ int CBasePlayer::GetAuraDirection(void)
     int btn = pev->button;
     int bSide = (btn & IN_RIGHTMOVE) != 0;
     int bFwd = btn & IN_FORWARD, bBack = btn & IN_BACK;
-    if (*(int *)((char *)pev + 556)) return 0;                           // [?] pev+0x22c
+    if (*(int *)((char *)pev + 556)) return 0;                           // [OK] asm f60cd: cmp [pev+0x22c] pev+0x22c
 
     if (!m_fFlying) {
-        if (PFI(0x508)) return 1;                                        // [?] +0x508 (m_fTurbo)
+        if (PFI(0x508)) return 1;                                        // [OK] asm f60e7: cmp [this+0x508] +0x508 (m_fTurbo)
         if (pev->flags & FL_ONGROUND) {
             if (btn & IN_DUCK) return 0;
         } else {
@@ -154,7 +154,7 @@ int CBasePlayer::PlayFullBodyAnimation(void)
             else {
                 int n = pAnim->f_288 + 1;
                 if (n < pAnim->m_iNumNames) pAnim->f_288 = n;
-                else if (!pAnim->m_iFlag && !*(int *)((char *)&m_Melee + 0x144)) m_Melee.RemoveAnim(pAnim);   // [?] +0x144 da CPlayerMelee
+                else if (!pAnim->m_iFlag && !*(int *)((char *)&m_Melee + 0x144)) m_Melee.RemoveAnim(pAnim);   // [OK] asm f475d..f4763: [this+0x380 +0x144] +0x144 da CPlayerMelee
             }
         }
     } else if (f_770 && !f_33c) {                                        // transformando
@@ -171,7 +171,7 @@ int CBasePlayer::PlayFullBodyAnimation(void)
     set:    strcpy(buf, psz); P_IDEAL = act;
         iSeq = LookupSequence(buf);
     } else if (f_37c) {
-        if (PFI(0x508)) m_Swoop.SetSwoopAnim(buf, P_IDEAL);             // [?] 0x508: estado do swoop
+        if (PFI(0x508)) m_Swoop.SetSwoopAnim(buf, P_IDEAL);             // [OK] asm f489b: cmp [this+0x508] 0x508: estado do swoop
         else if (PFI(0x3a8)) m_Melee.SetThrowAnim(buf, (Activity &)P_IDEAL);
         iType = 1;
         iSeq = LookupSequence(buf);
@@ -253,7 +253,7 @@ int CBasePlayer::GetUpperBodyAnimation(int &iFrame)
 {
     float speed = sqrt(pev->velocity.x * pev->velocity.x + pev->velocity.y * pev->velocity.y);
     char buf[64];
-    const char *pszSuffix = (char *)this + 0x9ac;      // [?] nome da arma/ataque atual (usado em ref_*_<nome>)
+    const char *pszSuffix = (char *)this + 0x9ac;      // [OK] asm f496e: lea [this+0x9ac] nome da arma/ataque atual (usado em ref_*_<nome>)
     int iSeq;
     int trig = P_ANIMTRIGGER;
 
