@@ -75,7 +75,7 @@ void CControlledBeam::DisableBeamJump(void)
     if (!m_pBeam->m_fStuck)
     {
         m_pBeam->SetTouch(&CExplodingAttack::ExplodeTouch);          // [OK]
-        UTIL_MakeVectors(m_pBeam->pev->angles);                      // [?] argumento: &pev->angles
+        UTIL_MakeVectors(m_pBeam->pev->angles);                      // [OK] asm a76e4..a76ea: pev+0x50 (angles) argumento: &pev->angles
         m_pBeam->pev->velocity = m_pBeam->m_flSpeed * gpGlobals->v_forward;  // [OK] velocidade * frente
         m_fBeamJumpFlying = 0;
     }
@@ -137,7 +137,7 @@ void CControlledBeam::Shoot(void)
     m_iAttackState = 2;
     if (!(m_pPlayer->pev->flags & FL_ONGROUND))                 // [OK] +421&2 = FL_ONGROUND
         m_pPlayer->StartFly();
-    m_pPlayer->f_33c = 1;                                // player+0x33c [?]
+    m_pPlayer->f_33c = 1;                                // player+0x33c [OK] asm a80d2: mov [player+0x33c],1
     DisableChargeSprite();                                      // slot 91
     EmitShootSound();                                           // slot 88
     EmitControlSound();                                         // slot 86
@@ -159,7 +159,7 @@ void CControlledBeam::CreateBeam(Vector vecOrigin, Vector vecDir, float flRatio)
 {
     GetPowerRatio();                                            // [OK] (valor descartado)
     int dmg = (int)(flRatio * (float)(m_iDmgPerCharge * m_iCharge));   // [OK] +0xe8 * +0xd8 * razão
-    // [?] a ordem exata dos argumentos de ShootGuidedMagic segue a pilha do decompilado:
+    // [OK] asm a83c2..a8469: ordem das pushes confere (trail,AStart,BStart,A,B) a ordem exata dos argumentos de ShootGuidedMagic segue a pilha do decompilado:
     m_pBeam = CGuidedAttack::ShootGuidedMagic(m_pPlayer->pev, vecOrigin, vecDir, dmg,
                   m_szWeaponName /*+0xf4*/, /*flRatio*/ flRatio, /*+0x1fc*/ f_1fc,
                   m_usTrailSprite, m_usSpriteAStart, m_usSpriteBStart,
@@ -228,9 +228,9 @@ BOOL CControlledBeam::CheckWallJump(void)
 void CControlledBeam::StartBeamJump(void)
 {
     m_iSavedMoveType = m_pPlayer->pev->movetype;                // [OK] guarda o movetype (+0x200)
-    m_pBeam->SetThink(NULL); m_pBeam->pev->nextthink = 0;                      // [?] zera o think/nextthink do feixe
+    m_pBeam->SetThink(NULL);                                                // [OK] asm a778c..a7793: zera so pfnThink (+0xc/+0x10); nextthink nao e tocado
     m_pPlayer->pev->movetype = 15;                              // [OK] MOVETYPE_FLY? (15 = MOVETYPE_... conferir)
-    m_pPlayer->f_754 = 5.0f;                                   // player+0x754 [?]
+    m_pPlayer->f_754 = 5.0f;                                   // player+0x754 [OK] asm a77ab..a77b1: [player+0x754]=5.0f
     Vector d = m_pPlayer->pev->origin - m_pBeam->pev->origin;   // [OK] do feixe para o jogador
     float len = d.Length();
     Vector dir = (len == 0) ? Vector(0, 0, 1) : d * (1.0f / len);       // [OK] normaliza; (0,0,1) se zero
@@ -253,7 +253,7 @@ void CControlledBeam::UpdateBeamJumpStatus(void)
                 !m_pPlayer->UseKi((int)(m_iKiCost * 0.33)))               // [OK] 33% do ki por tick
                 DisableBeamJump();                                        // sem ki: para
         }
-        else if (m_pBeam->m_fStuck)                           // beam+0x2cc(716) [?]
+        else if (m_pBeam->m_fStuck)                           // beam+0x2cc(716) [OK] asm a7b7a: cmp [beam+0x2cc],0
             StartBeamJump();
     }
     else if (m_fBeamJumping)
@@ -261,7 +261,7 @@ void CControlledBeam::UpdateBeamJumpStatus(void)
 }
 
 // =====================================================================
-// Os 4 "ticks" da arma. Campos do feixe (CExplodingAttack): +0x2ac m_fInStruggle, +0x2b0 m_fInBlockStruggle [?],
+// Os 4 "ticks" da arma. Campos do feixe (CExplodingAttack): +0x2ac m_fInStruggle, +0x2b0 m_fInBlockStruggle [OK asm a7e76],
 // +0x2b8 m_flStruggleRatio, +0x2c0 m_pStruggle, +0x2c4 m_fVaporized, +0x2dc m_fReleased (os dois = "feixe acabou"); pev->dmg = força.
 // Jogador: m_fInPowerStruggle(+0x354), m_fInBlockStruggle(+0x35c), m_pPowerStruggle(+0x36c) [nomes deduzidos].
 // =====================================================================
@@ -376,7 +376,7 @@ void CControlledBeam::WeaponIdle(void)
             m_pPlayer->m_pPowerStruggle = 0;
             m_pPlayer->m_fInBlockStruggle = 0;
             UpdateBeamJumpStatus();                                        // [OK]
-            if (m_pPlayer->f_37c)                                          // player+0x37c [?]
+            if (m_pPlayer->f_37c)                                          // player+0x37c [OK] asm a7f62: cmp [player+0x37c],0
                 m_pBeam->Release();                                     // [OK] slot 128 (+0x208)
         }
     }
