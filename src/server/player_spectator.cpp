@@ -98,18 +98,18 @@ void CBasePlayer::StartSpectator(Vector vecPosition, Vector vecViewAngle)
     if (pev->iuser1) return;
     if (f_328) StopObserving();
 
-    MESSAGE_BEGIN(MSG_PAS, SVC_TEMPENTITY, pev->origin);              // [?] TE 125 próprio do ESF (cliente)
+    MESSAGE_BEGIN(MSG_PAS, SVC_TEMPENTITY, pev->origin);              // [OK] asm f8191..f81b4: MSG_PAS(5),SVC_TEMPENTITY(0x17),WRITE_BYTE 0x7d TE 125 próprio do ESF (cliente)
         WRITE_BYTE(125);
         WRITE_BYTE(ENTINDEX(edict()) & 0xff);
     MESSAGE_END();
 
-    if (m_pActiveItem) m_pActiveItem->Holster(0);                     // [?] vfunc +0x104
-    EHANDLE &hGrab = *(EHANDLE *)((char *)this + 0x90c);              // [?] entidade segurada (soltada com Use(this, this, USE_OFF, 0))
+    if (m_pActiveItem) m_pActiveItem->Holster(0);                     // [OK] asm f8207..f8210: vtable +0x104 (arg 0) vfunc +0x104
+    EHANDLE &hGrab = *(EHANDLE *)((char *)this + 0x90c);              // [OK] asm f8218: this+0x90c entidade segurada (soltada com Use(this, this, USE_OFF, 0))
     if ((CBaseEntity *)hGrab) {
-        ((CBaseEntity *)hGrab)->Use(this, this, USE_OFF, 0);          // [?] vfunc +0xb8
+        ((CBaseEntity *)hGrab)->Use(this, this, USE_OFF, 0);          // [OK] asm f8249: vtable +0xb8 vfunc +0xb8
         hGrab = NULL;
     }
-    if (IsAlive()) RemoveSpecialModes();                               // [?] vfunc +0x8c (vivo?)
+    if (IsAlive()) RemoveSpecialModes();                               // [OK] asm f8263: vtable +0x8c vfunc +0x8c (vivo?)
     SetSuitUpdate(NULL, FALSE, 0);
 
     MESSAGE_BEGIN(MSG_ONE, gmsgCurWeapon, NULL, pev);
@@ -136,8 +136,8 @@ void CBasePlayer::StartSpectator(Vector vecPosition, Vector vecViewAngle)
     pev->health = 1;
     pev->team = 0;
     pev->playerclass = 0;
-    m_szTeamName[0] = 0;                                              // [?] byte +0x99c
-    PFI(0x8fc) = 1;                                                   // [?] nome desconhecido
+    m_szTeamName[0] = 0;                                              // [OK] asm f8429: mov byte [this+0x99c] byte +0x99c
+    PFI(0x8fc) = 1;                                                   // [OK] asm f842f: mov [this+0x8fc],1 nome desconhecido
 
     MESSAGE_BEGIN(MSG_ALL, gmsgTeamInfo);
         WRITE_BYTE(ENTINDEX(edict()));
@@ -165,7 +165,7 @@ void CBasePlayer::StartSpectator(Vector vecPosition, Vector vecViewAngle)
 void CBasePlayer::StartObserving(void)
 {
     if (f_328) return;
-    if (PFI(0x344)) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);   // [?] campo +0x344 (efeito de tela ativo)
+    if (PFI(0x344)) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);   // [OK] asm f0a28: cmp [this+0x344]; fade (255,255,255),0,0,255,0 campo +0x344 (efeito de tela ativo)
     if (f_770) Descend(1);
     if (f_330) StopPowerUp();
     if (m_fBlocking) StopBlock();
