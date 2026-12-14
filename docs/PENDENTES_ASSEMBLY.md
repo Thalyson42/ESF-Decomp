@@ -156,3 +156,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [CORRIGIDO] IsNull: asm usa overload CBaseEntity* (nao edict) em SearchGatheredSpot, SearchDragonBall, GetNearestHostileAttack, CountTorps, CShootCandyTask::TaskThink. CheckSBotStuff: soma de vida truncada p/ short antes de comparar.
 - [CORRIGIDO] CBot::CreateInit: +0xba8 so e gravado se sSBot > 0.
 - [OK] bot_simple.cpp: todos os [?] fechados (restou so um comentario de mascara de direcao em BotCombatMovement, bits 0x20/0x40).
+- [FIX] util_esf: UTIL_GetAttackFromPlayerByName/GetLastAttackFromPlayer liam owner em this+0x198 em vez de pev->owner (asm 17f5c4/17f560); DBsAreActive/Gathered/PrintEntity conferem.

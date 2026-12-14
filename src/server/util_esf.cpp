@@ -339,7 +339,7 @@ float UTIL_DamagePlayer(CBasePlayer *pPlayer, CBasePlayer *pTarget, const char *
     {
         pDamageEnt = UTIL_CreateEnt("info_target", Vector(0, 0, 0), Vector(0, 0, 0), NULL);
         if (!pDamageEnt)
-            return 0;                                      // [?] valor de retorno indefinido no original
+            return 0;                                      // [OK] asm 17f249: je epilogo sem definir retorno (valor indefinido; mantido 0) valor de retorno indefinido no original
     }
 
     Vector vecAngles = WrapAngles(pTarget->pev->angles + Vector(180, 180, 180));
@@ -366,7 +366,7 @@ void UTIL_Printf(const char *pszMsg, int iDest, edict_t *pEntity)
         CBaseEntity *pHost = NULL;
         if (!IS_DEDICATED_SERVER())
         {
-            edict_t *pHostEdict = *(edict_t **)((char *)&BotManager + 0xc);   // [?] nome do campo
+            edict_t *pHostEdict = *(edict_t **)((char *)&BotManager + 0xc);   // [OK] asm 179cc7: [BotManager+0xc] nome do campo
             if (!pHostEdict)
                 pHostEdict = INDEXENT(0);
             if (pHostEdict)
@@ -411,7 +411,7 @@ void UTIL_DrawBeam(edict_t *pPlayer, Vector vecStart, Vector vecEnd, int iWidth,
         WRITE_SHORT(m_iSpriteTexture);
         WRITE_BYTE(1);                 // startframe
         WRITE_BYTE(10);                // framerate
-        WRITE_BYTE(iLife);             // [?] ordem dos argumentos: width, noise, r, g, b, brightness, speed, life
+        WRITE_BYTE(iLife);             // [OK] asm 1795d5..179651: ordem life, width, noise, r, g, b, bright, speed ordem dos argumentos: width, noise, r, g, b, brightness, speed, life
         WRITE_BYTE(iWidth);
         WRITE_BYTE(iNoise);
         WRITE_BYTE(iRed);
@@ -515,7 +515,7 @@ CBaseEntity *UTIL_PlayerByIndex(int playerIndex)
     return CBaseEntity::Instance(pEdict);
 }
 
-// ---- UTIL_DBsAreActive ---- [?] offsets +0x108/+0x10c/+0x110 do dragonball sem nome conhecido
+// ---- UTIL_DBsAreActive ---- [OK] asm 17f1ac..17f1be: +0x10c!=0, +0x108!=8, +0x110==0 offsets +0x108/+0x10c/+0x110 do dragonball sem nome conhecido
 BOOL UTIL_DBsAreActive(void)
 {
     CBaseEntity *pDB = UTIL_FindEntityByClassname(NULL, "dragonball");
@@ -527,7 +527,7 @@ BOOL UTIL_DBsAreActive(void)
     return FALSE;
 }
 
-// ---- UTIL_DBsAreGathered ---- [?] campo +0x15c == 19
+// ---- UTIL_DBsAreGathered ---- [OK] asm 17f156: cmp [+0x15c],0x13 campo +0x15c == 19
 BOOL UTIL_DBsAreGathered(void)
 {
     CBaseEntity *pDB = UTIL_FindEntityByClassname(NULL, "dragonball");
@@ -536,13 +536,13 @@ BOOL UTIL_DBsAreGathered(void)
     return *(int *)((char *)pDB + 0x15c) == 19;
 }
 
-// ---- UTIL_GetAttackFromPlayerByName ---- primeiro ent de classname cujo dono (+0x198) e o do jogador (+0x208) [?]
+// ---- UTIL_GetAttackFromPlayerByName ---- primeiro ent de classname cujo dono (pev->owner) e o pContainingEntity do jogador
 CBaseEntity *UTIL_GetAttackFromPlayerByName(CBasePlayer *pPlayer, const char *szClassname)
 {
     CBaseEntity *pEnt = NULL;
     while ((pEnt = UTIL_FindEntityByClassname(pEnt, szClassname)) != NULL)
     {
-        if (*(int *)((char *)pEnt + 0x198) == *(int *)((char *)pPlayer + 0x208) && !IsNull(pEnt))
+        if (pEnt->pev->owner == pPlayer->pev->pContainingEntity && !IsNull(pEnt))   // [OK] asm 17f5c4: [pEnt->pev+0x198] == [pPlayer->pev+0x208]
             return pEnt;
     }
     return NULL;
@@ -552,10 +552,10 @@ CBaseEntity *UTIL_GetAttackFromPlayerByName(CBasePlayer *pPlayer, const char *sz
 CBaseEntity *UTIL_GetLastAttackFromPlayer(CBasePlayer *pPlayer)
 {
     CBaseEntity *pEnt = NULL, *pLast = NULL;
-    int owner = *(int *)((char *)pPlayer + 0x208);
+    edict_t *owner = pPlayer->pev->pContainingEntity;   // [OK] asm 17f53e: pev+0x208
     while ((pEnt = UTIL_FindEntityByString(pEnt, "globalname", "magic_attack")) != NULL)
     {
-        if (!IsNull(pEnt) && *(int *)((char *)pEnt + 0x198) == owner)
+        if (!IsNull(pEnt) && pEnt->pev->owner == owner)   // [OK] asm 17f560: [pEnt->pev+0x198]
             pLast = pEnt;
     }
     return pLast;
@@ -753,7 +753,7 @@ void UTIL_PrintEntity(edict_t *pEntity, const char *szFile)
     fprintf(f, "pEntity->v.armortype = %.3f\n", v->armortype);
     fprintf(f, "pEntity->v.armorvalue = %.3f\n", v->armorvalue);
     {
-        const char *s = (v->waterlevel == 0) ? "not in water" : (v->waterlevel == 2) ? "walking in water" : (v->waterlevel == 3) ? "swimming in water" : "???";   // [?] ordem lida do decompilado
+        const char *s = (v->waterlevel == 0) ? "not in water" : (v->waterlevel == 2) ? "walking in water" : (v->waterlevel == 3) ? "swimming in water" : "???";   // [OK] asm 17ba79..17bab0: 0->not, 2->walking, 3->swimming, senao ??? ordem lida do decompilado
         fprintf(f, "pEntity->v.waterlevel = %d (%s)\n", v->waterlevel, s);
     }
     fprintf(f, "pEntity->v.watertype = %d\n", v->watertype);
