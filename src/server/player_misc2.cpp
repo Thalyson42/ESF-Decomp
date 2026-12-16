@@ -19,9 +19,9 @@ void CBasePlayer::Teleport(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;
     if (PFF(0x59c) + 0.2 > gpGlobals->time) return;               // [OK] espera 0.2 s (constante double no binario)
-    if (PFI(0x364)) return;                                       // [?]
+    if (PFI(0x364)) return;                                       // [OK] asm f054b: cmp [this+0x364]
     if (f_328) return;                                            // observador
-    if (!IsAlive()) return;                                        // [?] vfunc +0x8c
+    if (!IsAlive()) return;                                        // [OK] asm f056c: vtable +0x8c vfunc +0x8c
     if (f_33c) return;
     if (f_334 && !m_pClass->CanTeleportWhileCharging()) return;   // [OK] vfunc +0x44
     if (PFI(0x340) || f_37c || m_fBlocking || f_6bc || f_330 || f_770) return;
@@ -37,7 +37,7 @@ void CBasePlayer::Teleport(void)
     TraceResult tr;
     UTIL_TraceHull(pev->origin, vecEnd, dont_ignore_monsters, human_hull, edict(), &tr);
     UTIL_SetOrigin(pev, tr.vecEndPos);
-    PFF(0x59c) = gpGlobals->time;                                 // [?] mesmo campo do cooldown
+    PFF(0x59c) = gpGlobals->time;                                 // [OK] asm f0764: fstp [this+0x59c] mesmo campo do cooldown
 }
 
 // PL que o jogador teria na forma mais alta (simula subir de forma até o PL deixar de passar o limite).
@@ -86,7 +86,7 @@ static const char *s_FormModels[18] = {
 void CBasePlayer::ForceCorrectModels(void)
 {
     char szModel[128];
-    strncpy(szModel, (char *)this + 0x5a0, 128);                  // [?] nome do modelo atual
+    strncpy(szModel, (char *)this + 0x5a0, 128);                  // [OK] asm fa013: lea [this+0x5a0]; strncpy(.., 128) nome do modelo atual
     if (!strcasecmp(szModel, "models/player.mdl")) return;
     if (!strcasecmp(szModel, "")) return;
     int bFound = 0;

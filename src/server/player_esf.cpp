@@ -56,7 +56,7 @@ int CBasePlayer::GetPowerLevel(void)
 
 float CBasePlayer::GetPowerRatio(void)
 {
-    if (!g_pGameRules->m_iHighestPL)          // [?] *(int*)g_pGameRules = 1º campo do gamerules
+    if (!g_pGameRules->m_iHighestPL)          // [OK] asm f3a6a..f3a6c: *(int*)g_pGameRules (1o campo; vptr do gamerules fica em +0x44) *(int*)g_pGameRules = 1º campo do gamerules
         return 0.0f;
     float r = (float)GetPowerLevel() / (float)g_pGameRules->m_iHighestPL;
     return r < 100.0f ? r : 100.0f;           // [OK] teto 100
@@ -90,7 +90,7 @@ int CBasePlayer::GetMaxSpeed(void)
 {
     if (pev->movetype == 15 && m_fBlocking)           // [OK] +0x32c; movetype 15 é do ESF
         return m_iBaseSpeed;
-    if (m_fTurbo)                                     // +0x508 [?]
+    if (m_fTurbo)                                     // +0x508 [OK] asm f5f85: cmp [this+0x508]
         return m_iBaseSpeed * 5;
     float base = m_fPoweredUp ? (float)(m_iBaseSpeed * 2) : (float)m_iBaseSpeed;
     return (int)(m_flSpeedMult * base);               // [OK]
@@ -122,15 +122,15 @@ void CBasePlayer::EmitClassSound(const char *pszSound)
 // ---- Voo ----
 void CBasePlayer::StartFly(void)
 {
-    if (pev->flags & 0x400) return;                    // [?] bit do flags (0x400)
+    if (pev->flags & 0x4000000) return;              // [OK] asm f0799: test BYTE [pev+0x1a7],4 (= 0x4000000, mesmo bit de FL_ESF_HIDDEN)
     if (m_fFlying) return;
     if (!IsAlive()) return;                             // virtual +0x8c = IsAlive [OK] (relocacao)
     if (f_328 || (f_37c && !f_478) || f_33c || f_358 /* ... */) return;
-    // condições do decompilado (campos ainda sem nome): +0x328, +0x37c, +0x33c, +0x35c
+    // condições (asm f07c5..f07f0): +0x328, (+0x37c && !+0x478), +0x33c, +0x358
     if (m_fBlocking) StopBlock();                      // [OK]
     m_fFlying = 1;
     pev->gravity = 1.0e-7f;                            // [OK] ~sem gravidade (pev+0x11c)
-    pev->movetype = 14;                                // [OK] MOVETYPE do ESF para voo [?]
+    pev->movetype = 14;                                // [OK] MOVETYPE do ESF para voo [OK] asm f081e: movetype=0xe
 }
 
 void CBasePlayer::StopFly(void)
