@@ -14,7 +14,7 @@ void CBlob::Spawn(void)
 {
     Precache();                                    // [OK] vtable slot 1
     SET_MODEL(ENT(pev), "sprites/null.spr");
-    *((int *)pev + 82) = 5;                        // [?] pev+0x148 = 5 (campo sem nome)
+    pev->rendermode = 5;                           // [OK] asm caf63: pev+0x148 (rendermode) = 5
     pev->movetype = MOVETYPE_NONE;                 // [OK] +0x108 = 0
     pev->solid = SOLID_TRIGGER;                    // [OK] +0x10c = 1
     UTIL_SetSize(pev, Vector(-50, -50, -50), Vector(50, 50, 50));   // [OK]
@@ -132,8 +132,8 @@ void CBlob::Remove(void)
     char *pPlayer = (char *)pOwner;
     for (int i = 0; i < 2; i++)
     {
-        *(Vector *)(pPlayer + 0x6a4 + i * 12) = Vector(0, 0, 0);   // [?] jogador +0x6a4: 2 posicoes de blob
-        *(float *)(pPlayer + 0x590 + i * 4) = -1.0;                // [?] jogador +0x590: 2 tempos/ids de blob
+        *(Vector *)(pPlayer + 0x6a4 + i * 12) = Vector(0, 0, 0);   // [OK] asm cb3a2..cb3b1: [pl+0x6a4+i*12] = 0 (loop 2x) jogador +0x6a4: 2 posicoes de blob
+        *(float *)(pPlayer + 0x590 + i * 4) = -1.0;                // [OK] asm cb3ba..cb3c0: [pl+0x590+i*4] = -1.0f jogador +0x590: 2 tempos/ids de blob
     }
     UTIL_Remove(this);
 }
