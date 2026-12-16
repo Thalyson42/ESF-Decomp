@@ -83,7 +83,7 @@ void CFriezaDisc::Holster(int skiplocal)
         m_pPlayer->m_flSpeedMult = 1.0f;
     }
     CChargedAttack::Holster(skiplocal);      // [OK]
-    m_pPlayer->f_340 = 0;                    // [?] o decompilado zera (+0x340) apos o Holster base (indice de uint*)
+    m_pPlayer->f_340 = 0;                    // [OK] asm c0f4f..c0f5a: Holster base e depois [+0x340]=0 o decompilado zera (+0x340) apos o Holster base (indice de uint*)
 }
 
 void CFriezaDisc::WeaponIdle(void)
@@ -142,7 +142,7 @@ void CFriezaDisc::HandleDiscStatus(void)
         m_pDisc->Remove();
         m_pDisc = NULL;
     }
-    else if (m_pPlayer->f_37c)               // [?] +0x37c (botao/estado de soltar)
+    else if (m_pPlayer->f_37c)               // [OK] asm c1126: cmp [player+0x37c],0 -> Release +0x37c (botao/estado de soltar)
         Release();
     else
         return;
@@ -271,7 +271,7 @@ void CFriezaDiscAttack::FollowThink(void)
     {
         entvars_t *pevOwner = VARS(pev->owner);
         UTIL_MakeVectors(pevOwner->v_angle);                         // [OK] o disco segue a mira do dono
-        Vector vecStart = pevOwner->origin + pevOwner->view_ofs;     // [?] origem do tracado
+        Vector vecStart = pevOwner->origin + pevOwner->view_ofs;     // [OK] asm c05a8..c05bd: origin + view_ofs (pev+0x174) origem do tracado
         Vector vecEnd = vecStart + gpGlobals->v_forward * 8192;      // [OK]
         TraceResult tr;
         UTIL_TraceLine(vecStart, vecEnd, dont_ignore_monsters, pev->owner, &tr);   // [OK]
@@ -279,7 +279,7 @@ void CFriezaDiscAttack::FollowThink(void)
         UTIL_MakeAimVectors(pev->angles);
         Vector vecToTarget = vecTarget - pev->origin;
         float flDist = vecToTarget.Length();
-        Vector vecSteer = vecToTarget;                               // [?] valor padrao (v12..v14 antes do if) nao conferido
+        Vector vecSteer = vecToTarget;                               // [OK] asm c06bd..c0721: [ebp-0xe0..0xd8] = vecToTarget (default de vecSteer) valor padrao (v12..v14 antes do if) nao conferido
         Vector vecDir = vecToTarget.Normalize();
         float flDot = DotProduct(gpGlobals->v_forward, vecDir);
         if (0.0 < flDot && (1.0 - flDot) * flDist < 4096.0)          // [OK] alvo a frente e perto o bastante da linha

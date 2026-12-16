@@ -20,7 +20,7 @@ extern cvar_t allowspectator, realteams;
 void Host_Say(edict_t *pEntity, int teamonly);
 void UTIL_SayText(const char *pText, CBaseEntity *pEntity);
 
-#define FL_ESF_SPEC_FLAG 0x100000          // [?] edict.v.flags & (1<<20) (byte +0x1a6 & 0x10); nome desconhecido
+#define FL_ESF_SPEC_FLAG 0x100000          // [OK] asm a00e7: test BYTE [pev+0x1a6],0x10 edict.v.flags & (1<<20) (byte +0x1a6 & 0x10); nome desconhecido
 
 static void SendVGUIMenu(CBasePlayer *pPlayer, int iMenu)
 {
@@ -68,7 +68,7 @@ void ClientCommand(edict_t *pEntity)
         if (allowspectator.value != 1) return;
         if (pPlayer->pev->iuser1 || pPlayer->f_728 || pPlayer->f_4c4 || pPlayer->f_364) return;
 
-        if (pPlayer->IsAlive() && !(*((char *)pPlayer + 0x310) & 0x20))        // [?] flag +0x310
+        if (pPlayer->IsAlive() && !(*((char *)pPlayer + 0x310) & 0x20))        // [OK] asm a01ca: test BYTE [pl+0x310],0x20 (apos IsAlive) flag +0x310
         {
             edict_t *pWorld = INDEXENT(0);
             entvars_t *pevWorld = pWorld ? &pWorld->v : NULL;
@@ -85,7 +85,7 @@ void ClientCommand(edict_t *pEntity)
 
     if (FStrEq(pcmd, "teleport"))    { pPlayer->Teleport(); return; }
     if (FStrEq(pcmd, "togglefly"))   { if (!pPlayer->m_fFlying) pPlayer->StartFly(); else pPlayer->StopFly(); return; }
-    if (FStrEq(pcmd, "turbo"))       { if (!pPlayer->m_fPoweredUp) pPlayer->StartTurbo(); else pPlayer->StopTurbo(); return; }   // [?] campo +0x324 = turbo
+    if (FStrEq(pcmd, "turbo"))       { if (!pPlayer->m_fPoweredUp) pPlayer->StartTurbo(); else pPlayer->StopTurbo(); return; }   // [OK] asm a05af: cmp [pl+0x324] -> StartTurbo senao StopTurbo campo +0x324 = turbo
     if (FStrEq(pcmd, "+block"))      { if (!pPlayer->m_fBlocking) pPlayer->StartBlock(); return; }
     if (FStrEq(pcmd, "-block"))      { if (pPlayer->m_fBlocking) pPlayer->StopBlock(); return; }
     if (FStrEq(pcmd, "+powerup"))    { if (!pPlayer->f_330) pPlayer->StartPowerUp(); return; }
@@ -96,7 +96,7 @@ void ClientCommand(edict_t *pEntity)
     if (pPlayer->MakeCandy(pcmd))    return;
 
     float flLastClass = pPlayer->f_798;
-    float flLastTeam  = *(float *)((char *)pPlayer + 0x79c);                    // [?] ultima troca de time
+    float flLastTeam  = *(float *)((char *)pPlayer + 0x79c);                    // [OK] asm a0950/a09eb: fadd [pl+0x79c] ultima troca de time
     char  szText[128 + 32];
 
     if (FStrEq(pcmd, "change_class"))
