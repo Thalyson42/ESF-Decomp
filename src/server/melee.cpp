@@ -59,12 +59,12 @@ void CMelee::SecondaryAttack(void)
     float flDelay;
     CBasePlayer *pMe = m_pPlayer;
     CPlayerMelee *pMelee = (CPlayerMelee *)((char *)pMe + 0x380);
-    if (MP(pMe, int, 0x400))                      // [?] modo do melee (campo +0x80 do CPlayerMelee)
+    if (MP(pMe, int, 0x400))                      // [OK] asm d2e2e: cmp [pMe+0x400],0 modo do melee (campo +0x80 do CPlayerMelee)
     {
         CBasePlayer *pEnemy = pMelee->GetEnemyPrepunch(NULL);
         if (pEnemy && pMe->CanMelee(pEnemy) && pMe->UseKi(35))
         {
-            Vector vecDir = ((CSwoop *)((char *)pMe + 0x504))->GetCurrentDirection();   // [?]
+            Vector vecDir = ((CSwoop *)((char *)pMe + 0x504))->GetCurrentDirection();   // [OK] asm d2ea2..d2ead: GetCurrentDirection(pMe+0x504); Powerhit(.., [pMe+0x504])
             pMelee->SimpleMeleePowerhit(pEnemy, vecDir, MP(pMe, int, 0x504));
             flDelay = 0.9;                       // [OK]
         }
@@ -78,15 +78,15 @@ void CMelee::SecondaryAttack(void)
         if (pEnemy && pMe->CanMelee(pEnemy))
         {
             CPlayerMelee *pEM = (CPlayerMelee *)((char *)pEnemy + 0x380);
-            CBasePlayerItem *pActive = MP(pEnemy, CBasePlayerItem *, 0x968);   // [?] arma ativa do inimigo
+            CBasePlayerItem *pActive = MP(pEnemy, CBasePlayerItem *, 0x968);   // [OK] asm d2f4f: [enemy+0x968] arma ativa do inimigo
             if (MP(pEnemy, int, 0x508) && pEM->GetEnemyPrepunch(NULL) == pMe && pActive &&
                 (unsigned)(pActive->m_iId - 1) <= 1)                           // [OK] inimigo com melee/espada na mao
             {
                 if (pEM->GetEnemyPrepunch(pMe)) { pEnemy->Swoop(); return; }
             }
-            else if (MP(pEnemy, int, 0x380) <= 1 && pMe->UseKi(35))            // [?] modo <= 1
+            else if (MP(pEnemy, int, 0x380) <= 1 && pMe->UseKi(35))            // [OK] asm d2f90..d2f97: cmp [enemy+0x380],1; jg modo <= 1
             {
-                Vector vecDir = ((CSwoop *)((char *)pMe + 0x504))->GetCurrentDirection();   // [?]
+                Vector vecDir = ((CSwoop *)((char *)pMe + 0x504))->GetCurrentDirection();   // [OK] asm d2fc4..d2fcf: idem 67
                 bHit = pMelee->Powerhit(pEnemy, vecDir, MP(pMe, int, 0x504));
             }
             flDelay = bHit ? 0.9 : 0.65;        // [OK]

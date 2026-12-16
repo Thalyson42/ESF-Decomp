@@ -9,7 +9,7 @@ public:
     float m_flDropTime;    // +0x68 [OK] PickupTouch: apos 0.5 s limpa o dono; ThrowDragonBall seta = time
     int   m_iNumber;       // +0x6c [OK] numero da esfera 1..7
     short m_iTrailSprite;  // +0x70 [OK] sprites/dragonballtrail.spr
-    float m_flSpreadLtime; // +0x74 [?] SpreadThink compara com pev->ltime
+    float m_flSpreadLtime; // +0x74 [OK] ultima altura (pev->origin.z) vista em SpreadThink (asm ae4cd)
 
     void Spawn(void);
     void Precache(void);

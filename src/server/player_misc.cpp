@@ -23,7 +23,7 @@ extern BOOL GameRules_FPlayerCanTakeDamage(void *pRules, CBasePlayer *pPlayer, C
 // Usado ao morrer, virar espectador/observador e trocar de time.
 void CBasePlayer::RemoveSpecialModes(void)
 {
-    if (PFI(0x344)) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);     // [?] +0x344: fade ativo
+    if (PFI(0x344)) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);     // [OK] asm f3b48: cmp [this+0x344] +0x344: fade ativo
     if (f_770) {
         Descend(1);
         MESSAGE_BEGIN(MSG_ALL, gmsgStopTransformFX, pev->origin);
@@ -35,15 +35,15 @@ void CBasePlayer::RemoveSpecialModes(void)
     if (m_fBlocking) StopBlock();
     if (m_fFlying) StopFly();
     if (m_fPoweredUp) StopTurbo();
-    PFI(0x348) = 0;                                               // [?] nome desconhecido
+    PFI(0x348) = 0;                                               // [OK] asm f3c69: mov [this+0x348],0 nome desconhecido
     if (PFI(0x508)) StopSwoop();
-    if (f_76c) ((CAura *)(size_t)f_76c)->Destroy();              // [?] o binário chama Destroy sem testar nulo
+    if (f_76c) ((CAura *)(size_t)f_76c)->Destroy();              // [OK] asm f3c88..f3c9b: testa nulo antes de Destroy (+0x76c) o binário testa nulo
     f_76c = 0;
     while (m_pClass->CanDescend()) Descend(1);                    // volta à forma base
 
     if (f_37c) {                                                  // estado "preso" (melee/throw/wall jump)
         if (PFI(0x3a8)) m_Melee.StopThrow();
-        if (*(int *)((char *)&m_Melee + 0x144) && *(int *)((char *)&m_Melee + 0x138)) m_Melee.StopMelee(0);   // [?] campos +0x144/+0x138 da CPlayerMelee
+        if (*(int *)((char *)&m_Melee + 0x144) && *(int *)((char *)&m_Melee + 0x138)) m_Melee.StopMelee(0);   // [OK] asm f3d05/f3d0e: [m_Melee+0x144] e [m_Melee+0x138] campos +0x144/+0x138 da CPlayerMelee
         if (f_6c8) RemoveWallJump();
         f_37c = 0;
     }
@@ -103,7 +103,7 @@ void CBasePlayer::RemoveAllWeapons(int iFlag)
 // Este jogador pode atacar pOther em melee? (pOther em estado especial, ocupado ou protegido → não)
 BOOL CBasePlayer::CanMelee(CBasePlayer *pOther)
 {
-    int st = PEI(pOther, 0x3e4);                                  // [?] estado dentro do CPlayerMelee do alvo
+    int st = PEI(pOther, 0x3e4);                                  // [OK] asm f70c7: [pOther+0x3e4] 4,6,3,5 estado dentro do CPlayerMelee do alvo
     if (st == 4 || st == 6 || st == 3 || st == 5) return FALSE;
     if (PEI(pOther, 0x354) || PEI(pOther, 0x358) || PEI(pOther, 0x35c) || PEI(pOther, 0x364) ||
         PEI(pOther, 0x770) || PEI(pOther, 0x6bc) || PEI(pOther, 0x350)) return FALSE;

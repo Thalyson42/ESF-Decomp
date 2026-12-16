@@ -99,7 +99,7 @@ void CDragonBall::PickupTouch(CBaseEntity *pOther)
     if (pOther->IsPlayer())
     {
         // [OK] o jogador so pega se nao estiver em nenhum estado especial: +0x364 candy, +0x760 ja carrega esfera,
-        // +0x334/+0x33c/+0x330/+0x32c/+0x770 flags de estado (nomes [?]) e estiver vivo (IsAlive)
+        // +0x334/+0x33c/+0x330/+0x32c/+0x770 flags de estado (nomes (asm ae213..ae247 confere a ordem)) e estiver vivo (IsAlive)
         if (!PF(pOther, int, 0x364) && !PF(pOther, int, 0x760) && !PF(pOther, int, 0x334) &&
             !PF(pOther, int, 0x33c) && !PF(pOther, int, 0x330) && !PF(pOther, int, 0x32c) &&
             !PF(pOther, int, 0x770) && pOther->IsAlive())
@@ -140,16 +140,16 @@ void CDragonBall::Spread(void)
     EMIT_SOUND_DYN(ENT(pev), CHAN_WEAPON, "weapons/db_flying.wav", 1.0, 0.8, 0, 100);
     pev->movetype = MOVETYPE_TOSS;                // [OK] +0x108 = 6
     pev->velocity = Vector(0, 0, 1000);           // [OK] sobe antes de se espalhar
-    m_flSpreadLtime = pev->ltime;                 // [OK]
+    m_flSpreadLtime = pev->origin.z;              // [OK] asm ae877..ae87a: pev+0x10 (origin.z), nao ltime
     SetThink(&CDragonBall::SpreadThink);
     pev->nextthink = gpGlobals->time + 0.2;
 }
 
 void CDragonBall::SpreadThink(void)
 {
-    if (pev->ltime >= m_flSpreadLtime)            // [?] sentido da comparacao vem do x87; so repete o think
+    if (!(pev->origin.z < m_flSpreadLtime))      // [OK] asm ae4cd..ae4db: fld [pev+0x10]; fcomp [this+0x74]; jne -> repete
     {
-        m_flSpreadLtime = pev->ltime;
+        m_flSpreadLtime = pev->origin.z;
         pev->nextthink = gpGlobals->time + 0.2;
         return;
     }
@@ -187,7 +187,7 @@ void CDragonBall::UnStoneThink(void)
 }
 
 // ===== CCariedDragonBall 10/10 =====
-extern int gmsgWeaponUpdate;                            // [?] nome da msg (usada no Holster)
+extern int gmsgWeaponUpdate;                            // [OK] simbolo gmsgWeaponUpdate (GOT 0x216500)
 const char *dragonball_pmodels[7] = {                    // [OK] tabela em 0x1ba110
     "models/p_db1.mdl", "models/p_db2.mdl", "models/p_db3.mdl", "models/p_db4.mdl",
     "models/p_db5.mdl", "models/p_db6.mdl", "models/p_db7.mdl" };
@@ -243,7 +243,7 @@ BOOL CCariedDragonBall::Deploy(void)
 
 void CCariedDragonBall::Holster(int skiplocal)
 {
-    MESSAGE_BEGIN(MSG_ONE, gmsgWeaponUpdate, NULL, m_pPlayer->pev);   // [?] nome da msg
+    MESSAGE_BEGIN(MSG_ONE, gmsgWeaponUpdate, NULL, m_pPlayer->pev);   // [OK] gmsgWeaponUpdate (asm aec9e)
         WRITE_CHAR(-m_iId);                             // [OK] remove a arma do HUD
     MESSAGE_END();
     DropBall();                                         // [OK]
@@ -288,5 +288,5 @@ void CCariedDragonBall::SecondaryAttack(void)
         return;
     m_pPlayer->SetAnimation((PLAYER_ANIM)6);
     DropBall();
-    RetireWeapon();                                     // [?]
+    RetireWeapon();   // [OK] asm aeeda..aeee4: vtable +0x14c (RetireWeapon)
 }

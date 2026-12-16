@@ -160,3 +160,4 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - [FIX] explodingattack BlockStruggleThink: velocidade do ataque vai para pev_jogador->vuser4 (+0x288), nao velocity (asm bc1f0..bc205).
 - [DESVIO] chat.cpp ReadChatFile: original nao limita o tamanho da linha lida (overflow em szLine[84]); mantido limite n<78 por seguranca (asm 144c03).
 - [FIX] AddEntEntTrail: ordem dos argumentos em ShootGuidedMagic/ShootBurningBeam estava errada (asm c7c8f..c7d46, 94b1d..94bd4): (entindex, iTrail1, s2,s3,s4,s5,s1, (int)(50*flScale), iTrail2|2, vecOrigin). CMagicAttack::SwatAway: raio usa pev->maxs.x (+0xe8), nao fuser1.
+- [FIX] CDragonBall::SpreadThink/Spread: +0x74 guarda pev->origin.z (pev+0x10), nao ltime; compara origin.z < +0x74 (asm ae4cd, ae877).
