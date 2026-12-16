@@ -113,7 +113,7 @@ void CShieldAttack::PrimaryAttack(void)
         if (m_pPlayer->UseKi(8))             // [OK] 8 de ki para erguer o escudo
         {
             CreateShield();
-            if (!(*((char *)m_pPlayer + 421) & 2))   // [?] +0x1a5 bit 2: ja esta voando
+            if (!(m_pPlayer->pev->flags & 0x200))   // [OK] asm 119ad1: test BYTE [pev+0x1a5],2 (pev, nao o jogador)
                 m_pPlayer->StartFly();
             m_pPlayer->f_6bc = 1;            // [OK] +0x6bc
             m_pPlayer->f_334 = 1;
@@ -177,12 +177,14 @@ void CShieldAttack::WeaponIdle(void)
     }
     if (m_iState == 2)
     {
-        if (m_pPlayer->f_37c)                // [?] +0x37c
+        if (m_pPlayer->f_37c)                // [OK] asm 1198a7: cmp [pl+0x37c],0
         {
             m_flStateTime = 0;  m_flCooldown = 0;  m_iDamage = 0;
             m_pPlayer->f_33c = 0;
             m_pPlayer->f_334 = 0;
             m_pPlayer->f_6bc = 0;
+            m_iState = 0;                    // [FIX] asm 1198f8: jmp 1199cf (m_iState = 0 e sai)
+            return;
         }
         if (UTIL_WeaponTimeBase() < m_flStateTime)
             return;
@@ -203,7 +205,7 @@ void CShieldAttack::WeaponIdle(void)
         m_pPlayer->f_334 = 0;
         m_pPlayer->f_6bc = 0;
         m_pPlayer->m_flSpeedMult = 1.0f;
-        m_iState = 0;                        // [?] o decompilado nao zera aqui explicitamente
+        m_iState = 0;                        // [OK] asm 1199cf
         return;
     }
     m_iState = 0;                            // [OK]

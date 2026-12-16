@@ -73,7 +73,7 @@ void CTelekinesis::PrimaryAttack(void)
         int iMax = ((int)(flHeight * 3.0 / 20.0)) / 3 * 3 + 3;   // [OK] carga maxima cresce com a altura
         m_flRange = 100.0f;
         if (iMax <= 8)
-            iMax = 9;                        // [?] minimo 9
+            iMax = 9;                        // [OK] asm 12a3a0: +0xc8 = 9 se calculado <= 8 minimo 9
         else if (iMax > 18)
         {
             m_flRange = (float)(flHeight * 3.0 / 3.6);   // [OK] muito alto: raio maior
@@ -150,7 +150,7 @@ void CRock::Spawn(void)
     m_fRemoveOnVaporize = 1;                                           // [OK] +0x2c8
     m_fVaporized = 0;                                                  // +0x2c4
     m_pStruggle = NULL;                                                // +0x2c0
-    *(float *)((char *)this + 0x11c) = 1e-6f;                          // [OK] valor literal; campo nao identificado [?]
+    pev->gravity = 1e-6f;                                               // [FIX] asm 129505..12950d: [pev+0x11c] (gravity), nao this+0x11c
 }
 
 CRock *CRock::CreateRock(Vector vecPos, entvars_t *pevOwner, float flScale, float flRange)
@@ -192,7 +192,7 @@ void CRock::RotateThink(void)
         pev->velocity.y = -sin(flAng) * 30.0;
     }
     else
-        SetThink(&CMagicAttack::NormalThink);                          // [?] sem dono: comportamento normal
+        SetThink(&CMagicAttack::NormalThink);                          // [OK] asm 1297d0..1297de: SetThink(NormalThink) (PMF em this+0xc/+0x10)
     pev->nextthink = gpGlobals->time + 0.02;                           // [OK]
 }
 
