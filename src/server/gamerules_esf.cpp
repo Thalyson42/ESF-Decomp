@@ -128,9 +128,9 @@ void CHalfLifeMultiplay::InitHUD(CBasePlayer *pl)
     MESSAGE_BEGIN(MSG_ONE, gmsgFog, NULL, pl->edict());       // [OK] neblina do mapa (entidade "fog")
     if (!FNullEnt(pFog))
     {
-        CFog *pF = (CFog *)CBaseEntity::Instance(pFog);       // [?] classe do env_fog do ESF
+        CFog *pF = (CFog *)CBaseEntity::Instance(pFog);       // [OK] asm dc36d: edi=[Instance+0x7c]; +0x64/68/6c RGB classe do env_fog do ESF
         WRITE_BYTE(pF->m_iR); WRITE_BYTE(pF->m_iG); WRITE_BYTE(pF->m_iB);
-        WRITE_SHORT((int)pF->m_flNear); WRITE_SHORT((int)pF->m_flFar);
+        WRITE_SHORT((int)pF->m_flFar); WRITE_SHORT((int)pF->m_flNear);   // [OK] asm dc3d7/dc405: +0x70 (Far) primeiro, depois +0x74 (Near)
     }
     else
     {
@@ -147,7 +147,7 @@ void CHalfLifeMultiplay::InitHUD(CBasePlayer *pl)
             WRITE_BYTE(i);
             WRITE_SHORT((int)plr->pev->frags);
             WRITE_SHORT(plr->m_iDeaths);
-            WRITE_SHORT(plr->f_738);                          // [?] +0x738 (kills/"streak")
+            WRITE_SHORT(plr->f_738);                          // [OK] asm dc555: WRITE_SHORT [plr+0x738] +0x738 (kills/"streak")
             WRITE_SHORT(plr->pev->playerclass);                // [OK] pev+0x20c (asm 0xdc56c)
             WRITE_SHORT(GetTeamIndex(plr->m_szTeamName) + 1);
         MESSAGE_END();
@@ -160,7 +160,7 @@ void CHalfLifeMultiplay::InitHUD(CBasePlayer *pl)
             WRITE_BYTE(plr->pev->iuser1 != 0);
         MESSAGE_END();
     }
-    pl->f_374 = 1;                                            // [?]
+    pl->f_374 = 1;                                            // [OK] asm dc68e: mov [pl+0x374],1
     if (g_fGameOver)
     {
         MESSAGE_BEGIN(MSG_ONE, SVC_INTERMISSION, NULL, pl->edict());
@@ -251,7 +251,7 @@ void CHalfLifeMultiplay::Think(void)
 // ---- CHalfLifeTeamplay::Think (ESF) [OK] vs decomp 0x1278c0 ----
 
 extern int team_scores[]; extern int num_teams;
-extern char BotManager[];                                         // [?] objeto global; +44 = flag "bots ativos"
+extern char BotManager[];                                         // [OK] asm 127ba0: GOT -> BotManager (00224680); +0x2c e BYTE objeto global; +44 = flag "bots ativos"
 #define ESF_TP_F(off) (*(float *)((char *)this + (off)))
 #define ESF_ENT_RAW_INT(e, off) (*(int *)((char *)(e) + (off)))
 
@@ -266,7 +266,7 @@ void CHalfLifeTeamplay::Think(void)
     }
     if (ESF_TP_F(0x54) != characterlimit.value)
     {
-        ((void (*)(CGameRules *, int))(*(void ***)this)[(0x38 / 4)])(this, 0);   // [?]
+        ((void (*)(CGameRules *, int))(*(void ***)this)[(0x38 / 4)])(this, 0);   // [OK] asm 127983: [[this+0x44]+0x38](this,0) = UpdateGameMode (mesmo padrao de CHalfLifeMultiplay::Think, db953)
         ESF_TP_F(0x54) = characterlimit.value;
     }
     g_VoiceGameMgr.Update(gpGlobals->frametime);
@@ -310,7 +310,7 @@ void CHalfLifeTeamplay::Think(void)
 
     // ESF: a cada 0.75 s coloca bots sem time no time "Good"
     if (flLastSBotTeamCheck >= gpGlobals->time) return;
-    if (!*(int *)(BotManager + 44)) return;
+    if (!*(char *)(BotManager + 44)) return;   // [OK] asm 127ba6: cmp BYTE [BotManager+0x2c],0
     flLastSBotTeamCheck = gpGlobals->time + 0.75;
     for (int i = 1; i <= gpGlobals->maxClients; i++)
     {

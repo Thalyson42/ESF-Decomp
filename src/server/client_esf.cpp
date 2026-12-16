@@ -145,7 +145,7 @@ void Host_Say(edict_t *pEntity, int teamonly)
         return;
 
     client = (CBasePlayer *)GetClassPtr((CBasePlayer *)&pEntity->v);
-    if (UE_FLOAT(client, 0x9dc) > gpGlobals->time)         // [?] nome do campo (m_flNextChatTime)
+    if (UE_FLOAT(client, 0x9dc) > gpGlobals->time)         // [OK] asm 9f83e/9fa4f: [pl+0x9dc] nome do campo (m_flNextChatTime)
         return;
 
     if (!stricmp(pcmd, cpSay) || !stricmp(pcmd, cpSayTeam))
@@ -366,7 +366,7 @@ void SetupVisibility(edict_t *pViewEntity, edict_t *pClient, unsigned char **pvs
 
     if (pPlayer->pev->iuser2)                              // [CORRIGIDO] asm a1d0b: cmp [pev+0x248] = iuser2 (indice do alvo), nao iuser1
     {
-        EHANDLE *phTarget = (EHANDLE *)((char *)pPlayer + 0x788);   // [?] nome do campo (m_hObserverTarget)
+        EHANDLE *phTarget = (EHANDLE *)((char *)pPlayer + 0x788);   // [OK] asm a1d17: lea [pl+0x788] nome do campo (m_hObserverTarget)
         if (*phTarget)
             pView = ((CBaseEntity *)(*phTarget))->pev->pContainingEntity;
     }
@@ -392,9 +392,9 @@ void ClientKill(edict_t *pEntity)
     entvars_t *pev = &pEntity->v;
     CBasePlayer *pl = (CBasePlayer *)CBasePlayer::Instance(pev);
 
-    if (!(*((char *)pl + 0x310) & 32) &&                   // [?] nomes dos campos desconhecidos
+    if (!(*((char *)pl + 0x310) & 32) &&                   // [OK] asm 9f6f5: test BYTE [pl+0x310],0x20; [pev+0x1a7]&4 nomes dos campos desconhecidos
         !(pl->pev->flags & 0x4000000) &&
-        *(float *)((char *)pl + 0x314) <= gpGlobals->time &&   // [?] m_fNextSuicideTime
+        *(float *)((char *)pl + 0x314) <= gpGlobals->time &&   // [OK] asm 9f711: [pl+0x314] m_fNextSuicideTime
         !*(int *)((char *)pl + 0x4c4))
     {
         *(float *)((char *)pl + 0x314) = gpGlobals->time + 1.0f;
@@ -455,7 +455,7 @@ void ServerDeactivate(void)
 }
 
 // ---- ClientConnect ----
-// BotManager.PlayerConnect(endereco); se o endereco for "loopback" (host de listen server), guarda a edict em BotManager+0xc [?].
+// BotManager.PlayerConnect(endereco); se o endereco for "loopback" (host de listen server), guarda a edict em BotManager+0xc.
 BOOL ClientConnect(edict_t *pEntity, const char *pszName, const char *pszAddress, char szRejectReason[128])
 {
     BotManager.PlayerConnect(pszAddress);
@@ -464,7 +464,7 @@ BOOL ClientConnect(edict_t *pEntity, const char *pszName, const char *pszAddress
     return g_pGameRules->ClientConnected(pEntity, pszName, pszAddress, szRejectReason);
 }
 
-// ---- ClientPutInServer ---- como o SDK, mas zera o campo +0x764 [?] antes
+// ---- ClientPutInServer ---- como o SDK, mas zera o campo +0x764 antes
 void ClientPutInServer(edict_t *pEntity)
 {
     CBasePlayer *pPlayer = GetClassPtr((CBasePlayer *)&pEntity->v);
