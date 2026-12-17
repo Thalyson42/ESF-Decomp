@@ -48,7 +48,7 @@ BOOL CBasePlayer::ChangeClass(const char *szClass)
         ALERT(at_console, "Invalid class\n");
         delete pNew; return TRUE;
     }
-    if (f_4c4 || f_364 || f_728) { delete pNew; return TRUE; }            // [?] estados que impedem a troca
+    if (f_4c4 || f_364 || f_728) { delete pNew; return TRUE; }            // [OK] asm f1fc8..f1fda: +0x4c4,+0x364,+0x728 != 0 -> delete e TRUE estados que impedem a troca
 
     BOOL bWasSpectator = FALSE;
     if (pev->iuser1) { StopSpectator(); bWasSpectator = TRUE; }       // [OK] +0x244
@@ -96,7 +96,7 @@ BOOL CBasePlayer::ChangeClass(const char *szClass)
         WRITE_BYTE(ENTINDEX(edict()));
         WRITE_SHORT((int)pev->frags);
         WRITE_SHORT(m_iDeaths);                                       // [OK] +0x984
-        WRITE_SHORT(f_738);                                           // [?] +0x738
+        WRITE_SHORT(f_738);                                           // [OK] asm f2461: WRITE_SHORT([pl+0x738]) +0x738
         WRITE_SHORT(pev->playerclass);
         WRITE_SHORT(g_pGameRules->GetTeamIndex(m_szTeamName) + 1);
     MESSAGE_END();

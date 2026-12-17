@@ -9,7 +9,7 @@
 #include "regeneration.h"
 #define RP(p,type,off) (*(type *)((char *)(p) + (off)))
 #define REGEN_ACTIVE 0x334      // [OK] flag "regenerando" do jogador
-#define REGEN_FLOAT  0x754      // [?] float: 0 enquanto regenera, 1.0 em repouso
+#define REGEN_FLOAT  0x754      // [OK] asm 10df42: float 0 enquanto regenera, 1.0 em repouso
 
 void CRegeneration::Spawn(void)
 {
@@ -52,7 +52,7 @@ void CRegeneration::PrimaryAttack(void)
             EMIT_SOUND_DYN(ENT(m_pPlayer->pev), CHAN_WEAPON, "weapons/regen.wav", 1.0, 0.8, 0, 100);
         }
         m_pPlayer->pev->health += 1.0f;                // [OK] +1 de vida por tick
-        float flMax = RP(m_pPlayer, float, 0x24c);     // [?] vida maxima do ESF
+        float flMax = (float)RP(m_pPlayer, int, 0x24c); // [FIX] asm 10dfa2: fild DWORD [player+0x24c] (campo int, era lido como float)
         if (flMax < m_pPlayer->pev->health) m_pPlayer->pev->health = flMax;
     }
     m_flNextPrimaryAttack = UTIL_WeaponTimeBase() + 0.6;
