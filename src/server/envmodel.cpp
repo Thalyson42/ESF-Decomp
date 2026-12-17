@@ -98,13 +98,13 @@ void CEnvModel::EnvTouch(CBaseEntity *pOther)
 void CEnvModel::SetBoundingBox(void)
 {
     float a = (pev->angles.y + pev->angles.y) * 3.141592653589793 / 360.0 + 1.5707963267948966;   // [OK] (2*yaw)/360*pi + pi/2
-    float d = -(m_flMaxZ - m_flMinZ);                        // [?] nomes dos campos 2ac/2b0
+    float d = -(m_flMaxZ - m_flMinZ);                        // [OK] asm b9287..b928d: +0x2ac - +0x2b0
     float dx = cos(a) * d;
     float dy = sin(a) * d;
     float x0 = m_flMinZ, y0 = m_flMinZ, x1 = m_flMinZ, y1 = m_flMinZ;
     if (dx + m_flMinZ <= m_flMinZ) x0 += dx; else x1 += dx;  // [OK] min/max de (base, base+dx)
     if (dy + m_flMinZ <= m_flMinZ) y0 += dy; else y1 += dy;
-    UTIL_SetSize(pev, Vector(x0, y0, m_flBoxA), Vector(x1, y1, m_flBoxB));   // [OK] z = +0x2b4 / +0x2b8
+    UTIL_SetSize(pev, Vector(x0, y0, m_flBoxB), Vector(x1, y1, m_flBoxA));   // [FIX] asm b937a..b9382: mins.z = +0x2b8, maxs.z = +0x2b4 (estava trocado)
 }
 
 void CEnvModel::AimAtPlayer(entvars_t *pevPlayer, float flTime)

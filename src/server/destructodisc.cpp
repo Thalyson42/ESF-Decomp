@@ -141,7 +141,7 @@ void CDestructoDiscAttack::Shoot(Vector vecOrigin, Vector vecVelocity)
 
 void CDestructoDiscAttack::RandomRotateThink(void)
 {
-    // [?] o decompilado escreve em (this+100); tratado como avelocity.y (suavizacao do giro aleatorio)
-    pev->avelocity.y = (float)(RANDOM_LONG(-100, 100) * 10) * 0.6 + 0.4 * pev->avelocity.y;
+    // [FIX] asm aa155..aa15a: [pev+0x64] = avelocity.z (avelocity comeca em 0x5c); era avelocity.y
+    pev->avelocity.z = (float)(RANDOM_LONG(-100, 100) * 10) * 0.6 + 0.4 * pev->avelocity.z;
     CMagicAttack::NormalThink();                                           // [OK]
 }

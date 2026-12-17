@@ -91,7 +91,7 @@ void CGib::BounceGibTouch(CBaseEntity *pOther)
     Vector vecSpot;
     TraceResult tr;
 
-    if (pev->owner)                                           // [?] decomp ambíguo: dono ou "irmãos" do mesmo dono não colidem
+    if (pev->owner)                                           // [OK] asm a5220..a5252: owner entvars == pOther->pev ou mesmo owner -> a5483 (retorna) decomp ambíguo: dono ou "irmãos" do mesmo dono não colidem
     {
         if (pev->owner == pOther->edict())
             return;
