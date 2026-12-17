@@ -132,7 +132,7 @@ void CKameTorpedo::ShootAttack(void)
     Vector start = m_pPlayer->GetGunPosition() + gpGlobals->v_forward * 20;   // [OK] 20.0
     float flRatio = GetPowerRatio();
     int iDamage = (int)(flRatio * (m_iCharge * 3));                           // [OK]
-    // [?] ordem dos argumentos extras (3 sprites, 5, escala = carga/21)
+    // [OK] asm ca738..ca7ab: (pev,start,dmg,+0x1ec,+0x1ee,+0x1f0,5,carga/21.0) ordem dos argumentos extras (3 sprites, 5, escala = carga/21)
     m_pTorpedo[m_iTorpedoes] = CKameTorpedoAttack::DropTorpedo(m_pPlayer->pev, start, iDamage,
                                    m_usSpriteA, m_usSpriteB, m_usSpriteTrail, 5, (float)(m_iCharge / 21.0));
     m_iTorpedoes++;

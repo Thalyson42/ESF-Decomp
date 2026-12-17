@@ -69,7 +69,7 @@ BOOL MP_IsValidClass(void *pThis, const char *pszClass, CBasePlayer *pPlayer)   
         CBasePlayer *pl = (CBasePlayer *)UTIL_PlayerByIndex(i);
         if (!pl || !pl->IsPlayer() || pl == pPlayer)
             continue;
-        if (pl->pev->iuser1)                                  // +0x244 [?] modo de observador
+        if (pl->pev->iuser1)                                  // +0x244 [OK] asm decab: cmp [pev+0x244],0 (iuser1) modo de observador
             continue;
         if (pl->m_afPhysicsFlags & PFLAG_OBSERVER)
             continue;
