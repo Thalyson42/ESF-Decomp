@@ -155,7 +155,7 @@ void CEyelaser::PrimaryAttack(void)
 void CEyelaser::ShootLaser(CBeam *pBeam, Vector vecStart, Vector vecTarget)
 {
     Vector vecDiff = vecTarget - vecStart;
-    Vector vecEnd = vecStart + vecDiff * 500;                        // [OK] literal: 500 * (alvo - inicio) [?] pode ser a direcao normalizada
+    Vector vecEnd = vecStart + vecDiff * 500;                        // [OK] literal: 500 * (alvo - inicio) [OK] asm bc944..bc97d: usa o diff cru (nao normalizado) * 500.0 pode ser a direcao normalizada
     TraceResult tr;
     CBaseEntity *pEntity;
     do
@@ -163,7 +163,7 @@ void CEyelaser::ShootLaser(CBeam *pBeam, Vector vecStart, Vector vecTarget)
         UTIL_TraceLine(vecStart, vecEnd, dont_ignore_monsters, ENT(m_pPlayer->pev), &tr);   // [OK]
         vecStart = tr.vecEndPos;                                     // [OK]
         pEntity = CBaseEntity::Instance(tr.pHit);
-    } while (pEntity && pEntity->pev->owner == ENT(m_pPlayer->pev) && tr.flFraction < 1.0);   // [?] ignora ataques do proprio dono
+    } while (pEntity && pEntity->pev->owner == ENT(m_pPlayer->pev) && tr.flFraction < 1.0);   // [OK] asm bc9d2..bca11: pHit->pev->owner == pev do jogador && fracao<1 (guarda de pEntity nulo e desvio seguro; asm desreferencia direto) ignora ataques do proprio dono
     pBeam->pev->origin = tr.vecEndPos;                               // [OK] +0x8..+0x10 do feixe
     MESSAGE_BEGIN(MSG_PVS, SVC_TEMPENTITY, tr.vecEndPos);            // [OK] tipo 4, id 23
         WRITE_BYTE(TE_SMOKE);                                        // [OK] 5

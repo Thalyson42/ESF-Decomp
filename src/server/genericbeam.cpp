@@ -9,7 +9,7 @@
 #include "esf_classes.h"
 #include "genericbeam.h"
 
-extern const char *g_pAuraColorString[5];   // [OK] "blue","green","purple","red","yellow" [?] valores
+extern const char *g_pAuraColorString[5];   // [OK] "blue","green","purple","red","yellow"
 
 void CGenericBeam::Spawn(void)
 {
@@ -93,7 +93,14 @@ BOOL CGenericBeam::Deploy(void)
     m_usSpriteB      = m_usColor[2][c];                  // +0xd0
     m_usSpriteAStart = m_usColor[3][c];                  // +0xd2
     m_usSpriteBStart = m_usColor[4][c];                  // +0xd4
-    // [?] ha uma jump table por cor; o ramo visivel (c>4) faz o mesmo que se supoe para 0..4
+    switch (c)                                           // [FIX] asm c59f9..c5a50: jump table por cor grava +0x1fc (tipo de explosao)
+    {
+    case 0: *(int *)((char *)this + 0x1fc) = 0; break;   // azul
+    case 1: *(int *)((char *)this + 0x1fc) = 1; break;   // verde
+    case 2: *(int *)((char *)this + 0x1fc) = 3; break;   // roxo
+    case 4: *(int *)((char *)this + 0x1fc) = 4; break;   // amarelo
+    default: break;                                      // 3 (vermelho) e c>4: nao grava
+    }
     sprintf(m_szWeaponName, "%sattack", g_pAuraColorString[c]);   // [OK] +0xf4
     m_iAttackState = 0;
     return DefaultDeploy("genericbeam");      // [OK] overload de 1 arg (0x138b10)
