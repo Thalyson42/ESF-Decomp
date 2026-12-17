@@ -9,14 +9,16 @@ for l in asm:
     if cur: syms[cur].append(l)
 def find(cls,meth):
     pre=meth+'__'+str(len(cls))+cls
-    for s in syms:
-        if s.startswith(pre) and not s.endswith('@plt'): return s
+    c=[s for s in syms if s.startswith(pre) and not s.endswith('@plt')]
+    if c: return max(c,key=lambda s:len(syms[s]))   # overloads: usa o de corpo maior (ex.: StopMelee() delega a StopMelee(int))
 files=sys.argv[1:] or sorted(glob.glob('src/server/*.cpp'))
 for f in files:
     txt=open(f).read()
     for m in re.finditer(r'^[A-Za-z_][\w \*]*?\s+(C\w+)::(\w+)\([^;{]*\)\s*\n?\{',txt,re.M):
         cls,meth=m.group(1),m.group(2)
         end=txt.find('\n}\n',m.end()); body=txt[m.end():end]
+        eol=txt.find('\n',m.start()); hdr=txt[m.start():eol]
+        if '{' in hdr and '}' in hdr[hdr.find('{'):]: body=hdr[hdr.find('{'):]   # funcao de uma linha
         # remove comentarios
         body=re.sub(r'//.*','',body)
         use=set(int(x,16) for x in re.findall(r'\bf_([0-9a-f]{2,3})\b',body))

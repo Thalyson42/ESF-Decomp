@@ -19,6 +19,8 @@ for f in sorted(glob.glob('src/bot/*.cpp')+glob.glob('src/server/*.cpp')):
         cls,meth=m.group(1),m.group(2)
         # corpo ate proxima funcao
         end=txt.find('\n}\n',m.end()); body=txt[m.end():end]
+        eol=txt.find('\n',m.start()); hdr=txt[m.start():eol]
+        if hdr.rstrip().endswith('}') or '}' in hdr[hdr.find('{'):]: body=hdr[hdr.find('{'):]   # funcao de uma linha
         use=collections.defaultdict(set)
         for t,o in re.findall(r'TASKF\((\w+),\s*(0x[0-9a-f]+)\)',body): use[int(o,16)].add(W.get(t,4))
         for t,o in re.findall(r'\*\(((?:unsigned )?\w+) \*\)\(\(char \*\)[^+()]+\s*\+\s*(0x[0-9a-f]+)\)',body): use[int(o,16)].add(W.get(t.strip(),4))
@@ -31,6 +33,10 @@ for f in sorted(glob.glob('src/bot/*.cpp')+glob.glob('src/server/*.cpp')):
             for sz,reg,off in re.findall(r'(BYTE|WORD|DWORD) PTR \[(e[a-z]+)\+0x([0-9a-f]+)\]',l):
                 acc[int(off,16)].add({'BYTE':1,'WORD':2,'DWORD':4}[sz])
         for o,ws in use.items():
+            if o not in acc and o+0x80 in acc: o2=o+0x80   # acesso via edict (pev = edict+0x80)
+            else: o2=o
+            if o2!=o and (ws & acc[o2]): continue
+            if o2!=o: o=o2
             if o in acc and not (ws & acc[o]) :
                 print(f"{f}: {cls}::{meth} +{o:#x} fonte={sorted(ws)} asm={sorted(acc[o])}")
             elif o not in acc and len(syms[s])<3000:
