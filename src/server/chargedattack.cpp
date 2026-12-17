@@ -82,8 +82,10 @@ void CChargedAttack::PrimaryAttack(void)
     }
     else
     {
-        if (m_iCharge >= m_iMaxCharge / 3)
-            EnableChargeSprite();                           // [?] chamada virtual unica (== e > 1/3); Enable chama Grow+TurnOn
+        if (m_iCharge == m_iMaxCharge / 3)
+            EnableChargeSprite();                           // [FIX] asm 9ee50..9ee65: == max/3 -> vtable +0x16c (Enable)
+        else if (m_iCharge > m_iMaxCharge / 3)
+            GrowChargeSprite();                             // [FIX] asm 9ee7f..9ee94: > max/3 -> vtable +0x174 (Grow)
         m_iCharge++;
         m_pPlayer->DrawChargeBar(m_iCharge * 100 / m_iMaxCharge);
     }

@@ -141,7 +141,7 @@ void CBodyPartAttack::StrangleThink(void)
     if (!m_pVictim->m_fStrangled)
     {
         m_pVictim->m_fStrangled = 1;
-        m_pVictim->SetAnimation((PLAYER_ANIM)10);                // [?] animacao ESF de estrangulamento
+        m_pVictim->SetAnimation((PLAYER_ANIM)10);                // [OK] asm 93d33: push 0xa (PLAYER_ANIM 10) animacao ESF de estrangulamento
         pev->frame = 0;
         pev->framerate = 0;
         pev->sequence = LookupSequence("struggle");
