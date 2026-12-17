@@ -169,3 +169,9 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - Desvios documentados (mantidos de proposito): chat (limite de linha), BotWaypointBeamTarget em servidor dedicado, guarda de enemy NULL em combo_ctor, guarda de pEntity em eyelaser, AddToTextString (o original grava no vptr, +0x200).
 - Build completo: 146 objetos, 0 erros. Ainda ha ~718 simbolos do original sem equivalente nos objetos.
 - Proximo: anotacoes [?] em include/*.h (playermelee.h, bot.h, player_esf_manual.h, swoop.h) e novas varreduras automaticas.
+
+## 2026-12-17 (tarde) -- varreduras automaticas (passo 1)
+- taskwidth.py: 28 achados -> 0 reais (falsos positivos: funcoes de uma linha, acesso via edict+0x80, indexados/lea). Ferramenta corrigida.
+- fieldsweep.py: 16 achados -> 1 real. [FIX] CPlayerMelee::EmitDamage: flag em volta de StopMelee(0) e o campo +0xfc, nao +0xf4 (asm 103fda/103fef). Restantes (StartToss +0x0, Swoop m_Melee +0x80) sao falsos positivos; overloads StopMelee/StopThrow resolvidos na ferramenta.
+- intsweep.py: 503 linhas de triagem, quase tudo ruido (offsets, mascaras ~bit). Amostra conferida (CanPlayForwardWalk: > -1.0f, ok). Nao varrido item a item.
+- Build local sem -m32 (sem libs 32-bit neste ambiente): CXX_M="" tools/build_objects.sh; unico "erro" e o static assert de tamanho de ponteiro em globals_esf.cpp (esperado fora do -m32). SDK usado: ValveSoftware/halflife master em /home/claude/hlsdk.
