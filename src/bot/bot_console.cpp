@@ -258,7 +258,7 @@ void HandleNormalBotCommands(void)
         }
         if (IsBot(pBot))
         {
-            *(int *)((char *)pBot + 0x1060) = iTeam;                // [?] time escolhido, lido por "jointeam"
+            *(short *)((char *)pBot + 0x1060) = (short)iTeam;       // [FIX] asm 169b66: mov WORD [bot+0x1060],di (era int)
             g_pGameRules->ClientCommand(pBot, "jointeam");
         }
         else
@@ -311,7 +311,7 @@ char PrintingInGameHelp = 0;
 
 static edict_t *GetHostEdict(void)
 {
-    edict_t *pHost = (edict_t *)BotManager.f_00c;                   // [?] guardado em ClientConnect ("loopback")
+    edict_t *pHost = (edict_t *)BotManager.f_00c;                   // [OK] ClientConnect grava BotManager+0xc (client_esf.cpp:463, [OK] asm 9f6f5) guardado em ClientConnect ("loopback")
     if (!pHost)
         pHost = g_engfuncs.pfnPEntityOfEntOffset(0);
     return pHost;

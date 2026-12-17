@@ -21,7 +21,7 @@ Vector     last_waypoint;                     // [OK] ultimo ponto adicionado
 unsigned short *shortest_path[4];             // [OK] matrizes Floyd por time (0 = sem time)
 unsigned short *from_to[4];
 int        route_num_waypoints;               // [OK] lado da matriz
-static int g_waypoint_paths;                  // [?] flag "caminhos carregados"
+static char g_waypoint_paths;                 // [OK] asm 188044..18804a, 189feb: byte (GOT -> 0x1ccc94 g_waypoint_paths)
 
 void WaypointDebug(void)                      // [OK]
 {
@@ -367,7 +367,7 @@ int WaypointFindRandomGoal(edict_t *pEntity, int team, int flags)   // [OK] sort
         if ((flags & waypoints[i].flags) != flags) continue;
         if (count <= 199) indexes[count++] = i;
     }
-    if (count) return indexes[RANDOM_LONG(1, count) - 1];   // [?] o decompilado le [RandomLong(1,count)] a partir de &indexes[-1]
+    if (count) return indexes[RANDOM_LONG(1, count) - 1];   // [OK] asm 188c68..188c7c: base ebp-0x320, carrega [base+(r-1)*4] = indexes[r-1] o decompilado le [RandomLong(1,count)] a partir de &indexes[-1]
     return -1;
 }
 
@@ -817,7 +817,7 @@ extern CBotManager BotManager;
 
 static edict_t *WaypointBeamTarget(void)      // [OK] quem ve os feixes: host do listen server (BotManager+0xc) ou o mundo
 {
-    if (IS_DEDICATED_SERVER()) return NULL;   // [?] no binario cai num ponteiro nulo; aqui so evita o crash
+    if (IS_DEDICATED_SERVER()) return NULL;   // [OK] DESVIO documentado: o binario desreferencia ponteiro nulo em servidor dedicado; aqui retorna NULL no binario cai num ponteiro nulo; aqui so evita o crash
     CBaseEntity *pHost = *(CBaseEntity **)((char *)&BotManager + 0xc);
     if (!pHost) pHost = CBaseEntity::Instance(g_engfuncs.pfnPEntityOfEntOffset(0));
     return pHost ? pHost->edict() : NULL;

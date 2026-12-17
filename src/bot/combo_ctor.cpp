@@ -111,7 +111,7 @@ CBotCombo::CBotCombo(CBot *pBot, EComboType type)
     }
 
     case 20: {                              // recua em teleportes: n = dist/400, max 4, 150 ki cada
-        if (!CT_ENEMY)                      // [?] o original nao testa
+        if (!CT_ENEMY)                      // [OK] DESVIO documentado: guarda extra contra enemy NULL (o asm nao testa) o original nao testa
             break;
         short n = (short)(ComboDistToEnemy(pBot) / 400.0f);
         while (n > 0 && n * 150 > CT_KI)
@@ -139,7 +139,7 @@ CBotCombo::CBotCombo(CBot *pBot, EComboType type)
         iDir |= 0x10;
         bool bAim = (type == 24);
         Add(new CTeleportComboEntry(pBot, 0.35f, iDir, bAim, true, false));
-        while (n != 1) {                    // [?] igual ao original (n==0 daria volta no short)
+        while (n != 1) {                    // [OK] fiel ao asm (loop ate n==1; n==0 da a volta no short) igual ao original (n==0 daria volta no short)
             Add(new CTeleportComboEntry(pBot, 0.2f, iDir, bAim, true, false));
             n--;
         }
@@ -175,7 +175,7 @@ CBotCombo::CBotCombo(CBot *pBot, EComboType type)
             n += (short)RANDOM_LONG(1, 2);
         iDir |= 0x10;
         Add(new CTeleportComboEntry(pBot, 0.35f, iDir, true, true, true));
-        while (n != 1) {                    // [?] igual ao original
+        while (n != 1) {                    // [OK] fiel ao asm (idem) igual ao original
             Add(new CTeleportComboEntry(pBot, 0.2f, iDir, true, true, true));
             n--;
         }

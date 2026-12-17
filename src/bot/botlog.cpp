@@ -9,7 +9,7 @@
 
 extern CBotManager BotManager;
 
-extern void BuildBotFileName(char *szOut, const char *szDir, const char *szFile); // [?]
+extern void BuildBotFileName(char *szOut, const char *szDir, const char *szFile); // [OK] asm 16d090: BuildBotFileName__FPcN20 (3x char*)
 
 // ----- CBaseOutput -----
 void CBaseOutput::Display(void)
@@ -32,7 +32,7 @@ void CBaseOutput::CheckForThrowOut(char *szAdd)
 
 void CBaseOutput::AddToTextString(const char *sz)
 {
-    if (strlen(sz) <= 0x1ff) { strncpy(m_szText, sz, 0x200); m_szText[0x200 - 1] = 0; }   // [?] o binario zera so m_szText[0x1ff]
+    if (strlen(sz) <= 0x1ff) { strncpy(m_szText, sz, 0x200); m_szText[0x200 - 1] = 0; }   // [OK] DESVIO documentado: asm 16d472 grava BYTE [this+0x200]=0 (isso e o vptr: bug do original); aqui zera m_szText[0x1ff] por seguranca o binario zera so m_szText[0x1ff]
     else strcpy(m_szText, sz);
     Display();                                      // [OK] vtable +0xc
 }
@@ -70,7 +70,7 @@ void CScreenOutput::Display(void)                      // 0x16ce30 [OK] TE_TEXTM
     edict_t *pHost = NULL;
     CBaseEntity *pHostEnt = NULL;
     if (!IS_DEDICATED_SERVER()) {
-        pHost = (edict_t *)BotManager.f_00c;           // [?] edict do host guardado em ClientConnect
+        pHost = (edict_t *)BotManager.f_00c;           // [OK] mesmo campo que asm 1665fb (BotManager+0xc) edict do host guardado em ClientConnect
         if (!pHost)
             pHost = g_engfuncs.pfnPEntityOfEntOffset(0);
         if (pHost)
