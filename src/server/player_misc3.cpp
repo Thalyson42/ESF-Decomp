@@ -48,7 +48,7 @@ void CBasePlayer::UpdatePlayerSound(void)
         iVolume = (int)((double)iVolume - gpGlobals->frametime * 250.0);
         if (iVolume < m_iTargetVolume) iVolume = 0;
     }
-    if (PFI(0x918)) iVolume = 0;                                    // [?] m_fNoPlayerSound
+    if (PFI(0x918)) iVolume = 0;                                    // [OK] asm f9f3a: cmp [pl+0x918],0 -> volume 0 m_fNoPlayerSound
     if (gpGlobals->time > m_flStopExtraSoundTime) m_iExtraSoundTypes = 0;
 
     pSound->m_vecOrigin = pev->origin;

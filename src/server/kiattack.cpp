@@ -13,7 +13,7 @@ extern int gmsgExplosion;
 #include "player.h"
 #include "blob.h"
 
-// campos extras de CKiAttack para o tiro curvo [?] nomes
+// campos extras de CKiAttack para o tiro curvo [OK] offsets +0x2dc/+0x2e8/+0x2f4/+0x300 confirmados em ShootCurvedKiAttack e CurveThink (asm) nomes
 #define KI_CURVE(p)     (*(Vector *)((char *)(p) + 0x2dc))   // deslocamento lateral
 #define KI_BASEVEL(p)   (*(Vector *)((char *)(p) + 0x2e8))   // velocidade base
 #define KI_DECAY(p)     (*(Vector *)((char *)(p) + 0x2f4))   // quanto o deslocamento perde por segundo

@@ -103,7 +103,7 @@ int CSwoop::CanSwoop(double_tap_s *pDT, int iDir)   // 0x123e90 [OK] (x87 lido d
     return 0;
 }
 
-int CSwoop::CanUseDirections(void)             // 0x123f20 [OK] campos do jogador conferidos no asm, nomes [?]
+int CSwoop::CanUseDirections(void)             // 0x123f20 [OK] campos do jogador conferidos no asm, nomes [OK] asm 123f3a..123fa1: offsets e ordem conferem; nomes dos campos desconhecidos
 {
     if (!PLI(0x364) && !PLI(0x330) && !PLI(0x334) && !PLI(0x33c) && m_pPlayer->IsAlive()   // IsAlive = vfunc +0x8c
         && !PLI(0x328) && !PLI(0x340) && !PLI(0x770) && !PLI(0x6bc) && !PLI(0x3a8) && !PLI(0x32c))

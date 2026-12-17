@@ -1209,7 +1209,7 @@ BOOL CBot::CheckForHuntEnemy(void)
 // ---------------------------------------------------------------------------
 // BotCombatMovement: a cada ~1s testa 3 inclinacoes (0, -30, +30) x 5 guinadas (-90,-45,0,45,90) com
 // UTIL_TraceHull de 10000 unidades e escolhe a direcao mais livre. +0xb64 proximo teste, +0xb68 mascara de direcao
-// (2 esq, 4 dir, 8 tras, 0x10 frente, 0x20/0x40 pulo/abaixar [?]).
+// (2 esq, 4 dir, 8 tras, 0x10 frente; 0x20/0x40 = inclinacao vertical escolhida i==1/i==2, asm 17161b/17162d; semantica exata desconhecida).
 // Tabelas de salto: 0x171270 (guinada por j) e 0x171650 (mascara por j), lidas do assembly.
 // ---------------------------------------------------------------------------
 void CBot::BotCombatMovement(void)

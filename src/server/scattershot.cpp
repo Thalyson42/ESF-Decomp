@@ -187,7 +187,7 @@ void CScatterShotAttack::ContractThink(void)
         return;
     }
     Vector vecDir = vecToTarget.Normalize();
-    if (pev->velocity.Length() > m_flSpeed)                            // [?] limita a velocidade atual
+    if (pev->velocity.Length() > m_flSpeed)                            // [OK] asm 110b94: |vel| vs [this+0x2a8]; ramo |vel|>speed confirmado (estrutura) limita a velocidade atual
         pev->velocity = pev->velocity.Normalize() * m_flSpeed;
     pev->velocity = (vecDir * m_flSpeed) * 0.7 + pev->velocity * 0.3;  // [OK] 0.7 / 0.3
     pev->angles = UTIL_VecToAngles(pev->velocity);
