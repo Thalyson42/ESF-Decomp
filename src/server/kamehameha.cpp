@@ -16,12 +16,12 @@
 void CKamehameha::Spawn(void)
 {
     Precache();                         // [OK] vtable slot 1
-    m_iAttackState = 0;  m_iCharge = 0;  m_pBeam = NULL;  // [?]
+    m_iAttackState = 0;  m_iCharge = 0;  m_pBeam = NULL;  // [OK] asm c9413..c9427: +0xc4,+0xd8,+0xc8 = 0
     m_iId = 6;                          // [OK] +0x88 (também gravado em GetItemInfo)
     m_iDefaultAmmo = 0;                 // [OK] +0xc0 (save-table)
     m_iClip = -1;                       // [OK] +0xb0 (save-table)
-    m_iMaxCharge = 36;                         // [?]
-    m_iBeamSpeed = 1150;                       // [?]
+    m_iMaxCharge = 36;                         // [OK] asm c944f: +0xdc = 0x24
+    m_iBeamSpeed = 1150;                       // [OK] asm c9459: +0xe0 = 0x47e
     m_iKiCost = 20;
     m_iDmgPerCharge = 4;
     f_0ec = 4;
