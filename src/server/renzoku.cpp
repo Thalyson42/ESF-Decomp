@@ -156,15 +156,15 @@ void CRenzoku::ShootAttack(void)
     Vector vel;
     if (m_fHand)                                             // [OK] +0x1d8: alterna as maos
     {
-        start = gun + gpGlobals->v_forward * 10;             // [OK]
-        start = start + gpGlobals->v_right * 5;              // [?] vetor lateral de 5.0 (v_right ou v_up)
+        start = gun + gpGlobals->v_right * 10;               // [FIX] asm 10e9f6..10ea47: v_right * 10.0 (era v_forward)
+        start = start + gpGlobals->v_forward.Normalize() * 5;   // [FIX] asm 10ea50..10eb3e: v_forward normalizado * 5.0 (era v_right)
         vel = gpGlobals->v_forward * 2000 + gpGlobals->v_right * (float)(-iRandA) + gpGlobals->v_up * (float)iRandB;   // [OK]
         m_pPlayer->SetAnimation((PLAYER_ANIM)5);
     }
     else
     {
-        start = gun + gpGlobals->v_right * -10;              // [?] -10.0 * vetor lateral
-        start = start + gpGlobals->v_right * 5;              // [?]
+        start = gun + gpGlobals->v_right * -10;              // [OK] asm 10eca4: v_right * -10.0
+        start = start + gpGlobals->v_forward.Normalize() * 5;   // [FIX] asm 10ed09..10edf0: v_forward normalizado * 5.0 (era v_right)
         vel = gpGlobals->v_forward * 2000 + gpGlobals->v_right * (float)iRandA + gpGlobals->v_up * (float)iRandB;   // [OK]
         m_pPlayer->SetAnimation((PLAYER_ANIM)6);
     }
