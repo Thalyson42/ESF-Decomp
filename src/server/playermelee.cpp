@@ -2946,9 +2946,9 @@ int CPlayerMelee::EmitDamage()
     }
     CBasePlayer *pVictim = m_pDefender;
     CPlayerMelee *pVictimMelee = m_pDefenderMelee;
-    f_0f4 = 1;
+    f_0fc = 1;                                            // [OK] asm 103fda/103fef: campo +0xfc (não +0xf4) em volta do StopMelee(0)
     StopMelee(0);
-    f_0f4 = 0;
+    f_0fc = 0;
     if (bSword)                                           // espada do Trunks: dano 999 + corte
     {
         pVictim->f_34c = 0;
