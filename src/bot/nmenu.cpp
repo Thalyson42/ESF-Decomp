@@ -129,9 +129,9 @@ void NMenu::ShowMenu(void)
         // servidor com jogador local: o menu vai por mensagem ShowMenu para o host (BotManager+12 = edict do host)
         edict_t *pHost = *(edict_t **)((char *)&BotManager + 12);
         if (!pHost)
-            pHost = g_engfuncs.pfnPEntityOfEntOffset(0);                      // [?] ordem do teste de fallback conforme o decompilado
+            pHost = g_engfuncs.pfnPEntityOfEntOffset(0);                      // [OK] asm 16e150..16e16b: [BotManager+0xc] -> senao PEntityOfEntOffset(0); +0x7c ordem do teste de fallback conforme o decompilado
         CBaseEntity *pEnt = pHost ? CBaseEntity::Instance(pHost) : NULL;
-        if (!UTIL_IsValidPlayer(pEnt, 0, 0))                  // [?] argumentos de UTIL_IsValidPlayer (lixo de pilha no decompilado)
+        if (!UTIL_IsValidPlayer(pEnt, 0, 0))                  // [OK] asm 16e17a..16e183: pushw 0,pushw 0 -> (pEnt,0,0) argumentos de UTIL_IsValidPlayer (lixo de pilha no decompilado)
             return;
         if (!gmsgShowMenu)
             gmsgShowMenu = REG_USER_MSG("ShowMenu", -1);

@@ -55,7 +55,7 @@ void CPowerupComboEntry::Think(void)                                // 0x15c430 
         short sKiLimit = 990;
         if (BOT_ENEMY(m_pBot))
             m_pBot->AimAtEnemy(BOT_ENEMY(m_pBot));
-        short sAggr = BOTF(m_pBot, short, 0xa18);                    // [?] agressividade
+        short sAggr = BOTF(m_pBot, short, 0xa18);                    // [OK] asm 15c4bd: cmp WORD [bot+0xa18],0x3b / 0x63 agressividade
         if (sAggr > 59) {
             sKiLimit = 20;
             if (sAggr <= 99)
@@ -88,7 +88,7 @@ void CFallDownComboEntry::Think(void)                               // 0x15c3b0 
     if (BPL(0x320))                                                  // voando
         ((CBasePlayer *)m_pBot)->StopFly();
     BOTF(m_pBot, char, 0xa10) = 0;
-    BOTF(m_pBot, float, 0xa14) = 1.2 + gpGlobals->time;             // [?] proximo instante de reavaliar o voo
+    BOTF(m_pBot, float, 0xa14) = 1.2 + gpGlobals->time;             // [OK] asm 15c3f1: 1.2 (double) + time -> [bot+0xa14] proximo instante de reavaliar o voo
     if (m_flDuration >= gpGlobals->time && !(BPEV->flags & FL_ONGROUND))
         return;
     m_iStatus = 2;

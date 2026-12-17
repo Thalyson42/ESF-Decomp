@@ -13,7 +13,7 @@
 void CMouthblast::Spawn(void)
 {
     Precache();                         // [OK] vtable slot 1
-    m_iAttackState = 0;  m_iCharge = 0;  m_pBeam = NULL;  // [?]
+    m_iAttackState = 0;  m_iCharge = 0;  m_pBeam = NULL;  // [OK] asm Spawn: +0xc4,+0xd8,+0xc8 = 0 (mesma sequencia da Kamehameha)
     m_iId = 23;                          // [OK] +0x88
     m_iDefaultAmmo = 0;                 // [OK] +0xc0
     m_iClip = -1;                       // [OK] +0xb0

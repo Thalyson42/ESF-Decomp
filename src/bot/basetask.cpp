@@ -30,7 +30,7 @@ void CBaseTask::ManageEnemies(void)
     BOT_ENEMY(m_pBot) = pNew;
     if (BOT_ENEMY(m_pBot))
         return;
-    if (!UTIL_IsValidPlayer((CBaseEntity *)pOld, 0, 1))   // [?] assinatura (ptr, short, short)
+    if (!UTIL_IsValidPlayer((CBaseEntity *)pOld, 0, 1))   // [OK] asm 149bdd..149be6: (pOld, 0, 1) bool,bool assinatura (ptr, short, short)
         return;
     // perdeu o inimigo valido: espera um tempo antes de reavaliar
     BOT_ENEMY_DELAY(m_pBot) = RANDOM_FLOAT(BOT_SKILL(m_pBot)[12], BOT_SKILL(m_pBot)[13]) + gpGlobals->time;   // [OK] +0x30/+0x34
