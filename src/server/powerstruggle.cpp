@@ -19,7 +19,7 @@ static void PS_DirectorEvent(CExplodingAttack *a, CExplodingAttack *b)
         WRITE_BYTE(DRC_CMD_EVENT);                  // 3
         WRITE_SHORT(ENTINDEX(a->pev->owner));       // pev+0x198
         WRITE_SHORT(ENTINDEX(b->edict()));          // pev+0x208
-        WRITE_LONG(6);                              // flags [?]
+        WRITE_LONG(6);                              // flags [OK] asm 10d98c: WRITE_LONG(6)
     MESSAGE_END();
 }
 
@@ -44,7 +44,7 @@ void CPowerStruggle::AddAttack(CExplodingAttack *pAttack)
     n->pAttack = pAttack;
     n->pNext = m_pAttacks;                            // [OK] insere na frente
     m_pAttacks = n;
-    PS_DirectorEvent(pAttack, pAttack);               // [?] o decompilado usa pAttack->owner e pAttack->edict
+    PS_DirectorEvent(pAttack, pAttack);               // [OK] asm 10d940..10d989: pev+0x198 e pev+0x208 do mesmo pAttack o decompilado usa pAttack->owner e pAttack->edict
     pAttack->m_fInStruggle = 1;                       // +0x2ac
     pAttack->m_pStruggle = this;                      // +0x2c0
     pAttack->SetThink(&CExplodingAttack::PowerStruggleThink);   // [OK]
@@ -82,7 +82,7 @@ void CPowerStruggle::Remove(void)
     while (m_pAttacks)
     {
         CExplodingAttack *a = m_pAttacks->pAttack;
-        if (!a->m_fVaporized)                                    // [?] flag do ataque (+0x2c4)
+        if (!a->m_fVaporized)                                    // [OK] asm 10daf9: cmp [atk+0x2c4],0 -> jne pula flag do ataque (+0x2c4)
         {
             a->m_fInStruggle = 0;
             if (a->m_flStruggleRatio < 0)                 // [OK] perdeu a disputa

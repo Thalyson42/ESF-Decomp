@@ -87,7 +87,7 @@ void CBasePlayer::EnableWallJump(Vector vecWall)
         Vector ang2(-ang.x, ang.y, ang.z);
         UTIL_MakeVectors(ang2);
         Vector vecDir = gpGlobals->v_forward;
-        m_Melee.AddAnimationAFix(vecDir, true, gpGlobals->time, szAnim);   // [?] flag true = animação de entrada
+        m_Melee.AddAnimationAFix(vecDir, true, gpGlobals->time, szAnim);   // [OK] asm f6dd6: pushw 1 (bool true), time, nome flag true = animação de entrada
         return;
     }
     float flSpeed = m_flSpeedMult;                       // condições falharam: limpa mas preserva a velocidade
@@ -106,7 +106,7 @@ void CBasePlayer::DisableWallJump(void)
     }
     EMIT_SOUND_DYN(edict(), CHAN_WEAPON /*4*/, "weapons/walljumps.wav", 1.0f, 0.8f, 0, 100);
     if (m_pActiveItem) {
-        CBasePlayerWeapon *pWeapon = (CBasePlayerWeapon *)m_pActiveItem->GetWeaponPtr();   // [?] vfunc +300
+        CBasePlayerWeapon *pWeapon = (CBasePlayerWeapon *)m_pActiveItem->GetWeaponPtr();   // [OK] asm f6eed: vtable +0x12c do item (m_pActiveItem+0x968) vfunc +300
         if (pWeapon) pWeapon->m_flNextPrimaryAttack = pWeapon->m_flNextSecondaryAttack = gpGlobals->time + 0.2;
     }
     ResetWallJumpVars();
@@ -123,7 +123,7 @@ void CBasePlayer::RemoveWallJump(void)
 void CBasePlayer::CheckWallJump(void)
 {
     if ((pev->movetype == MOVETYPE_WALK || pev->movetype == 14) && pev->iuser3) {
-        if (f_3a8) { pev->iuser3 = 0; return; }          // [?] +0x3a8: bloqueio (cooldown)
+        if (f_3a8) { pev->iuser3 = 0; return; }          // [OK] asm f6a80..f6a89: cmp [this+0x3a8],0; zera pev+0x24c (iuser3) +0x3a8: bloqueio (cooldown)
         if (!f_6c4) {
             f_6c4 = 1;
             EnableWallJump(pev->vuser4);

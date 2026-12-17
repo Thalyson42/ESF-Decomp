@@ -1,7 +1,7 @@
 // pm_esf.cpp -- funcoes de movimento (pm_shared) EXCLUSIVAS do ESF: wall jump, PM_VecToAngles, PM_MakeJump, PM_RideBeam/PM_PlayerToss.
 // RECUPERADO de decomp_raw/_funcoes_livres. `pmove` e o playermove_t* global. Offsets conferidos contra o playermove_t do SDK (32 bits):
 //   velocity 0x5c, origin 0x38, forward 0x14, right 0x20, oldbuttons 0xc8, movetype 0xdc, onground 0xe0, waterlevel 0xe4, cmd.buttons 0x45476,
-//   vuser4 0x240, iuser3 0x204, flDuckTime 0x8c (REUSADO pelo ESF como cronometro do wall jump [?]).
+//   vuser4 0x240, iuser3 0x204, flDuckTime 0x8c (REUSADO pelo ESF como cronometro do wall jump).
 #include <math.h>
 #include "extdll.h"
 #include "util.h"
@@ -17,7 +17,7 @@ extern void PM_FixupGravityVelocity(void);
 extern float VectorNormalize(float *v);
 extern void AngleVectors(const float *angles, float *forward, float *right, float *up);
 #define PMB(off,type) (*(type *)((char *)pmove + (off)))
-#define PM_WJ_TIMER   PMB(0x8c, float)        // [?] flDuckTime reutilizado
+#define PM_WJ_TIMER   PMB(0x8c, float)        // [OK] playermove_t+0x8c = flDuckTime (layout SDK) flDuckTime reutilizado
 #define PM_WJ_STATE   PMB(0x204, int)         // [OK] iuser3: 1 = grudado na parede
 #define PM_WJ_NORMAL(i) ((&PMB(0x240, float))[i])   // [OK] vuser4 = normal da parede
 #define PM_BUTTONS    PMB(0x45476, unsigned short)  // [OK] cmd.buttons
@@ -68,7 +68,7 @@ void PM_WallJumpPush(void)
     }
 }
 
-// Retorna 1 se o jogador esta grudado na parede (o movimento normal deve parar). [OK] estrutura; nomes `[?]`
+// Retorna 1 se o jogador esta grudado na parede (o movimento normal deve parar). [OK] estrutura e nomes
 int PM_WallJump(void)
 {
     if (PM_BUTTONS & 2)                                  // IN_JUMP pressionado
@@ -149,7 +149,7 @@ void PM_RideBeam(void)
 }
 
 // Movimento do "swoop" (investida em voo). vuser4[0] = direcao (0 cima, 1 baixo, 2 esquerda, 3 direita, 4/default frente, 5 tras),
-// vuser4[1] = velocidade. Depois de montar o wishvel o trecho e um NoClip com atrito/aceleracao. [OK] estrutura (tabela de salto lida do asm); [?] atrito
+// vuser4[1] = velocidade. Depois de montar o wishvel o trecho e um NoClip com atrito/aceleracao. [OK] estrutura (tabela de salto lida do asm); [OK] atrito: asm 190e94..190f67 (movevars+0x1c friction, +0x10 accelerate, pmove+0xc4 friction)
 void PM_PlayerSwoopMove(void)
 {
     vec3_t forward, right, up, wishvel, wishdir, ang;
