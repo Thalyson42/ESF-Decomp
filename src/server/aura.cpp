@@ -73,12 +73,12 @@ void CAura::Destroy(void)
 
 void CAura::RemoveThink(void)
 {
-    CBaseEntity *pOwner = pev->owner ? CBaseEntity::Instance(pev->owner) : NULL;
-    if (!pOwner)
+    entvars_t *pevOwner = pev->owner ? VARS(pev->owner) : NULL;
+    if (!pevOwner)
+        Destroy();                                      // [OK] asm 8fc97
+    else if (!pevOwner->solid)                          // [FIX] asm 8fc72..8fc83: edict+0x80 -> entvars+0x10c (solid), nao CBaseEntity+0x10c
         Destroy();
-    else if (!AP(pOwner, int, 0x10c))                   // [?] dono morto/desconectado
-        Destroy();
-    if (AP(Player(), int, 0x320))                       // [?] flag: aura acompanha a mira do jogador
+    if (AP(Player(), int, 0x320))                       // [OK] asm 8fca0..8fca6: [this+0x2a8]->+0x320
         pev->angles = Player()->pev->v_angle;           // [OK] +0x50 <- +0x74
     pev->nextthink = gpGlobals->time + 0.5;             // [OK]
 }

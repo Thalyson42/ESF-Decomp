@@ -37,10 +37,7 @@ void CDiscAttack::HitTouch(CBaseEntity *pOther)
         return;                                                       // nao acerta o dono
     m_pHit = pOther;                                                  // [OK] +0x2b4
     if (!pOther->IsPlayer())                                          // [OK] vtable[38]
-    {
-        Vaporize();                                                   // [?] ramo final (parede/objeto): o disco some
-        return;
-    }
+        return;                                                       // [FIX] asm aa93f: je aa9d9 (epilogo); nao chama Vaporize
     CBasePlayer *pPlayer = (CBasePlayer *)pOther;
     if (pPlayer->m_fInPowerStruggle || pPlayer->m_fInBlockStruggle || pPlayer->m_fBlockStruggling   // [OK] +0x354,+0x35c,+0x358
         || pPlayer->f_3e4 == 4 || pPlayer->f_3e4 == 5)                                              // [OK] +0x3e4 (estados 4/5)
@@ -61,14 +58,18 @@ void CDiscAttack::AuraCheck(void)
     CBaseEntity *pOwner = CBaseEntity::Instance(pev->owner);          // [OK]
     if (!pOwner)
         return;
-    if (pOwner->IsPlayer() && ((CBasePlayer *)pOwner)->f_76c)         // [?] +0x76c: dono com aura/carregando
+    if (((CBasePlayer *)pOwner)->f_76c)                               // [OK] asm aaaa6: cmp [owner+0x76c],0 (sem chamar IsPlayer)
     {
         if (pev->movetype == MOVETYPE_NOCLIP)
+        {
             pev->movetype = MOVETYPE_FOLLOW;                          // [OK] 8 -> 12: acompanha o dono
+            pev->aiment = pev->owner;                                 // [FIX] asm aaaba..aaacc: aiment = owner
+        }
     }
     else if (pev->movetype == MOVETYPE_FOLLOW)
     {
         pev->movetype = MOVETYPE_NOCLIP;                              // [OK] 12 -> 8
         pev->aiment = NULL;                                           // [OK] +0x194
     }
+    pev->nextthink = gpGlobals->time;                                 // [FIX] asm aaafe..aab0a (faltava)
 }
