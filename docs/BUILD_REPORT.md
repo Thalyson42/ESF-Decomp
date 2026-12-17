@@ -1,9 +1,9 @@
 # Relatorio de compilacao/ligacao (gerado por tools/link_report.py)
 
 - objetos compilados: 146
-- simbolos fortes definidos: 3859
+- simbolos fortes definidos: 3860
 - duplicados (conflito de link): 0
-- indefinidos (fora libc/libstdc++): 10
+- indefinidos (fora libc/libstdc++): 0
 - funcoes/metodos do hl_i386.so: 3961; presentes por nome: 3243; ausentes: 718
 - definidos por nos e inexistentes no original (por nome): 505
 
@@ -12,16 +12,6 @@
 
 ## Indefinidos (projeto)
 
-- `__dynamic_cast` <- src_server_sdk_free_sdk.cpp.o
-- `__isoc23_sscanf` <- src_server_sdk_lights.cpp.o, src_server_sdk_voice_gamemgr.cpp.o
-- `__isoc23_strtol` <- src_bot_bot_console.cpp.o, src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
-- `fgetc` <- src_bot_botmanager.cpp.o, src_bot_chat.cpp.o
-- `isprint` <- src_server_client_esf.cpp.o
-- `strncat` <- src_bot_botmanager.cpp.o
-- `system` <- src_bot_waypoint.cpp.o
-- `vsprintf` <- src_server_sdk_util.cpp.o
-- `vtable for __cxxabiv1::__class_type_info` <- src_bot_basetask.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
-- `vtable for __cxxabiv1::__si_class_type_info` <- src_bot_bot_simple.cpp.o, src_bot_botlog.cpp.o, src_bot_combo_entries.cpp.o
 
 ## Ausentes do original por classe (top 40)
 
