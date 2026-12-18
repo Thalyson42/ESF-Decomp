@@ -204,3 +204,9 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - Padding entre funcoes no hl.dll e `nop` (nao int3); tools/winsweep.py corrigido (72 funcoes com diferenca, quase so ruido: enums como TS_GOING_DOWN aparecem como inteiro no asm).
 - Ancoras (offset no nosso fonte = Linux -> offset no hl.dll, this = ebp): f_334 0x334->0x320 (ref_charge_), PFI(0x338) 0x338->0x324 (ref_charge2_), f_33c 0x33c->0x328 (ref_control_), nome do ataque atual (strcat "ref_*_") 0x9ac->0x998, m_flSpeedMult 0x754->0x740, pev em +0x4 (vptr em +0x0), pev->movetype ==15 em [pev+0x108]. Em todas: deslocamento -0x14 em CBasePlayer. (CBaseButton: -0x10; CRock: -0x14.)
 - Ainda NAO aplicado em codigo: so as ancoras acima foram vistas no hl.dll; converter os demais offsets de CBasePlayer por "-0x14" seria hipotese (nao conferida por funcao).
+
+## 2026-12-18 -- CBasePlayer: offsets crus -> campos nomeados (conferidos no hl.dll)
+- Regra confirmada em ~35 pontos do hl.dll: offset Windows = offset Linux - 0x14 em CBasePlayer (ex.: Linux 0x8f8/0x91c/0x938/0x93c/0x998/0x8dc -> 0x8e4/0x908/0x924/0x928/0x984/0x8c8 na funcao de spawn 0x10033a23..; 0x278=247 -> 0x264).
+- Convertidos: todos os PFI/PFF de src/server/player_*.cpp (restam 0). Novos membros em include/esf_extras.h (ESF_PLAYER_UNNAMED); SDK: m_flFieldOfView, m_flNextAttack, m_HackedGunPos, m_iPlayerSound, m_pPowerStruggle.
+- Build local: 146 objetos, 0 erros (ESF_SIZE_CHECK so em 32 bits).
+- Ainda cru: PEI/PEF (entvars, independente de plataforma), `(char*)this+0x..` fora de CBasePlayer (aura, genericbeam, burningattack), BOTF/TASKF dos bots (~1100), m_Melee (embutido em CBasePlayer, +0x380 Linux).

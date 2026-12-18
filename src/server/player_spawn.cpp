@@ -41,8 +41,8 @@ void CBasePlayer::Spawn(void)
     PEF(0x120) = 1.0f;                          // friction
     PEF(0x11c) = 1.0f;                          // gravity
     f_8f8 = -1;
-    PFI(0x268) = 0;
-    PFI(0x310) = 0;
+    f_268 = 0;
+    f_310 = 0;
     f_91c = 0;
     g_engfuncs.pfnSetPhysicsKeyValue(PEDICT, "slj", "0");
     g_engfuncs.pfnSetPhysicsKeyValue(PEDICT, "hl", "1");
@@ -50,13 +50,13 @@ void CBasePlayer::Spawn(void)
     PEI(0x214) = 0;                             // pev->fov [OK] 0xfaff4; offsetof(entvars_t,fov)==0x214 no SDK
     f_93c = -1;                            // m_iClientFOV
     f_998 = 0;
-    PFI(0x7ac) = 0;
+    f_7ac = 0;
     f_8dc = 0;
-    PFF(0x168) = 0.5f;                          // m_flFieldOfView
-    PFI(0x278) = 247;
-    PFF(0x264) = UTIL_WeaponTimeBase();         // m_flNextAttack
+    m_flFieldOfView = 0.5f;                          // m_flFieldOfView
+    f_278 = 247;
+    m_flNextAttack = UTIL_WeaponTimeBase();         // m_flNextAttack
     StartSneaking();                            // vtable +0x7c
-    PFI(0x2dc) = 0;
+    f_2dc = 0;
     *(char *)&f_930 &= 0xf6;
 
     if (!m_pClass)
@@ -96,17 +96,17 @@ void CBasePlayer::Spawn(void)
     f_334 = 0;
     f_338 = 0;
     f_33c = 0;
-    PFI(0x348) = 0;
+    f_348 = 0;
     f_354 = 0;
     f_358 = 0;
     f_35c = 0;
     f_784 = 0;
     f_728 = 0;
     f_76c = 0;
-    PFI(0x75c) = 0;
+    f_75c = 0;
     f_738 = 0;
     f_360 = 0;
-    PFI(0x36c) = 0;
+    m_pPowerStruggle = 0;
     f_364 = 0;
     f_368 = 0;
     f_378 = 0;
@@ -132,7 +132,7 @@ void CBasePlayer::Spawn(void)
     m_Swoop.Reset();                            // +0x504
     *(CBasePlayer **)((char *)this + 0x57c) = this;
     m_iChargeBar = 0;
-    PFI(0x724) = 0;
+    f_724 = 0;
     memset((char *)this + 1748, 0, 80);
     *((char *)pev + 0x118) &= 0x7f;             // effects &= ~EF_NODRAW(0x80)
     f_778 = 0;
@@ -145,9 +145,9 @@ void CBasePlayer::Spawn(void)
     UTIL_SetSize(pev, vMin, vMax);              // hull pequeno fixo
     PEF(0x174) = 0; PEF(0x178) = 0; PEF(0x17c) = 7.0f;   // view_ofs = (0, 0, 7)  (offsets do entvars ESF)
     Precache();                                 // vtable +0xc
-    PFF(0x294) = 0; PFF(0x298) = 32.0f; PFF(0x29c) = 0;   // m_HackedGunPos = (0, 32, 0)
+    m_HackedGunPos.x = 0; m_HackedGunPos.y = 32.0f; m_HackedGunPos.z = 0;   // m_HackedGunPos = (0, 32, 0)
 
-    if (PFI(0x2ac) == -1)                       // m_iPlayerSound
+    if (m_iPlayerSound == -1)                       // m_iPlayerSound
         ALERT(at_console, "Couldn't alloc player sound slot!\n");
 
     f_918 = 0;
@@ -157,7 +157,7 @@ void CBasePlayer::Spawn(void)
     f_908 = 0;
     f_96c = 0;
     f_92c = -1;
-    PFI(0x740) = 0;
+    f_740 = 0;
     g_engfuncs.pfnSetClientMaxspeed(PEDICT, (float)GetMaxSpeed());
     f_990 = 0;
     f_98c = 0;

@@ -93,6 +93,15 @@ extern cvar_t * nomeleehittime;
     int f_968; \
     float f_988; \
     int f_b84; \
+    int f_268;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x254 (Linux-0x14) */ \
+    int f_278;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x264 (Linux-0x14) */ \
+    int f_2dc;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x2c8 (Linux-0x14) */ \
+    int f_310;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x2fc (Linux-0x14) */ \
+    int f_348;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x334 (Linux-0x14) */ \
+    float f_6e0;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x6cc (Linux-0x14) */ \
+    int f_740;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x72c (Linux-0x14) */ \
+    int f_75c;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x748 (Linux-0x14) */ \
+    int f_7ac;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x798 (Linux-0x14) */ \
     float f_9dc;  /* [OK] m_flNextChatTime (intervalo de chat); hl.dll this+0x9c8 */ \
     int f_8dc;   /* [OK] zerado/iniciado no spawn; Windows = Linux-0x14 */ \
     int f_8f8;   /* [OK] -1 no spawn; hl.dll this+0x8e4; Windows = Linux-0x14 */ \

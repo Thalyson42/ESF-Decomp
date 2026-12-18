@@ -35,7 +35,7 @@ void CBasePlayer::RemoveSpecialModes(void)
     if (m_fBlocking) StopBlock();
     if (m_fFlying) StopFly();
     if (m_fPoweredUp) StopTurbo();
-    PFI(0x348) = 0;                                               // [OK] asm f3c69: mov [this+0x348],0 nome desconhecido
+    f_348 = 0;                                               // [OK] asm f3c69: mov [this+0x348],0 nome desconhecido
     if (f_508) StopSwoop();
     if (f_76c) ((CAura *)(size_t)f_76c)->Destroy();              // [OK] asm f3c88..f3c9b: testa nulo antes de Destroy (+0x76c) o binário testa nulo
     f_76c = 0;
@@ -123,5 +123,5 @@ void CBasePlayer::UpdateOldPositions(void)
     for (int i = 4; i >= 1; i--)                                  // desloca o histórico (o binário também copia o índice 0 de fora)
         memcpy((char *)this + 0x6d4 + 16 * i, (char *)this + 0x6d4 + 16 * (i - 1), 16);
     f_6d4[0] = cur.x; f_6d4[1] = cur.y; f_6d4[2] = cur.z;
-    PFF(0x6e0) = gpGlobals->time;
+    f_6e0 = gpGlobals->time;
 }
