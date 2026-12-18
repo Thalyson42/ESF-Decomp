@@ -39,7 +39,12 @@ Vector GatherDBPosForTeamEvil;                          // [OK] .bss 12
 // So o endereco importa: o header CBotManager.h descreve apenas os campos conhecidos, por isso o armazenamento e bruto.
 char BotManager[0x10f8] __attribute__((aligned(4)));
 
+// So vale em 32 bits (tamanhos do binario i386); sem -m32 os ponteiros tem 8 bytes e o teste nao se aplica.
+#if defined(__i386__)
 #define ESF_SIZE_CHECK(name, n) typedef char name##_size_check[(sizeof(name) == (n)) ? 1 : -1]
+#else
+#define ESF_SIZE_CHECK(name, n) typedef char name##_size_check[1]
+#endif
 ESF_SIZE_CHECK(g_vecAttackDir, 12);
 ESF_SIZE_CHECK(gSkillData, 0x154);
 ESF_SIZE_CHECK(g_pAuraColorString, 0x14);
