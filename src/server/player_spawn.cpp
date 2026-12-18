@@ -136,7 +136,7 @@ void CBasePlayer::Spawn(void)
     memset((char *)this + 1748, 0, 80);
     *((char *)pev + 0x118) &= 0x7f;             // effects &= ~EF_NODRAW(0x80)
     f_778 = 0;
-    PFI(0x77c) = 0;
+    f_77c = 0;
     *(EHANDLE *)((char *)this + 1928) = NULL;   // +0x788
     g_pGameRules->GetPlayerSpawnSpot(this);     // vtable +0x58
     PEI(0x128) = LookupActivity(ACT_IDLE);      // sequence

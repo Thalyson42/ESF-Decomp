@@ -93,5 +93,9 @@ extern cvar_t * nomeleehittime;
     int f_968; \
     float f_988; \
     int f_b84; \
+    int f_178;                /* [OK] atividade desejada (IdealActivity); hl.dll this+0x164 (animacao 0x10037050) */ \
+    int f_77c;                /* [OK] tipo (1 chao / 2 voo) da ultima anim de corpo todo; hl.dll this+0x768 */ \
+    float f_58c;              /* [OK] instante em que ficou parado (deep_idle apos 5 s) */ \
+    char m_szAttackSuffix[48];/* [OK] nome da arma/ataque atual p/ ref_*_<nome>; hl.dll this+0x998, proximo campo +0x9c8 => max 48 bytes */ \
     int f_c; \
 

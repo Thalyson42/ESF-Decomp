@@ -15,10 +15,10 @@
 #define PFI(off) (*(int *)((char *)this + (off)))
 #define PFF(off) (*(float *)((char *)this + (off)))
 #define P_ACTIVITY      f_174      // [OK] atividade atual
-#define P_IDEAL         PFI(0x178)      // [OK] atividade desejada
+#define P_IDEAL         f_178      // [OK] atividade desejada; hl.dll +0x164
 #define P_ANIMTRIGGER   f_778      // [OK] asm f4610/f4631: [this+0x778] nome
-#define P_FULLBODYTYPE  PFI(0x77c)      // [OK] asm f4baa..f4c32: [this+0x77c] nome
-#define P_IDLETIME      PFF(0x58c)      // [OK] asm f531d/f5336: store/compare [this+0x58c] instante em que ficou parado (deep_idle após 5 s)
+#define P_FULLBODYTYPE  f_77c      // [OK] hl.dll +0x768; asm f4baa..f4c32: [this+0x77c] nome
+#define P_IDLETIME      f_58c      // [OK] asm f531d/f5336: store/compare [this+0x58c] instante em que ficou parado (deep_idle após 5 s)
 
 #define IN_RIGHTMOVE (IN_RIGHT | IN_MOVERIGHT)
 
@@ -177,14 +177,14 @@ int CBasePlayer::PlayFullBodyAnimation(void)
         iSeq = LookupSequence(buf);
     } else if (f_33c) {
         if (pev->movetype == 15) { P_IDEAL = 82; strcpy(buf, "ref_beam_push"); }
-        else { P_IDEAL = 81; strcpy(buf, "ref_control_"); strcat(buf, (char *)this + 0x9ac); }
+        else { P_IDEAL = 81; strcpy(buf, "ref_control_"); strcat(buf, m_szAttackSuffix); }
         iType = 1;
         iSeq = LookupSequence(buf);
     } else if (f_338 && m_flSpeedMult == 0.0f) {
-        P_IDEAL = 80; strcpy(buf, "ref_charge2_"); strcat(buf, (char *)this + 0x9ac);
+        P_IDEAL = 80; strcpy(buf, "ref_charge2_"); strcat(buf, m_szAttackSuffix);
         iType = 1; iSeq = LookupSequence(buf);
     } else if (f_334 && m_flSpeedMult == 0.0f) {
-        P_IDEAL = 80; strcpy(buf, "ref_charge_"); strcat(buf, (char *)this + 0x9ac);
+        P_IDEAL = 80; strcpy(buf, "ref_charge_"); strcat(buf, m_szAttackSuffix);
         iType = 1; iSeq = LookupSequence(buf);
     } else if (m_fBlocking && !f_784) {
         P_IDEAL = 79;
@@ -253,7 +253,7 @@ int CBasePlayer::GetUpperBodyAnimation(int &iFrame)
 {
     float speed = sqrt(pev->velocity.x * pev->velocity.x + pev->velocity.y * pev->velocity.y);
     char buf[64];
-    const char *pszSuffix = (char *)this + 0x9ac;      // [OK] asm f496e: lea [this+0x9ac] nome da arma/ataque atual (usado em ref_*_<nome>)
+    const char *pszSuffix = m_szAttackSuffix;      // [OK] asm f496e: lea [this+0x9ac] nome da arma/ataque atual (usado em ref_*_<nome>)
     int iSeq;
     int trig = P_ANIMTRIGGER;
 
