@@ -199,3 +199,8 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - Escala do problema (offsets derivados do Linux): ~884 BOTF + 222 TASKF (bot/tasks, acessam memoria do jogador/bot por offset cru), 34 `(char*)this+0x..`, 2509 usos de campos f_XXX nomeados pelo offset Linux (esses sao membros da classe; so o rotulo e Linux).
 - tools/win_savetables.py -> docs/win_savefields.txt: 388 campos (nome, offset, tipo) das tabelas de save do hl.dll no layout Windows (ex.: m_toggle_state 0x70, m_vecPosition1 0x8c, m_fRotating 0xf4). Nao salva campos fora das save tables (ex.: CRock); esses so pelo asm.
 - Proximo (se aprovado): trocar offsets crus de acesso a OUTRAS classes por campos nomeados com offset derivado do hl.dll, comecando pelas classes de jogador/arma.
+
+## 2026-12-18 -- CBasePlayer no hl.dll: ancoras de offset (funcao de animacao 0x10037050, referencia as strings ref_control_/ref_charge2_/ref_charge_)
+- Padding entre funcoes no hl.dll e `nop` (nao int3); tools/winsweep.py corrigido (72 funcoes com diferenca, quase so ruido: enums como TS_GOING_DOWN aparecem como inteiro no asm).
+- Ancoras (offset no nosso fonte = Linux -> offset no hl.dll, this = ebp): f_334 0x334->0x320 (ref_charge_), PFI(0x338) 0x338->0x324 (ref_charge2_), f_33c 0x33c->0x328 (ref_control_), nome do ataque atual (strcat "ref_*_") 0x9ac->0x998, m_flSpeedMult 0x754->0x740, pev em +0x4 (vptr em +0x0), pev->movetype ==15 em [pev+0x108]. Em todas: deslocamento -0x14 em CBasePlayer. (CBaseButton: -0x10; CRock: -0x14.)
+- Ainda NAO aplicado em codigo: so as ancoras acima foram vistas no hl.dll; converter os demais offsets de CBasePlayer por "-0x14" seria hipotese (nao conferida por funcao).

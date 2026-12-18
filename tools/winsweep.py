@@ -25,7 +25,7 @@ def body(a):
         ad=order[i]
         if ad!=a and ad in exaddrs: break
         t=asm[ad]
-        if t.startswith('int3'):
+        if t.startswith(('int3','nop')):
             cc+=1
             if cc>=2: break
         else: cc=0; out.append(t)
