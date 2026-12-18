@@ -12,11 +12,12 @@ for l in open('symbols/classes_methods.txt'):
     m = re.match(r'^(\w+)\s+\[', l)
     if m: cls = m.group(1); continue
     m = re.match(r'\s+[0-9a-f]+\s+(\d+)\s+(\S+)', l)
-    if m and cls: orig[cls + '::' + m.group(2)] = int(m.group(1))
+    if m and cls: orig[cls + '::' + m.group(2)] = orig.get(cls + '::' + m.group(2), 0) + int(m.group(1))   # soma overloads
 for l in open('symbols/free_fns.txt'):
     p = l.split()
-    if len(p) >= 3 and not p[2].startswith('__'): orig[re.split('__F', p[2])[0]] = int(p[1])
+    if len(p) >= 3 and not p[2].startswith('__'): orig[re.split('__F', p[2])[0]] = orig.get(re.split('__F', p[2])[0], 0) + int(p[1])   # soma overloads
 rows = []
+ours = {}
 for o in glob.glob(odir + '/*.o'):
     if only not in o: continue
     out = [l.split() for l in subprocess.run(['nm', '-S', '--defined-only', o], capture_output=True, text=True).stdout.splitlines()]
@@ -25,6 +26,7 @@ for o in glob.glob(odir + '/*.o'):
     for p, d in zip(out, dm):
         k = re.sub(r'\(.*$', '', d)
         if k in orig and orig[k] >= mn:
-            sz = int(p[1], 16); rows.append((sz / orig[k], sz, orig[k], k))
+            ours[k] = ours.get(k, 0) + int(p[1], 16)   # soma overloads nossos
+for k, sz in ours.items(): rows.append((sz / orig[k], sz, orig[k], k))
 for r in sorted(rows, reverse=True)[:60]:
     print('%.1f %d %d %s' % r)

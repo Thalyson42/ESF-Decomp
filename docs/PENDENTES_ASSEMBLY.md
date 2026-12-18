@@ -181,3 +181,8 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - Residuo de 687: 316 runtime do compilador/libstdc++ (execute_cfa_insn, throw_helper, GetClassPtr<T>, destrutores estaticos `_._Classe`, TMultiChoice) = 41,6 KB; 280 membros de classes do SDK (inline/virtuais, 8 KB, vem do SDK no link); 76 overrides triviais de classes ESF (iItemSlot 12 B, Holster 7 B, Classify 12 B, Precache; 924 B no total); 15 funcoes livres (SetObjectCollisionBox, memfgets, VoiceServerDebug, Fix, FixupAngles, FixedSigned16/Unsigned16, PlatSpawnInsideTrigger = SDK/voice/util, + libstdc++).
 - Nenhuma funcao ESF de tamanho relevante esta realmente faltando. Os "extras" (485) sao em sua maioria construtores, m_SaveData e tabelas estaticas sem simbolo equivalente por nome.
 - Nao feito: conferir se o SDK usado no link bate com o do original para as 280 do SDK (ex.: CBaseMonster::BodyTarget 187 B, CBasePlayer::BodyTarget 168 B, CItemSuit::MyTouch 127 B).
+
+## 2026-12-18 -- passo 4: outliers do tools/size_ratio.py
+- size_ratio.py corrigido: comparava cada overload nosso com so o ultimo overload do original; agora soma overloads dos dois lados (falso outlier: CPlayerMelee::GetThrowAnimDirection 4.4 -> sumiu).
+- Conferidos no asm, OK: pm_esf.cpp GetChaseOrigin 0x1919f0 (physent stride 0xe0 +0x24, constantes 28/112/4, ordem dos VectorMA/PM_TraceLine, normal +0x20); CPlayerMelee::AddMove 0x103220 (new 0x50, valor em +0xc+8i e flags em +0x8+8i, ligacao next +0x48/prev +0x4c, this+0x150).
+- Demais outliers (ExtractBbox, UTIL_VarArgs, VectorTransform, CrossProduct, VectorMA, UTIL_LogPrintf: helpers inline/-O0 vs -O2; ratio 3-4 e esperado em funcoes pequenas) e PM_* / CPlayerMelee::Stop*Attack (2.6-3.0, so um pouco acima de 2.3): nao conferidos item a item.
