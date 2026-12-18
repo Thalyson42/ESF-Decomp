@@ -11,6 +11,8 @@ public:
     void RotateThink(void);
     void ExplodeTouch(CBaseEntity *pOther);
     void DrawExplosionFX(int iRadius, Vector vecPos);
+    float m_flPhase;      // [OK] fase da orbita; hl.dll: this+0x2c8 (RotateThink 0x10070700). Antes: offset cru do Linux (+0x2dc)
+    float m_flStartTime;  // [OK] instante de criacao; hl.dll: this+0x2cc. Antes: offset cru do Linux (+0x2e0)
 };
 class CTelekinesis : public CChargedAttack
 {

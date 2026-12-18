@@ -173,8 +173,8 @@ CRock *CRock::CreateRock(Vector vecPos, entvars_t *pevOwner, float flScale, floa
     p->pev->velocity.x = cos(flAng) * 30.0;                            // [OK]
     p->pev->velocity.y = -sin(flAng) * 30.0;
     p->pev->velocity.z = flRange;                                      // [OK] sobe com a velocidade = raio
-    *(float *)((char *)p + 0x2dc) = flPhase;                           // [OK] +0x2dc fase
-    *(float *)((char *)p + 0x2e0) = gpGlobals->time;                   // [OK] +0x2e0 instante de criacao
+    p->m_flPhase = flPhase;                                            // [OK] hl.dll +0x2c8 fase
+    p->m_flStartTime = gpGlobals->time;                                // [OK] hl.dll +0x2cc instante de criacao
     p->SetTouch(NULL);
     p->SetThink(&CRock::RotateThink);                                  // [OK]
     return p;
@@ -187,7 +187,7 @@ void CRock::RotateThink(void)
         entvars_t *pevOwner = VARS(pev->owner);
         if (pevOwner->origin.z + pevOwner->view_ofs.z + 5.0 < pev->origin.z)   // [OK] passou da altura da cabeca (+5): para de subir
             pev->velocity.z = 0;
-        float flAng = (gpGlobals->time - *(float *)((char *)this + 0x2e0) + *(float *)((char *)this + 0x2dc)) * 2;   // [OK]
+        float flAng = (gpGlobals->time - m_flStartTime + m_flPhase) * 2;   // [OK]
         pev->velocity.x = cos(flAng) * 30.0;                           // [OK] gira em circulo
         pev->velocity.y = -sin(flAng) * 30.0;
     }
