@@ -93,6 +93,23 @@ extern cvar_t * nomeleehittime;
     int f_968; \
     float f_988; \
     int f_b84; \
+    float f_9dc;  /* [OK] m_flNextChatTime (intervalo de chat); hl.dll this+0x9c8 */ \
+    int f_8dc;   /* [OK] zerado/iniciado no spawn; Windows = Linux-0x14 */ \
+    int f_8f8;   /* [OK] -1 no spawn; hl.dll this+0x8e4; Windows = Linux-0x14 */ \
+    int f_8fc;   /* [OK] 1 no spawn; Windows = Linux-0x14 */ \
+    int f_908;   /* [OK] m_fWeapon (forca reenvio da arma); hl.dll this+0x8f4; Windows = Linux-0x14 */ \
+    int f_918;   /* [OK] m_fNoPlayerSound (volume 0); hl.dll this+0x904; Windows = Linux-0x14 */ \
+    int f_91c;   /* [OK] hl.dll this+0x908; Windows = Linux-0x14 */ \
+    int f_92c;   /* [OK] -1 no spawn; Windows = Linux-0x14 */ \
+    int f_934;   /* [OK] -1 no spawn; Windows = Linux-0x14 */ \
+    int f_938;   /* [OK] m_iFOV; hl.dll this+0x924; Windows = Linux-0x14 */ \
+    int f_93c;   /* [OK] m_iClientFOV; hl.dll this+0x928; Windows = Linux-0x14 */ \
+    int f_96c;   /* [OK] zerado/iniciado no spawn; Windows = Linux-0x14 */ \
+    int f_970;   /* [OK] zerado/iniciado no spawn; Windows = Linux-0x14 */ \
+    int f_98c;   /* [OK] zerado/iniciado no spawn; Windows = Linux-0x14 */ \
+    int f_990;   /* [OK] zerado/iniciado no spawn; Windows = Linux-0x14 */ \
+    int f_998;   /* [OK] hl.dll this+0x984; Windows = Linux-0x14 */ \
+    EHANDLE f_90c;  /* [OK] entidade segurada (soltada com Use); hl.dll this+0x8f8 */ \
     int f_584;                /* [OK] corpo pendente (SetBodyPart); hl.dll this+0x570 (0x319a0) */ \
     int f_588;                /* [OK] corpo atual; hl.dll this+0x574 */ \
     float f_590[2];           /* [OK] dois slots de tempo, init -1.0; hl.dll this+0x57c */ \

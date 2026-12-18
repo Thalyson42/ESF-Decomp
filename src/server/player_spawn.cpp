@@ -40,24 +40,24 @@ void CBasePlayer::Spawn(void)
     PEI(0x1dc) = 0;                             // dmg_save
     PEF(0x120) = 1.0f;                          // friction
     PEF(0x11c) = 1.0f;                          // gravity
-    PFI(0x8f8) = -1;
+    f_8f8 = -1;
     PFI(0x268) = 0;
     PFI(0x310) = 0;
-    PFI(0x91c) = 0;
+    f_91c = 0;
     g_engfuncs.pfnSetPhysicsKeyValue(PEDICT, "slj", "0");
     g_engfuncs.pfnSetPhysicsKeyValue(PEDICT, "hl", "1");
-    PFI(0x938) = 0;                             // m_iFOV
+    f_938 = 0;                             // m_iFOV
     PEI(0x214) = 0;                             // pev->fov [OK] 0xfaff4; offsetof(entvars_t,fov)==0x214 no SDK
-    PFI(0x93c) = -1;                            // m_iClientFOV
-    PFI(0x998) = 0;
+    f_93c = -1;                            // m_iClientFOV
+    f_998 = 0;
     PFI(0x7ac) = 0;
-    PFI(0x8dc) = 0;
+    f_8dc = 0;
     PFF(0x168) = 0.5f;                          // m_flFieldOfView
     PFI(0x278) = 247;
     PFF(0x264) = UTIL_WeaponTimeBase();         // m_flNextAttack
     StartSneaking();                            // vtable +0x7c
     PFI(0x2dc) = 0;
-    *((char *)this + 0x930) &= 0xf6;
+    *(char *)&f_930 &= 0xf6;
 
     if (!m_pClass)
     {
@@ -150,17 +150,17 @@ void CBasePlayer::Spawn(void)
     if (PFI(0x2ac) == -1)                       // m_iPlayerSound
         ALERT(at_console, "Couldn't alloc player sound slot!\n");
 
-    PFI(0x918) = 0;
-    PFI(0x970) = 0;
-    PFI(0x8fc) = 1;
-    PFI(0x934) = -1;
-    PFI(0x908) = 0;
-    PFI(0x96c) = 0;
-    PFI(0x92c) = -1;
+    f_918 = 0;
+    f_970 = 0;
+    f_8fc = 1;
+    f_934 = -1;
+    f_908 = 0;
+    f_96c = 0;
+    f_92c = -1;
     PFI(0x740) = 0;
     g_engfuncs.pfnSetClientMaxspeed(PEDICT, (float)GetMaxSpeed());
-    PFI(0x990) = 0;
-    PFI(0x98c) = 0;
-    PFF(0x9dc) = gpGlobals->time;               // m_flNextChatTime
+    f_990 = 0;
+    f_98c = 0;
+    f_9dc = gpGlobals->time;               // m_flNextChatTime
     g_pGameRules->PlayerSpawn(this);            // vtable +0x48
 }

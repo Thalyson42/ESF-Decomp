@@ -145,7 +145,7 @@ void Host_Say(edict_t *pEntity, int teamonly)
         return;
 
     client = (CBasePlayer *)GetClassPtr((CBasePlayer *)&pEntity->v);
-    if (UE_FLOAT(client, 0x9dc) > gpGlobals->time)         // [OK] asm 9f83e/9fa4f: [pl+0x9dc] nome do campo (m_flNextChatTime)
+    if (client->f_9dc > gpGlobals->time)         // [OK] asm 9f83e/9fa4f: [pl+0x9dc] nome do campo (m_flNextChatTime)
         return;
 
     if (!stricmp(pcmd, cpSay) || !stricmp(pcmd, cpSayTeam))
@@ -197,7 +197,7 @@ void Host_Say(edict_t *pEntity, int teamonly)
     strcat(text, p);
     strcat(text, "\n");
 
-    UE_FLOAT(client, 0x9dc) = gpGlobals->time + 1.0f;      // CHAT_INTERVAL
+    client->f_9dc = gpGlobals->time + 1.0f;      // CHAT_INTERVAL
 
     CBaseEntity *pReceiver = NULL;
     while ((pReceiver = UTIL_FindEntityByClassname(pReceiver, "player")) != NULL)

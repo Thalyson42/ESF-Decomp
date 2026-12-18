@@ -104,7 +104,7 @@ void CBasePlayer::StartSpectator(Vector vecPosition, Vector vecViewAngle)
     MESSAGE_END();
 
     if (m_pActiveItem) m_pActiveItem->Holster(0);                     // [OK] asm f8207..f8210: vtable +0x104 (arg 0) vfunc +0x104
-    EHANDLE &hGrab = *(EHANDLE *)((char *)this + 0x90c);              // [OK] asm f8218: this+0x90c entidade segurada (soltada com Use(this, this, USE_OFF, 0))
+    EHANDLE &hGrab = f_90c;              // [OK] asm f8218: this+0x90c entidade segurada (soltada com Use(this, this, USE_OFF, 0))
     if ((CBaseEntity *)hGrab) {
         ((CBaseEntity *)hGrab)->Use(this, this, USE_OFF, 0);          // [OK] asm f8249: vtable +0xb8 vfunc +0xb8
         hGrab = NULL;
@@ -137,7 +137,7 @@ void CBasePlayer::StartSpectator(Vector vecPosition, Vector vecViewAngle)
     pev->team = 0;
     pev->playerclass = 0;
     m_szTeamName[0] = 0;                                              // [OK] asm f8429: mov byte [this+0x99c] byte +0x99c
-    PFI(0x8fc) = 1;                                                   // [OK] asm f842f: mov [this+0x8fc],1 nome desconhecido
+    f_8fc = 1;                                                   // [OK] asm f842f: mov [this+0x8fc],1 nome desconhecido
 
     MESSAGE_BEGIN(MSG_ALL, gmsgTeamInfo);
         WRITE_BYTE(ENTINDEX(edict()));

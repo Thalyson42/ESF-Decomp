@@ -47,7 +47,7 @@ void CBasePlayer::ForceClientDllUpdate(void)
     m_iClientHealth = -1;                                           // +0x928
     m_iClientBattery = -1;                                          // +0x92c
     m_iTrain |= TRAIN_NEW;                                          // +0x904
-    PFI(0x908) = 0;                                                 // [OK] asm fc441: +0x908 = 0 m_fWeapon: força o envio da arma
+    f_908 = 0;                                                 // [OK] asm fc441: +0x908 = 0 m_fWeapon: força o envio da arma
     m_fKnownItem = FALSE;                                           // +0x308
     m_fInitHUD = TRUE;                                              // +0x8fc
     f_374 = 1;                                                 // [OK] asm fc45f: +0x374 = 1 nome desconhecido (extra do ESF)
