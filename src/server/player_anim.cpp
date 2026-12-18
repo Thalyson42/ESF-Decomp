@@ -14,9 +14,9 @@
 
 #define PFI(off) (*(int *)((char *)this + (off)))
 #define PFF(off) (*(float *)((char *)this + (off)))
-#define P_ACTIVITY      PFI(0x174)      // [OK] atividade atual
+#define P_ACTIVITY      f_174      // [OK] atividade atual
 #define P_IDEAL         PFI(0x178)      // [OK] atividade desejada
-#define P_ANIMTRIGGER   PFI(0x778)      // [OK] asm f4610/f4631: [this+0x778] nome
+#define P_ANIMTRIGGER   f_778      // [OK] asm f4610/f4631: [this+0x778] nome
 #define P_FULLBODYTYPE  PFI(0x77c)      // [OK] asm f4baa..f4c32: [this+0x77c] nome
 #define P_IDLETIME      PFF(0x58c)      // [OK] asm f531d/f5336: store/compare [this+0x58c] instante em que ficou parado (deep_idle após 5 s)
 
@@ -38,7 +38,7 @@ int CBasePlayer::GetAuraDirection(void)
     if (*(int *)((char *)pev + 556)) return 0;                           // [OK] asm f60cd: cmp [pev+0x22c] pev+0x22c
 
     if (!m_fFlying) {
-        if (PFI(0x508)) return 1;                                        // [OK] asm f60e7: cmp [this+0x508] +0x508 (m_fTurbo)
+        if (f_508) return 1;                                        // [OK] asm f60e7: cmp [this+0x508] +0x508 (m_fTurbo)
         if (pev->flags & FL_ONGROUND) {
             if (btn & IN_DUCK) return 0;
         } else {
@@ -72,10 +72,10 @@ int CBasePlayer::GetLowerBodyAnimation(void)
         else                                          { iSeq = LookupActivity(6); goto done; }
     } else if (!(pev->flags & FL_ONGROUND)) {
         if (pev->velocity.z < 0)                      pszName = "fly_fall";
-        else if (PFI(0x778) == 2)                     { iSeq = LookupActivity(8); goto done; }
-        else if (PFI(0x778) == 3)                     pszName = "back_flip";
+        else if (f_778 == 2)                     { iSeq = LookupActivity(8); goto done; }
+        else if (f_778 == 3)                     pszName = "back_flip";
         else {
-            if (PFI(0x778) != 1) P_IDEAL = 7;
+            if (f_778 != 1) P_IDEAL = 7;
             iSeq = LookupActivity(7); goto done;
         }
     } else if ((float)GetMaxSpeed() / 1.3 < speed || (m_fPoweredUp && speed > 0)) {
@@ -101,9 +101,9 @@ void CBasePlayer::RemoveAnimationTriggers(void)
     BOOL bDone = m_fSequenceFinished;
     switch (t) {
     case 7: case 8: case 9:
-        if (act != 81 + t) { P_ANIMTRIGGER = 0; PFI(0x784) = 0; return; }   // 88,89,90
+        if (act != 81 + t) { P_ANIMTRIGGER = 0; f_784 = 0; return; }   // 88,89,90
         if (!bDone) return;
-        P_ANIMTRIGGER = 0; PFI(0x784) = 0; return;
+        P_ANIMTRIGGER = 0; f_784 = 0; return;
     case 5:  if (act == 28) { if (!bDone) return; } break;
     case 6:  if (act == 29) { if (!bDone) return; } break;
     case 10: if (act == 91) { if (!bDone) return; } break;
@@ -120,7 +120,7 @@ void CBasePlayer::StopAniTrigger(int iTrigger)
     if (P_ANIMTRIGGER != iTrigger) return;
     ResetSequenceInfo();
     P_ANIMTRIGGER = 0;
-    PFI(0x784) = 0;
+    f_784 = 0;
     PlayAnimation();
 }
 
@@ -171,8 +171,8 @@ int CBasePlayer::PlayFullBodyAnimation(void)
     set:    strcpy(buf, psz); P_IDEAL = act;
         iSeq = LookupSequence(buf);
     } else if (f_37c) {
-        if (PFI(0x508)) m_Swoop.SetSwoopAnim(buf, P_IDEAL);             // [OK] asm f489b: cmp [this+0x508] 0x508: estado do swoop
-        else if (PFI(0x3a8)) m_Melee.SetThrowAnim(buf, (Activity &)P_IDEAL);
+        if (f_508) m_Swoop.SetSwoopAnim(buf, P_IDEAL);             // [OK] asm f489b: cmp [this+0x508] 0x508: estado do swoop
+        else if (f_3a8) m_Melee.SetThrowAnim(buf, (Activity &)P_IDEAL);
         iType = 1;
         iSeq = LookupSequence(buf);
     } else if (f_33c) {
@@ -180,7 +180,7 @@ int CBasePlayer::PlayFullBodyAnimation(void)
         else { P_IDEAL = 81; strcpy(buf, "ref_control_"); strcat(buf, (char *)this + 0x9ac); }
         iType = 1;
         iSeq = LookupSequence(buf);
-    } else if (PFI(0x338) && m_flSpeedMult == 0.0f) {
+    } else if (f_338 && m_flSpeedMult == 0.0f) {
         P_IDEAL = 80; strcpy(buf, "ref_charge2_"); strcat(buf, (char *)this + 0x9ac);
         iType = 1; iSeq = LookupSequence(buf);
     } else if (f_334 && m_flSpeedMult == 0.0f) {
@@ -191,7 +191,7 @@ int CBasePlayer::PlayFullBodyAnimation(void)
         if (m_fFlying) { strcpy(buf, "fly_block"); iType = 2; }
         else           { strcpy(buf, "ref_block"); iType = 1; }
         iSeq = LookupSequence(buf);
-    } else if (PFI(0x360)) {                                             // estrangulado (CBodyPartAttack)
+    } else if (f_360) {                                             // estrangulado (CBodyPartAttack)
         iSeq = LookupSequence("struggle");
         P_IDEAL = 92;
     } else if (f_330) {                                                  // carregando ki
@@ -259,11 +259,11 @@ int CBasePlayer::GetUpperBodyAnimation(int &iFrame)
 
     if (trig == 5)       { P_IDEAL = 28; strcpy(buf, "ref_shoot_");  strcat(buf, pszSuffix); iSeq = LookupSequence(buf); }
     else if (trig == 6)  { P_IDEAL = 29; strcpy(buf, "ref_shoot2_"); strcat(buf, pszSuffix); iSeq = LookupSequence(buf); }
-    else if (PFI(0x338)) { P_IDEAL = 80; strcpy(buf, "ref2_charge_"); strcat(buf, pszSuffix); iSeq = LookupSequence(buf); }
+    else if (f_338) { P_IDEAL = 80; strcpy(buf, "ref2_charge_"); strcat(buf, pszSuffix); iSeq = LookupSequence(buf); }
     else if (f_334)      { P_IDEAL = 80; strcpy(buf, "ref_charge_");  strcat(buf, pszSuffix); iSeq = LookupSequence(buf); }
-    else if (trig == 7)  { PFI(0x784) = 1; P_IDEAL = 88; iSeq = LookupSequence("ref_left_swataway"); }
-    else if (trig == 8)  { PFI(0x784) = 1; P_IDEAL = 89; iSeq = LookupSequence("ref_right_swataway"); }
-    else if (trig == 9)  { PFI(0x784) = 1; P_IDEAL = 90; iSeq = LookupSequence("ref_forward_swataway"); }
+    else if (trig == 7)  { f_784 = 1; P_IDEAL = 88; iSeq = LookupSequence("ref_left_swataway"); }
+    else if (trig == 8)  { f_784 = 1; P_IDEAL = 89; iSeq = LookupSequence("ref_right_swataway"); }
+    else if (trig == 9)  { f_784 = 1; P_IDEAL = 90; iSeq = LookupSequence("ref_forward_swataway"); }
     else {
         P_IDEAL = 3;
         strcpy(buf, "ref_aim_"); strcat(buf, pszSuffix);

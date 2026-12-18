@@ -19,12 +19,12 @@ void CBasePlayer::Teleport(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;
     if (PFF(0x59c) + 0.2 > gpGlobals->time) return;               // [OK] espera 0.2 s (constante double no binario)
-    if (PFI(0x364)) return;                                       // [OK] asm f054b: cmp [this+0x364]
+    if (f_364) return;                                       // [OK] asm f054b: cmp [this+0x364]
     if (f_328) return;                                            // observador
     if (!IsAlive()) return;                                        // [OK] asm f056c: vtable +0x8c vfunc +0x8c
     if (f_33c) return;
     if (f_334 && !m_pClass->CanTeleportWhileCharging()) return;   // [OK] vfunc +0x44
-    if (PFI(0x340) || f_37c || m_fBlocking || f_6bc || f_330 || f_770) return;
+    if (f_340 || f_37c || m_fBlocking || f_6bc || f_330 || f_770) return;
     if (!UseKi(150)) return;
 
     EMIT_SOUND_DYN(edict(), CHAN_AUTO, "weapons/teleport.wav", 1.0f, 0.8f, 0, 100);

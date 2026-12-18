@@ -165,7 +165,7 @@ void CBasePlayer::StartSpectator(Vector vecPosition, Vector vecViewAngle)
 void CBasePlayer::StartObserving(void)
 {
     if (f_328) return;
-    if (PFI(0x344)) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);   // [OK] asm f0a28: cmp [this+0x344]; fade (255,255,255),0,0,255,0 campo +0x344 (efeito de tela ativo)
+    if (f_344) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);   // [OK] asm f0a28: cmp [this+0x344]; fade (255,255,255),0,0,255,0 campo +0x344 (efeito de tela ativo)
     if (f_770) Descend(1);
     if (f_330) StopPowerUp();
     if (m_fBlocking) StopBlock();

@@ -23,7 +23,7 @@ extern BOOL GameRules_FPlayerCanTakeDamage(void *pRules, CBasePlayer *pPlayer, C
 // Usado ao morrer, virar espectador/observador e trocar de time.
 void CBasePlayer::RemoveSpecialModes(void)
 {
-    if (PFI(0x344)) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);     // [OK] asm f3b48: cmp [this+0x344] +0x344: fade ativo
+    if (f_344) UTIL_ScreenFade(this, Vector(255, 255, 255), 0, 0, 255, 0);     // [OK] asm f3b48: cmp [this+0x344] +0x344: fade ativo
     if (f_770) {
         Descend(1);
         MESSAGE_BEGIN(MSG_ALL, gmsgStopTransformFX, pev->origin);
@@ -36,13 +36,13 @@ void CBasePlayer::RemoveSpecialModes(void)
     if (m_fFlying) StopFly();
     if (m_fPoweredUp) StopTurbo();
     PFI(0x348) = 0;                                               // [OK] asm f3c69: mov [this+0x348],0 nome desconhecido
-    if (PFI(0x508)) StopSwoop();
+    if (f_508) StopSwoop();
     if (f_76c) ((CAura *)(size_t)f_76c)->Destroy();              // [OK] asm f3c88..f3c9b: testa nulo antes de Destroy (+0x76c) o binário testa nulo
     f_76c = 0;
     while (m_pClass->CanDescend()) Descend(1);                    // volta à forma base
 
     if (f_37c) {                                                  // estado "preso" (melee/throw/wall jump)
-        if (PFI(0x3a8)) m_Melee.StopThrow();
+        if (f_3a8) m_Melee.StopThrow();
         if (*(int *)((char *)&m_Melee + 0x144) && *(int *)((char *)&m_Melee + 0x138)) m_Melee.StopMelee(0);   // [OK] asm f3d05/f3d0e: [m_Melee+0x144] e [m_Melee+0x138] campos +0x144/+0x138 da CPlayerMelee
         if (f_6c8) RemoveWallJump();
         f_37c = 0;
@@ -116,7 +116,7 @@ BOOL CBasePlayer::CanMelee(CBasePlayer *pOther)
 // Guarda a posição a cada 0.2 s quando o jogador andou mais de 200 unidades (histórico de 5 pontos em +0x6d4, 16 bytes cada).
 void CBasePlayer::UpdateOldPositions(void)
 {
-    PFF(0x724) = gpGlobals->time + 0.2;
+    f_724 = gpGlobals->time + 0.2;
     Vector cur = pev->origin;
     Vector last(PFF(0x6d4), PFF(0x6d8), PFF(0x6dc));
     if ((cur - last).Length() <= 200.0f) return;

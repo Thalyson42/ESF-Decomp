@@ -96,8 +96,8 @@ BOOL CBasePlayer::SwitchWeapon(CBasePlayerItem *pWeapon)
     if (m_pActiveItem) {
         if (!m_pActiveItem->CanHolster()) return FALSE;             // vfunc +0x100
         m_pActiveItem->Holster(0);                                  // vfunc +0x104
-        PFI(0x778) = 0;                                             // zera gatilho de animação (ver player_anim.cpp)
-        PFI(0x784) = 0;
+        f_778 = 0;                                             // zera gatilho de animação (ver player_anim.cpp)
+        f_784 = 0;
     }
     m_pActiveItem = pWeapon;
     pWeapon->Deploy();                                              // vfunc +0xfc

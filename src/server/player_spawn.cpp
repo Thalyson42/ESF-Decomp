@@ -1,6 +1,6 @@
 // player_spawn.cpp -- CBasePlayer::Spawn do ESF (0xfae80, 1906 bytes). RECUPERADO À MÃO do decomp + asm.
 // Campos do jogador por offset (this+N) e do entvars por offset (pev+N), como no resto de player_*.cpp.
-// ATENÇÃO decompilador: o valor de PFF(0x264) e PFF(0x370) vem de chamadas (x87), não de constantes (conferido no asm).
+// ATENÇÃO decompilador: o valor de PFF(0x264) e f_370 vem de chamadas (x87), não de constantes (conferido no asm).
 #include "extdll.h"
 #include "util.h"
 #include "cbase.h"
@@ -62,55 +62,55 @@ void CBasePlayer::Spawn(void)
     if (!m_pClass)
     {
         m_pClass = new CBaseClass(this);        // classe "padrao" (CBaseClass concreta no original)
-        PFF(0x370) = m_pClass->GetTransFromPLMultiplier();
+        f_370 = m_pClass->GetTransFromPLMultiplier();
         SetPowerLevel(0);
         SetMaxPowerLevel(0);
-        PFI(0x24c) = 0;
-        PFI(0x74c) = 0;
-        PFI(0x794) = 0;
+        f_24c = 0;
+        f_74c = 0;
+        f_794 = 0;
         m_pClass->SetModel();
     }
 
     PEI(0x20c) = m_pClass->Classify();          // pev->playerclass
     if (m_pClass->Classify())
     {
-        PFF(0x73c) = gpGlobals->time + spawn_invulnerable_time.value;   // protecao de spawn
-        PFI(0x34c) = 1;
-        PFI(0x350) = 1;
+        f_73c = gpGlobals->time + spawn_invulnerable_time.value;   // protecao de spawn
+        f_34c = 1;
+        f_350 = 1;
         PEI(0x15c) = 11;                        // renderfx = kRenderFxGlowShell
         PEF(0x14c) = 255.0f;                    // renderamt
         PEI(0x148) = 2;                         // rendermode
     }
     else
     {
-        PFI(0x34c) = 0;
-        PFI(0x350) = 0;
+        f_34c = 0;
+        f_350 = 0;
         PEI(0x148) = 0;
         PEI(0x15c) = 0;
     }
 
-    PFI(0x320) = 0;                             // m_fFlying
-    PFI(0x324) = 0;                             // m_fPoweredUp
-    PFF(0x754) = 1.0f;                          // m_flSpeedMult
-    PFI(0x32c) = 0;                             // m_fBlocking
-    PFI(0x334) = 0;
-    PFI(0x338) = 0;
-    PFI(0x33c) = 0;
+    m_fFlying = 0;                             // m_fFlying
+    f_324 = 0;                             // m_fPoweredUp
+    f_754 = 1.0f;                          // m_flSpeedMult
+    m_fBlocking = 0;                             // m_fBlocking
+    f_334 = 0;
+    f_338 = 0;
+    f_33c = 0;
     PFI(0x348) = 0;
-    PFI(0x354) = 0;
-    PFI(0x358) = 0;
-    PFI(0x35c) = 0;
-    PFI(0x784) = 0;
-    PFI(0x728) = 0;
-    PFI(0x76c) = 0;
+    f_354 = 0;
+    f_358 = 0;
+    f_35c = 0;
+    f_784 = 0;
+    f_728 = 0;
+    f_76c = 0;
     PFI(0x75c) = 0;
-    PFI(0x738) = 0;
-    PFI(0x360) = 0;
+    f_738 = 0;
+    f_360 = 0;
     PFI(0x36c) = 0;
-    PFI(0x364) = 0;
-    PFI(0x368) = 0;
-    PFI(0x378) = 0;
-    PFI(0x37c) = 0;
+    f_364 = 0;
+    f_368 = 0;
+    f_378 = 0;
+    f_37c = 0;
     PFI(0x6c0) = 0;
     for (int i = 0; i <= 1; i++)
     {
@@ -119,23 +119,23 @@ void CBasePlayer::Spawn(void)
         PFI(0x6ac + i * 12) = 0;
         PFF(0x590 + i * 4) = -1.0f;             // +1424
     }
-    PFI(0x6bc) = 0;
-    PFI(0x580) = 0;
+    f_6bc = 0;
+    f_580 = 0;
     PFI(0x598) = 0;
     PFI(0x59c) = 0;
     PFI(0x584) = 0;
     PFI(0x588) = 0;
     PFI(0x6a0) = 0;
-    PFI(0x6c8) = 0;
+    f_6c8 = 0;
     m_Melee.Reset();                            // +0x380
     m_Melee.SetAttacker(this);
     m_Swoop.Reset();                            // +0x504
     *(CBasePlayer **)((char *)this + 0x57c) = this;
-    PFI(0x6d0) = 0;
+    m_iChargeBar = 0;
     PFI(0x724) = 0;
     memset((char *)this + 1748, 0, 80);
     *((char *)pev + 0x118) &= 0x7f;             // effects &= ~EF_NODRAW(0x80)
-    PFI(0x778) = 0;
+    f_778 = 0;
     PFI(0x77c) = 0;
     *(EHANDLE *)((char *)this + 1928) = NULL;   // +0x788
     g_pGameRules->GetPlayerSpawnSpot(this);     // vtable +0x58
