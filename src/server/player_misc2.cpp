@@ -86,7 +86,7 @@ static const char *s_FormModels[18] = {
 void CBasePlayer::ForceCorrectModels(void)
 {
     char szModel[128];
-    strncpy(szModel, (char *)this + 0x5a0, 128);                  // [OK] asm fa013: lea [this+0x5a0]; strncpy(.., 128) nome do modelo atual
+    strncpy(szModel, this->m_szModelName, 128);                  // [OK] asm fa013: lea [this+0x5a0]; strncpy(.., 128) nome do modelo atual
     if (!strcasecmp(szModel, "models/player.mdl")) return;
     if (!strcasecmp(szModel, "")) return;
     int bFound = 0;

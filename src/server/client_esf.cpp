@@ -366,7 +366,7 @@ void SetupVisibility(edict_t *pViewEntity, edict_t *pClient, unsigned char **pvs
 
     if (pPlayer->pev->iuser2)                              // [CORRIGIDO] asm a1d0b: cmp [pev+0x248] = iuser2 (indice do alvo), nao iuser1
     {
-        EHANDLE *phTarget = (EHANDLE *)((char *)pPlayer + 0x788);   // [OK] asm a1d17: lea [pl+0x788] nome do campo (m_hObserverTarget)
+        EHANDLE *phTarget = &((CBasePlayer *)pPlayer)->f_788;   // [OK] asm a1d17: lea [pl+0x788] nome do campo (m_hObserverTarget)
         if (*phTarget)
             pView = ((CBaseEntity *)(*phTarget))->pev->pContainingEntity;
     }
@@ -392,12 +392,12 @@ void ClientKill(edict_t *pEntity)
     entvars_t *pev = &pEntity->v;
     CBasePlayer *pl = (CBasePlayer *)CBasePlayer::Instance(pev);
 
-    if (!(*((char *)pl + 0x310) & 32) &&                   // [OK] asm 9f6f5: test BYTE [pl+0x310],0x20; [pev+0x1a7]&4 nomes dos campos desconhecidos
+    if (!(*(char *)&pl->f_310 & 32) &&                   // [OK] asm 9f6f5: test BYTE [pl+0x310],0x20; [pev+0x1a7]&4 nomes dos campos desconhecidos
         !(pl->pev->flags & 0x4000000) &&
-        *(float *)((char *)pl + 0x314) <= gpGlobals->time &&   // [OK] asm 9f711: [pl+0x314] m_fNextSuicideTime
+        pl->f_314 <= gpGlobals->time &&   // [OK] asm 9f711: [pl+0x314] m_fNextSuicideTime
         !pl->m_Melee.m_fInAdvMelee)
     {
-        *(float *)((char *)pl + 0x314) = gpGlobals->time + 1.0f;
+        pl->f_314 = gpGlobals->time + 1.0f;
         pev->health = 0;
     }
 
@@ -468,7 +468,7 @@ BOOL ClientConnect(edict_t *pEntity, const char *pszName, const char *pszAddress
 void ClientPutInServer(edict_t *pEntity)
 {
     CBasePlayer *pPlayer = GetClassPtr((CBasePlayer *)&pEntity->v);
-    *(int *)((char *)pPlayer + 0x764) = 0;
+    pPlayer->m_pClass = 0;
     pPlayer->SetCustomDecalFrames(-1);
     pPlayer->Spawn();
     pPlayer->pev->flags |= FL_CLIENT;

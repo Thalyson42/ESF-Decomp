@@ -1415,7 +1415,7 @@ void CHalfLifeMultiplay :: ChangeLevel( void )
 	{
 		CBaseEntity *pPlayer = UTIL_PlayerByIndex( i );
 		if ( pPlayer && pPlayer->IsPlayer() )
-			*(int *)( (char *)pPlayer + 0x374 ) = 1;
+			((CBasePlayer *)pPlayer)->f_374 = 1;
 	}
 }
 

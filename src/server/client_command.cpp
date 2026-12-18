@@ -68,7 +68,7 @@ void ClientCommand(edict_t *pEntity)
         if (allowspectator.value != 1) return;
         if (pPlayer->pev->iuser1 || pPlayer->f_728 || pPlayer->m_Melee.m_fInAdvMelee || pPlayer->f_364) return;
 
-        if (pPlayer->IsAlive() && !(*((char *)pPlayer + 0x310) & 0x20))        // [OK] asm a01ca: test BYTE [pl+0x310],0x20 (apos IsAlive) flag +0x310
+        if (pPlayer->IsAlive() && !(*(char *)&pPlayer->f_310 & 0x20))        // [OK] asm a01ca: test BYTE [pl+0x310],0x20 (apos IsAlive) flag +0x310
         {
             edict_t *pWorld = INDEXENT(0);
             entvars_t *pevWorld = pWorld ? &pWorld->v : NULL;
@@ -96,7 +96,7 @@ void ClientCommand(edict_t *pEntity)
     if (pPlayer->MakeCandy(pcmd))    return;
 
     float flLastClass = pPlayer->f_798;
-    float flLastTeam  = *(float *)((char *)pPlayer + 0x79c);                    // [OK] asm a0950/a09eb: fadd [pl+0x79c] ultima troca de time
+    float flLastTeam  = pPlayer->f_79c;                    // [OK] asm a0950/a09eb: fadd [pl+0x79c] ultima troca de time
     char  szText[128 + 32];
 
     if (FStrEq(pcmd, "change_class"))

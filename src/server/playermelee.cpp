@@ -3124,7 +3124,7 @@ int CPlayerMelee::MeleeFrameAdvance()                         // avança a anima
 {
     int iOldSeq = m_pAttacker->pev->sequence;
     char szModel[64];
-    strcpy(szModel, m_pAttacker->f_5a0);                      // [OK] asm 1006d2: strcpy(szModel, player+0x5a0)
+    strcpy(szModel, m_pAttacker->m_szModelName);                      // [OK] asm 1006d2: strcpy(szModel, player+0x5a0)
     UTIL_SetPlayerModel(m_pAttacker, "player");
     plrmelee_anim_s *pAnim = (plrmelee_anim_s *)GetCurrentAnim();
     if (pAnim)

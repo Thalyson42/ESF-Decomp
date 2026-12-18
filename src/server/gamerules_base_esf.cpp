@@ -42,7 +42,7 @@ float *CGameRules::GetMeleeSkillValues(void)
 void CGameRules::ClientUserInfoChanged(CBasePlayer *pPlayer, char *infobuffer)
 {
     char *szModel = g_engfuncs.pfnInfoKeyValue(infobuffer, "model");
-    if (strcasecmp((char *)pPlayer + 0x5a0, szModel)) {          // +0x5a0: modelo atual (string)
+    if (strcasecmp(pPlayer->m_szModelName, szModel)) {          // +0x5a0: modelo atual (string)
         bool bFound = false;
         for (int i = 0; i <= 19 && strcasecmp(g_szModelList[i], ""); i++)
             if (!strcasecmp(g_szModelList[i], szModel))

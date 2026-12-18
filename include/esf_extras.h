@@ -63,7 +63,7 @@ extern cvar_t * nomeleehittime;
     int f_374; \
     int f_378; \
     int f_37c; \
-    int f_5a0; \
+    char m_szModelName[128];  /* [OK] modelo atual (string); hl.dll this+0x58c (lea) */ \
     int f_6bc; \
     int f_6c8; \
     float f_724; \
@@ -87,6 +87,10 @@ extern cvar_t * nomeleehittime;
     int f_968; \
     float f_988; \
     int f_b84; \
+    float f_79c;  /* [OK] hora da ultima troca de time; hl.dll this+0x788 */ \
+    float f_314;  /* [OK] m_fNextSuicideTime; hl.dll this+0x300 */ \
+    int f_984;    /* [OK] mortes (deaths); hl.dll this+0x970 */ \
+    EHANDLE f_788; /* [OK] alvo observado (m_hObserverTarget); hl.dll this+0x774 */ \
     int f_268;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x254 (Linux-0x14) */ \
     int f_278;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x264 (Linux-0x14) */ \
     int f_2dc;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x2c8 (Linux-0x14) */ \

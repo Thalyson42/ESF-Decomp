@@ -388,7 +388,7 @@ const char *CHalfLifeTeamplay :: WeakestTeam( CBasePlayer *pExcluded )
 		if ( team >= 0 && pl != pExcluded )
 		{
 			teamCount[ team ]++;
-			teamScore[ team ] = (int)( teamScore[ team ] + pl->pev->frags - *(int *)( (char *)pl + 0x984 ) );   // +0x984: mortes [?]
+			teamScore[ team ] = (int)( teamScore[ team ] + pl->pev->frags - pl->f_984 );   // +0x984: mortes [?]
 		}
 	}
 
@@ -438,10 +438,10 @@ void CHalfLifeTeamplay :: JoinTeam( CBasePlayer *pPlayer, const char *pTeamName 
 	BOOL bObserver = ( pPlayer->m_afPhysicsFlags & PFLAG_OBSERVER ) != 0;
 	char szText[ 1024 ];
 
-	*(int *)( (char *)pPlayer + 0x34c ) = 0;          // [?] campos ESF
-	if ( *(int *)( (char *)pPlayer + 0x350 ) )
+	pPlayer->f_34c = 0;          // [?] campos ESF
+	if ( pPlayer->f_350 )
 	{
-		*(int *)( (char *)pPlayer + 0x350 ) = 0;
+		pPlayer->f_350 = 0;
 		pPlayer->pev->rendermode = 0;
 		pPlayer->pev->renderfx = 0;
 		if ( !bObserver && realteams.value != 1.0f && !pPlayer->pev->iuser1 )

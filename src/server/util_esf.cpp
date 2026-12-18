@@ -33,7 +33,7 @@ void UTIL_SetPlayerModel(CBasePlayer *pPlayer, const char *pszModel)
 
     pPlayer->pev->modelindex = MODEL_INDEX(szPath);
     pPlayer->pev->model = MAKE_STRING(szPath);             // [OK] (ptr - gpGlobals->pStringBase)
-    strcpy((char *)pPlayer + 0x5a0, pszModel);             // [CORRIGIDO] asm 134866..134872: this+0x5a0 (era 0x168)
+    strcpy(pPlayer->m_szModelName, pszModel);             // [CORRIGIDO] asm 134866..134872: this+0x5a0 (era 0x168)
 }
 
 // true se a entidade for um tiro de ki "pequeno" (kiblast / scattershot / renzoku).
@@ -73,7 +73,7 @@ void UTIL_PlayerJoinTeam(CBasePlayer *pPlayer, int iTeam)
     if (!g_pGameRules->IsTeamplay())                       // [OK] vtable +0x20 (no ESF vtable[6] = IsTeamplay; IsMultiplayer/IsDeathmatch foram removidos)
         return;
 
-    if (UE_FLOAT(pPlayer, 0x79c) + 10.0 >= gpGlobals->time && pPlayer->pev->team)
+    if (pPlayer->f_79c + 10.0 >= gpGlobals->time && pPlayer->pev->team)
         return;
 
     typedef void (*JoinTeamFn)(CGameRules *, CBasePlayer *, const char *);   // [OK] asm 18009f: [rules vptr]+0x114 vtable +0x114 (como em gamerules_esf.cpp)
@@ -84,7 +84,7 @@ void UTIL_PlayerJoinTeam(CBasePlayer *pPlayer, int iTeam)
     else if (iTeam == 2)
         JoinTeam(g_pGameRules, pPlayer, "Evil");
 
-    UE_FLOAT(pPlayer, 0x79c) = gpGlobals->time;            // [OK] asm 18005a/..: [this+0x79c] float nome do campo: hora da ultima troca de time
+    pPlayer->f_79c = gpGlobals->time;            // [OK] asm 18005a/..: [this+0x79c] float nome do campo: hora da ultima troca de time
 }
 
 // Teleporta pB para 100 unidades a frente de pA (olhando no v_angle de pA), se o caminho estiver livre.
@@ -235,7 +235,7 @@ bool UTIL_IsValidPlayer(CBasePlayer *pPlayer, bool bAlive, bool bBotOnly)
         if (bContinue)
         {
             if (strcmp(STRING(pPlayer->pev->netname), "") &&
-                (!bAlive || (PL_VCALL(pPlayer, 0x8c) && !UE_INT(pPlayer, 0x328))) &&   // [OK] asm 179c48..179c54: vtable+0x8c e [+0x328] vfunc +0x8c (IsAlive?)
+                (!bAlive || (PL_VCALL(pPlayer, 0x8c) && !pPlayer->f_328)) &&   // [OK] asm 179c48..179c54: vtable+0x8c e [+0x328] vfunc +0x8c (IsAlive?)
                 (pPlayer->pev->flags & FL_CLIENT))
                 return true;
         }

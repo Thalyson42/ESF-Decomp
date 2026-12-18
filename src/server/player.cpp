@@ -867,9 +867,9 @@ void CBasePlayer::UpdateClientData(void)
         FireTargets("game_playerspawn", this, this, USE_TOGGLE, 0);
     }
 
-    if (ESF_PL_I(0x374))                                      // [OK] asm fd6e4/fd6ed: m_fInitHUDMap (+0x374)
+    if (f_374)                                      // [OK] asm fd6e4/fd6ed: m_fInitHUDMap (+0x374)
     {
-        ESF_PL_I(0x374) = 0;
+        f_374 = 0;
         MESSAGE_BEGIN(MSG_ONE, gmsgInitHUDMap, NULL, pev->pContainingEntity);
         MESSAGE_END();
     }
@@ -898,22 +898,22 @@ void CBasePlayer::UpdateClientData(void)
 
     // [OK] ESF: velocidade máxima (GetMaxSpeed) sincronizada com o cliente
     int spd = GetMaxSpeed();                                  // [CORRIGIDO] asm fd8d2..fd8d7: GetMaxSpeed devolve int (edi), comparado como int com [this+0x740]
-    if (spd != ESF_PL_I(0x740))
+    if (spd != f_740)
     {
         pev->iuser4 = (spd != 0) ? 0 : 1;                     // [OK] asm fd8e7..fd905: pev+0x250 (0 se spd != 0, senao 1)
         g_engfuncs.pfnSetClientMaxspeed(pev->pContainingEntity, (float)GetMaxSpeed());   // [OK] asm fd91f..fd942: chama GetMaxSpeed de novo
         pev->fuser1 = (float)spd;                             // [CORRIGIDO] asm fd94f: [pev+0x254] = fuser1 (nao pev->maxspeed 0x210)
-        ESF_PL_I(0x740) = spd;                                // [OK] asm fd955: mov [this+0x740],edi
+        f_740 = spd;                                // [OK] asm fd955: mov [this+0x740],edi
     }
     // [OK] ESF: Power Level mudou -> avisa todos
     int pl = GetPowerLevel();
-    if (pl != ESF_PL_I(0x750))
+    if (pl != f_750)
     {
         MESSAGE_BEGIN(MSG_ALL, gmsgPowerLevel);
             WRITE_BYTE(ENTINDEX(pev->pContainingEntity));
             WRITE_LONG(pl);
         MESSAGE_END();
-        ESF_PL_I(0x750) = pl;
+        f_750 = pl;
     }
 
     // [OK] ESF: a mensagem "Damage" foi removida; só zera os acumuladores

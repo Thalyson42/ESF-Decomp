@@ -353,8 +353,8 @@ void CHalfLifeTeamplay::ChangePlayerTeam(CBasePlayer *pPlayer, const char *pTeam
     MESSAGE_BEGIN(MSG_ALL, gmsgScoreInfo);
         WRITE_BYTE(clientIndex);
         WRITE_SHORT((int)pPlayer->pev->frags);
-        WRITE_SHORT(ESF_PL_INT(pPlayer, 0x984));              // deaths
-        WRITE_SHORT(ESF_PL_INT(pPlayer, 0x738));
+        WRITE_SHORT(pPlayer->f_984);              // deaths
+        WRITE_SHORT(pPlayer->f_738);
         WRITE_SHORT(pPlayer->pev->playerclass);                 // [OK] pev+0x20c (asm 0x12858e), NAO pev->team (+0x1ac)
         WRITE_SHORT(g_pGameRules->GetTeamIndex(pPlayer->m_szTeamName) + 1);
     MESSAGE_END();
@@ -401,8 +401,8 @@ BOOL CHalfLifeTeamplay::ClientCommand(CBasePlayer *pPlayer, const char *pcmd)
         return CHalfLifeMultiplay::ClientCommand(pPlayer, pcmd);
 
     // não troca de time durante power struggle / block struggle  [OK] os 5 campos (+0x4c4,+0x3e4,+0x354,+0x35c,+0x358) conferidos; só falta o nome
-    if (ESF_PL_INT(pPlayer, 0x4c4) || ESF_PL_INT(pPlayer, 0x3e4) || ESF_PL_INT(pPlayer, 0x354) ||
-        ESF_PL_INT(pPlayer, 0x35c) || ESF_PL_INT(pPlayer, 0x358))
+    if (pPlayer->m_Melee.m_fInAdvMelee || pPlayer->m_Melee.m_iThrowState || pPlayer->m_fInPowerStruggle ||
+        pPlayer->m_fInBlockStruggle || pPlayer->m_fBlockStruggling)
         return TRUE;
 
     typedef void (*JoinTeamFn)(CGameRules *, CBasePlayer *, const char *);   // [OK] vtable +0x114, 3 args (this,pPlayer,nome) como no asm 0x12806d; slot distinto de ChangePlayerTeam (4 args)
@@ -416,7 +416,7 @@ BOOL CHalfLifeTeamplay::ClientCommand(CBasePlayer *pPlayer, const char *pcmd)
         team = *(short *)((char *)pPlayer + 0x1060);
     else
     {
-        if (ESF_PL_FLOAT(pPlayer, 0x79c) + 10.0 >= gpGlobals->time && pPlayer->pev->team)
+        if (pPlayer->f_79c + 10.0 >= gpGlobals->time && pPlayer->pev->team)
             return CHalfLifeMultiplay::ClientCommand(pPlayer, pcmd);   // limite de 10 s entre trocas
         team = atoi(CMD_ARGV(1));
     }
@@ -427,6 +427,6 @@ BOOL CHalfLifeTeamplay::ClientCommand(CBasePlayer *pPlayer, const char *pcmd)
     case 5: JoinTeam(this, pPlayer, WeakestTeam(pPlayer)); break;   // auto-assign
     default: break;
     }
-    ESF_PL_FLOAT(pPlayer, 0x79c) = gpGlobals->time;
+    pPlayer->f_79c = gpGlobals->time;
     return TRUE;
 }
