@@ -45,12 +45,12 @@ int CSwoop::GetSwoopStartKi(void)              // 0x123a70 [OK]
 
 float CSwoop::GetSwoopSpeed(void)              // 0x123df0 [OK]
 {
-    return (float)(OWNER_CLASS(m_pPlayer)->GetStartSpeed() * 3.7);
+    return (float)(m_pPlayer->m_pClass->GetStartSpeed() * 3.7);
 }
 
 float CSwoop::GetSwoopBoostSpeed(void)         // 0x123e40 [OK]
 {
-    return (float)(OWNER_CLASS(m_pPlayer)->GetStartSpeed() * 4.6);
+    return (float)(m_pPlayer->m_pClass->GetStartSpeed() * 4.6);
 }
 
 float CSwoop::SwoopSlowdown(void)              // 0x123fc0 [OK]
@@ -96,7 +96,7 @@ float CSwoop::GetSwoopTime(void)               // 0x124750 [OK]
 
 int CSwoop::CanSwoop(double_tap_s *pDT, int iDir)   // 0x123e90 [OK] (x87 lido do asm)
 {
-    if ((!PLI(0x37c) || (f_04 && iDir != m_iType))
+    if ((!m_pPlayer->f_37c || (f_04 && iDir != m_iType))
         && pDT->f_0c != 0 && pDT->f_00 != 0.0f && pDT->f_04 != 0.0f
         && !(gpGlobals->time - pDT->f_08 < 0.05))
         return 1;
@@ -105,8 +105,8 @@ int CSwoop::CanSwoop(double_tap_s *pDT, int iDir)   // 0x123e90 [OK] (x87 lido d
 
 int CSwoop::CanUseDirections(void)             // 0x123f20 [OK] campos do jogador conferidos no asm, nomes [OK] asm 123f3a..123fa1: offsets e ordem conferem; nomes dos campos desconhecidos
 {
-    if (!PLI(0x364) && !PLI(0x330) && !PLI(0x334) && !PLI(0x33c) && m_pPlayer->IsAlive()   // IsAlive = vfunc +0x8c
-        && !PLI(0x328) && !PLI(0x340) && !PLI(0x770) && !PLI(0x6bc) && !PLI(0x3a8) && !PLI(0x32c))
+    if (!m_pPlayer->f_364 && !m_pPlayer->f_330 && !m_pPlayer->f_334 && !m_pPlayer->f_33c && m_pPlayer->IsAlive()   // IsAlive = vfunc +0x8c
+        && !m_pPlayer->f_328 && !m_pPlayer->f_340 && !m_pPlayer->f_770 && !m_pPlayer->f_6bc && !m_pPlayer->m_Melee.m_fTossing && !m_pPlayer->m_fBlocking)
         return 1;
     return 0;
 }
@@ -179,14 +179,14 @@ Vector CSwoop::GetCurrentDirection(void)       // 0x124390 [OK] (tabela lida do 
 
 void CSwoop::StartSwoop(int iDir)              // 0x1240b0 [OK] (asm conferido)
 {
-    if (PLI(0x320))                                   // voando
+    if (m_pPlayer->m_fFlying)                                   // voando
         m_pPlayer->StopFly();
     int iChained = f_04;                              // ja estava num swoop (encadeado)
     f_04 = 1;
     m_iType = iDir;
     m_flSpeed = GetSwoopSpeed() + GetSwoopBoostSpeed();
     m_flStartTime = gpGlobals->time;
-    PLI(0x37c) = 1;
+    m_pPlayer->f_37c = 1;
     PEV_F(0x11c) = 1e-7f;                             // pev->gravity ~ 0
     PEV_I(0x108) = 11;                                // [OK] pev->movetype = 11 (modo de voo do ESF, asm 0x12413a)
     (&m_pPlayer->m_Melee)->RemoveAllAnims();   // m_Melee
@@ -194,8 +194,8 @@ void CSwoop::StartSwoop(int iDir)              // 0x1240b0 [OK] (asm conferido)
     PEV_F(0x28c) = m_flSpeed;                         // maxspeed
     if (iChained)
         f_08 = 1;
-    if (!PLI(0x76c)) {
-        PLI(0x76c) = (int)(size_t)CAura::Create(m_pPlayer);
+    if (!m_pPlayer->f_76c) {
+        m_pPlayer->f_76c = (int)(size_t)CAura::Create(m_pPlayer);
         return;
     }
     EMIT_SOUND_DYN(PEV_EDICT, 3, iChained ? "weapons/chainswoop.wav" : "weapons/swoop.wav", 1.0f, 0.8f, 0, 100);
@@ -208,20 +208,20 @@ void CSwoop::StopSwoop(void)                   // 0x124200 [OK] (asm conferido)
     m_iType = -1;
     m_flSpeed = 0;
     m_flStartTime = 0;
-    PLI(0x37c) = 0;
+    m_pPlayer->f_37c = 0;
     PEV_F(0x288) = 0;                                 // zera pev+0x288..0x290
     PEV_F(0x28c) = 0;
     PEV_F(0x290) = 0;
     ResetAllDT();
-    if (PLI(0x76c)) {
-        if (PLI(0x324)) {                             // powerup ligado: aura fica, so o som
+    if (m_pPlayer->f_76c) {
+        if (m_pPlayer->m_fPoweredUp) {                             // powerup ligado: aura fica, so o som
             EMIT_SOUND_DYN(PEV_EDICT, 3, "weapons/aura.wav", 1.0f, 0.8f, 0, 100);
         } else {
-            ((CAura *)(size_t)PLI(0x76c))->Destroy();
-            PLI(0x76c) = 0;
+            ((CAura *)(size_t)m_pPlayer->f_76c)->Destroy();
+            m_pPlayer->f_76c = 0;
         }
     }
-    PLI(0x320) = 0;
+    m_pPlayer->m_fFlying = 0;
     if (PEV_I(0x1a4) & FL_ONGROUND) {                 // pev->flags
         PEV_F(0x11c) = 1.0f;                          // gravity normal
         PEV_I(0x108) = MOVETYPE_WALK;

@@ -26,7 +26,7 @@ void CBasePlayer::Swoop(void)
     CBasePlayer *pEnemy = m_Melee.GetEnemyPrepunch(NULL);
     if (!pEnemy) return;
     if (!CanMelee(pEnemy)) return;
-    if (!(pev->button & SWOOP_ATTACK2) && PEI(pEnemy, 0x3a8)) return;   // sem attack2, o alvo não pode estar com +0x3a8
+    if (!(pev->button & SWOOP_ATTACK2) && pEnemy->m_Melee.m_fTossing) return;   // sem attack2, o alvo não pode estar com +0x3a8
 
     int bClash = 0;
     float flMyTime = m_Swoop.GetSwoopTime();
@@ -35,15 +35,15 @@ void CBasePlayer::Swoop(void)
     StopSwoop();
 
     // o inimigo também está investindo contra mim?
-    if (pEnemy->m_Melee.GetEnemyPrepunch(this) == this && PEI(pEnemy, 0x508) && (bVariantA || PEI(pEnemy, 0x504) != 5)) {
+    if (pEnemy->m_Melee.GetEnemyPrepunch(this) == this && pEnemy->m_Swoop.f_04 && (bVariantA || pEnemy->m_Swoop.m_iType != 5)) {
         float flMin = melee_swoop_minstrugtime.value;
-        if (flMyTime > flMin || PEI(this, 0x50c)) {
+        if (flMyTime > flMin || m_Swoop.f_08) {
             float flEnemy = pEnemy->m_Swoop.GetSwoopTime();
-            if (bVariantA ? (flEnemy > flMin && !PEI(pEnemy, 0x50c)) : (flEnemy > flMin || PEI(pEnemy, 0x50c)))
+            if (bVariantA ? (flEnemy > flMin && !pEnemy->m_Swoop.f_08) : (flEnemy > flMin || pEnemy->m_Swoop.f_08))
                 bClash = 1;
         } else {
             float flEnemy = pEnemy->m_Swoop.GetSwoopTime();
-            if (bVariantA ? (flEnemy > flMyTime && !PEI(pEnemy, 0x50c)) : (flEnemy > flMyTime || PEI(pEnemy, 0x50c))) {
+            if (bVariantA ? (flEnemy > flMyTime && !pEnemy->m_Swoop.f_08) : (flEnemy > flMyTime || pEnemy->m_Swoop.f_08)) {
                 pEnemy->Swoop();                                  // o inimigo chegou primeiro: ele resolve
                 return;
             }
@@ -77,7 +77,7 @@ void CBasePlayer::Swoop(void)
     if (bVariantA) {
         if (!(pev->button & SWOOP_ATTACK2)) return;
         if (!UseKi(35)) return;
-        if (PEI(pEnemy, 0x380) > 1) return;                       // o alvo já está em melee
+        if (pEnemy->m_Melee.f_000 > 1) return;                       // o alvo já está em melee
         m_Melee.SimpleMeleePowerhit(pEnemy, vecDir, iType);
     } else {
         if (iType == 5) return;
@@ -87,7 +87,7 @@ void CBasePlayer::Swoop(void)
             m_Melee.SetMode(MELEE_PREPUNCH_ATTACK);
             return;
         }
-        if (PEI(pEnemy, 0x380) > 1) return;
+        if (pEnemy->m_Melee.f_000 > 1) return;
         if (!(pev->button & SWOOP_ATTACK2)) return;
         if (!UseKi(35)) return;
         m_Melee.Powerhit(pEnemy, vecDir, iType);

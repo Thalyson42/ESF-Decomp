@@ -260,7 +260,7 @@ public:
     void WinStruggle(void);
 
     // ---- campos (offset do .so) ----
-    char  f_000;                                // +0x00
+    int   f_000;                                // +0x00 [OK] dword (cmp/mov DWORD em hl.dll 0x10033c99); contador de arremessos encadeados/modo
     float m_flTossStartSpeed;                   // +0x04 [OK] StartToss
     float m_flTossSpeed;                        // +0x08 [OK] DeaccelerateToss
     float m_flTossMinSpeed;                     // +0x0c [OK]
