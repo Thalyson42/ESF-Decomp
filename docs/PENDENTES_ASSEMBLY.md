@@ -175,3 +175,9 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - fieldsweep.py: 16 achados -> 1 real. [FIX] CPlayerMelee::EmitDamage: flag em volta de StopMelee(0) e o campo +0xfc, nao +0xf4 (asm 103fda/103fef). Restantes (StartToss +0x0, Swoop m_Melee +0x80) sao falsos positivos; overloads StopMelee/StopThrow resolvidos na ferramenta.
 - intsweep.py: 503 linhas de triagem, quase tudo ruido (offsets, mascaras ~bit). Amostra conferida (CanPlayForwardWalk: > -1.0f, ok). Nao varrido item a item.
 - Build local sem -m32 (sem libs 32-bit neste ambiente): CXX_M="" tools/build_objects.sh; unico "erro" e o static assert de tamanho de ponteiro em globals_esf.cpp (esperado fora do -m32). SDK usado: ValveSoftware/halflife master em /home/claude/hlsdk.
+
+## 2026-12-18 -- passo 3: 718 "ausentes" e 485 "extras" do build (tools/reconcile_names.py)
+- Normalizando nomes GCC 2.95 para Classe::metodo, so 31 dos 718 tem equivalente nosso com outro nome (ex.: AddSentence, IsValidClass, UpdatePlayerStats definidos com asm()); o resto nao tem equivalente por nome.
+- Residuo de 687: 316 runtime do compilador/libstdc++ (execute_cfa_insn, throw_helper, GetClassPtr<T>, destrutores estaticos `_._Classe`, TMultiChoice) = 41,6 KB; 280 membros de classes do SDK (inline/virtuais, 8 KB, vem do SDK no link); 76 overrides triviais de classes ESF (iItemSlot 12 B, Holster 7 B, Classify 12 B, Precache; 924 B no total); 15 funcoes livres (SetObjectCollisionBox, memfgets, VoiceServerDebug, Fix, FixupAngles, FixedSigned16/Unsigned16, PlatSpawnInsideTrigger = SDK/voice/util, + libstdc++).
+- Nenhuma funcao ESF de tamanho relevante esta realmente faltando. Os "extras" (485) sao em sua maioria construtores, m_SaveData e tabelas estaticas sem simbolo equivalente por nome.
+- Nao feito: conferir se o SDK usado no link bate com o do original para as 280 do SDK (ex.: CBaseMonster::BodyTarget 187 B, CBasePlayer::BodyTarget 168 B, CItemSuit::MyTouch 127 B).
