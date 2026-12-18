@@ -64,8 +64,8 @@ int CBasePlayer::Illumination(void)
 // iBody é aplicado em pev->body quando flTime passar (ver CheckSubModelStatus).
 void CBasePlayer::SetBodyPart(float flTime, int iBody)
 {
-    PFF(0x598) = flTime;
-    PFI(0x584) = iBody;
+    f_598 = flTime;
+    f_584 = iBody;
 }
 
 void CBasePlayer::SetCustomDecalFrames(int nFrames)

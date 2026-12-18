@@ -51,16 +51,16 @@ void CBasePlayer::RemoveSpecialModes(void)
     if (pev->flags & FL_FROZEN) pev->flags &= ~FL_FROZEN;         // [OK] 0x1000
 
     for (int i = 0; i <= 1; i++) {                                // dois slots de vetor+tempo (+0x6a4 / +0x590)
-        PFF(0x6a4 + 12 * i) = 0; PFF(0x6a8 + 12 * i) = 0; PFF(0x6ac + 12 * i) = 0;
-        PFF(0x590 + 4 * i) = -1.0f;
+        f_6a4[i][0] = 0; f_6a4[i][1] = 0; f_6a4[i][2] = 0;
+        f_590[i] = -1.0f;
     }
     f_6bc = 0;
-    PFI(0x59c) = 0;
+    f_59c = 0;
     f_378 = 0;
-    PFI(0x598) = 0;
-    PFI(0x584) = 0;
+    f_598 = 0;
+    f_584 = 0;
     f_580 = 0;
-    PFI(0x6c0) = 0;
+    f_6c0 = 0;
     f_34c = 0;
     if (f_350) {
         f_350 = 0;
@@ -118,10 +118,10 @@ void CBasePlayer::UpdateOldPositions(void)
 {
     f_724 = gpGlobals->time + 0.2;
     Vector cur = pev->origin;
-    Vector last(PFF(0x6d4), PFF(0x6d8), PFF(0x6dc));
+    Vector last(f_6d4[0], f_6d4[1], f_6d4[2]);
     if ((cur - last).Length() <= 200.0f) return;
     for (int i = 4; i >= 1; i--)                                  // desloca o histórico (o binário também copia o índice 0 de fora)
         memcpy((char *)this + 0x6d4 + 16 * i, (char *)this + 0x6d4 + 16 * (i - 1), 16);
-    PFF(0x6d4) = cur.x; PFF(0x6d8) = cur.y; PFF(0x6dc) = cur.z;
+    f_6d4[0] = cur.x; f_6d4[1] = cur.y; f_6d4[2] = cur.z;
     PFF(0x6e0) = gpGlobals->time;
 }

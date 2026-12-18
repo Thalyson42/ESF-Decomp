@@ -93,6 +93,15 @@ extern cvar_t * nomeleehittime;
     int f_968; \
     float f_988; \
     int f_b84; \
+    int f_584;                /* [OK] corpo pendente (SetBodyPart); hl.dll this+0x570 (0x319a0) */ \
+    int f_588;                /* [OK] corpo atual; hl.dll this+0x574 */ \
+    float f_590[2];           /* [OK] dois slots de tempo, init -1.0; hl.dll this+0x57c */ \
+    float f_598;              /* [OK] instante em que o corpo pendente vale; hl.dll this+0x584 */ \
+    float f_59c;              /* [OK] cooldown (+0.2 s); hl.dll this+0x588 */ \
+    int f_6a0;                /* [OK] flag; hl.dll this+0x68c (cmp em 0x10031a01) */ \
+    float f_6a4[2][3];        /* [OK] dois slots de vetor; hl.dll this+0x690 */ \
+    int f_6c0;                /* [OK] hl.dll this+0x6ac */ \
+    float f_6d4[3];           /* [OK] ultima posicao (vetor); hl.dll this+0x6c0 */ \
     int f_178;                /* [OK] atividade desejada (IdealActivity); hl.dll this+0x164 (animacao 0x10037050) */ \
     int f_77c;                /* [OK] tipo (1 chao / 2 voo) da ultima anim de corpo todo; hl.dll this+0x768 */ \
     float f_58c;              /* [OK] instante em que ficou parado (deep_idle apos 5 s) */ \

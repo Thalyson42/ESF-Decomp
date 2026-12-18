@@ -18,7 +18,7 @@ void UTIL_SetPlayerModel(CBasePlayer *pPlayer, const char *szModel);
 void CBasePlayer::Teleport(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;
-    if (PFF(0x59c) + 0.2 > gpGlobals->time) return;               // [OK] espera 0.2 s (constante double no binario)
+    if (f_59c + 0.2 > gpGlobals->time) return;               // [OK] espera 0.2 s (constante double no binario)
     if (f_364) return;                                       // [OK] asm f054b: cmp [this+0x364]
     if (f_328) return;                                            // observador
     if (!IsAlive()) return;                                        // [OK] asm f056c: vtable +0x8c vfunc +0x8c
@@ -37,7 +37,7 @@ void CBasePlayer::Teleport(void)
     TraceResult tr;
     UTIL_TraceHull(pev->origin, vecEnd, dont_ignore_monsters, human_hull, edict(), &tr);
     UTIL_SetOrigin(pev, tr.vecEndPos);
-    PFF(0x59c) = gpGlobals->time;                                 // [OK] asm f0764: fstp [this+0x59c] mesmo campo do cooldown
+    f_59c = gpGlobals->time;                                 // [OK] asm f0764: fstp [this+0x59c] mesmo campo do cooldown
 }
 
 // PL que o jogador teria na forma mais alta (simula subir de forma até o PL deixar de passar o limite).
@@ -63,17 +63,17 @@ int CBasePlayer::GetPotentialPL(void)
 // Aplica o sub-modelo (pev->body): troca agendada (+0x598), e zera o corpo em estados especiais (+0x6a0 ligado).
 void CBasePlayer::CheckSubModelStatus(void)
 {
-    if (PFF(0x598) != 0.0f) {
-        if (!(PFF(0x598) > gpGlobals->time)) {
-            PFI(0x588) = PFI(0x584);
-            PFF(0x598) = 0.0f;
-            PFI(0x584) = 0;
+    if (f_598 != 0.0f) {
+        if (!(f_598 > gpGlobals->time)) {
+            f_588 = f_584;
+            f_598 = 0.0f;
+            f_584 = 0;
         }
     }
-    if (PFI(0x6a0) && (f_330 || m_fBlocking || f_364 || f_770)) {
+    if (f_6a0 && (f_330 || m_fBlocking || f_364 || f_770)) {
         pev->body = 0;
-    } else if (pev->body != PFI(0x588)) {
-        pev->body = PFI(0x588);
+    } else if (pev->body != f_588) {
+        pev->body = f_588;
     }
 }
 

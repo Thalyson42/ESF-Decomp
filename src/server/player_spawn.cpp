@@ -111,21 +111,21 @@ void CBasePlayer::Spawn(void)
     f_368 = 0;
     f_378 = 0;
     f_37c = 0;
-    PFI(0x6c0) = 0;
+    f_6c0 = 0;
     for (int i = 0; i <= 1; i++)
     {
-        PFI(0x6a4 + i * 12) = 0;                // +1700
-        PFI(0x6a8 + i * 12) = 0;
-        PFI(0x6ac + i * 12) = 0;
-        PFF(0x590 + i * 4) = -1.0f;             // +1424
+        f_6a4[i][0] = 0;                // +1700
+        f_6a4[i][1] = 0;
+        f_6a4[i][2] = 0;
+        f_590[i] = -1.0f;             // +1424
     }
     f_6bc = 0;
     f_580 = 0;
-    PFI(0x598) = 0;
-    PFI(0x59c) = 0;
-    PFI(0x584) = 0;
-    PFI(0x588) = 0;
-    PFI(0x6a0) = 0;
+    f_598 = 0;
+    f_59c = 0;
+    f_584 = 0;
+    f_588 = 0;
+    f_6a0 = 0;
     f_6c8 = 0;
     m_Melee.Reset();                            // +0x380
     m_Melee.SetAttacker(this);
