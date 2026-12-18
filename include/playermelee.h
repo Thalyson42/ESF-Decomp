@@ -314,7 +314,7 @@ public:
     int   f_0ec;                                // +0xec [?]
     int   f_0f0;                                // +0xf0 [?] retaliate flags (HandleExeDefend)
     int   f_0f4;                                // +0xf4 [?] (StartChargedAttack: pula a animação de conexão)
-    int   f_0f8, f_0fc;                         // +0xf8/+0xfc [?] zerados em Reset
+    int   f_0f8, f_0fc;                         // +0xf8 [?] zerado em Reset; +0xfc [OK] 1 durante StopMelee(0) em EmitDamage (asm 103fda); StopExeAttack: !=0 mantém a anim atual (m_fExeAnim=0) em vez de RemoveAllAnims
     int   f_100;                                // +0x100 [?] 1 = prepunch em struggle (delays diferentes)
     int   f_104;                                // +0x104 [?] pula CopyMoveToExe
     int   m_fDelayEndBlock;                     // +0x108 [OK] SetDelayEndBlock
