@@ -30,7 +30,7 @@ void CBasePlayer::StartBlock(void)
     if (pev->flags & FL_ESF_HIDDEN) return;                       // [OK]
     if (m_fBlocking || f_334 || f_33c || f_328) return;           // [OK] +0x32c,+0x334,+0x33c,+0x328
     if (!IsAlive()) return;                                        // [OK] asm f2799..f27aa: vtable +0x8c vfunc +0x8c (mesma condição de StartFly)
-    if (f_340 || f_770 || f_37c || f_478 || f_6bc) return;        // [OK]
+    if (f_340 || f_770 || f_37c || m_Melee.f_0f8 || f_6bc) return;        // [OK]
     if (f_330) StopPowerUp();                                     // [OK] +0x330 = powerup ligado
     m_flSpeedMult = 0;                                            // [OK] +0x754
     m_fBlocking = 1;                                              // [OK] +0x32c
@@ -57,7 +57,7 @@ void CBasePlayer::StartPowerUp(void)
     if (pev->flags & FL_ESF_HIDDEN) return;
     if (f_364 || f_330 || f_334 || f_33c) return;                 // [OK] +0x364,+0x330,+0x334,+0x33c
     if (!IsAlive()) return;
-    if (f_328 || f_340 || f_770 || f_37c || f_478 || f_6bc) return;
+    if (f_328 || f_340 || f_770 || f_37c || m_Melee.f_0f8 || f_6bc) return;
     if (m_fBlocking) StopBlock();
     if (m_fPoweredUp) StopTurbo();                                // [OK] +0x324 é ligado por StartTurbo (nome do campo em player_esf.h ainda nao confirmado)
     if (!(pev->flags & FL_ONGROUND) && !m_fFlying) StartFly();        // [OK] pev+0x1a5 & 2 = 0x200 = FL_ONGROUND
@@ -156,7 +156,7 @@ void CBasePlayer::Ascend(void)
     m_pClass->SetModel();
     if (f_76c) ((CAura *)(size_t)f_76c)->SetColor();
     if (f_6cc == 1) f_6cc = 2;                        // [OK] asm f1696: cmp [+0x6cc],1 -> 2
-    f_3a4 = gpGlobals->time;                          // [OK] 0xf16b3: fld/fstp float em +0x3a4
+    m_Melee.f_024 = gpGlobals->time;                          // [OK] 0xf16b3: fld/fstp float em +0x3a4
 }
 
 void CBasePlayer::Descend(int iFlag)
@@ -214,7 +214,7 @@ void CBasePlayer::StartAscend(void)
 {
     if (pev->flags & FL_ESF_HIDDEN) return;
     if (pev->health < 5.0f) return;
-    if (f_364 || f_334 || f_330 || m_fPoweredUp || m_fBlocking || f_340 || f_770 || f_37c || f_478 || f_6bc) return;
+    if (f_364 || f_334 || f_330 || m_fPoweredUp || m_fBlocking || f_340 || f_770 || f_37c || m_Melee.f_0f8 || f_6bc) return;
     if (!IsAlive()) return;
     if (f_33c && !f_354) return;
     if (f_350) return;

@@ -38,7 +38,7 @@ int CBasePlayer::GetAuraDirection(void)
     if (*(int *)((char *)pev + 556)) return 0;                           // [OK] asm f60cd: cmp [pev+0x22c] pev+0x22c
 
     if (!m_fFlying) {
-        if (f_508) return 1;                                        // [OK] asm f60e7: cmp [this+0x508] +0x508 (m_fTurbo)
+        if (m_Swoop.f_04) return 1;                                        // [OK] asm f60e7: cmp [this+0x508] +0x508 (m_fTurbo)
         if (pev->flags & FL_ONGROUND) {
             if (btn & IN_DUCK) return 0;
         } else {
@@ -154,7 +154,7 @@ int CBasePlayer::PlayFullBodyAnimation(void)
             else {
                 int n = pAnim->f_288 + 1;
                 if (n < pAnim->m_iNumNames) pAnim->f_288 = n;
-                else if (!pAnim->m_iFlag && !*(int *)((char *)&m_Melee + 0x144)) m_Melee.RemoveAnim(pAnim);   // [OK] asm f475d..f4763: [this+0x380 +0x144] +0x144 da CPlayerMelee
+                else if (!pAnim->m_iFlag && !m_Melee.m_fInAdvMelee) m_Melee.RemoveAnim(pAnim);   // [OK] asm f475d..f4763: [this+0x380 +0x144] +0x144 da CPlayerMelee
             }
         }
     } else if (f_770 && !f_33c) {                                        // transformando
@@ -171,8 +171,8 @@ int CBasePlayer::PlayFullBodyAnimation(void)
     set:    strcpy(buf, psz); P_IDEAL = act;
         iSeq = LookupSequence(buf);
     } else if (f_37c) {
-        if (f_508) m_Swoop.SetSwoopAnim(buf, P_IDEAL);             // [OK] asm f489b: cmp [this+0x508] 0x508: estado do swoop
-        else if (f_3a8) m_Melee.SetThrowAnim(buf, (Activity &)P_IDEAL);
+        if (m_Swoop.f_04) m_Swoop.SetSwoopAnim(buf, P_IDEAL);             // [OK] asm f489b: cmp [this+0x508] 0x508: estado do swoop
+        else if (m_Melee.m_fTossing) m_Melee.SetThrowAnim(buf, (Activity &)P_IDEAL);
         iType = 1;
         iSeq = LookupSequence(buf);
     } else if (f_33c) {

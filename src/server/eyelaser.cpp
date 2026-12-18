@@ -176,9 +176,9 @@ void CEyelaser::ShootLaser(CBeam *pBeam, Vector vecStart, Vector vecTarget)
     MESSAGE_END();
     UTIL_DecalTrace(&tr, DECAL_GUNSHOT1);                            // [OK] 0
     float flMult = 1.0f;
-    if (pEntity && pEntity->IsPlayer() && ((CBasePlayer *)pEntity)->f_3e4)   // [OK] vtable[38]
+    if (pEntity && pEntity->IsPlayer() && ((CBasePlayer *)pEntity)->m_Melee.m_iThrowState)   // [OK] vtable[38]
     {
-        int s = ((CBasePlayer *)pEntity)->f_3e4;
+        int s = ((CBasePlayer *)pEntity)->m_Melee.m_iThrowState;
         flMult = (s == 3 || s == 4 || s == 5) ? 0.0f : 0.5f;         // [OK] defendendo = 0 dano; outros estados 0.5
     }
     if (pEntity)

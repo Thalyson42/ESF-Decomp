@@ -125,7 +125,7 @@ void CBasePlayer::StartFly(void)
     if (pev->flags & 0x4000000) return;              // [OK] asm f0799: test BYTE [pev+0x1a7],4 (= 0x4000000, mesmo bit de FL_ESF_HIDDEN)
     if (m_fFlying) return;
     if (!IsAlive()) return;                             // virtual +0x8c = IsAlive [OK] (relocacao)
-    if (f_328 || (f_37c && !f_478) || f_33c || f_358 /* ... */) return;
+    if (f_328 || (f_37c && !m_Melee.f_0f8) || f_33c || f_358 /* ... */) return;
     // condições (asm f07c5..f07f0): +0x328, (+0x37c && !+0x478), +0x33c, +0x358
     if (m_fBlocking) StopBlock();                      // [OK]
     m_fFlying = 1;
@@ -136,7 +136,7 @@ void CBasePlayer::StartFly(void)
 void CBasePlayer::StopFly(void)
 {
     if (f_364 || !m_fFlying || f_330) return;        // [OK] condições de saída (campos sem nome)
-    if (f_37c && !f_478) return;
+    if (f_37c && !m_Melee.f_0f8) return;
     if (f_33c || f_770 || f_358 || f_6bc) return;
     if (m_fBlocking) StopBlock();                      // [OK]
     m_fFlying = 0;

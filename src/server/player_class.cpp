@@ -48,7 +48,7 @@ BOOL CBasePlayer::ChangeClass(const char *szClass)
         ALERT(at_console, "Invalid class\n");
         delete pNew; return TRUE;
     }
-    if (f_4c4 || f_364 || f_728) { delete pNew; return TRUE; }            // [OK] asm f1fc8..f1fda: +0x4c4,+0x364,+0x728 != 0 -> delete e TRUE estados que impedem a troca
+    if (m_Melee.m_fInAdvMelee || f_364 || f_728) { delete pNew; return TRUE; }            // [OK] asm f1fc8..f1fda: +0x4c4,+0x364,+0x728 != 0 -> delete e TRUE estados que impedem a troca
 
     BOOL bWasSpectator = FALSE;
     if (pev->iuser1) { StopSpectator(); bWasSpectator = TRUE; }       // [OK] +0x244

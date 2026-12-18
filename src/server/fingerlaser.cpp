@@ -55,9 +55,9 @@ CBeam *CFingerLaser::MakeBeam(Vector vecEnd)
 static float FingerLaserFactor(CBaseEntity *pHit)
 {
     float f = 1.0f;
-    if (pHit && pHit->IsPlayer() && ((CBasePlayer *)pHit)->f_3e4)
+    if (pHit && pHit->IsPlayer() && ((CBasePlayer *)pHit)->m_Melee.m_iThrowState)
     {
-        int s = ((CBasePlayer *)pHit)->f_3e4;
+        int s = ((CBasePlayer *)pHit)->m_Melee.m_iThrowState;
         f = (s == 3 || s == 4 || s == 5) ? 0.0f : 0.5f;
     }
     return f;

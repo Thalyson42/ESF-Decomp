@@ -64,7 +64,7 @@ void CControlledBeam::EnableBeamJump(void)
 void CControlledBeam::StopBeamJump(void)
 {
     // [OK] restaura o movetype do jogador, se não estiver em estado especial (+0x4c4)
-    if (!m_pPlayer->f_4c4)
+    if (!m_pPlayer->m_Melee.m_fInAdvMelee)
         m_pPlayer->pev->movetype = m_iSavedMoveType;
     m_fBeamJumpFlying = 0;
 }

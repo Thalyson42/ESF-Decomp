@@ -40,7 +40,7 @@ void CDiscAttack::HitTouch(CBaseEntity *pOther)
         return;                                                       // [FIX] asm aa93f: je aa9d9 (epilogo); nao chama Vaporize
     CBasePlayer *pPlayer = (CBasePlayer *)pOther;
     if (pPlayer->m_fInPowerStruggle || pPlayer->m_fInBlockStruggle || pPlayer->m_fBlockStruggling   // [OK] +0x354,+0x35c,+0x358
-        || pPlayer->f_3e4 == 4 || pPlayer->f_3e4 == 5)                                              // [OK] +0x3e4 (estados 4/5)
+        || pPlayer->m_Melee.m_iThrowState == 4 || pPlayer->m_Melee.m_iThrowState == 5)                                              // [OK] +0x3e4 (estados 4/5)
     {
         Vaporize();                                                   // [OK] alvo se defendeu: o disco some
         return;

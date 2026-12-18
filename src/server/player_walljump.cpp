@@ -123,7 +123,7 @@ void CBasePlayer::RemoveWallJump(void)
 void CBasePlayer::CheckWallJump(void)
 {
     if ((pev->movetype == MOVETYPE_WALK || pev->movetype == 14) && pev->iuser3) {
-        if (f_3a8) { pev->iuser3 = 0; return; }          // [OK] asm f6a80..f6a89: cmp [this+0x3a8],0; zera pev+0x24c (iuser3) +0x3a8: bloqueio (cooldown)
+        if (m_Melee.m_fTossing) { pev->iuser3 = 0; return; }          // [OK] asm f6a80..f6a89: cmp [this+0x3a8],0; zera pev+0x24c (iuser3) +0x3a8: bloqueio (cooldown)
         if (!f_6c4) {
             f_6c4 = 1;
             EnableWallJump(pev->vuser4);

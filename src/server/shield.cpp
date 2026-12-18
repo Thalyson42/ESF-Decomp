@@ -124,7 +124,7 @@ void CShield::ShieldTouch(CBaseEntity *pOther)
         CBasePlayer *pPlayer = (CBasePlayer *)pOther;
         if (pPlayer->m_fInPowerStruggle || pPlayer->m_fBlockStruggling || pPlayer->m_fInBlockStruggle)
             return;                                // [OK] +0x354/+0x358/+0x35c
-        if (*(int *)((char *)pPlayer + 0x4c4))     // [OK] asm 1191f3: cmp [pl+0x4c4],0 +0x4c4 (nome desconhecido)
+        if (pPlayer->m_Melee.m_fInAdvMelee)     // [OK] asm 1191f3: cmp [pl+0x4c4],0 +0x4c4 (nome desconhecido)
             return;
         // [OK] asm 119203..119228: vtable +0x20 de g_pGameRules; pev+0x1ac dono vs outro g_pGameRules vtable +0x20 = teamplay?; mesmo time (pev+0x1ac) nao e empurrado
         if (g_pGameRules->IsTeamplay() && *((int *)pOwner->pev + 107) == *((int *)pOther->pev + 107))

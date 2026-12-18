@@ -671,13 +671,13 @@ BOOL CanAttack( float attack_time, float curtime, BOOL isPredicted )
 void CBasePlayerWeapon::ItemPostFrame( void )
 {
 	// [ESF] 0x1383d0 (558 bytes): sem recarga e sem troca automatica de arma; ataques bloqueados por estados do jogador
-	// (f_364 esperando doce, m_fBlocking, f_330, f_770, f_37c, f_478): nesses casos so roda WeaponIdle.
+	// (f_364 esperando doce, m_fBlocking, f_330, f_770, f_37c, m_Melee.f_0f8): nesses casos so roda WeaponIdle.
 	if ( (m_pPlayer->pev->button & IN_ATTACK2) && CanAttack( m_flNextSecondaryAttack, gpGlobals->time, UseDecrement() ) )   // [OK] vtable +0x154
 	{
 		if ( pszAmmo2() )
 			m_fFireOnEmpty = TRUE;                                    // [OK] +0x90, sem teste de municao
 
-		if ( m_pPlayer->f_364 || m_pPlayer->m_fBlocking || m_pPlayer->f_330 || m_pPlayer->f_770 || m_pPlayer->f_37c || m_pPlayer->f_478 )
+		if ( m_pPlayer->f_364 || m_pPlayer->m_fBlocking || m_pPlayer->f_330 || m_pPlayer->f_770 || m_pPlayer->f_37c || m_pPlayer->m_Melee.f_0f8 )
 			WeaponIdle();                                             // [OK] vtable +0x148
 		else
 			SecondaryAttack();                                        // [OK] vtable +0x144
@@ -687,7 +687,7 @@ void CBasePlayerWeapon::ItemPostFrame( void )
 		m_fFireOnEmpty = TRUE;                                        // [OK]
 
 		if ( !m_pPlayer->f_364 && !m_pPlayer->m_fBlocking && !m_pPlayer->f_330 && ( !m_pPlayer->f_770 || m_pPlayer->f_354 )
-			&& !( m_pPlayer->f_37c || m_pPlayer->f_508 || m_pPlayer->f_478 ) )
+			&& !( m_pPlayer->f_37c || m_pPlayer->m_Swoop.f_04 || m_pPlayer->m_Melee.f_0f8 ) )
 			PrimaryAttack();                                          // [OK] vtable +0x140
 		else
 			WeaponIdle();

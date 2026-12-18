@@ -36,18 +36,18 @@ void CBasePlayer::RemoveSpecialModes(void)
     if (m_fFlying) StopFly();
     if (m_fPoweredUp) StopTurbo();
     f_348 = 0;                                               // [OK] asm f3c69: mov [this+0x348],0 nome desconhecido
-    if (f_508) StopSwoop();
+    if (m_Swoop.f_04) StopSwoop();
     if (f_76c) ((CAura *)(size_t)f_76c)->Destroy();              // [OK] asm f3c88..f3c9b: testa nulo antes de Destroy (+0x76c) o binário testa nulo
     f_76c = 0;
     while (m_pClass->CanDescend()) Descend(1);                    // volta à forma base
 
     if (f_37c) {                                                  // estado "preso" (melee/throw/wall jump)
-        if (f_3a8) m_Melee.StopThrow();
-        if (*(int *)((char *)&m_Melee + 0x144) && *(int *)((char *)&m_Melee + 0x138)) m_Melee.StopMelee(0);   // [OK] asm f3d05/f3d0e: [m_Melee+0x144] e [m_Melee+0x138] campos +0x144/+0x138 da CPlayerMelee
+        if (m_Melee.m_fTossing) m_Melee.StopThrow();
+        if (m_Melee.m_fInAdvMelee && m_Melee.m_fIsAttacker) m_Melee.StopMelee(0);   // [OK] asm f3d05/f3d0e: [m_Melee+0x144] e [m_Melee+0x138] campos +0x144/+0x138 da CPlayerMelee
         if (f_6c8) RemoveWallJump();
         f_37c = 0;
     }
-    if (!*(int *)((char *)&m_Melee + 0x144)) m_Melee.Reset();
+    if (!m_Melee.m_fInAdvMelee) m_Melee.Reset();
     if (pev->flags & FL_FROZEN) pev->flags &= ~FL_FROZEN;         // [OK] 0x1000
 
     for (int i = 0; i <= 1; i++) {                                // dois slots de vetor+tempo (+0x6a4 / +0x590)
@@ -109,7 +109,7 @@ BOOL CBasePlayer::CanMelee(CBasePlayer *pOther)
         PEI(pOther, 0x770) || PEI(pOther, 0x6bc) || PEI(pOther, 0x350)) return FALSE;
     if (!pOther->IsAlive()) return FALSE;                          // [OK] vfunc +0x8c = IsAlive (relocacao)
     if (PEI(pOther, 0x4c4)) return FALSE;
-    if (gpGlobals->time - nomeleehittime->value < *(float *)((char *)pOther + 0x3a4)) return FALSE;   // tempo mínimo entre hits
+    if (gpGlobals->time - nomeleehittime->value < pOther->m_Melee.f_024) return FALSE;   // tempo mínimo entre hits
     return GameRules_FPlayerCanTakeDamage(g_pGameRules, this, pOther) ? TRUE : FALSE;
 }
 

@@ -66,7 +66,7 @@ void ClientCommand(edict_t *pEntity)
             return;
         }
         if (allowspectator.value != 1) return;
-        if (pPlayer->pev->iuser1 || pPlayer->f_728 || pPlayer->f_4c4 || pPlayer->f_364) return;
+        if (pPlayer->pev->iuser1 || pPlayer->f_728 || pPlayer->m_Melee.m_fInAdvMelee || pPlayer->f_364) return;
 
         if (pPlayer->IsAlive() && !(*((char *)pPlayer + 0x310) & 0x20))        // [OK] asm a01ca: test BYTE [pl+0x310],0x20 (apos IsAlive) flag +0x310
         {

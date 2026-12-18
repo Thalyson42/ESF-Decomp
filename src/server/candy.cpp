@@ -321,9 +321,9 @@ void CCandyAttack::PrimaryAttack(void)
     edict_t *pHit = tr.pHit ? tr.pHit : INDEXENT(0);
     CBaseEntity *pTarget = pHit ? CBaseEntity::Instance(pHit) : NULL;
     float flMult = 1.0f;
-    if (pTarget && pTarget->IsPlayer() && ((CBasePlayer *)pTarget)->f_3e4)
+    if (pTarget && pTarget->IsPlayer() && ((CBasePlayer *)pTarget)->m_Melee.m_iThrowState)
     {
-        int s = ((CBasePlayer *)pTarget)->f_3e4;
+        int s = ((CBasePlayer *)pTarget)->m_Melee.m_iThrowState;
         flMult = (s == 3 || s == 4 || s == 5) ? 0.5f : 0.25f;    // [OK] estados 3/4/5 -> 0.5, outros -> 0.25 (asm 0x9ac5a)
     }
     if (pTarget)

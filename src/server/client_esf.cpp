@@ -395,7 +395,7 @@ void ClientKill(edict_t *pEntity)
     if (!(*((char *)pl + 0x310) & 32) &&                   // [OK] asm 9f6f5: test BYTE [pl+0x310],0x20; [pev+0x1a7]&4 nomes dos campos desconhecidos
         !(pl->pev->flags & 0x4000000) &&
         *(float *)((char *)pl + 0x314) <= gpGlobals->time &&   // [OK] asm 9f711: [pl+0x314] m_fNextSuicideTime
-        !*(int *)((char *)pl + 0x4c4))
+        !pl->m_Melee.m_fInAdvMelee)
     {
         *(float *)((char *)pl + 0x314) = gpGlobals->time + 1.0f;
         pev->health = 0;

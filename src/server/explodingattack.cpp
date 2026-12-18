@@ -108,7 +108,7 @@ void CExplodingAttack::ExplodeTouch(CBaseEntity *pOther)
     if (pOther->IsPlayer() && !m_fInStruggle)                 // [OK] slot 38
     {
         CBasePlayer *pPlayer = (CBasePlayer *)pOther;
-        if (pPlayer->f_4c4)                                   // player+0x4c4 [OK] asm bbb2a: cmp [this+0x4c4] (ver StopBeamJump)
+        if (pPlayer->m_Melee.m_fInAdvMelee)                                   // player+0x4c4 [OK] asm bbb2a: cmp [this+0x4c4] (ver StopBeamJump)
             Vaporize();
         CBaseEntity *pOwner = pev->owner ? CBaseEntity::Instance(pev->owner) : CBaseEntity::Instance(INDEXENT(0));
         if (BlocksAttack(pPlayer) && !pPlayer->m_fBlockStruggling && pOwner && pOwner->pev->movetype != 15)
@@ -182,8 +182,8 @@ void CExplodingAttack::Explode(void)
         CBasePlayer *p = (CBasePlayer *)pEnt;
         CBaseEntity *pAttacker = CBaseEntity::Instance(pevAttacker ? pevAttacker->pContainingEntity : INDEXENT(0));
         if (g_pGameRules->FPlayerCanTakeDamage(p, pAttacker) &&     // [OK] gamerules slot 14 (o decompilado passa só 1 arg visível)
-            !p->f_4c4 && p->IsAlive() &&                          // [OK] slot 33 = IsAlive
-            p->f_3e4 != 4 && p->f_3e4 != 5 &&                     // player+0x3e4 [OK] asm bb333/bb340: [+0x3e4] 4/5 (estados 4/5 ficam imunes)
+            !p->m_Melee.m_fInAdvMelee && p->IsAlive() &&                          // [OK] slot 33 = IsAlive
+            p->m_Melee.m_iThrowState != 4 && p->m_Melee.m_iThrowState != 5 &&                     // player+0x3e4 [OK] asm bb333/bb340: [+0x3e4] 4/5 (estados 4/5 ficam imunes)
             !p->m_fInPowerStruggle && !p->m_fBlockStruggling && !p->m_fInBlockStruggle && !p->f_368)
         {
             float dist = (p->pev->origin - vecCenter).Length();

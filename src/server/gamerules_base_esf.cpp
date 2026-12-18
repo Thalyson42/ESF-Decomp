@@ -52,7 +52,7 @@ void CGameRules::ClientUserInfoChanged(CBasePlayer *pPlayer, char *infobuffer)
     }
     if (CVAR_GET_FLOAT("mp_lockmodels") == 0)
         return;
-    CBaseClass *pClass = *(CBaseClass **)((char *)pPlayer + 0x764);
+    CBaseClass *pClass = pPlayer->m_pClass;
     if (pClass->Classify() < 0)
         return;
     char szClassModel[256];

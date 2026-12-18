@@ -211,7 +211,7 @@ int CBasePlayer::TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, flo
 
     if (!g_pGameRules->FPlayerCanTakeDamage(this, pAttacker)) return 0;   // [OK] slot 0x40
     if (f_34c) return 0;                                      // [OK] +0x34c: invulnerável
-    if (f_4c4)                                                // [OK] asm f30d8 +0x4c4: em melee avançado
+    if (m_Melee.m_fInAdvMelee)                                                // [OK] asm f30d8 +0x4c4: em melee avançado
     {
         if (!(bitsDamageType & 0x2400000)) return 0;          // só dano de melee/powerhit passa
         if (m_Melee.m_fIsAttacker && pevAttacker != m_Melee.m_pDefender->pev) return 0;
@@ -388,7 +388,7 @@ void CBasePlayer::PreThink()
 
         if (!m_fFlying && !m_fPoweredUp)                      // regeneração parado
         {
-            if (!f_330 && !f_360 && !f_4c4)
+            if (!f_330 && !f_360 && !m_Melee.m_fInAdvMelee)
             {
                 if (pev->fuser4 < 1000.0f)                    // [OK] +3.5 por tick, máx. 1000
                 {
@@ -703,7 +703,7 @@ void CBasePlayer::DeathSound()
 
 void CBasePlayer::Pain()
 {
-    if (f_4c4) return;                                        // [OK] asm efb7b +0x4c4 (em melee avançado: sem som)
+    if (m_Melee.m_fInAdvMelee) return;                                        // [OK] asm efb7b +0x4c4 (em melee avançado: sem som)
     char szSound[32];
     sprintf(szSound, "pain%d.wav", RANDOM_LONG(1, 4));        // [OK] pain1..pain4.wav
     EmitClassSound(szSound);

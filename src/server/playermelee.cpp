@@ -516,7 +516,7 @@ plrmelee_anim_s *CPlayerMelee::AddAnimation(bool bFlag, float flEndTime, int iNa
             p->m_iSeqType[i] = iToggle ? 108 : 109;             // [OK] alterna
             iToggle ^= 1;
         }
-        else if (*(int *)((char *)m_pAttacker + 0x178) == 107)   // [OK] asm 1002ec: cmp [player+0x178],0x6b
+        else if (m_pAttacker->f_178 == 107)   // [OK] asm 1002ec: cmp [player+0x178],0x6b
             p->m_iSeqType[0] = 109;
         else
             p->m_iSeqType[0] = 107;
@@ -1566,7 +1566,7 @@ void CPlayerMelee::StartToss(CBasePlayer *pThrower, int iType, Vector vecDir, fl
         f_000 = 1;
 
     // o arremessado perde todos os estados de movimento especiais [OK]
-    if (m_pAttacker->f_508) m_pAttacker->StopSwoop();
+    if (m_pAttacker->m_Swoop.f_04) m_pAttacker->StopSwoop();
     if (m_pAttacker->f_770) m_pAttacker->Descend(true);
     if (m_pAttacker->f_330) m_pAttacker->StopPowerUp();
     if (m_pAttacker->m_fFlying) m_pAttacker->StopFly();
@@ -1828,7 +1828,7 @@ int CPlayerMelee::CheckForObsticales(void)                    // 1 = bateu em al
         }
         return 1;
     }
-    else if (pHit && pHit->IsPlayer() && pHit->IsAlive() && pHit != m_pThrower && !((CBasePlayer *)pHit)->f_3a8 &&
+    else if (pHit && pHit->IsPlayer() && pHit->IsAlive() && pHit != m_pThrower && !((CBasePlayer *)pHit)->m_Melee.m_fTossing &&
              m_pThrower->CanMelee((CBasePlayer *)pHit))       // [OK] bateu em outro jogador: ele também é arremessado
     {
         EMIT_SOUND_DYN(ENT(m_pAttacker->pev), CHAN_WEAPON, "weapons/wallhit.wav", 1.0, 0.8, 0, 100);
@@ -2283,12 +2283,12 @@ int CPlayerMelee::Powerhit(CBasePlayer *pVictim, Vector vecDir, int iType)      
         {
             CBaseEntity *pHit = CBaseEntity::Instance(tr.pHit);
             if (pHit && pHit->IsPlayer())                     // [OK] há um jogador debaixo: arremessa mais forte
-                return Powerhit(pVictim, vecDir, iType, pVictim->f_3a8 ? 10.5f : 7.0f, 2000.0f, 650.0f, 500.0f, 1.2f);   // [OK] asm 10c6ec..10c7ca: chama a sobrecarga de 8 args (sem bAnim); dano 10.5 se vítima +0x3a8 senão 7.0
+                return Powerhit(pVictim, vecDir, iType, pVictim->m_Melee.m_fTossing ? 10.5f : 7.0f, 2000.0f, 650.0f, 500.0f, 1.2f);   // [OK] asm 10c6ec..10c7ca: chama a sobrecarga de 8 args (sem bAnim); dano 10.5 se vítima +0x3a8 senão 7.0
         }
         vecDir = Vector(0, 0, 1);                             // [OK] senão: para cima
         iType = 0;
     }
-    return Powerhit(pVictim, vecDir, iType, pVictim->f_3a8 ? 10.5f : 7.0f, 800.0f, 400.0f, 250.0f, 1.2f);   // [OK] idem, asm 10c76a..10c7ca
+    return Powerhit(pVictim, vecDir, iType, pVictim->m_Melee.m_fTossing ? 10.5f : 7.0f, 800.0f, 400.0f, 250.0f, 1.2f);   // [OK] idem, asm 10c76a..10c7ca
 }
 
 // ======================================================================
@@ -2463,8 +2463,8 @@ void CPlayerMelee::PushAwayOtherPlayers(void)                 // ao terminar a l
         CBasePlayer *p = (CBasePlayer *)pEnt;
         if (p->f_330) p->StopPowerUp();
         // só empurra quem está "livre" (sem estados especiais, vivo e fora do tempo de proteção)
-        if (!p->f_3e4 && !p->f_354 && !p->f_358 && !p->f_35c && !p->f_770 && !p->f_6bc && !p->f_350 &&
-            p->IsAlive() && !p->f_4c4 && gpGlobals->time - nomeleehittime->value >= p->f_3a4)
+        if (!p->m_Melee.m_iThrowState && !p->f_354 && !p->f_358 && !p->f_35c && !p->f_770 && !p->f_6bc && !p->f_350 &&
+            p->IsAlive() && !p->m_Melee.m_fInAdvMelee && gpGlobals->time - nomeleehittime->value >= p->m_Melee.f_024)
         {
             if (p->m_fFlying) p->StopFly();
             if (p->m_fBlocking) p->StopBlock();
@@ -3105,7 +3105,7 @@ CBasePlayer *CPlayerMelee::GetEnemyPrepunch(CBasePlayer *pPrefer)   // melhor al
     while ((pEnt = UTIL_FindEntityInSphere(pEnt, m_pAttacker->pev->origin, 95.0f)) != NULL)
     {
         float flDist = (pEnt->pev->origin - m_pAttacker->pev->origin).Length();
-        if (flDist < flBest && pEnt != (CBaseEntity *)m_pAttacker && pEnt->IsPlayer() && pEnt->IsAlive() && !((CBasePlayer *)pEnt)->f_4c4)
+        if (flDist < flBest && pEnt != (CBaseEntity *)m_pAttacker && pEnt->IsPlayer() && pEnt->IsAlive() && !((CBasePlayer *)pEnt)->m_Melee.m_fInAdvMelee)
         {
             Vector vecDir = (pEnt->pev->origin - m_pAttacker->pev->origin).Normalize();
             Vector vecFwd = m_pAttacker->m_Swoop.GetCurrentDirection();   // [CORRIGIDO] asm 1086ac: CSwoop::GetCurrentDirection(&v, player+0x504); antes UTIL_MakeVectors/v_forward
@@ -3258,7 +3258,7 @@ int CPlayerMelee::SimpleMeleePowerhit(CBasePlayer *pVictim, Vector vecDir, int i
         vecDir = Vector(0, 0, 1);
         iType = 0;
     }
-    return Powerhit(pVictim, vecDir, iType, pVictim->f_3a8 ? 22.5f : 15.0f, 1600.0f, 500.0f, 400.0f, 1.75f);   // [OK]
+    return Powerhit(pVictim, vecDir, iType, pVictim->m_Melee.m_fTossing ? 22.5f : 15.0f, 1600.0f, 500.0f, 400.0f, 1.75f);   // [OK]
 }
 
 // ---------------------------------------------------------------------------
