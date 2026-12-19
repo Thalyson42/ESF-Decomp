@@ -118,10 +118,10 @@ void CBasePlayer::UpdateOldPositions(void)
 {
     f_724 = gpGlobals->time + 0.2;
     Vector cur = pev->origin;
-    Vector last(f_6d4[0], f_6d4[1], f_6d4[2]);
+    Vector last(f_6d4[0][0], f_6d4[0][1], f_6d4[0][2]);
     if ((cur - last).Length() <= 200.0f) return;
     for (int i = 4; i >= 1; i--)                                  // desloca o histórico (o binário também copia o índice 0 de fora)
-        memcpy((char *)this + 0x6d4 + 16 * i, (char *)this + 0x6d4 + 16 * (i - 1), 16);
-    f_6d4[0] = cur.x; f_6d4[1] = cur.y; f_6d4[2] = cur.z;
-    f_6e0 = gpGlobals->time;
+        memcpy(f_6d4[i], f_6d4[i - 1], 16);
+    f_6d4[0][0] = cur.x; f_6d4[0][1] = cur.y; f_6d4[0][2] = cur.z;
+    f_6d4[0][3] = gpGlobals->time;
 }

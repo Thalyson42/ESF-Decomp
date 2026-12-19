@@ -67,7 +67,7 @@ void CBurningAttack::Spawn(void)
     m_iDmgPerCharge = 2;                              // [OK] +0xe8
     f_0ec = 5;                                        // [OK]
     m_flChargeSpeedMult = 0;                          // [OK] +0xf0
-    strcpy((char *)this + 0xf4, "burningattack");     // [OK] 13 chars: o terminador cai em +0x100 (o array declarado so tem 12)
+    strcpy(m_szWeaponName, "burningattack");          // [OK] 13 chars + NUL; array agora tem 16
     f_1f4 = 0.25f;
     f_1fc = 4;
     f_1f8 = 1;
@@ -102,7 +102,7 @@ void CBurningAttack::CreateBeam(Vector vecOrigin, Vector vecDir, float flRatio)
 {
     int dmg = (int)(GetPowerRatio() * (float)(m_iDmgPerCharge * m_iCharge));   // [OK] +0xe8 * +0xd8
     m_pBeam = CBurningBeam::ShootBurningBeam(m_pPlayer->pev, vecOrigin, vecDir, dmg,
-                  (char *)this + 0xf4, flRatio, f_1fc,
+                  m_szWeaponName, flRatio, f_1fc,
                   m_usTrailSprite, m_usSpriteAStart, m_usSpriteBStart, m_usSpriteA, m_usSpriteB,
                   f_0ec, f_1f4, f_1f8);
 }

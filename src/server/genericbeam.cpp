@@ -95,10 +95,10 @@ BOOL CGenericBeam::Deploy(void)
     m_usSpriteBStart = m_usColor[4][c];                  // +0xd4
     switch (c)                                           // [FIX] asm c59f9..c5a50: jump table por cor grava +0x1fc (tipo de explosao)
     {
-    case 0: *(int *)((char *)this + 0x1fc) = 0; break;   // azul
-    case 1: *(int *)((char *)this + 0x1fc) = 1; break;   // verde
-    case 2: *(int *)((char *)this + 0x1fc) = 3; break;   // roxo
-    case 4: *(int *)((char *)this + 0x1fc) = 4; break;   // amarelo
+    case 0: f_1fc = 0; break;   // azul
+    case 1: f_1fc = 1; break;   // verde
+    case 2: f_1fc = 3; break;   // roxo
+    case 4: f_1fc = 4; break;   // amarelo
     default: break;                                      // 3 (vermelho) e c>4: nao grava
     }
     sprintf(m_szWeaponName, "%sattack", g_pAuraColorString[c]);   // [OK] +0xf4
@@ -148,7 +148,7 @@ void CGenericBeam::Shoot(void)
         float ratio  = GetPowerRatio();
         CGenericBall::ShootGenericBall(m_pPlayer->pev, start, vel, (int)(ratio * (m_iCharge * 3)),   // [OK] dano = ratio * carga * 3
                                        m_szWeaponName, (float)m_iCharge / (float)m_iMaxCharge,        // [OK] nome (+0xf4) e escala (+0xd8/+0xdc)
-                                       *(int *)((char *)this + 0x1fc),                                // [OK] tipo de explosao (+0x2d4 da bola)
+                                       f_1fc,                                // [OK] tipo de explosao (+0x2d4 da bola)
                                        m_usTrailSprite, m_usSpriteAStart, m_usSpriteBStart,           // [OK] +0xcc, +0xd2, +0xd4
                                        m_usSpriteA, m_usSpriteB, f_0ec);                              // [OK] +0xce, +0xd0, +0xec (raio)
     }

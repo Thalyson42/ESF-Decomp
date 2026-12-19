@@ -130,7 +130,7 @@ void CBasePlayer::Spawn(void)
     m_Melee.Reset();                            // +0x380
     m_Melee.SetAttacker(this);
     m_Swoop.Reset();                            // +0x504
-    *(CBasePlayer **)((char *)this + 0x57c) = this;
+    f_57c = this;
     m_iChargeBar = 0;
     f_724 = 0;
     memset((char *)this + 1748, 0, 80);

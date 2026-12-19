@@ -87,6 +87,7 @@ extern cvar_t * nomeleehittime;
     int f_968; \
     float f_988; \
     int f_b84; \
+    CBasePlayer *f_57c; /* [OK] ponteiro para si mesmo; hl.dll: mov [esi+0x568],esi (0x10033cf9) */ \
     float f_79c;  /* [OK] hora da ultima troca de time; hl.dll this+0x788 */ \
     float f_314;  /* [OK] m_fNextSuicideTime; hl.dll this+0x300 */ \
     int f_984;    /* [OK] mortes (deaths); hl.dll this+0x970 */ \
@@ -96,7 +97,6 @@ extern cvar_t * nomeleehittime;
     int f_2dc;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x2c8 (Linux-0x14) */ \
     int f_310;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x2fc (Linux-0x14) */ \
     int f_348;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x334 (Linux-0x14) */ \
-    float f_6e0;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x6cc (Linux-0x14) */ \
     int f_740;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x72c (Linux-0x14) */ \
     int f_75c;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x748 (Linux-0x14) */ \
     int f_7ac;   /* [OK] zerado/iniciado no spawn; hl.dll this+0x798 (Linux-0x14) */ \
@@ -125,7 +125,7 @@ extern cvar_t * nomeleehittime;
     int f_6a0;                /* [OK] flag; hl.dll this+0x68c (cmp em 0x10031a01) */ \
     float f_6a4[2][3];        /* [OK] dois slots de vetor; hl.dll this+0x690 */ \
     int f_6c0;                /* [OK] hl.dll this+0x6ac */ \
-    float f_6d4[3];           /* [OK] ultima posicao (vetor); hl.dll this+0x6c0 */ \
+    float f_6d4[5][4];        /* [OK] historico de 5 posicoes (x,y,z,tempo) de 16 bytes; hl.dll this+0x6c0..0x710 (f_724 logo depois em 0x710) */ \
     int f_178;                /* [OK] atividade desejada (IdealActivity); hl.dll this+0x164 (animacao 0x10037050) */ \
     int f_77c;                /* [OK] tipo (1 chao / 2 voo) da ultima anim de corpo todo; hl.dll this+0x768 */ \
     float f_58c;              /* [OK] instante em que ficou parado (deep_idle apos 5 s) */ \

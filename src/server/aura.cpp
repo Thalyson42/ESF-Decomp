@@ -33,7 +33,7 @@ void CAura::Precache(void)
     PRECACHE_MODEL("sprites/aura.spr");
     PRECACHE_SOUND("weapons/aura.wav");
     PRECACHE_SOUND("weapons/swoop.wav");
-    *(short *)((char *)this + 0x2ac) = PRECACHE_MODEL("sprites/auratrail.spr");   // [OK] +0x2ac
+    m_usTrailSprite = PRECACHE_MODEL("sprites/auratrail.spr");   // [OK] +0x2ac
 }
 
 void CAura::SetColor(void)
@@ -47,7 +47,7 @@ CAura *CAura::Create(CBasePlayer *pPlayer)
     CAura *p = GetClassPtr((CAura *)NULL);
     p->Spawn();                                         // [OK] vtable slot 0
     UTIL_SetOrigin(p->pev, pPlayer->pev->origin);
-    AP(p, CBasePlayer *, 0x2a8) = pPlayer;
+    p->m_pPlayer = pPlayer;
     p->pev->owner = pPlayer->pev->pContainingEntity;    // [OK] +0x198
     p->SetThink(&CAura::RemoveThink);                   // [OK]
     p->pev->nextthink = gpGlobals->time + 0.5;
@@ -57,7 +57,7 @@ CAura *CAura::Create(CBasePlayer *pPlayer)
     p->pev->renderfx = 19;                              // [OK] kRenderFxNoDissipation
     pPlayer->pev->rendermode = 2;                       // [OK] o jogador fica em kRenderTransAlpha ...
     pPlayer->pev->renderamt = 255;                      //      ... totalmente opaco, para a aura somar por cima
-    EMIT_SOUND_DYN(ENT(pPlayer->pev), CHAN_BODY, AP(pPlayer, int, 0x508) ? "weapons/swoop.wav" : "weapons/aura.wav", 1.0, 0.8, 0, 100);   // [OK] +0x508 = swoop
+    EMIT_SOUND_DYN(ENT(pPlayer->pev), CHAN_BODY, pPlayer->m_Swoop.f_04 ? "weapons/swoop.wav" : "weapons/aura.wav", 1.0, 0.8, 0, 100);   // [OK] +0x508 = swoop
     UTIL_Model_AuraBend(ENTINDEX(p->pev->owner));       // [OK]
     return p;
 }
@@ -78,7 +78,7 @@ void CAura::RemoveThink(void)
         Destroy();                                      // [OK] asm 8fc97
     else if (!pevOwner->solid)                          // [FIX] asm 8fc72..8fc83: edict+0x80 -> entvars+0x10c (solid), nao CBaseEntity+0x10c
         Destroy();
-    if (AP(Player(), int, 0x320))                       // [OK] asm 8fca0..8fca6: [this+0x2a8]->+0x320
+    if (Player()->m_fFlying)                       // [OK] asm 8fca0..8fca6: [this+0x2a8]->+0x320
         pev->angles = Player()->pev->v_angle;           // [OK] +0x50 <- +0x74
     pev->nextthink = gpGlobals->time + 0.5;             // [OK]
 }

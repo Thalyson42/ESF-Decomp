@@ -60,7 +60,7 @@ public:
     int         m_iDmgPerCharge;      // +0xe8
     int         f_0ec;                // +0xec  (4 nas duas armas)
     float       m_flChargeSpeedMult;  // +0xf0  (0.5)
-    char        m_szWeaponName[12];   // +0xf4  "kamehameha" / "gallitgun"
+    char        m_szWeaponName[16];   // +0xf4 [FIX] 16 (era 12): "burningattack" (13 chars + NUL) estourava o array e o NUL caia no campo seguinte
     // herdados e confirmados pela save-table: m_pPlayer(+0x80) m_iId(+0x88) m_flNextPrimaryAttack(+0x9c)
     //   m_flNextSecondaryAttack(+0xa0) m_flTimeWeaponIdle(+0xa4) m_iClip(+0xb0) m_iDefaultAmmo(+0xc0)
 };

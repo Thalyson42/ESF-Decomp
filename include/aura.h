@@ -3,8 +3,10 @@
 class CAura : public CBaseAnimating
 {
 public:
-    // m_pPlayer em +0x2a8 e m_usTrailSprite em +0x2ac [OK] (acessados por offset: a base ESF e maior que a do SDK)
-    CBasePlayer *Player(void)    { return *(CBasePlayer **)((char *)this + 0x2a8); }
+    // [OK] m_pPlayer (Linux +0x2a8) e m_usTrailSprite (+0x2ac): campos nomeados; o layout real e decidido pelo compilador
+    CBasePlayer *m_pPlayer;
+    short m_usTrailSprite;
+    CBasePlayer *Player(void)    { return m_pPlayer; }
     void  Spawn(void);
     void  Precache(void);
     int   TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, float flDamage, int bitsDamageType);
