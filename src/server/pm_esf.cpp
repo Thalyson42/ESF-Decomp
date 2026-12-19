@@ -16,11 +16,10 @@ extern void PM_FlyMove(void);
 extern void PM_FixupGravityVelocity(void);
 extern float VectorNormalize(float *v);
 extern void AngleVectors(const float *angles, float *forward, float *right, float *up);
-#define PMB(off,type) (*(type *)((char *)pmove + (off)))
-#define PM_WJ_TIMER   PMB(0x8c, float)        // [OK] playermove_t+0x8c = flDuckTime (layout SDK) flDuckTime reutilizado
-#define PM_WJ_STATE   PMB(0x204, int)         // [OK] iuser3: 1 = grudado na parede
-#define PM_WJ_NORMAL(i) ((&PMB(0x240, float))[i])   // [OK] vuser4 = normal da parede
-#define PM_BUTTONS    PMB(0x45476, unsigned short)  // [OK] cmd.buttons
+#define PM_WJ_TIMER   pmove->flDuckTime        // [OK] playermove_t+0x8c = flDuckTime (layout SDK) flDuckTime reutilizado
+#define PM_WJ_STATE   pmove->iuser3         // [OK] iuser3: 1 = grudado na parede
+#define PM_WJ_NORMAL(i) (pmove->vuser4[i])   // [OK] vuser4 = normal da parede
+#define PM_BUTTONS    pmove->cmd.buttons  // [OK] cmd.buttons
 
 // Angulos (pitch negado) a partir de um vetor. [OK]
 void PM_VecToAngles(float *forward, float *angles)
@@ -154,8 +153,8 @@ void PM_PlayerSwoopMove(void)
 {
     vec3_t forward, right, up, wishvel, wishdir, ang;
     AngleVectors(pmove->angles, forward, right, up);
-    int iDir = (int)PMB(0x240, float);                    // [OK] vuser4[0]
-    float flSpeed = PMB(0x244, float);                    // [OK] vuser4[1]
+    int iDir = (int)pmove->vuser4[0];                    // [OK] vuser4[0]
+    float flSpeed = pmove->vuser4[1];                    // [OK] vuser4[1]
     switch (iDir)
     {
     case 0: case 1:
@@ -217,8 +216,8 @@ void PM_PlayerFlyMove(void)
 {
     vec3_t wishvel, wishdir, start, dest, temp;
     float *forward = (float *)((char *)pmove + 0x14), *right = (float *)((char *)pmove + 0x20);
-    float fmove = PMB(0x45468, float), smove = PMB(0x4546c, float), umove = PMB(0x45470, float);
-    float maxspeed = PMB(0x1f4, float);
+    float fmove = pmove->cmd.forwardmove, smove = pmove->cmd.sidemove, umove = pmove->cmd.upmove;
+    float maxspeed = pmove->maxspeed;
     for (int i = 0; i < 3; i++) wishvel[i] = forward[i] * fmove + right[i] * smove;
     wishvel[2] += umove;
     for (int i = 0; i < 3; i++) wishdir[i] = wishvel[i];
@@ -309,3 +308,14 @@ void GetChaseOrigin(float *angles, int iIndex, float *origin, float *out)
     pmtrace_t *tr = pmove->PM_TraceLine(start, end, 0, 2, iIndex);
     VectorMA(tr->endpos, 4.0f, tr->plane.normal, out);
 }
+
+#ifdef __i386__
+// offsets usados antes por acesso cru (conferidos contra playermove_t do SDK, 32 bits)
+#include <stddef.h>
+typedef char pm_chk_duck[(offsetof(playermove_t, flDuckTime) == 0x8c) ? 1 : -1];
+typedef char pm_chk_iuser3[(offsetof(playermove_t, iuser3) == 0x204) ? 1 : -1];
+typedef char pm_chk_vuser4[(offsetof(playermove_t, vuser4) == 0x240) ? 1 : -1];
+typedef char pm_chk_maxspeed[(offsetof(playermove_t, maxspeed) == 0x1f4) ? 1 : -1];
+typedef char pm_chk_fmove[(offsetof(playermove_t, cmd.forwardmove) == 0x45468) ? 1 : -1];
+typedef char pm_chk_buttons[(offsetof(playermove_t, cmd.buttons) == 0x45476) ? 1 : -1];
+#endif

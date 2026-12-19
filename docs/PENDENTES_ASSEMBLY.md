@@ -220,3 +220,8 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - `CHalfLifeMultiplay::Think` (0x10074bc0): `this+0x50` = ultimo allowspectator e `this+0x54` = ultimo characterlimit, ambos float, com chamada de vtable em `[vptr+0x30]` (slot 12). Mesmos offsets do Linux (vptr em +0), entao `ESF_GR_F(0x50/0x54)` ficam como estao.
 - `ESF_GR_INT(0x58/0x5c)` (CHalfLifeTeamplay::ChangePlayerTeam): ainda nao conferidos no hl.dll.
 - Macros de acesso cru removidas por nao terem mais uso: ESF_PL_I/F, ESF_PL_INT/FLOAT, ESF_ENT_RAW_INT, UE_INT/FLOAT, MP, AP, PLI, OWNER_CLASS, PFI (onde sem uso).
+
+## Offsets crus restantes em src/server (apos esta rodada)
+- Feitos: CKiAttack (hl.dll CurveThink 0x100037c0: curva +0x2c8, vel base +0x2d4, decay +0x2e0, tempo +0x2ec), CScatterAttack (campos nomeados), pm_esf.cpp (playermove_t por nome; static asserts de offset so em 32 bits).
+- Pendente de conferir no hl.dll: `ESF_GR_INT(0x58/0x5c)` e `ESF_TP_F` da gamerules; ponteiro de vtable do jogador (`PL_VCALL`, +0x60 Linux; no Windows o vptr fica em +0); `util_esf.cpp` leitura em esfera +0x15c; bot `team` +0x1060.
+- src/bot (BOTF/TASKF, ~1.100 usos): nao iniciado, depende de autorizacao do usuario.

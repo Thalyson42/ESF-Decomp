@@ -29,10 +29,10 @@ CScatterAttack *CScatterAttack::ShootScatterBeam(entvars_t *pevOwner, Vector vec
 {
     CScatterAttack *p = GetClassPtr((CScatterAttack *)NULL);
     p->Spawn();                                      // [OK] slot 0
-    *(int *)((char *)p + SA_NHITS) = 0;              // [OK] +0x3b0
-    SA_S(p, SA_TRAIL) = sSpriteTrail;                // [OK] +0x2dc
-    SA_S(p, SA_SPRITE_A) = sSpriteA;                 // [OK] +0x2de
-    SA_S(p, SA_SPRITE_B) = sSpriteB;                 // [OK] +0x2e0
+    p->m_iNumHits = 0;             // [OK] +0x3b0
+    p->m_sTrail = sSpriteTrail;                // [OK] +0x2dc
+    p->m_sSpriteA = sSpriteA;                 // [OK] +0x2de
+    p->m_sSpriteB = sSpriteB;                 // [OK] +0x2e0
     p->pev->movetype = MOVETYPE_FLY;
     p->pev->solid = SOLID_TRIGGER;
     SET_MODEL(ENT(p->pev), "sprites/null.spr");
@@ -45,7 +45,7 @@ CScatterAttack *CScatterAttack::ShootScatterBeam(entvars_t *pevOwner, Vector vec
     p->pev->angles = UTIL_VecToAngles(vecVelocity);
     p->pev->owner = ENT(pevOwner);                   // [OK] +0x198
     p->pev->classname = MAKE_STRING("Scatter Beam"); // [OK] string em 0x1a7130
-    *(float *)((char *)p + SA_RATIO) = flRatio;      // [OK] +0x2e4
+    p->m_flRatio = flRatio;      // [OK] +0x2e4
     float flSize = flRatio * 80.0f;
     float flRadius = 0.25f * flSize;
     vecOrigin = vecOrigin + vecVelocity.Normalize() * flRadius;
@@ -70,8 +70,8 @@ BOOL CScatterAttack::FInViewCone(CBaseEntity *pEntity)   // [OK] igual ao CBaseM
 void CScatterAttack::SplitThink(void)
 {
     entvars_t *pevOwner = VARS(pev->owner);
-    int *pnHits = (int *)((char *)this + SA_NHITS);
-    EHANDLE *hHit = (EHANDLE *)((char *)this + SA_HITS);
+    int *pnHits = &m_iNumHits;
+    EHANDLE *hHit = m_hHit;
     if (pev->owner)
     {
         if (!pevOwner)
@@ -94,8 +94,8 @@ void CScatterAttack::SplitThink(void)
                     if ((CBaseEntity *)hHit[j] == pPlayer) { fAlready = TRUE; break; }
                 if (fAlready) continue;
                 CScatterSplit::ShootScatterSplit(pevOwner, pev->origin, pev->velocity, (int)(pev->dmg * 0.5),
-                                                 SA_S(this, SA_SPRITE_A), SA_S(this, SA_SPRITE_B), SA_S(this, SA_TRAIL),
-                                                 *(float *)((char *)this + SA_RATIO), pPlayer);
+                                                 m_sSpriteA, m_sSpriteB, m_sTrail,
+                                                 m_flRatio, pPlayer);
                 hHit[*pnHits] = pPlayer;             // [OK] registra o alvo
                 (*pnHits)++;
                 break;                               // [OK] um alvo novo por think
