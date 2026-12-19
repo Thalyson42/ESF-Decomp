@@ -3,7 +3,9 @@
 #pragma once
 class CBot;
 struct danger_info_s;
-#define BOTF(b, type, off) (*(type *)((char *)(b) + (off)))
+// campos do CBot por offset: ate 0x9e0 = campos do CBasePlayer (offsets do Linux); a partir de 0x9e0 = area propria do CBot (m_BotData)
+#define BOT_DATA_BASE 0x9e0
+#define BOTF(b, type, off) (*(type *)(((off) >= BOT_DATA_BASE) ? ((char *)((CBot *)(b))->m_BotData + ((off) - BOT_DATA_BASE)) : ((char *)(b) + (off))))
 #define TASKF(type, off)    (*(type *)((char *)this + (off)))   // campo proprio da tarefa por offset (a partir de this)
 #define BOT_ENEMY(b)         BOTF(b, CBasePlayer *, 0xb6c)   // inimigo atual
 #define BOT_SKILL(b)         BOTF(b, float *, 0xa00)         // [?] tabela de habilidade: [0],[1] atraso geral; [0x30/4],[0x34/4] atraso de inimigo
@@ -64,6 +66,8 @@ extern bot_weapon_info_s BotWeaponInfoTable[];
 class CBot : public CBasePlayer
 {
 public:
+    // area de campos do bot (Linux +0x9e0..+0x1074, sizeof(CBot)=0x1074 em GetClassPtr<CBot> 0x143c00); acessada por BOTF
+    float m_BotData[(0x1074 - 0x9e0) / 4];
     virtual void Spawn(void);                                                        // vtable[0]  [OK]
     virtual int  TakeDamage(entvars_t *pevInflictor, entvars_t *pevAttacker, float flDamage, int bitsDamageType);   // [OK]
     virtual BOOL IsNetClient(void);                                                  // [OK] retorna 0

@@ -28,7 +28,7 @@ BOOL CWallJumpTask::ReactOnDanger(danger_info_s *pDanger)
         return FALSE;
     if (BOTF(m_pBot, int, 0xa1c) == 3 || BOTF(m_pBot, int, 0xa1c) == 5)   // [OK] campo do bot em +0xa1c
         return FALSE;
-    if (BOTF(m_pBot, int, 0x6c8) != 0)                                    // [OK]
+    if (((CBasePlayer *)(m_pBot))->f_6c8 != 0)                                    // [OK]
         return FALSE;
     return BOTF(m_pBot, int, 0x3e4) != 3;            // [OK] BOT_P3E4: 3 = defendendo
 }
@@ -85,7 +85,7 @@ BOOL CShootNonChargebleTask::ReactOnDanger(danger_info_s *pDanger)
     }
     if (pDanger->m_iDanger <= 99 && m_pBot->BotShouldFallDown())   // [OK]
     {
-        if (BOTF(m_pBot, int, 0x320))                // [OK] m_fFlying
+        if (((CBasePlayer *)(m_pBot))->m_fFlying)                // [OK] m_fFlying
             m_pBot->StopFly();
         BOTF(m_pBot, char, 0xa10) = 0;               // [OK] asm 179075: mov BYTE [bot+0xa10],0
         BOTF(m_pBot, float, 0xa14) = RANDOM_FLOAT(0.8, 1.2) + gpGlobals->time;   // [OK] o decompilado trocou por 0.8: o asm soma o retorno de RandomFloat
@@ -137,7 +137,7 @@ BOOL CAscendTask::ReactOnDanger(danger_info_s *pDanger)
     }
 
     float flLimit = 2.0f * flMult;                   // [OK] 2.0 x (1.25 | 0.75 | 1)  (via double no x87, truncado para float)
-    if (BOTF(m_pBot, float, 0x774) - gpGlobals->time > flLimit)   // [OK] fcompp: (bot+0x774 - time) > limite
+    if (((CBasePlayer *)(m_pBot))->f_774 - gpGlobals->time > flLimit)   // [OK] fcompp: (bot+0x774 - time) > limite
     {
         m_pBot->Descend(TRUE);                       // [OK] CBasePlayer::Descend(bool) com true
         BOTF(m_pBot, float, 0xb18) = RANDOM_FLOAT(10, 25) + gpGlobals->time;   // [OK] RandomFloat(10,25) + time

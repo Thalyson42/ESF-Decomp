@@ -95,7 +95,7 @@ TASK_CTOR(CTeleportTask)
         BOTF(pBot, float, 0xb08) = 0.2f + m_flDelay;
     if (!pBot->BotShouldFallDown())
         return;
-    if (BOTF(pBot, int, 0x320))
+    if (((CBasePlayer *)(pBot))->m_fFlying)
         pBot->StopFly();
     BOTF(pBot, char, 0xa10) = 0;
     BOTF(pBot, float, 0xa14) = RANDOM_FLOAT(0.8f, 1.2f) + gpGlobals->time;   // [OK] asm 1826fc..182729: RandomFloat(0.8,1.2) + time -> [bot+0xa14] resultado de RandomFloat
@@ -115,7 +115,7 @@ TASK_CTOR(CSwoopTask)
 
 TASK_CTOR(CWallJumpTask)
 {
-    if (!BOTF(pBot, int, 0x6c8))
+    if (!((CBasePlayer *)(pBot))->f_6c8)
         m_flDelay = 1.0f + gpGlobals->time;
     TASKF(float, 0x18) = m_flDelay + 3.0f;
     TASKF(int, 0x1c) = 0;

@@ -225,3 +225,8 @@ ShootBigBang/ShootFinishingBuster, CEnvModel::Lift/RotateThink, CFuncTrackChange
 - Feitos: CKiAttack (hl.dll CurveThink 0x100037c0: curva +0x2c8, vel base +0x2d4, decay +0x2e0, tempo +0x2ec), CScatterAttack (campos nomeados), pm_esf.cpp (playermove_t por nome; static asserts de offset so em 32 bits).
 - Pendente de conferir no hl.dll: `ESF_GR_INT(0x58/0x5c)` e `ESF_TP_F` da gamerules; ponteiro de vtable do jogador (`PL_VCALL`, +0x60 Linux; no Windows o vptr fica em +0); `util_esf.cpp` leitura em esfera +0x15c; bot `team` +0x1060.
 - src/bot (BOTF/TASKF, ~1.100 usos): nao iniciado, depende de autorizacao do usuario.
+
+## src/bot (esf_bot.dll e a referencia Windows; original/esf_bot/esf_bot.dll)
+- BUG corrigido: `CBot` nao tinha campos proprios, mas o codigo usa ate o offset 0x1070 (Linux: `GetClassPtr<CBot>` 0x143c00 aloca 0x1074). `GetClassPtr<CBot>` alocava so sizeof(CBasePlayer) -> estouro de memoria. Agora `CBot::m_BotData[(0x1074-0x9e0)/4]` e `BOTF` mapeia offsets >= 0x9e0 para essa area (relativos, independentes do layout do CBasePlayer).
+- 98 usos de `BOTF` com offset < 0x9e0 viraram campos nomeados de CBasePlayer (tipo igual).
+- Pendente: o tamanho/offsets relativos da area do CBot no esf_bot.dll (Windows) ainda nao conferidos; ~727 `BOTF` restantes (campos proprios do CBot, sem nome) e `TASKF` (campos das tarefas: no Windows o vptr fica em +0, o que desloca os offsets).

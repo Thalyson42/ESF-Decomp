@@ -44,15 +44,15 @@ BOOL CBot::BotCanAscend(void)
         return FALSE;
     if (pev->health < 5.0f)
         return FALSE;
-    if (BOTF(this, int, 0x364) || BOTF(this, int, 0x334) || BOTF(this, int, 0x330) || BOTF(this, int, 0x324)
-        || BOTF(this, int, 0x32c) || BOTF(this, int, 0x340) || BOTF(this, int, 0x770) || BOTF(this, int, 0x37c)
-        || BOTF(this, int, 0x478) || BOTF(this, int, 0x6bc))
+    if (((CBasePlayer *)(this))->f_364 || ((CBasePlayer *)(this))->f_334 || ((CBasePlayer *)(this))->f_330 || ((CBasePlayer *)(this))->m_fPoweredUp
+        || ((CBasePlayer *)(this))->m_fBlocking || ((CBasePlayer *)(this))->f_340 || ((CBasePlayer *)(this))->f_770 || ((CBasePlayer *)(this))->f_37c
+        || BOTF(this, int, 0x478) || ((CBasePlayer *)(this))->f_6bc)
         return FALSE;
     if (!IsAlive())                                                           // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
-    if (BOTF(this, int, 0x33c) && !BOTF(this, int, 0x354))
+    if (((CBasePlayer *)(this))->f_33c && !((CBasePlayer *)(this))->m_fInPowerStruggle)
         return FALSE;
-    if (BOTF(this, int, 0x350))
+    if (((CBasePlayer *)(this))->f_350)
         return FALSE;
     if (pev->fuser4 < 100.0f)
         return FALSE;
@@ -123,7 +123,7 @@ void CBot::ToggleTurbo(short fOn)
 {
     if (!fOn)
         StopTurbo();                                                          // [OK]
-    else if (!BOTF(this, int, 0x324))
+    else if (!((CBasePlayer *)(this))->m_fPoweredUp)
         StartTurbo();
 }
 
@@ -224,12 +224,12 @@ void CBot::BotThink(void)
         return;
     }
 
-    if (pev->health < 1.0f || *(int *)((char *)pev + 0x170) || BOTF(this, int, 0x328))
+    if (pev->health < 1.0f || *(int *)((char *)pev + 0x170) || ((CBasePlayer *)(this))->f_328)
     {
         if (RANDOM_LONG(1, 100) > 50)
             pev->button = 1;                                       // [OK] morto: clica para renascer
     }
-    else if (BOTF(this, int, 0x348))
+    else if (((CBasePlayer *)(this))->f_348)
     {
         const char *szWish = NULL;
         switch (RANDOM_LONG(1, 3))
@@ -243,7 +243,7 @@ void CBot::BotThink(void)
     else
     {
         CBaseEntity *pObj = BOTF(this, CBaseEntity *, 0x728);
-        if (pObj && BOTF(pObj, int, 0x364))
+        if (pObj && ((CBasePlayer *)(pObj))->f_364)
             MakeCandy(pev->health < 80.0f ? "cookie" : pev->health < 120.0f ? "chocolate" : "donut");   // [OK]
         if (BOTF(this, float, 0xab4) < gpGlobals->time && BOTF(this, float, 0xab4) > 0.0f)
         {
@@ -292,23 +292,23 @@ void CBot::CheckNecessarilyThings(void)
     CBaseTask *pTask = BOTF(this, CBaseTask *, 0x1064);
     int iCur = pTask ? pTask->TaskIdentify() : -1;
     int iNew = -1;
-    if (BOTF(this, int, 0x32c) && (!pTask || iCur != 2))
+    if (((CBasePlayer *)(this))->m_fBlocking && (!pTask || iCur != 2))
         StopBlock();
     BOOL fFreeState = FALSE;                                       // vai para o bloco "L581a82" (sem estado de luta)
-    if (BOTF(this, int, 0x344))
+    if (((CBasePlayer *)(this))->f_344)
         iNew = 11;                                                 // cego
-    else if (BOTF(this, int, 0x358))
+    else if (((CBasePlayer *)(this))->m_fBlockStruggling)
         iNew = 2;                                                  // bloqueio
     else
     {
         BOOL fSkipWall = (pTask && iCur == 18);
-        if (!fSkipWall && (BOTF(this, int, 0x6c8) || (BOTF(this, int, 0x37c) && BOTF(this, int, 0x3e4) == 3)))
+        if (!fSkipWall && (((CBasePlayer *)(this))->f_6c8 || (((CBasePlayer *)(this))->f_37c && BOTF(this, int, 0x3e4) == 3)))
             iNew = 18;                                             // wall jump
-        else if (BOTF(this, int, 0x770))
+        else if (((CBasePlayer *)(this))->f_770)
             iNew = 10;                                             // ascender
-        else if (g_pBotManager[0xd4b] || BOTF(this, int, 0x364))
+        else if (g_pBotManager[0xd4b] || ((CBasePlayer *)(this))->f_364)
             iNew = 20;                                             // parado: ocioso
-        else if (!BOTF(this, int, 0x37c))
+        else if (!((CBasePlayer *)(this))->f_37c)
             fFreeState = TRUE;
         else
         {
@@ -338,15 +338,15 @@ void CBot::CheckNecessarilyThings(void)
     }
     if (fFreeState)
     {
-        if (BOTF(this, int, 0x354) || BOTF(this, int, 0x35c))
+        if (((CBasePlayer *)(this))->m_fInPowerStruggle || ((CBasePlayer *)(this))->m_fInBlockStruggle)
             iNew = 9;                                              // power struggle
         else
         {
-            if (BOTF(this, int, 0x330) && (!pTask || (iCur != 0 && iCur != 12)))
+            if (((CBasePlayer *)(this))->f_330 && (!pTask || (iCur != 0 && iCur != 12)))
                 StopPowerUp();
-            if (!BOTF(this, int, 0x33c))
+            if (!((CBasePlayer *)(this))->f_33c)
                 return;
-            if (BOTF(this, int, 0x35c))
+            if (((CBasePlayer *)(this))->m_fInBlockStruggle)
                 return;
             CBasePlayerItem *pItem = BOTF(this, CBasePlayerItem *, 0x968);
             if (BOTF(pItem, int, 0x88) == 10)
@@ -378,7 +378,7 @@ void CBot::CheckBotInternalStatus(void)
     if (((iMask & 4) || fAll) && BotCanPowerUp())
     {
         int iKi = (int)pev->fuser4;
-        if (iKi <= 999 && BOTF(this, float, 0xb10) <= gpGlobals->time && !BOTF(this, int, 0x330))
+        if (iKi <= 999 && BOTF(this, float, 0xb10) <= gpGlobals->time && !((CBasePlayer *)(this))->f_330)
         {
             int iThr = 750;
             CBasePlayer *pEnemy = BOT_ENEMY(this);
@@ -420,7 +420,7 @@ void CBot::CheckBotInternalStatus(void)
             BOTF(this, char, 0xa10) = (RANDOM_LONG(1, 100) <= SKILL_S(this, 0x2c)) ? 1 : 0;
             BOTF(this, float, 0xa14) = RANDOM_FLOAT(15.0f, 30.0f) + gpGlobals->time;   // [OK] asm 181ea0..181eca: RandomFloat(15,30)+time
         }
-        if (BOTF(this, int, 0x320))
+        if (((CBasePlayer *)(this))->m_fFlying)
         {
             if (!BOTF(this, char, 0xa10))
                 StopFly();
@@ -602,10 +602,10 @@ void CBot::BotAim(void)
 BOOL CBot::CanAttackPlayer(CBasePlayer *pPlayer)
 {
     char *pSkill = BOTF(this, char *, 0xa04);                                 // [OK]
-    if (!(pSkill[0x38] || !BOTF(pPlayer, int, 0x770)))                        // [OK]
+    if (!(pSkill[0x38] || !((CBasePlayer *)(pPlayer))->f_770))                        // [OK]
         return FALSE;
-    if (BOTF(pPlayer, int, 0x354) || BOTF(pPlayer, int, 0x358) ||             // [OK] asm 153440..15345b
-        BOTF(pPlayer, int, 0x35c) || BOTF(pPlayer, int, 0x350))
+    if (((CBasePlayer *)(pPlayer))->m_fInPowerStruggle || ((CBasePlayer *)(pPlayer))->m_fBlockStruggling ||             // [OK] asm 153440..15345b
+        ((CBasePlayer *)(pPlayer))->m_fInBlockStruggle || ((CBasePlayer *)(pPlayer))->f_350)
         return FALSE;
     if (!pPlayer->IsAlive())                                                  // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
@@ -679,7 +679,7 @@ void CBot::ManageEnemyList(void)
             continue;
         }
         int iPri = 1;
-        if (BOTF(pEnt, int, 0x770))
+        if (((CBasePlayer *)(pEnt))->f_770)
             iPri = 0;
 
         BOOL bBotLike = FALSE;
@@ -693,7 +693,7 @@ void CBot::ManageEnemyList(void)
         }
         if (*(int *)((char *)pEnt->pev + 0x108) == 11)                        // [OK] asm 1540a6: cmp [pev+0x108],0xb
             iPri += 2;
-        if (BOTF(pEnt, int, 0x334) || BOTF(pEnt, int, 0x338))
+        if (((CBasePlayer *)(pEnt))->f_334 || ((CBasePlayer *)(pEnt))->f_338)
             iPri += 2;
         if ((short)UTIL_GetHeadingPercentage(this, pEnt) > 64)
             iPri += 1;
@@ -772,7 +772,7 @@ CBasePlayer *CBot::BotFindEnemy(void)
                     sScore += (short)RANDOM_LONG(1, 4);
                 if (!CanAttackPlayer(pPl))
                     sScore -= 3;
-                if (BOTF(pPl, int, 0x770))
+                if (((CBasePlayer *)(pPl))->f_770)
                     sScore -= (short)RANDOM_LONG(1, 2);
                 if (DangerousPlForBot(pPl->m_iPowerLevel))                    // [OK] +0x744
                     if ((int)pev->health <= 29)                               // [OK] pev+0x160
@@ -1031,7 +1031,7 @@ BOOL CBot::BotCanBeamJump(short bBeam)
     CBaseEntity *pAttack = NULL;
     if (bBeam)
     {
-        if (!BOTF(this, int, 0x33c))
+        if (!((CBasePlayer *)(this))->f_33c)
             return FALSE;
         pAttack = UTIL_GetLastAttackFromPlayer(this);
         if (!pAttack)
@@ -1117,7 +1117,7 @@ void CBot::AimAtEnemy(CBasePlayer *pEnemy)
 
 BOOL CBot::CheckForHuntEnemy(void)
 {
-    if (!BOTF(this, int, 0x320) || !*((char *)g_pBotManager + 0xd46) || BOTF(this, float, 0x1058) > gpGlobals->time)   // [OK] asm 1542ab..1542e3
+    if (!((CBasePlayer *)(this))->m_fFlying || !*((char *)g_pBotManager + 0xd46) || BOTF(this, float, 0x1058) > gpGlobals->time)   // [OK] asm 1542ab..1542e3
         return FALSE;
     BOTF(this, float, 0x1058) = gpGlobals->time + 1.25f;                      // [OK]
 
@@ -1234,7 +1234,7 @@ void CBot::BotCombatMovement(void)
 
     float flBest = 0;
     int iBestI = 0, iBestJ = 0;
-    BOOL bCanPitch = !BOTF(this, int, 0x334);                                 // [CORRIGIDO] asm 171153: cmp [esi+0x334],0 / sete (era 0x320)
+    BOOL bCanPitch = !((CBasePlayer *)(this))->f_334;                                 // [CORRIGIDO] asm 171153: cmp [esi+0x334],0 / sete (era 0x320)
     if (flNext < gpGlobals->time)
     {
         BOOL bClose = RANDOM_FLOAT(1300.0f, 1600.0f) > flDist;                // [OK] asm 0x1711a4: fcomp + sete (sorteio > distancia)
@@ -1430,7 +1430,7 @@ void CBot::CheckSBotStuff(void)
             pev->fuser4 = (float)iKi;
         }
         int iHealth = (int)pev->health;
-        int iMax = BOTF(this, int, 0x24c);                                    // [OK] asm 13ca1b: [this+0x24c]
+        int iMax = ((CBasePlayer *)(this))->f_24c;                                    // [OK] asm 13ca1b: [this+0x24c]
         if (iHealth < iMax)
         {
             if (*(unsigned short *)(pEntry + 2) == 0xffff)
@@ -1485,7 +1485,7 @@ void CBot::CheckDragonBalls(void)
         BOTF(this, float, 0xb34) = gpGlobals->time + 0.75f;                   // [OK]
         if (UTIL_DBsAreGathered())
             SearchGatheredSpot();
-        else if (BOTF(this, int, 0x760))
+        else if (((CBasePlayer *)(this))->f_760)
             SearchDBGatherSpot();
         else if (!BOT_ENEMY(this))
             SearchDragonBall();
@@ -1506,7 +1506,7 @@ BOOL CBot::SearchDBGatherSpot(void)
 {
     if (GatherDBPosForTeamGood == g_vecZero)
         return FALSE;
-    if (GatherDBPosForTeamEvil == g_vecZero || !BOTF(this, int, 0x760))
+    if (GatherDBPosForTeamEvil == g_vecZero || !((CBasePlayer *)(this))->f_760)
         return FALSE;
     if (CanReachPoint(*GatherPosForTeam(this)))                               // [OK] vtable +0xe4 = FVisible(const Vector&) (relocacao)
         return TRUE;
@@ -1565,7 +1565,7 @@ BOOL CBot::SearchDragonBall(void)
         return FALSE;
     if (CVAR_GET_FLOAT("mp_gamemode") != 2.0f)                                // [OK]
         return FALSE;
-    if (BOTF(this, int, 0x760))
+    if (((CBasePlayer *)(this))->f_760)
         return TRUE;
     if (UTIL_DBsAreGathered() || !UTIL_DBsAreActive())
         return FALSE;
@@ -2417,7 +2417,7 @@ void CBot::SenseSurroundingAttacks(danger_info_s &Danger)
         CBasePlayer *pOwner = pOw ? (CBasePlayer *)pOw->pvPrivateData : NULL;
         if (!pOwner)
             continue;
-        int iPLDiff = BOTF(pOwner, int, 0x744) - BOTF(this, int, 0x744);
+        int iPLDiff = ((CBasePlayer *)(pOwner))->m_iPowerLevel - ((CBasePlayer *)(this))->m_iPowerLevel;
         if (iPLDiff > 5000000)      { iter += 75; v5 *= 1.75f; v3 *= 0.01f; v2 *= 0.9f;  v1 *= 0.9f;  }
         else if (iPLDiff > 3000000) { iter += 65; v5 *= 1.55f; v3 *= 0.01f; v2 *= 0.95f; v1 *= 0.95f; }
         else if (iPLDiff > 2500000) { iter += 55; v5 *= 1.2f;  v3 *= 0.01f; }
@@ -2563,7 +2563,7 @@ void CBot::SenseSurroundingPlayers(danger_info_s &Danger)
         float w3 = (float)*(short *)(pPers + 0x30);                           // v3
         float w4 = (float)*(short *)(pPers + 0x2e);                           // v2
         int iter = 0;
-        int iPLDiff = BOTF(pPl, int, 0x744) - BOTF(this, int, 0x744);
+        int iPLDiff = ((CBasePlayer *)(pPl))->m_iPowerLevel - ((CBasePlayer *)(this))->m_iPowerLevel;
 
         if (pPl->pev->movetype == 11)
         {
@@ -2824,7 +2824,7 @@ void CBot::BotSense(void)
     if (pEnemy && pEnemy->IsPlayer())
     {
         float flD2 = (pEnemy->pev->origin - pev->origin).Length();
-        if (pD->m_cFlags[0] && ((int)pev->fuser4 > 600 && bArmed) && flD2 < 250.0f && HasWeapon(8) && !BOTF(pEnemy, int, 0x344))
+        if (pD->m_cFlags[0] && ((int)pev->fuser4 > 600 && bArmed) && flD2 < 250.0f && HasWeapon(8) && !((CBasePlayer *)(pEnemy))->f_344)
             bFlare = RANDOM_LONG(1, 100) <= *(short *)(pPers + 18);
     }
 

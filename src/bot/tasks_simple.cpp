@@ -40,7 +40,7 @@ void CTeleportTask::TaskThink(void)
 
 void CWallJumpTask::TaskThink(void)
 {
-    if (!BOTF(m_pBot, int, 0x6c8) && (!BOT_P37C(m_pBot) || BOT_P3E4(m_pBot) != 3))   // [OK]
+    if (!((CBasePlayer *)(m_pBot))->f_6c8 && (!BOT_P37C(m_pBot) || BOT_P3E4(m_pBot) != 3))   // [OK]
     {
         TASK_DONE();
         return;
@@ -67,7 +67,7 @@ void CPowerUpTask::TaskThink(void)
         return;
     }
     m_pBot->ResetMoveSpeed();
-    if (BOTF(m_pBot, int, 0x330))           // [OK] ja esta carregando
+    if (((CBasePlayer *)(m_pBot))->f_330)           // [OK] ja esta carregando
         return;
     m_pBot->StartPowerUp();                 // [OK]
 }
@@ -93,7 +93,7 @@ extern char BotManager[];   // [OK] objeto global CBotManager (0x10f8 bytes, ver
 
 void CIdleTask::TaskThink(void)
 {
-    BOOL fStay = (g_pBotManager && g_pBotManager[0xd4b]) || BOTF(m_pBot, int, 0x364);   // [OK]
+    BOOL fStay = (g_pBotManager && g_pBotManager[0xd4b]) || ((CBasePlayer *)(m_pBot))->f_364;   // [OK]
     if (!fStay)
     {
         unsigned int uMode = BOTF(m_pBot, int, 0x49c) - 9;                 // [OK] 9 ou 10
@@ -127,7 +127,7 @@ void CRecoverHPTask::TaskThink(void)
 
 void CBlindedTask::TaskThink(void)
 {
-    if (!BOTF(m_pBot, int, 0x344))          // [OK] nao esta mais cego
+    if (!((CBasePlayer *)(m_pBot))->f_344)          // [OK] nao esta mais cego
     {
         TASK_DONE();
         return;
@@ -155,7 +155,7 @@ void CShootLaser1Task::TaskThink(void)
 {
     CBasePlayer *pEnemy = TASKF(CBasePlayer *, 0x10);                  // [OK]
     if (pEnemy && TASKF(float, 0x18) >= gpGlobals->time               // [OK] fim da tarefa
-        && (double)BOTF(m_pBot, int, 0x24c) > m_pEdict->v.health   // [OK]
+        && (double)((CBasePlayer *)(m_pBot))->f_24c > m_pEdict->v.health   // [OK]
         && 150.0 <= m_pEdict->v.fuser4)                // [OK]
     {
         if (!m_pBot->CanAttackPlayer(pEnemy))
@@ -175,7 +175,7 @@ void CShootLaser1Task::TaskThink(void)
 
 void CPowerStruggleTask::TaskThink(void)
 {
-    if (!BOTF(m_pBot, int, 0x354) && !BOTF(m_pBot, int, 0x35c))        // [OK] m_fInPowerStruggle / m_fInBlockStruggle
+    if (!((CBasePlayer *)(m_pBot))->m_fInPowerStruggle && !((CBasePlayer *)(m_pBot))->m_fInBlockStruggle)        // [OK] m_fInPowerStruggle / m_fInBlockStruggle
     {
         TASK_DONE();
         return;
@@ -339,7 +339,7 @@ BOOL CShootScatterShotsTask::ReactOnDanger(danger_info_s *pDanger)
             m_pBot->Teleport();                                  // [OK]
         else if (m_pBot->BotShouldFallDown())
         {
-            if (BOTF(m_pBot, int, 0x320))
+            if (((CBasePlayer *)(m_pBot))->m_fFlying)
                 m_pBot->StopFly();
             BOTF(m_pBot, char, 0xa10) = 0;
             BOTF(m_pBot, float, 0xa14) = gpGlobals->time + RANDOM_FLOAT(0.8, 1.2);   // [OK]
@@ -501,16 +501,16 @@ void CBlockTask::TaskThink(void)
 {
     m_pBot->ResetMoveSpeed();
     BOOL fStop = (TASKF(float, 0x18) < gpGlobals->time &&           // [OK] fim do tempo de bloqueio...
-                  !(BOTF(m_pBot, int, 0x358) || BOTF(m_pBot, int, 0x49c) == 2 || BOTF(m_pBot, short, 0xa18) > 159))
+                  !(((CBasePlayer *)(m_pBot))->m_fBlockStruggling || BOTF(m_pBot, int, 0x49c) == 2 || BOTF(m_pBot, short, 0xa18) > 159))
                  || (int)m_pEdict->v.fuser4 <= 7;                   // [OK] ...ou ki acabou (1e-44 = int 7)
     if (fStop)
     {
-        if (BOTF(m_pBot, int, 0x32c))
+        if (((CBasePlayer *)(m_pBot))->m_fBlocking)
             m_pBot->StopBlock();                                    // [OK]
         TASK_DONE();
         return;
     }
-    if (BOTF(m_pBot, int, 0x358))                                   // [OK] m_fBlockStruggling
+    if (((CBasePlayer *)(m_pBot))->m_fBlockStruggling)                                   // [OK] m_fBlockStruggling
     {
         if (*((char *)BOTF(m_pBot, void *, 0xa00) + 0x3e))
         {
@@ -547,7 +547,7 @@ void CBlockTask::TaskThink(void)
             }
         }
     }
-    if (!BOTF(m_pBot, int, 0x32c))
+    if (!((CBasePlayer *)(m_pBot))->m_fBlocking)
         m_pBot->StartBlock();                                       // [OK]
 }
 
@@ -593,9 +593,9 @@ short CKameTorpTask::CountTorps(void)
 
 void CKameTorpTask::ChargeKameTorps(void)
 {
-    if (BOTF(m_pBot, int, 0x6d0) > 99 || !BOTF(m_pBot, char, 0xaf0))   // [OK] asm 15225a..152263 +0x6d0 carga do ataque, +0xaf0 flag "carregando"
+    if (((CBasePlayer *)(m_pBot))->m_iChargeBar > 99 || !BOTF(m_pBot, char, 0xaf0))   // [OK] asm 15225a..152263 +0x6d0 carga do ataque, +0xaf0 flag "carregando"
     {
-        if (BOTF(m_pBot, int, 0x6d0) == 100)
+        if (((CBasePlayer *)(m_pBot))->m_iChargeBar == 100)
         {
             BOTF(m_pBot, char, 0xaf0) = 0;
             if (!SetMoveAwayDir())
@@ -661,10 +661,10 @@ void CKameTorpTask::TaskThink(void)
         if (iKi > 700)
         {
             TASKF(int, 0x2c) = 0;
-            if (BOTF(m_pBot, int, 0x330))
+            if (((CBasePlayer *)(m_pBot))->f_330)
                 m_pBot->StopPowerUp();
         }
-        else if (!BOTF(m_pBot, int, 0x330))
+        else if (!((CBasePlayer *)(m_pBot))->f_330)
             m_pBot->StartPowerUp();
         break;
     case 2:
@@ -838,7 +838,7 @@ BOOL CBeamJumpTask::ReactOnDanger(danger_info_s *pDanger)
 {
     if (!BEAMJUMP_ACTIVE(this) && pDanger->m_iDanger > 159)
     {
-        if (BOTF(m_pBot, int, 0x6d0) <= 0)
+        if (((CBasePlayer *)(m_pBot))->m_iChargeBar <= 0)
             m_pEdict->v.button |= 0x800;
         else if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)    // [OK] asm 179468: cmp [edict+0x28c],7 classe 7 = espada
             m_pBot->SelectItem("weapon_sword");
@@ -859,11 +859,11 @@ void CBeamJumpTask::TaskThink(void)
     }
     BOOL fBeaming = BEAMJUMP_ACTIVE(this);
     BOOL fContinue = FALSE;
-    if (!BOTF(m_pBot, int, 0x334))
+    if (!((CBasePlayer *)(m_pBot))->f_334)
     {
         if (fBeaming)
             fContinue = TRUE;
-        else if (BOTF(m_pBot, int, 0x33c))
+        else if (((CBasePlayer *)(m_pBot))->f_33c)
             goto aim;                                // [OK] mesmo caminho do else
     }
     else
@@ -876,7 +876,7 @@ aim:
             BOTF(m_pBot, float, 0xc10) = vecAng.x;
             BOTF(m_pBot, float, 0xc14) = vecAng.y;
             BOTF(m_pBot, float, 0xc18) = vecAng.z;
-            if (BOTF(m_pBot, int, 0x6d0) && TASKF(float, 0x20) + 0.2 >= gpGlobals->time)
+            if (((CBasePlayer *)(m_pBot))->m_iChargeBar && TASKF(float, 0x20) + 0.2 >= gpGlobals->time)
                 m_pEdict->v.button |= IN_ATTACK;
         }
         fContinue = TRUE;
@@ -924,7 +924,7 @@ aim:
 // ---- CChargeAttackTask ----
 // task+0x18 ultimo instante com inimigo rapido (>550), +0x1c ultimo instante com inimigo lento
 #define BOT_ATTACK(b) BOTF(b, bot_attack_s *, 0xb80)                      // [OK] ataque escolhido
-#define BOT_CHARGE(b) BOTF(b, int, 0x6d0)                                 // [OK] asm 185cd8: [bot+0x6d0] carga do ataque (100 = cheio)
+#define BOT_CHARGE(b) ((CBasePlayer *)(b))->m_iChargeBar                                 // [OK] asm 185cd8: [bot+0x6d0] carga do ataque (100 = cheio)
 
 BOOL CChargeAttackTask::ReactOnDanger(danger_info_s *pDanger)
 {
@@ -939,7 +939,7 @@ BOOL CChargeAttackTask::ReactOnDanger(danger_info_s *pDanger)
     }
     if (pBot->BotShouldFallDown())
     {
-        if (BOTF(pBot, int, 0x320))
+        if (((CBasePlayer *)(pBot))->m_fFlying)
             pBot->StopFly();
         BOTF(pBot, char, 0xa10) = 0;
         BOTF(pBot, float, 0xa14) = gpGlobals->time + RANDOM_FLOAT(0.8, 1.2);
@@ -1033,7 +1033,7 @@ void CChargeAttackTask::TaskThink(void)
     if (fKeepCharging)
     {
         m_pEdict->v.button |= BOTF(pBot, int, 0xb7c);           // [OK] botao do ataque
-        if (iKi <= 124 && BOTF(pBot, int, 0x324))               // [OK] +0x324 = powered up
+        if (iKi <= 124 && ((CBasePlayer *)(pBot))->m_fPoweredUp)               // [OK] +0x324 = powered up
             pBot->ToggleTurbo(0);
         else if (iAtk != 7 && iAtk != 10 && iAtk != 33)
         {
@@ -1045,7 +1045,7 @@ void CChargeAttackTask::TaskThink(void)
     }
     // soltou o ataque: termina a tarefa e escolhe o proximo modo
     pBot->AddShootDelay();
-    if (pEnemy && BOTF(pEnemy, int, 0x770) && !*((char *)BOTF(pBot, void *, 0xa04) + 0x38))   // [OK] asm 150c6e..150c7d campos do inimigo/habilidade
+    if (pEnemy && ((CBasePlayer *)(pEnemy))->f_770 && !*((char *)BOTF(pBot, void *, 0xa04) + 0x38))   // [OK] asm 150c6e..150c7d campos do inimigo/habilidade
     {
         if (*(int *)((char *)&m_pEdict->v + 0x20c) == 7)
             pBot->SelectItem("weapon_sword");
@@ -1083,7 +1083,7 @@ BOOL CAbsorbHealthTask::ShootAbsorbHealthBeams(void)
         if (!m_pBot->CanAttackPlayer(pTarget))
             continue;
         float flFrac = 0.95f;                                      // [OK] "33s?" = 0x3f733333
-        int iDiff = BOTF(m_pBot, int, 0x744) - *(int *)((char *)pTarget + 0x744);   // [OK] asm 14fe17..14fe23: bot[0x744] - alvo[0x744] contador do jogador (+0x744)
+        int iDiff = ((CBasePlayer *)(m_pBot))->m_iPowerLevel - *(int *)((char *)pTarget + 0x744);   // [OK] asm 14fe17..14fe23: bot[0x744] - alvo[0x744] contador do jogador (+0x744)
         if (iDiff > 0)
             flFrac = (float)iDiff / 10000000.0f;                      // asm 0x14fe31: fdiv com constante float
         if (flFrac < 0.05) flFrac = 0.05f;                          // [OK] limita entre 5% e 95%
@@ -1094,7 +1094,7 @@ BOOL CAbsorbHealthTask::ShootAbsorbHealthBeams(void)
         pTarget->pev->velocity = vecVel - vecDir * (flSpeed * flFrac);   // [OK] freia o alvo
         m_pBot->ShootHealthBeam(pTarget);                          // [OK]
         fShot = TRUE;
-        if ((double)BOTF(m_pBot, int, 0x24c) <= m_pEdict->v.health)   // [OK] vida cheia: para
+        if ((double)((CBasePlayer *)(m_pBot))->f_24c <= m_pEdict->v.health)   // [OK] vida cheia: para
             return FALSE;
     }
     if (BOTF(m_pBot, float, 0xbb4) <= gpGlobals->time)             // [OK]
@@ -1104,8 +1104,8 @@ BOOL CAbsorbHealthTask::ShootAbsorbHealthBeams(void)
 
 void CAbsorbHealthTask::TaskThink(void)
 {
-    if ((double)BOTF(m_pBot, int, 0x24c) > m_pEdict->v.health &&   // [OK] precisa de vida
-        (int)m_pEdict->v.fuser4 >= 100 && !BOTF(m_pBot, int, 0x37c))
+    if ((double)((CBasePlayer *)(m_pBot))->f_24c > m_pEdict->v.health &&   // [OK] precisa de vida
+        (int)m_pEdict->v.fuser4 >= 100 && !((CBasePlayer *)(m_pBot))->f_37c)
     {
         m_pBot->ToggleTurbo(0);
         char *pv = (char *)&m_pEdict->v;                           // [OK] asm 1862db..18630a: edict+0x1c8..0x1dc (= v+0x148..0x15c), 25/125/255/255, 19 campos do entvars ESF configurando os raios
@@ -1317,7 +1317,7 @@ void CFinishMeleeTask::CheckObstacleToThrowAt(void)
 
 void CFinishMeleeTask::TaskThink(void)
 {
-    if (BOTF(m_pBot, int, 0x37c))                                  // [OK] em combate corpo a corpo
+    if (((CBasePlayer *)(m_pBot))->f_37c)                                  // [OK] em combate corpo a corpo
     {
         int iState = BOTF(m_pBot, int, 0x49c);
         if (iState == 1 || iState == 3 || iState == 5)
@@ -1369,7 +1369,7 @@ struct bot_btn_list_s { bot_btn_node_s *head; bot_btn_node_s *tail; };
 
 void CCounterMeleeTask::TaskThink(void)
 {
-    if (BOTF(m_pBot, int, 0x37c))                                  // [OK]
+    if (((CBasePlayer *)(m_pBot))->f_37c)                                  // [OK]
     {
         m_pBot->ResetMoveSpeed();
         if (!BOTF(m_pBot, int, 0x480))
@@ -1434,7 +1434,7 @@ void CNormalMovementTask::TaskThink(void)
         return;
     if (!(g_pBotManager && g_pBotManager[0xd48]))
         return;
-    if (BOTF(m_pBot, float, 0x1030) <= gpGlobals->time && BOTF(m_pBot, int, 0x320) && num_waypoints)   // [OK] voando e com waypoints
+    if (BOTF(m_pBot, float, 0x1030) <= gpGlobals->time && ((CBasePlayer *)(m_pBot))->m_fFlying && num_waypoints)   // [OK] voando e com waypoints
     {
         BOOL fValid = m_pBot->CurrentWPIsValid();
         if (!fValid)
@@ -1477,7 +1477,7 @@ struct bot_look_entry_s { float m_flDist; int m_iContents; Vector m_vecEnd; Vect
 
 void CNormalMovementTask::BotCheckUpDown(void)
 {
-    if (!BOTF(m_pBot, int, 0x320))                                  // [OK] no chao: olha 40 graus para baixo
+    if (!((CBasePlayer *)(m_pBot))->m_fFlying)                                  // [OK] no chao: olha 40 graus para baixo
     {
         BOTF(m_pBot, float, 0xc10) = 40.0f;
         return;
@@ -1787,7 +1787,7 @@ void CDBTask::TaskThink(void)
     BOOL fBusy;
     if (UTIL_DBsAreGathered())
         fBusy = GoToGatheredSpot();
-    else if (!BOTF(m_pBot, int, 0x760))                            // [OK] +0x760 (1888): nao carrega esfera
+    else if (!((CBasePlayer *)(m_pBot))->f_760)                            // [OK] +0x760 (1888): nao carrega esfera
         fBusy = GoToDB();
     else
         fBusy = GoToDBSpot();
@@ -1853,7 +1853,7 @@ BOOL CControlBeamTask::ReactOnDanger(danger_info_s *pDanger)
 void CControlBeamTask::TaskThink(void)
 {
     BOTF(m_pBot, float, 0xab4) = gpGlobals->time + 1.5;
-    if (!BOTF(m_pBot, int, 0x33c) && TASKF(float, 0x18) - gpGlobals->time <= 9.5)
+    if (!((CBasePlayer *)(m_pBot))->f_33c && TASKF(float, 0x18) - gpGlobals->time <= 9.5)
     {
         TASK_DONE();
         return;
@@ -2056,7 +2056,7 @@ void CDrainEntsTask::TaskThink(void)
     }
     BOOL fAny = FALSE;
     m_pBot->ResetMoveSpeed();
-    if (BOTF(m_pBot, int, 0x324))
+    if (((CBasePlayer *)(m_pBot))->m_fPoweredUp)
     {
         m_pBot->ToggleTurbo(0);
         return;
@@ -2493,7 +2493,7 @@ int CCombatTask::GetAttackPercent(CBasePlayer *pEnemy, int iAttack)
     char *pSkill = SW_SKILL2(m_pBot);
     float fS4 = *(short *)(pSkill + 4),  fS6 = *(short *)(pSkill + 6),  fS8 = *(short *)(pSkill + 8),  fSE = *(short *)(pSkill + 0xe);
     float fS2 = *(short *)(pSkill + 2),  fSA = *(short *)(pSkill + 0xa), fSC = *(short *)(pSkill + 0xc), fS10 = *(short *)(pSkill + 0x10);
-    if (BOTF(pEnemy, int, 0x334) || BOTF(pEnemy, int, 0x338))
+    if (((CBasePlayer *)(pEnemy))->f_334 || ((CBasePlayer *)(pEnemy))->f_338)
     {
         // inimigo carregando: se o bot ve a carga, aumenta a chance de ataques que interrompem esse tipo de carga
         short sCharge = BOTF(pEnemy, short, 0x6d0);
@@ -2515,7 +2515,7 @@ int CCombatTask::GetAttackPercent(CBasePlayer *pEnemy, int iAttack)
             }
         }
     }
-    else if (BOTF(pEnemy, int, 0x37c) && (unsigned)(BOTF(pEnemy, int, 0x3e4) - 3) <= 1)
+    else if (((CBasePlayer *)(pEnemy))->f_37c && (unsigned)(BOTF(pEnemy, int, 0x3e4) - 3) <= 1)
     {
         fS2 *= 1.75; fSC *= 1.75;                                   // [OK] inimigo preso/defendendo
     }
@@ -2771,10 +2771,10 @@ void CCombatTask::TaskThink(void)
     if (!m_pBot->HasWeapons())
         return;
 
-    if (BOTF(m_pBot, int, 0x760))
+    if (((CBasePlayer *)(m_pBot))->f_760)
         m_pEdict->v.button |= 1;                                       // [OK]
     if (BOTF(m_pBot, short, 0xba4) > 0 && m_pBot->pev->health <= 69 && (int)m_pEdict->v.fuser4 > 150
-        && m_pBot->GetMaxSpeed() > 0 && !BOTF(m_pBot, int, 0x37c))
+        && m_pBot->GetMaxSpeed() > 0 && !((CBasePlayer *)(m_pBot))->f_37c)
     {
         if (RANDOM_LONG(1, 100) <= *(short *)((char *)BOTF(m_pBot, void *, 0xba8) + 0xc))
         {
@@ -2834,7 +2834,7 @@ void CCombatTask::TaskThink(void)
         int iAttack = BotWeaponInfoTable[i].iAttack;
         if (!m_pBot->HasWeapon(iAttack))
             continue;
-        if (iAttack == 8 && BOTF(pEnemy, int, 0x344))
+        if (iAttack == 8 && ((CBasePlayer *)(pEnemy))->f_344)
             continue;
         int iPct = GetAttackPercent(pEnemy, iAttack);
         if (!iPct)
