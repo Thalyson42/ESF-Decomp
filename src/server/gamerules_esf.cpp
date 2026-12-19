@@ -253,7 +253,6 @@ void CHalfLifeMultiplay::Think(void)
 extern int team_scores[]; extern int num_teams;
 extern char BotManager[];                                         // [OK] asm 127ba0: GOT -> BotManager (00224680); +0x2c e BYTE objeto global; +44 = flag "bots ativos"
 #define ESF_TP_F(off) (*(float *)((char *)this + (off)))
-#define ESF_ENT_RAW_INT(e, off) (*(int *)((char *)(e) + (off)))
 
 void CHalfLifeTeamplay::Think(void)
 {
@@ -328,8 +327,6 @@ void CHalfLifeTeamplay::Think(void)
 
 // ---- CHalfLifeTeamplay: ChangePlayerTeam, InitHUD, ClientCommand (ESF) [OK] vs decomp 0x128360/0x1281a0/0x127dd0 ----
 extern int gmsgTeamInfo, gmsgScoreInfo, gmsgTeamNames, gmsgVGUIMenu;
-#define ESF_PL_INT(p, off)   (*(int *)((char *)(p) + (off)))
-#define ESF_PL_FLOAT(p, off) (*(float *)((char *)(p) + (off)))
 #define ESF_GR_INT(off)      (*(int *)((char *)this + (off)))
 
 void CHalfLifeTeamplay::ChangePlayerTeam(CBasePlayer *pPlayer, const char *pTeamName, int bKill, int bGib)

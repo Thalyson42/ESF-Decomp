@@ -7,7 +7,6 @@
 #include "aura.h"
 #include "swoop.h"
 
-#define OWNER_CLASS(pl) (*(CBaseClass **)((char *)(pl) + 0x764))   // [OK] CBasePlayer::m_pClass
 
 void CSwoop::Reset(void)                       // 0x123940 [OK]
 {
@@ -92,7 +91,6 @@ float CSwoop::GetSwoopTime(void)               // 0x124750 [OK]
     return m_flStartTime == 0 ? 0 : gpGlobals->time - m_flStartTime;
 }
 
-#define PLI(off) (*(int *)((char *)m_pPlayer + (off)))   // campo sem nome do CBasePlayer, por offset
 
 int CSwoop::CanSwoop(double_tap_s *pDT, int iDir)   // 0x123e90 [OK] (x87 lido do asm)
 {

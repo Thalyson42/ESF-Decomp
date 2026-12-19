@@ -8,8 +8,6 @@
 #include "gamerules.h"
 #include "esf_util.h"
 
-#define UE_INT(p, off)   (*(int *)((char *)(p) + (off)))
-#define UE_FLOAT(p, off) (*(float *)((char *)(p) + (off)))
 
 char IsNull(edict_t *pEdict);
 char IsNull(CBaseEntity *pEntity);

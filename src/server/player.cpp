@@ -819,8 +819,6 @@ void CBasePlayer::ImpulseCommands()
 // ESF: blobs de ki ao entrar, envia PowerLevel/maxspeed, WeaponList reduzida e SEM mensagens de Damage/Geiger/Train/Battery/Flashlight/Ammo.
 extern int gmsgResetHUD, gmsgInitHUD, gmsgBlobStart, gmsgInitHUDMap, gmsgHideWeapon, gmsgSetFOV, gmsgHealth, gmsgPowerLevel, gmsgWeaponList;
 extern int gInitHUD;
-#define ESF_PL_I(off)  (*(int *)((char *)this + (off)))
-#define ESF_PL_F(off)  (*(float *)((char *)this + (off)))
 
 void CBasePlayer::UpdateClientData(void)
 {

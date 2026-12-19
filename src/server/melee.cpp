@@ -11,7 +11,6 @@
 #include "melee.h"
 
 extern float meleeallowed;                       // [OK] cvar/flag global: CanDeploy testa meleeallowed.value != 0
-#define MP(p,type,off) (*(type *)((char *)(p) + (off)))
 
 void CMelee::Spawn(void)
 {

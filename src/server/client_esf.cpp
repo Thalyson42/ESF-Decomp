@@ -10,7 +10,6 @@
 #include "CBotManager.h"
 
 #include <ctype.h>
-#define UE_FLOAT(p, off) (*(float *)((char *)(p) + (off)))
 extern int gmsgSayText;
 extern int g_serveractive;
 extern CBotManager BotManager;

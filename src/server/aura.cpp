@@ -10,7 +10,6 @@
 #include "player_esf_manual.h"
 #include "esf_classes.h"
 #include "aura.h"
-#define AP(p,type,off) (*(type *)((char *)(p) + (off)))
 extern void UTIL_Model_AuraBend(int iPlayer);
 
 void CAura::Spawn(void)
