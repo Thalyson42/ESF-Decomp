@@ -8,7 +8,6 @@
 #include "player_esf_manual.h"
 #include "dragonball.h"
 
-#define PF(p, type, off) (*(type *)((char *)(p) + (off)))   // campo ESF do jogador por offset
 
 void CDragonBall::Spawn(void)
 {
@@ -98,16 +97,17 @@ void CDragonBall::PickupTouch(CBaseEntity *pOther)
 
     if (pOther->IsPlayer())
     {
+        CBasePlayer *pPl = (CBasePlayer *)pOther;
         // [OK] o jogador so pega se nao estiver em nenhum estado especial: +0x364 candy, +0x760 ja carrega esfera,
         // +0x334/+0x33c/+0x330/+0x32c/+0x770 flags de estado (nomes (asm ae213..ae247 confere a ordem)) e estiver vivo (IsAlive)
-        if (!PF(pOther, int, 0x364) && !PF(pOther, int, 0x760) && !PF(pOther, int, 0x334) &&
-            !PF(pOther, int, 0x33c) && !PF(pOther, int, 0x330) && !PF(pOther, int, 0x32c) &&
-            !PF(pOther, int, 0x770) && pOther->IsAlive())
+        if (!pPl->f_364 && !pPl->f_760 && !pPl->f_334 &&
+            !pPl->f_33c && !pPl->f_330 && !pPl->m_fBlocking &&
+            !pPl->f_770 && pOther->IsAlive())
         {
             EMIT_SOUND_DYN(ENT(pev), CHAN_WEAPON, "common/null.wav", 1.0, 0.8, 0, 100);
             UTIL_Remove(this);
-            PF(pOther, int, 0x760) = m_iNumber;                  // [OK] numero da esfera carregada
-            PF(pOther, float, 0x6c0) = 1.0 + gpGlobals->time;    // [OK]
+            pPl->f_760 = m_iNumber;                  // [OK] numero da esfera carregada
+            *(float *)&pPl->f_6c0 = 1.0 + gpGlobals->time;    // [OK]
             ((CBasePlayer *)pOther)->GiveNamedItem("weapon_dragonball");
             ((CBasePlayer *)pOther)->SelectItem("weapon_dragonball");
             g_pGameRules->DragonBallPickUp(m_iNumber, ENTINDEX(pOther->pev->pContainingEntity));   // [OK] vtable +0xf4
@@ -230,13 +230,13 @@ int CCariedDragonBall::GetItemInfo(ItemInfo *p)
 
 BOOL CCariedDragonBall::CanDeploy(void)
 {
-    return (unsigned)(PF(m_pPlayer, int, 0x760) - 1) <= 6;   // [OK] so com esfera 1..7 carregada
+    return (unsigned)((m_pPlayer)->f_760 - 1) <= 6;   // [OK] so com esfera 1..7 carregada
 }
 
 BOOL CCariedDragonBall::Deploy(void)
 {
     // [OK] modelo de terceira pessoa depende do numero da esfera
-    m_pPlayer->pev->weaponmodel = MAKE_STRING(dragonball_pmodels[PF(m_pPlayer, int, 0x760) - 1]);
+    m_pPlayer->pev->weaponmodel = MAKE_STRING(dragonball_pmodels[(m_pPlayer)->f_760 - 1]);
     m_flNextPrimaryAttack = m_flNextSecondaryAttack = UTIL_WeaponTimeBase() + 0.75;   // [OK] +0x9c/+0xa0
     return DefaultDeploy("dragonball");
 }
@@ -248,7 +248,7 @@ void CCariedDragonBall::Holster(int skiplocal)
     MESSAGE_END();
     DropBall();                                         // [OK]
     m_pPlayer->pev->weaponmodel = 0;
-    PF(m_pPlayer, int, 0x6c0) = 0;
+    (m_pPlayer)->f_6c0 = 0;
     m_pPlayer->m_flNextAttack = UTIL_WeaponTimeBase() + 0.5;   // [OK] player+0x264
     SetThink(&CBasePlayerItem::DestroyItem);            // [OK] a arma some apos 0.1 s
     pev->nextthink = gpGlobals->time + 0.1;
@@ -256,35 +256,35 @@ void CCariedDragonBall::Holster(int skiplocal)
 
 void CCariedDragonBall::DropBall(void)
 {
-    if (!PF(m_pPlayer, int, 0x760))
+    if (!(m_pPlayer)->f_760)
         return;
     UTIL_MakeVectors(m_pPlayer->pev->v_angle);
     Vector vecSrc = m_pPlayer->GetGunPosition();        // [OK] vtable +0x1e0
     Vector vecVel = gpGlobals->v_forward * 200 + m_pPlayer->pev->velocity;   // [OK]
-    CDragonBall::ThrowDragonBall(m_pPlayer->pev, vecSrc, vecVel, PF(m_pPlayer, int, 0x760));
-    PF(m_pPlayer, int, 0x760) = 0;
+    CDragonBall::ThrowDragonBall(m_pPlayer->pev, vecSrc, vecVel, (m_pPlayer)->f_760);
+    (m_pPlayer)->f_760 = 0;
 }
 
 void CCariedDragonBall::PrimaryAttack(void)
 {
-    if (!PF(m_pPlayer, int, 0x760))
+    if (!(m_pPlayer)->f_760)
         return;
-    if (PF(m_pPlayer, float, 0x6c0) >= gpGlobals->time)   // [OK] espera 1 s apos pegar
+    if ((*(float *)&(m_pPlayer)->f_6c0) >= gpGlobals->time)   // [OK] espera 1 s apos pegar
         return;
     m_pPlayer->SetAnimation((PLAYER_ANIM)5);
     UTIL_MakeVectors(m_pPlayer->pev->v_angle);
     Vector vecVel = gpGlobals->v_forward * 1000;
     Vector vecSrc = m_pPlayer->GetGunPosition();
-    CDragonBall::ThrowDragonBall(m_pPlayer->pev, vecSrc, vecVel, PF(m_pPlayer, int, 0x760));
-    PF(m_pPlayer, int, 0x760) = 0;
+    CDragonBall::ThrowDragonBall(m_pPlayer->pev, vecSrc, vecVel, (m_pPlayer)->f_760);
+    (m_pPlayer)->f_760 = 0;
     RetireWeapon();                                     // [OK] vtable +0x14c = CBasePlayerWeapon::RetireWeapon (relocacao)
 }
 
 void CCariedDragonBall::SecondaryAttack(void)
 {
-    if (!PF(m_pPlayer, int, 0x760))
+    if (!(m_pPlayer)->f_760)
         return;
-    if (PF(m_pPlayer, float, 0x6c0) >= gpGlobals->time)
+    if ((*(float *)&(m_pPlayer)->f_6c0) >= gpGlobals->time)
         return;
     m_pPlayer->SetAnimation((PLAYER_ANIM)6);
     DropBall();

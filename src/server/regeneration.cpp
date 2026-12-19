@@ -7,9 +7,6 @@
 #include "player.h"
 #include "player_esf_manual.h"
 #include "regeneration.h"
-#define RP(p,type,off) (*(type *)((char *)(p) + (off)))
-#define REGEN_ACTIVE 0x334      // [OK] flag "regenerando" do jogador
-#define REGEN_FLOAT  0x754      // [OK] asm 10df42: float 0 enquanto regenera, 1.0 em repouso
 
 void CRegeneration::Spawn(void)
 {
@@ -32,10 +29,10 @@ int CRegeneration::GetItemInfo(ItemInfo *p)
 BOOL CRegeneration::Deploy(void) { return DefaultDeploy("regeneration"); }
 void CRegeneration::StopRegen(void)
 {
-    if (RP(m_pPlayer, int, REGEN_ACTIVE))
+    if (m_pPlayer->f_334)
     {
-        RP(m_pPlayer, int, REGEN_ACTIVE) = 0;
-        RP(m_pPlayer, float, REGEN_FLOAT) = 1.0f;
+        m_pPlayer->f_334 = 0;
+        m_pPlayer->m_flSpeedMult = 1.0f;
         EMIT_SOUND_DYN(ENT(m_pPlayer->pev), CHAN_WEAPON, "common/null.wav", 1.0, 0.8, 0, 100);   // corta o som em loop
     }
 }
@@ -45,14 +42,14 @@ void CRegeneration::PrimaryAttack(void)
 {
     if (m_pPlayer->UseKi(20))                          // [OK] 20 de ki por tick
     {
-        if (!RP(m_pPlayer, int, REGEN_ACTIVE))
+        if (!m_pPlayer->f_334)
         {
-            RP(m_pPlayer, int, REGEN_ACTIVE) = 1;
-            RP(m_pPlayer, float, REGEN_FLOAT) = 0;
+            m_pPlayer->f_334 = 1;
+            m_pPlayer->m_flSpeedMult = 0;
             EMIT_SOUND_DYN(ENT(m_pPlayer->pev), CHAN_WEAPON, "weapons/regen.wav", 1.0, 0.8, 0, 100);
         }
         m_pPlayer->pev->health += 1.0f;                // [OK] +1 de vida por tick
-        float flMax = (float)RP(m_pPlayer, int, 0x24c); // [FIX] asm 10dfa2: fild DWORD [player+0x24c] (campo int, era lido como float)
+        float flMax = (float)m_pPlayer->f_24c; // [FIX] asm 10dfa2: fild DWORD [player+0x24c] (campo int, era lido como float)
         if (flMax < m_pPlayer->pev->health) m_pPlayer->pev->health = flMax;
     }
     m_flNextPrimaryAttack = UTIL_WeaponTimeBase() + 0.6;

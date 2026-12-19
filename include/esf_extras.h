@@ -59,6 +59,7 @@ extern cvar_t * nomeleehittime;
     int f_35c; \
     int f_360; \
     int f_364; \
+    int f_760;                /* [OK] numero da esfera carregada; hl.dll this+0x74c (Linux-0x14) */ \
     int f_368; \
     int f_374; \
     int f_378; \

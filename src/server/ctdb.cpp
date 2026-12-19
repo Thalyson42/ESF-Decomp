@@ -12,7 +12,6 @@
 #include "shenlong.h"
 #include "ctdb.h"
 
-#define PF(p, type, off) (*(type *)((char *)(p) + (off)))
 #define BALL(i) (((CDragonBall **)((char *)this + CTDB_BALLS))[i])
 extern int gmsgDragonBallEnt;
 extern cvar_t wishlimit;
@@ -48,8 +47,8 @@ void CHalfLifeCaptureTheDragonBalls::InitHUD(CBasePlayer *pl)
     for (int i = 1; i <= gpGlobals->maxClients; i++)      // [OK] esferas carregadas por jogadores
     {
         CBasePlayer *p = (CBasePlayer *)UTIL_PlayerByIndex(i);
-        if (p && p->IsPlayer() && PF(p, int, 0x760))
-            SendBallEnt(PF(p, int, 0x760) - 1, ENTINDEX(p->edict()), pl->edict());
+        if (p && p->IsPlayer() && (p)->f_760)
+            SendBallEnt((p)->f_760 - 1, ENTINDEX(p->edict()), pl->edict());
     }
     CHalfLifeTeamplay::InitHUD(pl);
 }
@@ -126,7 +125,7 @@ BOOL CHalfLifeCaptureTheDragonBalls::PlayerUses(CBasePlayer *pPlayer)
     {
         if ((pPlayer->pev->origin - BALL(i)->pev->origin).Length() < 100)   // [OK] perto de qualquer esfera
         {
-            PF(pPlayer, int, 0x348) = 1;                  // [OK] jogador esta fazendo o desejo
+            (pPlayer)->f_348 = 1;                  // [OK] jogador esta fazendo o desejo
             MESSAGE_BEGIN(MSG_ONE, gmsgVGUIMenu, NULL, pPlayer->edict());
                 WRITE_BYTE(31);                           // [OK] menu de desejos
             MESSAGE_END();
@@ -144,15 +143,15 @@ BOOL CHalfLifeCaptureTheDragonBalls::PlayerUses(CBasePlayer *pPlayer)
 
 void CHalfLifeCaptureTheDragonBalls::FinishWish(CBasePlayer *pPlayer, int iPoints)
 {
-    PF(pPlayer, int, 0x348) = 0;
+    (pPlayer)->f_348 = 0;
     GR_F(this, int, CTDB_WISH_AVAILABLE) = 0;
-    PF(pPlayer, int, 0x738) += iPoints;                   // [OK] pontos de desejo do jogador
+    (pPlayer)->f_738 += iPoints;                   // [OK] pontos de desejo do jogador
     MESSAGE_BEGIN(MSG_ALL, gmsgScoreInfo);
         WRITE_BYTE(ENTINDEX(pPlayer->edict()));
         WRITE_SHORT((int)pPlayer->pev->frags);
-        WRITE_SHORT(PF(pPlayer, int, 0x984));
-        WRITE_SHORT(PF(pPlayer, int, 0x738));
-        WRITE_SHORT(PF(pPlayer->pev, int, 0x20c));        // [OK] pev->playerclass (+0x20c; as mortes são o 2º short, +0x984)
+        WRITE_SHORT((pPlayer)->f_984);
+        WRITE_SHORT((pPlayer)->f_738);
+        WRITE_SHORT(pPlayer->pev->playerclass);        // [OK] pev->playerclass (+0x20c; as mortes são o 2º short, +0x984)
         WRITE_SHORT(GetTeamIndex(pPlayer->m_szTeamName) + 1);
     MESSAGE_END();
     GR_F(this, CShenlong *, CTDB_SHENLONG)->GrantWish();
@@ -166,13 +165,13 @@ void CHalfLifeCaptureTheDragonBalls::FinishWish(CBasePlayer *pPlayer, int iPoint
 
 BOOL CHalfLifeCaptureTheDragonBalls::ClientCommand(CBasePlayer *pPlayer, const char *pcmd)
 {
-    BOOL fCan = GR_F(this, int, CTDB_WISH_AVAILABLE) && PF(pPlayer, int, 0x348) && GR_F(this, int, CTDB_GATHERED);
+    BOOL fCan = GR_F(this, int, CTDB_WISH_AVAILABLE) && (pPlayer)->f_348 && GR_F(this, int, CTDB_GATHERED);
     if (!strcmp(pcmd, "immortality"))
     {
         if (fCan)
         {
-            PF(pPlayer, int, 0x34c) = 1;                  // [OK] imortal por 45 s
-            PF(pPlayer, float, 0x73c) = gpGlobals->time + 45;
+            (pPlayer)->f_34c = 1;                  // [OK] imortal por 45 s
+            (pPlayer)->f_73c = gpGlobals->time + 45;
             FinishWish(pPlayer, 1);
         }
     }
@@ -223,7 +222,7 @@ void CHalfLifeCaptureTheDragonBalls::Think(void)
                 if (p && p->IsPlayer())
                 {
                     int t = GetTeamIndex(p->m_szTeamName) + 1;
-                    if (t) iTeamPts[t] += PF(p, int, 0x738);
+                    if (t) iTeamPts[t] += (p)->f_738;
                 }
             }
             for (int t = 1; t <= 31; t++)
