@@ -14,9 +14,9 @@ struct danger_info_s;
 #define BOT_ENEMY_DELAY(b)   BOTF(b, float, 0xb3c)           // [?] proximo instante para reavaliar inimigos
 #define BOT_FASTMODE(b)      BOTF(b, short, 0xba4)           // [?] >0 = sem atraso geral
 #define BOT_TASKMODE(b)      BOTF(b, int, 0x1068)            // [?] 12 = combo ativo
-#define BOT_P37C(b)          BOTF(b, int, 0x37c)             // [?] flag de estado do jogador (lutando/voando)
-#define BOT_P3E4(b)          BOTF(b, int, 0x3e4)             // [?] estado: 3/4/5 = defendendo/preso
-#define BOT_P770(b)          BOTF(b, int, 0x770)             // [?] 
+#define BOT_P37C(b)          (((CBasePlayer *)(b))->f_37c)             // [?] flag de estado do jogador (lutando/voando)
+#define BOT_P3E4(b)          (((CBasePlayer *)(b))->m_Melee.m_iThrowState)             // [?] estado: 3/4/5 = defendendo/preso
+#define BOT_P770(b)          (((CBasePlayer *)(b))->f_770)             // [?] 
 #define BOT_COMBO(b)         BOTF(b, CBotCombo *, 0x1070)    // combo em andamento
 
 enum EComboType { COMBO_0 = 0 };

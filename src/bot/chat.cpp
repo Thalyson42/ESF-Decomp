@@ -835,7 +835,7 @@ void CChatClass::LetBotSayAWelcomeSentence(CBot *pBot)
         MakeChatSentence(BOTF(pBot, bot_personality_s *, 0xa04), pSel->pszText, szText);
     else
         strcpy(szText, pSel->pszText);
-    FillInNames(pBot, szText, (char *)pBot + 0xc4c, szName, (char *)STRING(pBot->pev->netname));
+    FillInNames(pBot, szText, (&BOTF(pBot, char, 0xc4c)), szName, (char *)STRING(pBot->pev->netname));
 }
 
 // fala espontanea: frases do no "All" da lista normal
@@ -866,7 +866,7 @@ void CChatClass::LetBotSaySomething(CBot *pBot)
         MakeChatSentence(BOTF(pBot, bot_personality_s *, 0xa04), pSel->pszText, szText);
     else
         strcpy(szText, pSel->pszText);
-    FillInNames(pBot, szText, (char *)pBot + 0xc4c, szName, szOwn);
+    FillInNames(pBot, szText, (&BOTF(pBot, char, 0xc4c)), szName, szOwn);
 }
 
 static void BotReactToPlayer(CChatClass *pThis, CBot *pBot, CBasePlayer *pOther, TList<CChatClass::CChatNode *> *pList,
@@ -893,7 +893,7 @@ static void BotReactToPlayer(CChatClass *pThis, CBot *pBot, CBasePlayer *pOther,
         pThis->MakeChatSentence(BOTF(pBot, bot_personality_s *, 0xa04), pSel->pszText, szText);
     else
         strcpy(szText, pSel->pszText);
-    pThis->FillInNames(pBot, szText, (char *)pBot + 0xc4c, szName, (char *)STRING(pBot->pev->netname));
+    pThis->FillInNames(pBot, szText, (&BOTF(pBot, char, 0xc4c)), szName, (char *)STRING(pBot->pev->netname));
 }
 
 void CChatClass::LetBotTaunt(CBot *pBot, CBasePlayer *pVictim)
@@ -993,7 +993,7 @@ void CChatClass::LetBotCheckForReply(CBot *pBot)
             MakeChatSentence(BOTF(pBot, bot_personality_s *, 0xa04), pSel->pszText, szText);
         else
             strcpy(szText, pSel->pszText);
-        FillInNames(pBot, szText, (char *)pBot + 0xc4c, szName, szOwn);
+        FillInNames(pBot, szText, (&BOTF(pBot, char, 0xc4c)), szName, szOwn);
     }
     for (int i = 4; i >= 0; i--)
         FreeChoiceList(&aSub[i]);

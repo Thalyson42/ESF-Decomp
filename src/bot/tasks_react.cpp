@@ -30,7 +30,7 @@ BOOL CWallJumpTask::ReactOnDanger(danger_info_s *pDanger)
         return FALSE;
     if (((CBasePlayer *)(m_pBot))->f_6c8 != 0)                                    // [OK]
         return FALSE;
-    return BOTF(m_pBot, int, 0x3e4) != 3;            // [OK] BOT_P3E4: 3 = defendendo
+    return ((CBasePlayer *)(m_pBot))->m_Melee.m_iThrowState != 3;            // [OK] BOT_P3E4: 3 = defendendo
 }
 
 BOOL CPowerUpTask::ReactOnDanger(danger_info_s *pDanger)

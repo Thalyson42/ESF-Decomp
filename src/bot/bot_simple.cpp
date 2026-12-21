@@ -46,7 +46,7 @@ BOOL CBot::BotCanAscend(void)
         return FALSE;
     if (((CBasePlayer *)(this))->f_364 || ((CBasePlayer *)(this))->f_334 || ((CBasePlayer *)(this))->f_330 || ((CBasePlayer *)(this))->m_fPoweredUp
         || ((CBasePlayer *)(this))->m_fBlocking || ((CBasePlayer *)(this))->f_340 || ((CBasePlayer *)(this))->f_770 || ((CBasePlayer *)(this))->f_37c
-        || BOTF(this, int, 0x478) || ((CBasePlayer *)(this))->f_6bc)
+        || ((CBasePlayer *)(this))->m_Melee.f_0f8 || ((CBasePlayer *)(this))->f_6bc)
         return FALSE;
     if (!IsAlive())                                                           // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
@@ -194,7 +194,7 @@ void CBot::GoToAnPreviousLocation(void)
     // 5 posicoes recentes (16 bytes: pos + instante) a partir de +0x6d4; percorre do mais novo ao mais antigo [OK]
     for (int i = 4; i >= 0; i--)
     {
-        char *pEntry = (char *)this + 0x6d4 + i * 16;
+        char *pEntry = (char *)((CBasePlayer *)this)->f_6d4 + i * 16;
         if (gpGlobals->time - 15.0f < *(float *)(pEntry + 12) && CanReachPoint(*(Vector *)pEntry))
         {
             int iDir = UTIL_EntDir(this, *(Vector *)pEntry);                  // [OK] asm 171817 (Vector por valor)
@@ -260,7 +260,7 @@ void CBot::BotThink(void)
         BotPerformTasks();
         BotAim();
         if (!g_pBotManager[0xd48])
-            memset((char *)this + 0xd68, 0, 12);
+            memset((&BOTF(this, char, 0xd68)), 0, 12);
         if (*(int *)((char *)pev + 0x108) == 11 && BOTF(this, float, 0xbfc) != 0.0f)
         {
             if (g_pBotManager[0xd48]) SetSwoopButton();
@@ -302,7 +302,7 @@ void CBot::CheckNecessarilyThings(void)
     else
     {
         BOOL fSkipWall = (pTask && iCur == 18);
-        if (!fSkipWall && (((CBasePlayer *)(this))->f_6c8 || (((CBasePlayer *)(this))->f_37c && BOTF(this, int, 0x3e4) == 3)))
+        if (!fSkipWall && (((CBasePlayer *)(this))->f_6c8 || (((CBasePlayer *)(this))->f_37c && ((CBasePlayer *)(this))->m_Melee.m_iThrowState == 3)))
             iNew = 18;                                             // wall jump
         else if (((CBasePlayer *)(this))->f_770)
             iNew = 10;                                             // ascender
@@ -312,8 +312,8 @@ void CBot::CheckNecessarilyThings(void)
             fFreeState = TRUE;
         else
         {
-            int iMelee = BOTF(this, int, 0x49c);
-            int iSt = BOTF(this, int, 0x3e4);
+            int iMelee = ((CBasePlayer *)(this))->m_Melee.m_Mode;
+            int iSt = ((CBasePlayer *)(this))->m_Melee.m_iThrowState;
             if (iSt == 4)                                          iNew = 20;
             else if (iMelee == 2)                                  iNew = 2;
             else if (iSt == 5)                                     iNew = 28;
@@ -609,7 +609,7 @@ BOOL CBot::CanAttackPlayer(CBasePlayer *pPlayer)
         return FALSE;
     if (!pPlayer->IsAlive())                                                  // [OK] vtable +0x8c = IsAlive (relocacao)
         return FALSE;
-    if (BOTF(pPlayer, int, 0x4c4))                                            // [OK] asm 15347a
+    if (((CBasePlayer *)(pPlayer))->m_Melee.m_fInAdvMelee)                                            // [OK] asm 15347a
         return FALSE;
     // g_pGameRules->vtbl+0x44 (slot ~16): CanHavePlayerItem-like "FPlayerCanTakeDamage" [OK] asm 153486..153499: vptr+0x44, slot 0x40, args (rules, bot, alvo)
     return g_pGameRules->FPlayerCanTakeDamage(this, pPlayer) ? TRUE : FALSE;
@@ -1160,7 +1160,7 @@ BOOL CBot::CheckForHuntEnemy(void)
 
         for (int k = 4; k >= 0; k--)                                          // historico de posicoes do alvo
         {
-            float *pPos = &BOTF(pPl, float, 0x6d4 + k * 16);
+            float *pPos = &((CBasePlayer *)(pPl))->f_6d4[k][0];
             Vector vecTrail(pPos[0], pPos[1], pPos[2]);
             if (gpGlobals->time - 15.0 > pPos[3])
                 continue;
@@ -1193,7 +1193,7 @@ BOOL CBot::CheckForHuntEnemy(void)
     {
         for (int j = 0; j < 4; j++)                                           // 0x1038.. -> 0x1048..
             BOTF(this, int, 0x1048 + j * 4) = BOTF(this, int, 0x1038 + j * 4);
-        float *pPos = &BOTF(pTarget, float, 0x6d4 + sBestIdx * 16);
+        float *pPos = &((CBasePlayer *)(pTarget))->f_6d4[sBestIdx][0];
         for (int j = 0; j < 4; j++)
             BOTF(this, float, 0x1038 + j * 4) = pPos[j];
         BOTF(this, int, 0x105c) = 0;
@@ -1327,7 +1327,7 @@ void CBot::ClearMeleeComboList(void)
 // Define quanto tempo carregar o combo (+0xb90) e quais botoes/direcoes usar (+0xb9c mascara, +0xb94/+0xb98 botao)
 int CBot::SetComboChargeButton(MELEE_STRENGTH iStrength, int iButtons)
 {
-    CPlayerMelee *pMelee = (CPlayerMelee *)((char *)this + 0x380);            // [OK] a3 + 896
+    CPlayerMelee *pMelee = &((CBasePlayer *)this)->m_Melee;            // [OK] a3 + 896
     float *pVals = (float *)pMelee->GetSkillValues();
     float r0 = RANDOM_FLOAT(pVals[0], pVals[1]);                              // [OK] asm 155e8a..155f0b: (v[0],v[1]), (v[1],v[2]), (v[2],v[3])
     float r1 = RANDOM_FLOAT(pVals[1], pVals[2]);
@@ -1839,7 +1839,7 @@ void CBot::Spawn(void)
     BOTF(this, int, 0x1030) = 0;
     BOTF(this, Vector, 0xff8) = Vector(0, 0, 0);
     BOTF(this, int, 0x1004) = 0;
-    memset((char *)this + 0x1008, -1, 24);                                    // [OK] wp atual + historico = -1
+    memset((&BOTF(this, char, 0x1008)), -1, 24);                                    // [OK] wp atual + historico = -1
     BOTF(this, float, 0x1020) = gpGlobals->time;
     BOTF(this, int, 0x1024) = -1;
     BOTF(this, int, 0x1028) = 0;
@@ -2009,12 +2009,12 @@ void CBot::ChargeMeleeCombo(void)
             else
             {
                 float flStun = 0.0f;
-                CBasePlayer *pEnemy = BOTF(this, CBasePlayer *, 0x4a8);       // [OK] asm 1561c1..1561d4: [this+0x4a8]+0x380 -> GetStunTime
+                CBasePlayer *pEnemy = ((CBasePlayer *)(this))->m_Melee.m_pDefender;       // [OK] asm 1561c1..1561d4: [this+0x4a8]+0x380 -> GetStunTime
                 if (pEnemy)
-                    flStun = ((CPlayerMelee *)((char *)pEnemy + 0x380))->GetStunTime();
+                    flStun = (&((CBasePlayer *)pEnemy)->m_Melee)->GetStunTime();
                 if (flStun > 0.0f)
                 {
-                    CPlayerMelee *pMe = (CPlayerMelee *)((char *)this + 0x380);
+                    CPlayerMelee *pMe = &((CBasePlayer *)this)->m_Melee;
                     float flLeft = flStun - pMe->TotalCmbTime();              // [OK] asm 0x156200: fsubr -> flStun - TotalCmbTime
                     float *pVals = (float *)pMe->GetSkillValues();
                     if (flLeft <= pVals[3])
@@ -2251,7 +2251,7 @@ struct swoop_choice_s { int iExcludeType; int iDir; int iCombo; int iWeight; };
 
 static EComboType PickSwoopChain(CBot *pBot, swoop_choice_s *pChoices, int nChoices)
 {
-    int iType = BOTF(pBot, int, 0x504);
+    int iType = ((CBasePlayer *)(pBot))->m_Swoop.m_iType;
     int iTotal = 0;
     int aLo[5], aHi[5], aId[5], n = 0;
     for (int i = 0; i < nChoices; i++)

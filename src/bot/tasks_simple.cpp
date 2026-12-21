@@ -20,7 +20,7 @@ void CAscendTask::TaskThink(void)
 
 void CRecoverMeleeTask::TaskThink(void)
 {
-    if (BOT_P37C(m_pBot) && (BOTF(m_pBot, int, 0x49c) == 6 || BOT_P3E4(m_pBot)))   // [OK]
+    if (BOT_P37C(m_pBot) && (((CBasePlayer *)(m_pBot))->m_Melee.m_Mode == 6 || BOT_P3E4(m_pBot)))   // [OK]
         m_pEdict->v.button |= 3;   // botoes ATTACK|JUMP
     else
         TASK_DONE();
@@ -96,7 +96,7 @@ void CIdleTask::TaskThink(void)
     BOOL fStay = (g_pBotManager && g_pBotManager[0xd4b]) || ((CBasePlayer *)(m_pBot))->f_364;   // [OK]
     if (!fStay)
     {
-        unsigned int uMode = BOTF(m_pBot, int, 0x49c) - 9;                 // [OK] 9 ou 10
+        unsigned int uMode = ((CBasePlayer *)(m_pBot))->m_Melee.m_Mode - 9;                 // [OK] 9 ou 10
         if (uMode <= 1 || (BOT_P3E4(m_pBot) == 4 && BOT_P37C(m_pBot)))
             fStay = TRUE;
         if (!fStay)
@@ -501,7 +501,7 @@ void CBlockTask::TaskThink(void)
 {
     m_pBot->ResetMoveSpeed();
     BOOL fStop = (TASKF(float, 0x18) < gpGlobals->time &&           // [OK] fim do tempo de bloqueio...
-                  !(((CBasePlayer *)(m_pBot))->m_fBlockStruggling || BOTF(m_pBot, int, 0x49c) == 2 || BOTF(m_pBot, short, 0xa18) > 159))
+                  !(((CBasePlayer *)(m_pBot))->m_fBlockStruggling || ((CBasePlayer *)(m_pBot))->m_Melee.m_Mode == 2 || BOTF(m_pBot, short, 0xa18) > 159))
                  || (int)m_pEdict->v.fuser4 <= 7;                   // [OK] ...ou ki acabou (1e-44 = int 7)
     if (fStop)
     {
@@ -1083,7 +1083,7 @@ BOOL CAbsorbHealthTask::ShootAbsorbHealthBeams(void)
         if (!m_pBot->CanAttackPlayer(pTarget))
             continue;
         float flFrac = 0.95f;                                      // [OK] "33s?" = 0x3f733333
-        int iDiff = ((CBasePlayer *)(m_pBot))->m_iPowerLevel - *(int *)((char *)pTarget + 0x744);   // [OK] asm 14fe17..14fe23: bot[0x744] - alvo[0x744] contador do jogador (+0x744)
+        int iDiff = ((CBasePlayer *)(m_pBot))->m_iPowerLevel - ((CBasePlayer *)pTarget)->m_iPowerLevel;   // [OK] asm 14fe17..14fe23: bot[0x744] - alvo[0x744] contador do jogador (+0x744)
         if (iDiff > 0)
             flFrac = (float)iDiff / 10000000.0f;                      // asm 0x14fe31: fdiv com constante float
         if (flFrac < 0.05) flFrac = 0.05f;                          // [OK] limita entre 5% e 95%
@@ -1151,7 +1151,7 @@ void CHuntEnemyTask::TaskThink(void)
                     float flNearest = 9999.9f;
                     for (int i = 4; i >= 0; i--)
                     {
-                        float *pTrail = (float *)((char *)pHunted + 0x6d4 + i * 16);   // x,y,z,tempo
+                        float *pTrail = (float *)((char *)((CBasePlayer *)pHunted)->f_6d4 + i * 16);   // x,y,z,tempo
                         if (gpGlobals->time - 15.0f > pTrail[3])
                             continue;                           // [OK] ponto velho (> 15 s)
                         Vector vecTrail(pTrail[0], pTrail[1], pTrail[2]);
@@ -1168,7 +1168,7 @@ void CHuntEnemyTask::TaskThink(void)
                     }
                     if (iBest > -1)
                     {
-                        float *pTrail = (float *)((char *)pHunted + 0x6d4 + iBest * 16);
+                        float *pTrail = (float *)((char *)((CBasePlayer *)pHunted)->f_6d4 + iBest * 16);
                         BOTF(m_pBot, float, 0x1048) = BOTF(m_pBot, float, 0x1038);   // guarda o ponto anterior
                         BOTF(m_pBot, float, 0x104c) = BOTF(m_pBot, float, 0x103c);
                         BOTF(m_pBot, float, 0x1050) = BOTF(m_pBot, float, 0x1040);
@@ -1319,18 +1319,18 @@ void CFinishMeleeTask::TaskThink(void)
 {
     if (((CBasePlayer *)(m_pBot))->f_37c)                                  // [OK] em combate corpo a corpo
     {
-        int iState = BOTF(m_pBot, int, 0x49c);
+        int iState = ((CBasePlayer *)(m_pBot))->m_Melee.m_Mode;
         if (iState == 1 || iState == 3 || iState == 5)
         {
             m_pBot->ResetMoveSpeed();
-            if (iState == 1 && BOTF(m_pBot, int, 0x438) < TASKF(char, 0x2a) && (int)m_pEdict->v.fuser4 > 150)   // [OK] ainda faltam golpes
+            if (iState == 1 && ((CBasePlayer *)(m_pBot))->m_Melee.m_iPunchCount < TASKF(char, 0x2a) && (int)m_pEdict->v.fuser4 > 150)   // [OK] ainda faltam golpes
                 return;
-            if (TASKF(short, 0x28) != 1 && BOTF(m_pBot, int, 0x49c) != 3)
+            if (TASKF(short, 0x28) != 1 && ((CBasePlayer *)(m_pBot))->m_Melee.m_Mode != 3)
             {
                 // modo arremesso
-                if (TASKF(short, 0x28) != 2 && BOTF(m_pBot, int, 0x49c) != 5)
+                if (TASKF(short, 0x28) != 2 && ((CBasePlayer *)(m_pBot))->m_Melee.m_Mode != 5)
                     return;
-                if (BOTF(m_pBot, float, 0x41c) * 100.0f >= 30.0f)    // [OK] asm 0x14a190: constantes float; +0x41c = fracao/forca do golpe
+                if (((CBasePlayer *)(m_pBot))->m_Melee.f_09c * 100.0f >= 30.0f)    // [OK] asm 0x14a190: constantes float; +0x41c = fracao/forca do golpe
                 {
                     CBasePlayer *pVictim = TASKF(CBasePlayer *, 0x2c);
                     if (!m_pBot->IsValidEnemy(pVictim) || !IsValidThrowVictim(pVictim))
@@ -1372,9 +1372,9 @@ void CCounterMeleeTask::TaskThink(void)
     if (((CBasePlayer *)(m_pBot))->f_37c)                                  // [OK]
     {
         m_pBot->ResetMoveSpeed();
-        if (!BOTF(m_pBot, int, 0x480))
+        if (!((CBasePlayer *)(m_pBot))->m_Melee.f_100)
             m_pEdict->v.button |= IN_ATTACK;                       // [OK]
-        unsigned int uIdx = BOTF(m_pBot, int, 0x49c) - 3;
+        unsigned int uIdx = ((CBasePlayer *)(m_pBot))->m_Melee.m_Mode - 3;
         if (uIdx <= 8)
         {
             switch (uIdx)
@@ -1384,7 +1384,7 @@ void CCounterMeleeTask::TaskThink(void)
                 return;
             case 1: case 6: case 7: case 8:
             {
-                bot_btn_list_s *pList = (bot_btn_list_s *)((char *)m_pBot + 0xb84);   // [OK]
+                bot_btn_list_s *pList = (bot_btn_list_s *)(&BOTF(m_pBot, char, 0xb84));   // [OK]
                 if (!pList->head)
                     return;                                        // [OK] fila vazia: espera
                 bot_btn_node_s *pNode = pList->head;               // consome o primeiro botao
@@ -1508,7 +1508,7 @@ void CNormalMovementTask::BotLook(void)
 {
     if (BOTF(m_pBot, float, 0xd88) > gpGlobals->time)
         return;
-    bot_look_entry_s *pTable = (bot_look_entry_s *)((char *)m_pBot + 0xd90);
+    bot_look_entry_s *pTable = (bot_look_entry_s *)(&BOTF(m_pBot, char, 0xd90));
     int iBest = -1;
     float flBest = 0;
     int i = 0;
@@ -1601,7 +1601,7 @@ void CNormalMovementTask::CheckFOV(void)
 {
     if (BOTF(m_pBot, float, 0xd88) > gpGlobals->time)
         return;
-    bot_look_entry_s *pTable = (bot_look_entry_s *)((char *)m_pBot + 0xd90);
+    bot_look_entry_s *pTable = (bot_look_entry_s *)(&BOTF(m_pBot, char, 0xd90));
     float flLeft = pTable[0].m_flDist, flRight = pTable[18].m_flDist, flFront = pTable[10].m_flDist;   // [OK] +0xd90, +0xfd0, +0xed0
     if (70.0f > flLeft && 70.0f > flRight)                        // [OK] bloqueado dos dois lados
     {
@@ -2515,7 +2515,7 @@ int CCombatTask::GetAttackPercent(CBasePlayer *pEnemy, int iAttack)
             }
         }
     }
-    else if (((CBasePlayer *)(pEnemy))->f_37c && (unsigned)(BOTF(pEnemy, int, 0x3e4) - 3) <= 1)
+    else if (((CBasePlayer *)(pEnemy))->f_37c && (unsigned)(((CBasePlayer *)(pEnemy))->m_Melee.m_iThrowState - 3) <= 1)
     {
         fS2 *= 1.75; fSC *= 1.75;                                   // [OK] inimigo preso/defendendo
     }
@@ -2706,7 +2706,7 @@ void CCombatTask::AttackWithMelee(BOOL fCombo)
         iW23 = 0;
         iW20 = 0;
     }
-    if (BOTF(pEnemy, int, 0x3e4) == 1)
+    if (((CBasePlayer *)(pEnemy))->m_Melee.m_iThrowState == 1)
         iW20 = (int)(iW20 * 1.5);
     int iKi = (int)m_pEdict->v.fuser4;
     if ((int)flDist / 400 > iKi / 200 - 1)

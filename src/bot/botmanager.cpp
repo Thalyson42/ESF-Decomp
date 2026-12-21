@@ -870,7 +870,7 @@ void CBotManager::BotBalanceTeamsThink(void)
                 continue;
             if (IsBotPlayer(pPl) && pPl->pev->team == 1)
             {
-                *(short *)((char *)pPl + 0x1060) = 2;
+                BOTF(pPl, short, 0x1060) = 2;
                 g_pGameRules->ClientCommand(pPl, "jointeam");                 // [OK] gamerules slot +0x60 = ClientCommand (relocacao)
                 nTeam1--;
                 if (nTeam1 <= nTeam2)
@@ -887,7 +887,7 @@ void CBotManager::BotBalanceTeamsThink(void)
                 continue;
             if (IsBotPlayer(pPl) && pPl->pev->team == 2)
             {
-                *(short *)((char *)pPl + 0x1060) = 1;
+                BOTF(pPl, short, 0x1060) = 1;
                 g_pGameRules->ClientCommand(pPl, "jointeam");
                 return;                                                       // so move um (assimetria do original)
             }
@@ -959,7 +959,7 @@ void CBotManager::BotFillThink(void)
 static void KickBotPlayer(CBasePlayer *p)
 {
     char szCmd[64];
-    *((char *)p + 0xa08) = 1;                                          // [OK] CBot: sendo expulso
+    BOTF(p, char, 0xa08) = 1;                                          // [OK] CBot: sendo expulso
     sprintf(szCmd, "kick \"%s\"\n", STRING(p->pev->netname));                 // netname = pev+0x1d0 + gpGlobals->pStringBase
     g_engfuncs.pfnServerCommand(szCmd);
 }
@@ -1023,8 +1023,8 @@ void CBotManager::ChangeBotSkill(short sSkill)
             continue;
         if (IsBotPlayer(pPl))
         {
-            *(char *)((char *)pPl + 0x9fc) = (char)(sSkill - 1);              // nivel de skill
-            *(char **)((char *)pPl + 0xa00) = (char *)this + sSkill * 0x44 + 3884;   // tabela de skill (+0xf70 + (n-1)*0x44)
+            BOTF(pPl, char, 0x9fc) = (char)(sSkill - 1);              // nivel de skill
+            BOTF(pPl, char *, 0xa00) = (char *)this + sSkill * 0x44 + 3884;   // tabela de skill (+0xf70 + (n-1)*0x44)
         }
     }
     if ((float)(sSkill - 1) != CVAR_GET_FLOAT("sv_botskill"))
@@ -1349,7 +1349,7 @@ void CBotManager::DisconnectPlayer(edict_t *pEdict)
     CBot *pBot = (CBot *)pPl;
     f_004--;
 
-    short sSBot = *(short *)((char *)pBot + 0xba4);
+    short sSBot = BOTF(pBot, short, 0xba4);
     if (sSBot > 0)
     {
         f_02c--;
@@ -1357,9 +1357,9 @@ void CBotManager::DisconnectPlayer(edict_t *pEdict)
             CVAR_SET_FLOAT("mp_plcatchup", f_028);
     }
 
-    if (!*((char *)pBot + 0xa08))                                      // nao foi expulso -> guardar para restaurar
+    if (!BOTF(pBot, char, 0xa08))                                      // nao foi expulso -> guardar para restaurar
     {
-        void *pPers = *(void **)((char *)pBot + 0xa04);
+        void *pPers = BOTF(pBot, void *, 0xa04);
         short sPersIdx = -1;
         if (pPers)
             for (int k = 0; k <= 8; k++)
@@ -1370,11 +1370,11 @@ void CBotManager::DisconnectPlayer(edict_t *pEdict)
                 }
 
         unsigned char *pE = (unsigned char *)operator new(52);
-        pE[0] = *(unsigned char *)((char *)pBot + 0x9fc);                     // skill
+        pE[0] = BOTF(pBot, unsigned char, 0x9fc);                     // skill
         pE[1] = (unsigned char)sPersIdx;                                      // personalidade
-        *(short *)(pE + 2) = *(short *)((char *)pBot + 0x9f0);                // classe
-        *(short *)(pE + 4) = *(short *)((char *)pBot + 0x1060);               // time desejado
-        strncpy((char *)pE + 6, (char *)pBot + 0xac4, 31);                    // nome
+        *(short *)(pE + 2) = BOTF(pBot, short, 0x9f0);                // classe
+        *(short *)(pE + 4) = BOTF(pBot, short, 0x1060);               // time desejado
+        strncpy((char *)pE + 6, (&BOTF(pBot, char, 0xac4)), 31);                    // nome
         pE[0x26] = 0;
         *(short *)(pE + 0x28) = sSBot;
         *(float *)(pE + 0x30) = gpGlobals->time;
@@ -1401,7 +1401,7 @@ void CBotManager::DisconnectPlayer(edict_t *pEdict)
     pBot->KillCurrentTask();
     struct sllnode_s { void *pData; sllnode_s *pNext; sllnode_s *pPrev; };
     struct sll_s { sllnode_s *pHead; sllnode_s *pTail; };
-    sll_s *pTaskList = (sll_s *)((char *)pBot + 0xb84);                       // [OK] asm 13fdb1..13fde3: lista em this+0xb84 {head,tail} lista de 0xb84
+    sll_s *pTaskList = (sll_s *)(&BOTF(pBot, char, 0xb84));                       // [OK] asm 13fdb1..13fde3: lista em this+0xb84 {head,tail} lista de 0xb84
     for (sllnode_s *p = pTaskList->pHead; p; )
     {
         sllnode_s *pNext = p->pNext;

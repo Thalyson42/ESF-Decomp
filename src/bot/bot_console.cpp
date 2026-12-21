@@ -258,7 +258,7 @@ void HandleNormalBotCommands(void)
         }
         if (IsBot(pBot))
         {
-            *(short *)((char *)pBot + 0x1060) = (short)iTeam;       // [FIX] asm 169b66: mov WORD [bot+0x1060],di (era int)
+            BOTF(pBot, short, 0x1060) = (short)iTeam;       // [FIX] asm 169b66: mov WORD [bot+0x1060],di (era int)
             g_pGameRules->ClientCommand(pBot, "jointeam");
         }
         else
