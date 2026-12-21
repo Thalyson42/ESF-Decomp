@@ -153,7 +153,7 @@ void CBlindedTask::TaskThink(void)
 
 void CShootLaser1Task::TaskThink(void)
 {
-    CBasePlayer *pEnemy = TASKF(CBasePlayer *, 0x10);                  // [OK]
+    CBasePlayer *pEnemy = m_pEnemy;                  // [OK]
     if (pEnemy && TASKF(float, 0x18) >= gpGlobals->time               // [OK] fim da tarefa
         && (double)((CBasePlayer *)(m_pBot))->f_24c > m_pEdict->v.health   // [OK]
         && 150.0 <= m_pEdict->v.fuser4)                // [OK]
@@ -223,7 +223,7 @@ void CNormalJumpTask::TaskThink(void)
 // ---- CShootNonChargebleTask ----
 void CShootNonChargebleTask::TaskThink(void)
 {
-    CBasePlayer *pEnemy = TASKF(CBasePlayer *, 0x10);                  // [OK]
+    CBasePlayer *pEnemy = m_pEnemy;                  // [OK]
     if (!pEnemy)
     {
         if (gpGlobals->time - 2.0 <= BOTF(m_pBot, float, 0xb40))       // [OK] perdeu o alvo ha menos de 2 s
@@ -690,7 +690,7 @@ void CKameTorpTask::TaskThink(void)
         }
         else if (TASKF(float, 0x30) >= gpGlobals->time)
         {
-            if ((int)m_pEdict->v.fuser4 > 10 && !m_pBot->CanAttackPlayer(TASKF(CBasePlayer *, 0x10)))
+            if ((int)m_pEdict->v.fuser4 > 10 && !m_pBot->CanAttackPlayer(m_pEnemy))
                 return;
         }
         if (!RANDOM_LONG(0, 4))

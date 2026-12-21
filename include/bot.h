@@ -6,7 +6,9 @@ struct danger_info_s;
 // campos do CBot por offset: ate 0x9e0 = campos do CBasePlayer (offsets do Linux); a partir de 0x9e0 = area propria do CBot (m_BotData)
 #define BOT_DATA_BASE 0x9e0
 #define BOTF(b, type, off) (*(type *)(((off) >= BOT_DATA_BASE) ? ((char *)((CBot *)(b))->m_BotData + ((off) - BOT_DATA_BASE)) : ((char *)(b) + (off))))
-#define TASKF(type, off)    (*(type *)((char *)this + (off)))   // campo proprio da tarefa por offset (a partir de this)
+// campos das tarefas por offset (Linux, a partir de this): +0x18..+0x50 = area propria m_TaskData (CBaseTask), alocada junto da tarefa
+#define TASK_DATA_BASE 0x18
+#define TASKF(type, off)    (*(type *)(((off) >= TASK_DATA_BASE) ? ((char *)m_TaskData + ((off) - TASK_DATA_BASE)) : ((char *)this + (off))))   // campo proprio da tarefa por offset (a partir de this)
 #define BOT_ENEMY(b)         BOTF(b, CBasePlayer *, 0xb6c)   // inimigo atual
 #define BOT_SKILL(b)         BOTF(b, float *, 0xa00)         // [?] tabela de habilidade: [0],[1] atraso geral; [0x30/4],[0x34/4] atraso de inimigo
 #define BOT_ENEMY_DELAY(b)   BOTF(b, float, 0xb3c)           // [?] proximo instante para reavaliar inimigos
@@ -172,6 +174,7 @@ public:
     CBot *m_pBot;           // +0x08 [OK]
     edict_t *m_pEdict;      // +0x0c [OK] edict do bot; edict+0x200 = v.button (entvars +0x180), edict+0x1e0 = v.health, +0x2e0 = v.fuser4 (ki)
     CBasePlayer *m_pEnemy;  // +0x10 [OK]
+    float m_TaskData[(0x50 - 0x18) / 4];   // campos proprios das tarefas derivadas (+0x18..+0x4f no Linux), acessados por TASKF
     CBaseTask(CBot *pBot);                       // [OK] __9CBaseTaskP4CBot (basetask.cpp)
     virtual ~CBaseTask() {}
     virtual int  GetNesserelyChecks(void) = 0;   // slot 1 [OK] mascaras de verificacao do bot (ver CBot::CheckBotInternalStatus etc.)
