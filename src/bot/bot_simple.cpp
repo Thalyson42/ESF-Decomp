@@ -1774,8 +1774,8 @@ void CBot::Spawn(void)
     BOTF(this, int, 0xb3c) = 0;                                              // 2876
     BOTF(this, int, 0xb40) = 0;                                               // 2880
     BOTF(this, short, 0xaf8) = 0;
-    memset((char *)this + 2884, 0, 32);                                       // [OK] lista de inimigos
-    memset((char *)this + 2596, 0, 128);                                      // [OK] lista de jogadores
+    memset(&BOTF(this, char, 0xb44), 0, 32);                                       // [OK] lista de inimigos
+    memset(&BOTF(this, char, 0xa24), 0, 128);                                      // [OK] lista de jogadores
     BOTF(this, char, 0xa20) = 0;
     BOTF(this, char, 0xaac) = 0;
     BOTF(this, short, 0xb00) = 0;
@@ -1794,7 +1794,7 @@ void CBot::Spawn(void)
     BOTF(this, Vector, 0xbe8) = g_vecZero;
     BOTF(this, int, 0xbf4) = 0;
     ClearMeleeComboList();
-    memset((char *)this + 2960, 0, 20);                                       // [OK] 0xb90.. estado de carga de combo
+    memset(&BOTF(this, char, 0xb90), 0, 20);                                       // [OK] 0xb90.. estado de carga de combo
     BOTF(this, Vector, 0xb24) = g_vecZero;
     DeleteCombos();
     BOTF(this, int, 0xab0) = 0;
