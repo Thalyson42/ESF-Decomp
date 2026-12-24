@@ -2288,7 +2288,7 @@ void CSwoopTask::TaskThink(void)
             {
                 TASK_DONE();
                 CBasePlayerItem *pItem = BOTF(m_pBot, CBasePlayerItem *, 0x968);
-                if (pItem && (unsigned)(BOTF(pItem, int, 0x88) - 1) <= 1)
+                if (pItem && (unsigned)(pItem->m_iId - 1) <= 1)
                     m_pBot->SelectItem("weapon_genericbeam");
                 return;
             }
@@ -2320,9 +2320,9 @@ void CSwoopTask::TaskThink(void)
                     CBasePlayerItem *pItem = BOTF(m_pBot, CBasePlayerItem *, 0x968);
                     if (pItem)
                     {
-                        if (BOTF(pItem, int, 0x88) != 2 && *(int *)((char *)m_pEdict + 0x28c) == 7)
+                        if (pItem->m_iId != 2 && *(int *)((char *)m_pEdict + 0x28c) == 7)
                             m_pBot->SelectItem("weapon_sword");
-                        else if (!(BOTF(pItem, int, 0x88) == 1 || *(int *)((char *)m_pEdict + 0x28c) == 7))
+                        else if (!(pItem->m_iId == 1 || *(int *)((char *)m_pEdict + 0x28c) == 7))
                             m_pBot->SelectItem("weapon_melee");
                     }
                     int iMode = BOTF(m_pBot, int, 0xbe4);
@@ -2365,8 +2365,7 @@ void CSwoopTask::TaskThink(void)
                 fFinish = TRUE;
             else
             {
-                RANDOM_FLOAT(0.2f, 0.5f);                            // [OK] resultado descartado no original
-                TASKF(float, 0x2c) = gpGlobals->time + 0.2;
+                TASKF(float, 0x2c) = gpGlobals->time + RANDOM_FLOAT(0.2f, 0.5f);   // [OK] hl.dll 0x100892ed: fadd [time] + RANDOM_FLOAT(0.2,0.5) -> [esi+0x2c]
                 float flDist = 9999.9f;
                 BOOL fFall = TRUE;                                   // cai em L54de54 (checa a trajetoria)
                 if (m_pEnemy)
@@ -2506,7 +2505,7 @@ int CCombatTask::GetAttackPercent(CBasePlayer *pEnemy, int iAttack)
         CBasePlayerItem *pItem = BOTF(pEnemy, CBasePlayerItem *, 0x968);
         if (sCharge > 0 && pItem)
         {
-            switch (BOTF(pItem, int, 0x88))                         // [OK] tabela por id da arma do inimigo (4..24)
+            switch (pItem->m_iId)                         // [OK] tabela por id da arma do inimigo (4..24)
             {
             case 4: case 18:                            fS4 *= 1.75; break;
             case 16: case 22:                           fS6 *= 1.75; break;
@@ -2590,7 +2589,7 @@ void CCombatTask::PrepareAttack(int iAttack, EComboUse eUse)
 
     bot_weapon_info_s *pInfo = &BotWeaponInfoTable[GetAttackIndex(iAttack)];
     CBasePlayerItem *pItem = BOTF(m_pBot, CBasePlayerItem *, 0x968);
-    if (pItem && BOTF(pItem, int, 0x88) != iAttack)
+    if (pItem && pItem->m_iId != iAttack)
         m_pBot->SelectItem(pInfo->szWeapon);                                      // [OK] troca para a arma do ataque
 
     if ((unsigned)(iAttack - 1) <= 1)
@@ -2675,10 +2674,10 @@ void CCombatTask::AttackWithMelee(BOOL fCombo)
     {
         if (*(int *)((char *)m_pEdict + 0x28c) == 7)
         {
-            if (BOTF(pItem, int, 0x88) != 2)
+            if (pItem->m_iId != 2)
                 m_pBot->SelectItem("weapon_sword");
         }
-        else if (BOTF(pItem, int, 0x88) != 1)
+        else if (pItem->m_iId != 1)
             m_pBot->SelectItem("weapon_melee");
     }
     if (*(short *)SW_SKILL2(m_pBot) <= 99)

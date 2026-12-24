@@ -349,7 +349,7 @@ void CBot::CheckNecessarilyThings(void)
             if (((CBasePlayer *)(this))->m_fInBlockStruggle)
                 return;
             CBasePlayerItem *pItem = BOTF(this, CBasePlayerItem *, 0x968);
-            if (BOTF(pItem, int, 0x88) == 10)
+            if (pItem->m_iId == 10)
                 iNew = 14;
             else
             {
