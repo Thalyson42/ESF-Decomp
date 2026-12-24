@@ -1935,7 +1935,8 @@ void CBot::BotPreThink(void)
         if (*((char *)g_pBotManager + 0xd4d))                                 // [OK] chat ligado
             UTIL_HostSay(this, 0, &BOTF(this, char, 0xc4c));
     }
-    CheckSBotStuff();
+    if (BOTF(this, short, 0xba4) > 0)                                         // hl.dll 0x10079635: cmp WORD [esi+0xb90],0 / jg -> CheckSBotStuff (sem indice, nao chama)
+        CheckSBotStuff();
 }
 
 // ---------------------------------------------------------------------------
