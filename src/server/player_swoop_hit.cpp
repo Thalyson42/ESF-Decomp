@@ -14,7 +14,6 @@
 #include "swoop.h"
 
 extern cvar_t melee_swoop_minstrugtime;                          // "am_swoop_minstrugtime" (padrão 0.35)
-#define PEI(p, off) (*(int *)((char *)(p) + (off)))
 #define SWOOP_ATTACK2 0x800                                      // IN_ATTACK2
 
 void CBasePlayer::Swoop(void)

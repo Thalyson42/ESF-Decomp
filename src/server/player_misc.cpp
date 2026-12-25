@@ -15,7 +15,6 @@ extern cvar_t *nomeleehittime;
 void UTIL_Model_RemoveAll(int iEnt);
 #define PFI(off) (*(int *)((char *)this + (off)))
 #define PFF(off) (*(float *)((char *)this + (off)))
-#define PEI(p, off) (*(int *)((char *)(p) + (off)))
 // FPlayerCanTakeDamage é virtual (vtable +0x40); ligação direta ao símbolo como em outros arquivos
 extern BOOL GameRules_FPlayerCanTakeDamage(void *pRules, CBasePlayer *pPlayer, CBaseEntity *pAttacker) asm("FPlayerCanTakeDamage__10CGameRulesP11CBasePlayerP11CBaseEntity");
 
@@ -103,13 +102,14 @@ void CBasePlayer::RemoveAllWeapons(int iFlag)
 // Este jogador pode atacar pOther em melee? (pOther em estado especial, ocupado ou protegido → não)
 BOOL CBasePlayer::CanMelee(CBasePlayer *pOther)
 {
-    int st = PEI(pOther, 0x3e4);                                  // [OK] asm f70c7: [pOther+0x3e4] 4,6,3,5 estado dentro do CPlayerMelee do alvo
+    // hl.dll 0x10031ee0: campos de pOther por nome (offsets crus do Linux nao valem no Windows)
+    int st = pOther->m_Melee.m_iThrowState;                       // [OK] hl.dll [+0x3d4]: 4,6,3,5
     if (st == 4 || st == 6 || st == 3 || st == 5) return FALSE;
-    if (PEI(pOther, 0x354) || PEI(pOther, 0x358) || PEI(pOther, 0x35c) || PEI(pOther, 0x364) ||
-        PEI(pOther, 0x770) || PEI(pOther, 0x6bc) || PEI(pOther, 0x350)) return FALSE;
-    if (!pOther->IsAlive()) return FALSE;                          // [OK] vfunc +0x8c = IsAlive (relocacao)
-    if (PEI(pOther, 0x4c4)) return FALSE;
-    if (gpGlobals->time - nomeleehittime->value < pOther->m_Melee.f_024) return FALSE;   // tempo mínimo entre hits
+    if (pOther->m_fInPowerStruggle || pOther->m_fBlockStruggling || pOther->m_fInBlockStruggle || pOther->m_fWaitingCandy ||
+        pOther->f_770 || pOther->f_6bc || pOther->f_350) return FALSE;   // hl.dll 0x340,0x344,0x348,0x350,0x75c,0x6a8,0x33c
+    if (!pOther->IsAlive()) return FALSE;                          // [OK] vfunc +0x84 (MSVC) = IsAlive
+    if (pOther->m_Melee.m_fInAdvMelee) return FALSE;               // hl.dll [+0x4b4]
+    if (gpGlobals->time - nomeleehittime->value < pOther->m_Melee.f_024) return FALSE;   // tempo minimo entre hits ([+0x394])
     return GameRules_FPlayerCanTakeDamage(g_pGameRules, this, pOther) ? TRUE : FALSE;
 }
 

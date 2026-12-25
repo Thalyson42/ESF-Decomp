@@ -1895,7 +1895,9 @@ void CBot::SenseSurroundingSounds(danger_info_s &Danger) { }                  //
 
 BOOL CBot::CanMeleeKickPlayer(CBasePlayer *pPlayer)
 {
-    return EntIsInFieldOfView(this, pPlayer) && pPlayer->CanMelee(this);      // [OK]
+    // hl.dll 0x10081f60 / Linux 0x159a80: o resultado e NEGADO — vale 1 a menos que o alvo esteja no campo de visao
+    // E consiga atacar o bot em melee (pPlayer->CanMelee(this) != 0)
+    return !(EntIsInFieldOfView(this, pPlayer) && pPlayer->CanMelee(this));
 }
 
 extern void UTIL_HostSay(CBasePlayer *pPlayer, int iTeamOnly, char *pText);   // [OK] __FP11CBasePlayeriPc
