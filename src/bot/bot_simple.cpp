@@ -2822,6 +2822,7 @@ void CBot::BotSense(void)
 
     // solarflare: inimigo (jogador) colado, bot forte e com a arma 8
     bool bFlare = false;
+    bool bFlareUsed = false;
     if (pEnemy && pEnemy->IsPlayer())
     {
         float flD2 = (pEnemy->pev->origin - pev->origin).Length();
@@ -2870,7 +2871,10 @@ void CBot::BotSense(void)
     {
     case 0:
         if (bFlare)
+        {
+            bFlareUsed = true;                                                // hl.dll 0x1009709c: [esp+0x13] = 1 so neste ramo
             Teleport();
+        }
         else if (RANDOM_LONG(1, 100) <= *(short *)(pPers + 0x26) && pD->m_iDanger > 299)
             MakeCombo((EComboType)10);
         else
@@ -2910,7 +2914,7 @@ void CBot::BotSense(void)
         break;
     }
 
-    if (bFlare)
+    if (bFlareUsed)                                                           // hl.dll 0x100970ed: testa [esp+0x13], nao o bFlare
     {
         CBasePlayerItem *pActItem = BOTF(this, CBasePlayerItem *, 0x968);                // hl.dll 0x100970ff: [item+0x78] = m_iId
         if (pActItem && pActItem->m_iId != 8)
