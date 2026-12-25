@@ -1873,8 +1873,9 @@ BOOL CBot::ReachedGoalWP(void)
 }
 
 // cosseno entre a direcao frontal do bot (angles) e a direcao 2D ate o inimigo
-float CBot::EnemyIsInMeleeRange(CBasePlayer *pEnemy)
+BOOL CBot::EnemyIsInMeleeRange(CBasePlayer *pEnemy)
 {
+    // hl.dll 0x10081910 / Linux 0x154a40: retorna BOOL (dot < 0.9), nao o proprio dot
     UTIL_MakeVectors(pev->angles);                                            // [OK] pev+0x50
     float dx = pEnemy->pev->origin.x - pev->origin.x;
     float dy = pEnemy->pev->origin.y - pev->origin.y;
@@ -1882,10 +1883,12 @@ float CBot::EnemyIsInMeleeRange(CBasePlayer *pEnemy)
     float nx = 0, ny = 0;
     if (flLen != 0.0f)
     {
-        nx = dx / flLen;
-        ny = dy / flLen;
+        float flInv = 1.0f / flLen;                                           // original multiplica por 1/len (fdiv 1.0, fmul)
+        nx = dx * flInv;
+        ny = dy * flInv;
     }
-    return nx * gpGlobals->v_forward.x + ny * gpGlobals->v_forward.y;         // [OK]
+    float flDot = nx * gpGlobals->v_forward.x + ny * gpGlobals->v_forward.y;
+    return (double)flDot < 0.9;                                               // fcomp QWORD 0.9 em 0x100c71e8
 }
 
 void CBot::SenseSurroundingSounds(danger_info_s &Danger) { }                  // [OK] vazia no original

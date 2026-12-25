@@ -114,7 +114,7 @@ public:
     void  MakeAvoidSwoopTask(void);
     EComboType MakeAttackAvoidChainSwoop(void);
     short GetBestEscapeSwoopDir(bool bFlag);
-    float EnemyIsInMeleeRange(CBasePlayer *pEnemy);
+    BOOL EnemyIsInMeleeRange(CBasePlayer *pEnemy);
     void  SenseSurroundingSounds(danger_info_s &Danger);
     void  CreateInit(short sTeam, short sClass, short sLevel, short sPersonality, short sSBot);
     void  SenseHit(danger_info_s &Danger);
