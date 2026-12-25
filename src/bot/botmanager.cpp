@@ -87,10 +87,10 @@ void CBotManager::SetMinBots(short sMin)
 // Tempo do quadro em ms (max 255) e escala de tempo (+0xd40)
 void CBotManager::CalcMSec(void)
 {
-    f_d38 = (float)(int)((gpGlobals->time - f_d3c) * 1000.0);                 // [OK]
+    f_d38 = (float)(int)((gpGlobals->time - f_d3c) * 1000.0f);                // [OK] hl.dll 0x10077d50: fmul float 1000.0
     if (f_d38 > 255.0f)
         f_d38 = 255.0f;
-    f_d40 = f_d38 / 1000.0f;
+    f_d40 = f_d38 * 0.001f;                                                   // hl.dll 0x10077d99: fmul float 0.001 (nao divisao)
     f_d3c = gpGlobals->time;
 }
 
