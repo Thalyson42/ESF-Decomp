@@ -1231,13 +1231,13 @@ void CBotManager::BotCFGFileThink(void)
     else if (!strcmp(pCmd, "min_bots"))
     {
         f_01a = (short)strtol(aArg[0] ? aArg[0] : "", NULL, 10);
-        if (f_01a > 31)
+        if (f_01a < 0 || f_01a > 31)                                   // hl.dll 0x1007c55c: fora de 0..31 vira -1
             f_01a = -1;
     }
     else if (!strcmp(pCmd, "max_bots"))
     {
         f_01c = (short)strtol(aArg[0] ? aArg[0] : "", NULL, 10);
-        if (f_01c > 31)
+        if (f_01c < 0 || f_01c > 31)                                   // hl.dll 0x1007c597
             f_01c = -1;
     }
     else if (!strcmp(pCmd, "pause"))
