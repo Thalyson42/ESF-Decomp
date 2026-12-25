@@ -214,8 +214,8 @@ void CChargeGenBallComboEntry::Think(void)                          // [OK] carr
     CBasePlayer *pEnemy = BOT_ENEMY(m_pBot);
     if (!pEnemy) { m_iStatus = 2; return; }
     if (BOTF(m_pBot, short, 0xa18) <= 99) {
-        char *pWeapon = BOTF(m_pBot, char *, 0x968);
-        if (pWeapon && *(int *)(pWeapon + 0x88) != 4)
+        CBasePlayerItem *pWeapon = BOTF(m_pBot, CBasePlayerItem *, 0x968);
+        if (pWeapon && pWeapon->m_iId != 4)
             ((CBasePlayer *)m_pBot)->SelectItem("weapon_genericbeam");
         else if (BPL(0x6d0) > 59) {
             m_iStatus = 2;

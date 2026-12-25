@@ -2912,7 +2912,8 @@ void CBot::BotSense(void)
 
     if (bFlare)
     {
-        if (BOTF(this, char *, 0x968) && *(int *)(BOTF(this, char *, 0x968) + 0x88) != 8)
+        CBasePlayerItem *pActItem = BOTF(this, CBasePlayerItem *, 0x968);                // hl.dll 0x100970ff: [item+0x78] = m_iId
+        if (pActItem && pActItem->m_iId != 8)
             SelectItem("weapon_solarflare");
         pev->button |= 1;
     }
@@ -2927,8 +2928,8 @@ BOOL CBot::HasWeapon(int iWeapon)
     if (!(g_pBotManager[3401] || ((unsigned)iWeapon != 7 && (unsigned)iWeapon != 10)))
         return FALSE;
     for (int iSlot = 0; iSlot <= 9; iSlot++)
-        for (char *pItem = BOTF(this, char *, 0x940 + iSlot * 4); pItem; pItem = *(char **)(pItem + 0x84))
-            if (*(unsigned int *)(pItem + 0x88) == (unsigned)iWeapon)
+        for (CBasePlayerItem *pItem = BOTF(this, CBasePlayerItem *, 0x940 + iSlot * 4); pItem; pItem = pItem->m_pNext)   // hl.dll 0x10081063: m_pNext +0x74, m_iId +0x78
+            if ((unsigned)pItem->m_iId == (unsigned)iWeapon)
                 return TRUE;
     return FALSE;
 }
