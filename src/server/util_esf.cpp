@@ -513,25 +513,26 @@ CBaseEntity *UTIL_PlayerByIndex(int playerIndex)
     return CBaseEntity::Instance(pEdict);
 }
 
-// ---- UTIL_DBsAreActive ---- [OK] asm 17f1ac..17f1be: +0x10c!=0, +0x108!=8, +0x110==0 offsets +0x108/+0x10c/+0x110 do dragonball sem nome conhecido
+// ---- UTIL_DBsAreActive ---- [OK] hl.dll 0x10099160..0x100991aa: pev = [ent+4]; pev+0x10c != 0, pev+0x108 != 8, pev+0x110 == 0
+// (campos do entvars: solid, movetype, skin) - NAO sao campos do objeto
 BOOL UTIL_DBsAreActive(void)
 {
     CBaseEntity *pDB = UTIL_FindEntityByClassname(NULL, "dragonball");
     if (IsNull(pDB))
         return FALSE;
-    int *f = (int *)pDB;
-    if (f[0x10c / 4] && f[0x108 / 4] != 8)
-        return !f[0x110 / 4];
+    entvars_t *pv = pDB->pev;
+    if (pv->solid && pv->movetype != 8)
+        return !pv->skin;
     return FALSE;
 }
 
-// ---- UTIL_DBsAreGathered ---- [OK] asm 17f156: cmp [+0x15c],0x13 campo +0x15c == 19
+// ---- UTIL_DBsAreGathered ---- [OK] hl.dll 0x10099120: cmp [[ent+4]+0x15c],0x13 -> pev->renderfx == 19
 BOOL UTIL_DBsAreGathered(void)
 {
     CBaseEntity *pDB = UTIL_FindEntityByClassname(NULL, "dragonball");
     if (IsNull(pDB))
         return FALSE;
-    return *(int *)((char *)pDB + 0x15c) == 19;
+    return pDB->pev->renderfx == 19;
 }
 
 // ---- UTIL_GetAttackFromPlayerByName ---- primeiro ent de classname cujo dono (pev->owner) e o pContainingEntity do jogador

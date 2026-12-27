@@ -111,38 +111,39 @@ void CKiAttack::DrawExplosionFX(int iRadius, Vector vecPos)
     CBaseEntity *pEnt = NULL;
     while ((pEnt = UTIL_FindEntityInSphere(pEnt, vecPos, (float)iRadius)) != NULL)   // [OK]
     {
-        if (pEnt->IsPlayer() && ((int *)pEnt)[0x4c4 / 4])             // [OK] asm cb88c: +0x4c4 apos IsPlayer
+        if (pEnt->IsPlayer() && ((CBasePlayer *)pEnt)->m_Melee.m_fInAdvMelee)   // [OK] campo nomeado (era +0x4c4 do Linux; no hl.dll muda de lugar)
             return;
     }
     // memoria das duas ultimas explosoes do dono: com duas a menos de 150 uma da outra e 1s de intervalo, cria uma "blob"
-    CBaseEntity *pOwner = CBaseEntity::Instance(pev->owner);          // [OK]
-    float *f = (float *)pOwner;                                        // [OK] 0x590/0x594/0x6a4 no asm; campos do jogador: [356],[357] = tempos; [425..427] e [428..430] = posicoes
-    if (f[356] == -1.0f)
+    CBasePlayer *pOwner = (CBasePlayer *)CBaseEntity::Instance(pev->owner);   // [OK] campos nomeados: f_590[2] (tempos) e f_6a4[2][3] (posicoes)
+    float *pTime = pOwner->f_590;
+    float (*pPos)[3] = pOwner->f_6a4;
+    if (pTime[0] == -1.0f)
     {
-        f[356] = gpGlobals->time;
-        f[425] = vecPos.x;  f[426] = vecPos.y;  f[427] = vecPos.z;
+        pTime[0] = gpGlobals->time;
+        pPos[0][0] = vecPos.x;  pPos[0][1] = vecPos.y;  pPos[0][2] = vecPos.z;
     }
-    else if (f[357] == -1.0f)
+    else if (pTime[1] == -1.0f)
     {
-        f[357] = gpGlobals->time;
-        f[428] = vecPos.x;  f[429] = vecPos.y;  f[430] = vecPos.z;
+        pTime[1] = gpGlobals->time;
+        pPos[1][0] = vecPos.x;  pPos[1][1] = vecPos.y;  pPos[1][2] = vecPos.z;
     }
     else
     {
-        f[356] = gpGlobals->time;                                      // [OK] as duas vagas cheias: recomeca na primeira
-        f[425] = vecPos.x;  f[426] = vecPos.y;  f[427] = vecPos.z;
-        f[357] = -1.0f;
+        pTime[0] = gpGlobals->time;                                    // [OK] as duas vagas cheias: recomeca na primeira
+        pPos[0][0] = vecPos.x;  pPos[0][1] = vecPos.y;  pPos[0][2] = vecPos.z;
+        pTime[1] = -1.0f;
     }
-    if (f[356] == -1.0f || f[357] == -1.0f)
+    if (pTime[0] == -1.0f || pTime[1] == -1.0f)
         return;
-    if (1.0 > f[357] - f[356])                                         // [OK] menos de 1 segundo entre as duas
+    if (1.0 > pTime[1] - pTime[0])                                     // [OK] menos de 1 segundo entre as duas
     {
-        Vector d(f[425] - f[428], f[426] - f[429], f[427] - f[430]);
+        Vector d(pPos[0][0] - pPos[1][0], pPos[0][1] - pPos[1][1], pPos[0][2] - pPos[1][2]);
         if (d.Length() >= 150.0f)                                      // [OK] 150.0
             return;
-        Vector mid((f[425] + f[428]) * 0.5, (f[426] + f[429]) * 0.5, (f[427] + f[430]) * 0.5);   // [OK] ponto medio
-        CBlob::CreateBlob((CBasePlayer *)pOwner, mid);                                // [OK]
-        f[356] = -1.0f;                                                // [OK] limpa os dois tempos
-        f[357] = -1.0f;
+        Vector mid((pPos[0][0] + pPos[1][0]) * 0.5, (pPos[0][1] + pPos[1][1]) * 0.5, (pPos[0][2] + pPos[1][2]) * 0.5);   // [OK] ponto medio
+        CBlob::CreateBlob(pOwner, mid);                                // [OK]
+        pTime[0] = -1.0f;                                              // [OK] limpa os dois tempos
+        pTime[1] = -1.0f;
     }
 }
