@@ -222,6 +222,7 @@ void CFriezaDiscAttack::Shoot(Vector vecOrigin, Vector vecVelocity)
     m_flSpeed = vecVelocity.Length();                                // [OK] +0x2a8
     pev->angles = UTIL_VecToAngles(vecVelocity);
     pev->rendercolor.x = 0;                                          // [OK]
+    pev->scale += pev->scale;                                        // [OK] hl.dll 0x10069d5b: a escala dobra ao lancar (Returned divide por 2); o SetSize acima usa a escala antes de dobrar
     SetTouch(&CDiscAttack::HitTouch);                                // [OK]
     SetThink(&CFriezaDiscAttack::FollowThink);                       // [OK] (o Destructo usa RandomRotateThink)
     pev->nextthink = gpGlobals->time;                                // [OK]
