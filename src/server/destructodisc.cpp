@@ -109,6 +109,7 @@ CDestructoDiscAttack *CDestructoDiscAttack::ChargeDestructoDisc(entvars_t *pevOw
     p->pev->scale = flScale;                                               // [OK] +0x144
     p->pev->dmg = 999.0f;                                                  // [OK] +0x1e0
     UTIL_SetOrigin(p->pev, vecOrigin);
+    p->pev->owner = ENT(pevOwner);                                   // [FIX] hl.dll 0x10067bde: pev->owner = pevOwner->pContainingEntity (+0x198); AuraCheck/HitTouch/HomeThink dependem dele
     p->pev->rendercolor.x = (float)ENTINDEX(ENT(pevOwner));                // [OK] +0x150: indice do dono (usado no cliente)
     p->pev->velocity = Vector(0, 0, 0);                                    // [OK]
     p->pev->classname = MAKE_STRING("Destructo Disc");                     // [OK] string em 0x59a1d0
@@ -133,6 +134,7 @@ void CDestructoDiscAttack::Shoot(Vector vecOrigin, Vector vecVelocity)
     m_flSpeed = vecVelocity.Length();                                      // [OK] +0x2a8
     pev->angles = UTIL_VecToAngles(vecVelocity);                           // [OK]
     pev->rendercolor.x = 0;                                                // [OK] +0x150 = 0
+    pev->scale += pev->scale;                                              // [FIX] hl.dll 0x100678ed: a escala dobra ao lancar (Returned/volta nao existe aqui; o SetSize acima usa a escala antes de dobrar)
     SetTouch(&CDiscAttack::HitTouch);                                      // [OK]
     SetThink(&CDestructoDiscAttack::RandomRotateThink);                    // [OK]
     EMIT_SOUND_DYN(ENT(pev), CHAN_WEAPON, "weapons/rotating.wav", 1.0, 0.8, 0, 100);   // [OK]

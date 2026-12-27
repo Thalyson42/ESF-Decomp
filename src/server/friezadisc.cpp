@@ -198,6 +198,7 @@ CFriezaDiscAttack *CFriezaDiscAttack::ChargeFriezaDisc(entvars_t *pevOwner, Vect
     p->pev->scale = flScale;                                         // [OK]
     p->pev->dmg = 999.0f;                                            // [OK] +0x1e0
     UTIL_SetOrigin(p->pev, vecOrigin);
+    p->pev->owner = ENT(pevOwner);                                   // [FIX] hl.dll 0x10069ff7: pev->owner = pevOwner->pContainingEntity (+0x198); AuraCheck/HitTouch/HomeThink dependem dele
     p->pev->velocity = Vector(0, 0, 0);
     p->pev->rendercolor.x = (float)ENTINDEX(ENT(pevOwner));          // [OK] +0x150
     p->pev->classname = MAKE_STRING("Frieza Disc");                  // [OK] string em 0x59c25d
