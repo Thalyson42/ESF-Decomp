@@ -113,8 +113,10 @@ void CExplodingAttack::ExplodeTouch(CBaseEntity *pOther)
         CBaseEntity *pOwner = pev->owner ? CBaseEntity::Instance(pev->owner) : CBaseEntity::Instance(INDEXENT(0));
         if (BlocksAttack(pPlayer) && !pPlayer->m_fBlockStruggling && pOwner && pOwner->pev->movetype != 15)
         {
-            pPlayer->GetPowerLevel();                         // [OK] chamado, resultado não usado
-            if (pev->dmg >= 0)
+            // hl.dll 0x1001a2f4..0x1001a320: limite = PL / m_iHighestPL * 60.0 (cálculo em double, fidiv + fmul);
+            // o jogador segura o ataque se limite <= dmg; se limite > dmg o ataque é rebatido (SwatAway)
+            double dThresh = (double)pPlayer->GetPowerLevel() / (double)g_pGameRules->m_iHighestPL * 60.0;
+            if (dThresh <= (double)pev->dmg)
             {
                 // ---- começa o "block struggle": o jogador segura o ataque com a guarda ----
                 m_fInBlockStruggle = 1;                       // +0x2b0
