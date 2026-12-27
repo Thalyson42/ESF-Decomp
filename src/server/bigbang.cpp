@@ -68,7 +68,7 @@ void Cls::ShootAttack(void)                                                     
     UTIL_MakeVectors(m_pPlayer->pev->v_angle);                                                                       \
     Vector vecSrc = m_pPlayer->GetGunPosition() + gpGlobals->v_right * 10 + gpGlobals->v_forward * 10;   /* [OK] */  \
     Vector vecVel = gpGlobals->v_forward * 1900;                                                                     \
-    float flRatio = m_iCharge / 30.0;                                                                                \
+    float flRatio = (float)m_iCharge * 0.033333335f;   /* [OK] hl.dll 0x100612a8: fild carga; fmul float 0x3d088889 (nao divisao por 30.0) */ \
     int iDamage = (int)(GetPowerRatio() * (m_iCharge * Mult));                                                       \
     AttackCall(m_pPlayer->pev, vecSrc, vecVel, iDamage, flRatio, m_usSpriteA, m_usSpriteB, m_usSpriteTrail);        \
 }
