@@ -18,7 +18,7 @@ void CMagicAttack::Spawn(void)
     pev->globalname = MAKE_STRING("magic_attack");            // [OK] string_t = end - pStringBase (+4), string "magic_attack" (strcheck)
     pev->rendermode = kRenderTransAdd;                        // [OK] 5 (+0x148)
     pev->renderamt  = 254;                                    // [OK] (+0x14c)
-    pev->effects   |= EF_DIMLIGHT;                            // [OK] bit 4 (+0x118)
+    pev->effects   |= EF_BRIGHTLIGHT;                         // [OK] hl.dll 0x1001e960: or al,0x4 = EF_BRIGHTLIGHT (era EF_DIMLIGHT = 8)
 }
 
 void CMagicAttack::SetDamage(int iDamage)
