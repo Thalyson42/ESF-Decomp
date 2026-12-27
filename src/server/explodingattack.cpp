@@ -291,7 +291,8 @@ void CExplodingAttack::BlockStruggleThink(void)
     // razão assinada da disputa: >0 o atacante vence, <0 o jogador vence
     if (pev->dmg > (float)iBlock)
     {
-        if (pev->dmg != 0) m_flStruggleRatio = (pev->dmg - iBlock) / pev->dmg;     // [OK]
+        if (pev->dmg != 0) m_flStruggleRatio = (pev->dmg - iBlock) / pev->dmg;     // [OK] hl.dll 0x1001a58e
+        else m_flStruggleRatio = 0;                                                // hl.dll 0x1001a586: zera quando dmg == 0 (antes mantinha o valor antigo)
     }
     else if (!iBlock)
         m_flStruggleRatio = 0;
@@ -302,7 +303,7 @@ void CExplodingAttack::BlockStruggleThink(void)
     float flSpeed = (float)p->GetMaxSpeed();                  // [OK]
     if (iBlock)
     {
-        pev->velocity = gpGlobals->v_forward * flSpeed * 0.2f * pev->dmg / (float)iBlock;   // [OK] mais lento quanto mais forte o jogador
+        pev->velocity = gpGlobals->v_forward * flSpeed * 0.2f * pev->dmg * (1.0f / (float)iBlock);   // [OK] hl.dll 0x1001a641: fdivr 1.0 / bloqueio, depois multiplica (mais lento quanto mais forte o jogador)
         if (pev->velocity.Length() > flSpeed)
             pev->velocity = gpGlobals->v_forward * flSpeed;                                 // [OK] limite = velocidade do jogador
     }
