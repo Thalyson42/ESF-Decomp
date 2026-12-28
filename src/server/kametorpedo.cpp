@@ -134,7 +134,7 @@ void CKameTorpedo::ShootAttack(void)
     int iDamage = (int)(flRatio * (m_iCharge * 3));                           // [OK]
     // [OK] asm ca738..ca7ab: (pev,start,dmg,+0x1ec,+0x1ee,+0x1f0,5,carga/21.0) ordem dos argumentos extras (3 sprites, 5, escala = carga/21)
     m_pTorpedo[m_iTorpedoes] = CKameTorpedoAttack::DropTorpedo(m_pPlayer->pev, start, iDamage,
-                                   m_usSpriteA, m_usSpriteB, m_usSpriteTrail, 5, (float)(m_iCharge / 21.0));
+                                   m_usSpriteA, m_usSpriteB, m_usSpriteTrail, 5, (float)m_iCharge * 0.04761905f);   // [OK] hl.dll 0x1006c14a: fild carga; fmul float 0x3d430c31 = 1/21 (nao divisao)
     m_iTorpedoes++;
 }
 
@@ -177,6 +177,7 @@ CKameTorpedoAttack *CKameTorpedoAttack::DropTorpedo(entvars_t *pevOwner, Vector 
         WRITE_COORD(vecOrigin.z);
     MESSAGE_END();
     p->SetThink(&CMagicAttack::NormalThink);                           // [OK]
+    p->pev->nextthink = gpGlobals->time;                               // [FIX] hl.dll 0x1006c096..0x1006c09f: nextthink = time (sem isso o torpedo nunca pensava e o ChaseThink nunca rodava)
     return p;
 }
 
