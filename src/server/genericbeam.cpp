@@ -229,7 +229,7 @@ CGenericBall *CGenericBall::ShootGenericBall(entvars_t *pevShooter, Vector vecOr
         WRITE_SHORT(sSpriteB);
         WRITE_SHORT((int)(0.1 * flSize));
         WRITE_SHORT(sTrail);
-        WRITE_SHORT((int)(flScale * 40.0));
+        WRITE_SHORT((int)(flScale * 40.0f));   // hl.dll 0x1006ae09: fmul float 40.0
         WRITE_COORD(vecOrigin.x);
         WRITE_COORD(vecOrigin.y);
         WRITE_COORD(vecOrigin.z);
