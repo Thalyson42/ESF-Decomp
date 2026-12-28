@@ -68,7 +68,7 @@ void CDeathBall::InitChargeSprite(void)
 
 void CDeathBall::GrowChargeSprite(void)
 {
-    ((CSprite *)f_1d4)->pev->scale = (m_iCharge - 14.0) * 0.4 / (45.0 - 14.0);   // [OK]
+    ((CSprite *)f_1d4)->pev->scale = (float)((m_iCharge - 14.0f) * 0.012903225806451613);   // [OK] hl.dll 0x100670e0: (carga-14.0f) * double 0.4/31 (0x100ce2f0)
 }
 
 void CDeathBall::EnableChargeSprite(void)
