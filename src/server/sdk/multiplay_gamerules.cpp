@@ -343,37 +343,26 @@ int CHalfLifeMultiplay :: IPointsForKill( CBasePlayer *pAttacker, CBasePlayer *p
 //=========================================================
 void CHalfLifeMultiplay :: PlayerKilled( CBasePlayer *pVictim, entvars_t *pKiller, entvars_t *pInflictor )
 {
+	// ESF (hl.dll 0x10075650): sem o ramo CLASS_VEHICLE do SDK; ScoreInfo com 5 shorts; termina em UpdatePlayerStats()
 	CBasePlayer* peKiller = NULL;
 	CBaseEntity* ktmp = CBaseEntity::Instance( pKiller );
 	if ( ktmp && ( ktmp->Classify() == CLASS_PLAYER ) )
 		peKiller = (CBasePlayer*)ktmp;
-	else if ( ktmp && ( ktmp->Classify() == CLASS_VEHICLE ) )
-	{
-		CBasePlayer* pDriver = ( (CFuncVehicle*)ktmp )->m_pDriver;
-		if ( pDriver != NULL )
-		{
-			peKiller = pDriver;
-			ktmp = pDriver;
-			pKiller = pDriver->pev;
-		}
-	}
 
 	DeathNotice( pVictim, pKiller, pInflictor );
 
 	pVictim->m_iDeaths += 1;
 
 	FireTargets( "game_playerdie", pVictim, pVictim, USE_TOGGLE, 0 );
-	
 
-	if ( pVictim->pev == pKiller )  
+	if ( pVictim->pev == pKiller )
 	{  // killed self
 		pKiller->frags -= 1;
 	}
 	else if ( ktmp && ktmp->IsPlayer() )
 	{
-		// if a player dies in a deathmatch game and the killer is a client, award the killer some points
 		pKiller->frags += IPointsForKill( peKiller, pVictim );
-		
+
 		FireTargets( "game_playerkill", ktmp, ktmp, USE_TOGGLE, 0 );
 	}
 	else
@@ -382,12 +371,12 @@ void CHalfLifeMultiplay :: PlayerKilled( CBasePlayer *pVictim, entvars_t *pKille
 	}
 
 	// update the scores
-	// killed scores
 	MESSAGE_BEGIN( MSG_ALL, gmsgScoreInfo );
 		WRITE_BYTE( ENTINDEX(pVictim->edict()) );
 		WRITE_SHORT( pVictim->pev->frags );
 		WRITE_SHORT( pVictim->m_iDeaths );
-		WRITE_SHORT( 0 );
+		WRITE_SHORT( pVictim->f_738 );                         // [ESF] 0x10075774: [victim+0x724]
+		WRITE_SHORT( pVictim->pev->playerclass );              // [ESF] pev+0x20c
 		WRITE_SHORT( GetTeamIndex( pVictim->m_szTeamName ) + 1 );
 	MESSAGE_END();
 
@@ -401,13 +390,16 @@ void CHalfLifeMultiplay :: PlayerKilled( CBasePlayer *pVictim, entvars_t *pKille
 			WRITE_BYTE( ENTINDEX(PK->edict()) );
 			WRITE_SHORT( PK->pev->frags );
 			WRITE_SHORT( PK->m_iDeaths );
-			WRITE_SHORT( 0 );
+			WRITE_SHORT( PK->f_738 );
+			WRITE_SHORT( PK->pev->playerclass );
 			WRITE_SHORT( GetTeamIndex( PK->m_szTeamName) + 1 );
 		MESSAGE_END();
 
 		// let the killer paint another decal as soon as he'd like.
 		PK->m_flNextDecalTime = gpGlobals->time;
 	}
+
+	UpdatePlayerStats();                                       // [ESF] virtual +0xe8 (0x10075885)
 }
 
 // [SDK score 1.0] CHalfLifeMultiplay::DeathNotice
