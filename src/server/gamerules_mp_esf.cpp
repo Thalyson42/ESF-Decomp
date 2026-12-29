@@ -34,7 +34,7 @@ void MP_EndMultiplayerGame(void *p)
 #include "esf_classes.h"
 extern cvar_t characterlimit;                  // "mp_characterlimit" (game_esf.cpp)
 
-// Media de PL maximo (+0) e de PL potencial (+4) dos jogadores vivos com classe valida; guardada nos 2 primeiros ints do gamerules
+// Media de PL maximo (+4) e de PL potencial (+8) dos jogadores vivos com classe valida; guardada nos 2 primeiros ints depois do vptr do gamerules
 // (virtual ESF fora do gamerules.h do SDK: funcao livre ligada ao simbolo)
 void MP_UpdatePlayerStats(void *pThis) asm("UpdatePlayerStats__18CHalfLifeMultiplay");
 void MP_UpdatePlayerStats(void *pThis)                                // [OK] 0xdeb30
@@ -52,7 +52,8 @@ void MP_UpdatePlayerStats(void *pThis)                                // [OK] 0x
             iSumPot += pl->GetPotentialPL();
         }
     }
-    int *pStats = (int *)pThis;
+    // hl.dll 0x10074750: no MSVC o vptr ocupa +0, as medias ficam em this+4 (m_iAveragePL) e this+8
+    int *pStats = (int *)pThis + 1;
     if (iCount <= 0) { pStats[0] = 0; pStats[1] = 0; return; }
     pStats[0] = iSumMax / iCount;
     pStats[1] = iSumPot / iCount;

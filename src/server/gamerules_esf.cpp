@@ -65,7 +65,7 @@ void CHalfLifeMultiplay::PlayerSpawn(CBasePlayer *pPlayer)    // ESF: sem armas/
     if (plcatchup.value == 1.0f)                              // [OK] "catch-up": novos jogadores nascem mais perto do PL médio
     {
         iPL = pPlayer->m_pClass->GetStartPowerLevel();                 // [OK] vtable do personagem +0x14
-        if (m_iAveragePL)                                     // [OK] CHalfLifeMultiplay+4
+        if (m_iAveragePL)                                     // [OK] hl.dll 0x1007392c: [this+8] = media de PL potencial
         {
             int iDiff = m_iAveragePL - pPlayer->GetPotentialPL();
             iPL = (int)((double)pPlayer->m_iMaxPowerLevel + (double)iDiff * 0.1);   // [OK] 10% da diferença
