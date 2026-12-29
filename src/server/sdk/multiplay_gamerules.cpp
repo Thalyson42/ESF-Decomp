@@ -431,7 +431,7 @@ void CHalfLifeMultiplay::DeathNotice( CBasePlayer *pVictim, entvars_t *pKiller, 
 				
 				if ( pPlayer->m_pActiveItem )
 				{
-					killer_weapon_name = pPlayer->m_pActiveItem->pszName();
+					killer_weapon_name = CBasePlayerItem::ItemInfoArray[ pPlayer->m_pActiveItem->m_iId ].pszName;   // [ESF] hl.dll 0x10075900: tabela ItemInfoArray[m_iId].pszName (0x100f8e00, passo 0x2c)
 				}
 			}
 			else
